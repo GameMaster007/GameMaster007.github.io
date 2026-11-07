@@ -1,11 +1,27 @@
 # Benjamin Christy — Portfolio
 
-Personal portfolio site: Android development, cybersecurity and digital forensics.
+Live at https://gamemaster007.github.io/.
 
-- Live packet-network hero (canvas), decrypting name, case-file projects and an interactive terminal
-- Single self-contained `index.html`, no build step, no dependencies beyond Google Fonts
-- Respects `prefers-reduced-motion`; works on phones
+The animated “Build. Break. Investigate.” portfolio includes a particle core, interactive project panels, project filters, skills tabs, a local SHA-256 evidence lab, terminal navigator, FAQs, and motion controls. It is responsive and respects reduced-motion preferences.
 
-Hosted on GitHub Pages.
+## Hosting
 
-Contact: 513benchri@gmail.com · [LinkedIn](https://www.linkedin.com/in/benjamin-christy-919194186)
+GitHub Pages serves the pre-built files from the repository root. No backend, ChatGPT login, API key, or database is required. The source project is under `source/`.
+
+## Editing and rebuilding
+
+Use Node.js 22.13 or later:
+
+```sh
+cd source
+npm ci
+npm run check
+npm test
+SITE_URL=https://gamemaster007.github.io/ npm run build
+```
+
+Copy the contents of `source/out/` to the repository root, preserving `.nojekyll`, this README, and `source/`. Remove obsolete hashed files under the root `assets/` directory when publishing a replacement build. Do not copy `node_modules/`.
+
+See `source/README.md` for the content structure and implementation details. The CV PDF is intentionally not published. CV links open an email request rather than downloading a file.
+
+Contact: 513benchri@gmail.com · [LinkedIn](https://www.linkedin.com/in/benjamin-christy-919194186) · [GitHub](https://github.com/GameMaster007)
