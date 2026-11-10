@@ -2,7 +2,7 @@
 
 Live at https://gamemaster007.github.io/.
 
-The animated “Build. Break. Investigate.” portfolio includes a playable pixel runner (Bug Hunt), six hidden collectible chips, a level-map journey, tilting project panels, project filters, skills tabs, a local SHA-256 evidence lab, terminal navigator, FAQs, and motion controls. It is responsive and respects reduced-motion preferences.
+The animated “Build. Break. Investigate.” portfolio includes a playable pixel runner (Bug Hunt) with double jump, shields, sound and project-themed stages, a 60-second summary card, project case studies, six hidden collectible chips, a level-map journey, tilting project panels, project filters, skills tabs, a local SHA-256 evidence lab, terminal navigator, FAQs, and motion controls. It is responsive and respects reduced-motion preferences.
 
 ## Hosting
 

@@ -8,7 +8,8 @@ export const PALETTE: Record<string, string> = {
     d: '#6f7466', // feet
     r: '#f0745e', // bug body
     m: '#8a3a2e', // bug legs
-    h: '#f6ffdf'  // chip highlight
+    h: '#f6ffdf', // chip highlight
+    c: '#8ae6f0'  // wings and shield
 };
 const HEAD = [
     '....wwwww...',
@@ -43,4 +44,23 @@ export const CHIP = [
     'lhhhhl',
     '.lhhl.',
     '..ll..'
+];
+export const FLY = [
+    'cc........cc',
+    '.cc.rrrr.cc.',
+    '..rrrrrrrr..',
+    '.rrwkrrwkrr.',
+    '..rrrrrrrr..',
+    '...m....m...',
+    '............'
+];
+export const SHIELD = [
+    '.cccccc.',
+    'cchhhhcc',
+    'cch..hcc',
+    'cchhhhcc',
+    '.cchhcc.',
+    '..cccc..',
+    '...cc...',
+    '........'
 ];

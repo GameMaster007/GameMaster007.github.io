@@ -33,7 +33,8 @@ npm run preview
 | File | Purpose |
 | --- | --- |
 | `app/page.tsx` | Profile, projects, skills, experience, links, animation, main structure |
-| `components/arcade.tsx` | Bug Hunt mini-game, collectible chips, header HUD, progress runner, journey rail |
+| `components/bughunt.tsx` | The Bug Hunt mini-game |
+| `components/arcade.tsx` | Collectible chips, header HUD, progress runner, journey rail, summary card, reward screen |
 | `lib/sprites.ts` | Original pixel art (the runner, bug and chip) as editable character grids |
 | `components/portfolio-extras.tsx` | Evidence lab, terminal commands, FAQ, email-topic selector |
 | `app/globals.css` | Colours, spacing, responsive layouts, animation, print styles |
