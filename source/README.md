@@ -33,6 +33,8 @@ npm run preview
 | File | Purpose |
 | --- | --- |
 | `app/page.tsx` | Profile, projects, skills, experience, links, animation, main structure |
+| `components/arcade.tsx` | Bug Hunt mini-game, collectible chips, header HUD, progress runner, journey rail |
+| `lib/sprites.ts` | Original pixel art (the runner, bug and chip) as editable character grids |
 | `components/portfolio-extras.tsx` | Evidence lab, terminal commands, FAQ, email-topic selector |
 | `app/globals.css` | Colours, spacing, responsive layouts, animation, print styles |
 | `lib/sha256.ts` | SHA-256 calculation used by the educational demo |
@@ -40,11 +42,11 @@ npm run preview
 | `index.html` | Page title, description, basic social metadata |
 | `standalone/build.mjs` | Static build, pre-rendering, optional domain metadata |
 
-The `projects` and `toolkits` arrays near the top of `app/page.tsx` hold the main content. Keep experience and project claims factual. Auto Forensics and pcaplens link to their existing public GitHub repositories. OSINT Insight retains an email invitation because no public repository was verified.
+The `projects`, `bonus`, `toolkits` and `journey` arrays near the top of `app/page.tsx` hold the main content. Keep experience and project claims factual. Auto Forensics and pcaplens link to their existing public GitHub repositories. OSINT Insight retains an email invitation because no public repository was verified.
 
 The terminal runs an allowlisted set of portfolio commands: `help`, `whoami`, `projects`, `skills`, `education`, `contact`, `cv`, and `clear`. It never executes shell commands. Ctrl/Cmd+K opens the terminal section. Input and terminal history remain in memory for the current visit.
 
-Motion can be paused from the footer and follows the operating system's reduced-motion preference. The chosen motion preference is stored locally in the visitor's browser. There are no analytics, remote fonts, trackers, or third-party API requests in this implementation. Your hosting provider may maintain its own access logs.
+Motion can be paused from the footer and follows the operating system's reduced-motion preference. The chosen motion preference is stored locally in the visitor's browser. Fonts (Silkscreen, Space Grotesk) are bundled with the site. There are no analytics, remote fonts, trackers, or third-party API requests in this implementation. Your hosting provider may maintain its own access logs.
 
 ## Set your own domain for search and sharing
 
