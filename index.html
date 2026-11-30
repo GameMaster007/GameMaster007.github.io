@@ -381,15 +381,17 @@
       <div class="hero-wall-plane plaster-wall plaster-cobalt absolute inset-x-0 top-0 h-[77%] bg-cobalt pointer-events-none" aria-hidden="true"></div>
       <div class="hero-floor-plane stone-travertine absolute inset-x-0 bottom-0 h-[23%] bg-travertine border-t border-ink/12 pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Interactive Volumetric Spotlight Cone (toggled by clicking #hero-prop-lamp) -->
+      <!-- Interactive Volumetric Spotlight Cone & Drifting Golden Dust Motes (toggled by clicking #hero-prop-lamp) -->
       <div id="hero-lamp-beam" class="hero-lamp-beam pointer-events-none" aria-hidden="true"></div>
+      <canvas id="hero-dust-canvas" aria-hidden="true" class="hero-dust-canvas pointer-events-none"></canvas>
+      <div id="hero-secret-hex" aria-hidden="true" class="hero-secret-hex pointer-events-none">42 45 4E 4A 41 4D 49 4E // SHA-256 VERIFIED // LONDON</div>
 
-      <!-- Monumental Centered Upper-Wall Wordmark (Zero Eyebrow Clutter) -->
+      <!-- Monumental Centered Upper-Wall Wordmark (Split Letters for Kinetic Elastic Spring Hover) -->
       <div class="hero-title-stage relative z-20 max-w-[1400px] w-full mx-auto px-5 sm:px-10 pt-24 sm:pt-28 text-center pointer-events-none">
         <h1 aria-label="BENJAMIN.md" class="hero-wordmark leading-[0.84] select-none inline-flex flex-wrap items-baseline justify-center">
-          <span class="font-display font-extrabold tracking-[-0.048em] text-[clamp(3.6rem,11.4vw,11.2rem)] text-paper">BENJAMIN</span>
-          <span id="hero-signal-dot" class="inline-block w-[clamp(0.75rem,1.5vw,1.45rem)] h-[clamp(0.75rem,1.5vw,1.45rem)] rounded-full bg-signal mx-1.5 sm:mx-3 self-baseline -translate-y-1 sm:-translate-y-2.5" aria-hidden="true"></span>
-          <span class="font-serif font-normal text-[clamp(3.1rem,8.8vw,8.4rem)] text-paper/95 tracking-[-0.02em]">md</span>
+          <span class="font-display font-extrabold tracking-[-0.048em] text-[clamp(3.6rem,11.4vw,11.2rem)] text-paper inline-flex items-baseline pointer-events-auto"><span class="hero-letter inline-block">B</span><span class="hero-letter inline-block">E</span><span class="hero-letter inline-block">N</span><span class="hero-letter inline-block">J</span><span class="hero-letter inline-block">A</span><span class="hero-letter inline-block">M</span><span class="hero-letter inline-block">I</span><span class="hero-letter inline-block">N</span></span>
+          <span id="hero-signal-dot" class="hero-dot inline-block w-[clamp(0.75rem,1.5vw,1.45rem)] h-[clamp(0.75rem,1.5vw,1.45rem)] rounded-full bg-signal mx-1.5 sm:mx-3 self-baseline -translate-y-1 sm:-translate-y-2.5 pointer-events-auto" aria-hidden="true"></span>
+          <span class="hero-md font-serif font-normal text-[clamp(3.1rem,8.8vw,8.4rem)] text-paper/95 tracking-[-0.02em] inline-block pointer-events-auto">md</span>
         </h1>
       </div>
 
@@ -451,14 +453,15 @@
             </p>
           </div>
 
-          <!-- Sculptural Scroll-Reactive Brass Cipher Specimen Plate -->
-          <div class="lg:col-span-2 flex justify-start lg:justify-center">
-            <figure id="about-gear-plate" class="studio-plate w-28 sm:w-32 lg:w-full max-w-[152px] border border-ink/15 bg-cream p-1.5 shadow-sm">
+          <!-- Interactive Brass Cipher Specimen Dial (Drag to Spin ↻) -->
+          <div class="lg:col-span-2 flex flex-col items-start lg:items-center">
+            <figure id="about-gear-plate" data-cursor="SPIN DIAL" tabindex="0" role="slider" aria-label="Drag to spin brass cipher dial" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" class="studio-plate w-28 sm:w-32 lg:w-full max-w-[152px] border border-ink/15 bg-cream p-1.5 shadow-sm cursor-grab active:cursor-grabbing select-none">
               <div class="overflow-hidden aspect-square bg-signal">
-                <img src="assets/art/card-01-gear.jpg" alt="Brass cipher mechanism specimen" width="760" height="760" loading="lazy" decoding="async" class="about-gear-img w-full h-full object-cover" />
+                <img src="assets/art/card-01-gear.jpg" alt="Brass cipher mechanism specimen" width="760" height="760" loading="lazy" decoding="async" draggable="false" class="about-gear-img w-full h-full object-cover pointer-events-none" />
               </div>
-              <figcaption class="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/50 pt-1.5 text-center">FIG 01 · CIPHER</figcaption>
+              <figcaption class="font-mono text-[9px] uppercase tracking-[0.16em] text-ink/55 pt-1.5 text-center">FIG 01 · DRAG TO SPIN ↻</figcaption>
             </figure>
+            <p id="gear-cipher-readout" class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink/55 mt-2 min-h-[1.2em] text-left lg:text-center"></p>
           </div>
 
           <dl class="lg:col-span-4 divide-y divide-ink/12 font-mono text-xs border-y border-ink/12">
@@ -564,10 +567,15 @@
       <img src="assets/art/room-03-break.jpg" alt="" aria-hidden="true" width="1600" height="900" loading="lazy" decoding="async" class="break-room-backdrop absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
       <div class="break-room-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
+      <!-- Invisible Desktop Interactive Hotspots Over Magritte Artwork -->
+      <button id="magritte-hotspot-lock" type="button" data-cursor="CIPHER" aria-label="Inspect emerald cryptographic padlock" class="magritte-hotspot hidden md:block absolute z-20" style="left: 47.5%; top: 40%; width: 5.5%; height: 9%;"></button>
+      <button id="magritte-hotspot-satchel" type="button" data-cursor="CASE FILE" aria-label="Inspect forensic satchel" class="magritte-hotspot hidden md:block absolute z-20" style="left: 53.5%; top: 79%; width: 9%; height: 15%;"></button>
+      <button id="magritte-hotspot-arch" type="button" data-cursor="DARKROOM →" aria-label="Step through archway to Darkroom Investigate lab" class="magritte-hotspot hidden md:block absolute z-20" style="left: 70%; top: 10%; width: 18%; height: 70%;"></button>
+
       <!-- Spacious Upper-Left Sage Wall Copy + Compact Left Porcelain Probe Grid (Center Figure & Cobalt Arch 100% Unobstructed!) -->
-      <div class="relative z-10 max-w-[1360px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-28 pb-6 flex-1 flex flex-col justify-between gap-8">
+      <div class="relative z-10 max-w-[1360px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-28 pb-6 flex-1 flex flex-col justify-between gap-8 pointer-events-none">
         <!-- Upper-Left Copy (Strictly Left 38% so Bowler-Hatted Figure & Archway Breathe Completely Clear) -->
-        <div class="max-w-sm lg:max-w-[36%] space-y-4">
+        <div class="max-w-sm lg:max-w-[36%] space-y-4 pointer-events-auto">
           <p class="font-typewriter text-xs sm:text-sm text-ink/80">### 2. break (legally)</p>
           <h2 class="font-display font-light text-[clamp(2.2rem,4vw,4rem)] leading-[1.02] tracking-[-0.035em] text-ink">
             Every assumption is a <em class="font-serif italic">rule.</em>
@@ -578,10 +586,13 @@
         </div>
 
         <!-- Compact Sleek 3x3 Porcelain Fracture Surface Drawer/Panel (Left Margin Only) -->
-        <div class="w-full max-w-[264px] space-y-2.5">
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70 bg-paper/75 backdrop-blur-sm inline-block px-2 py-0.5">
-            PROBE SURFACE // 3×3 TILES
-          </p>
+        <div class="w-full max-w-[264px] space-y-2.5 pointer-events-auto">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70 bg-paper/75 backdrop-blur-sm inline-block px-2 py-0.5">
+              PROBE SURFACE // 3×3 TILES
+            </p>
+            <span id="fracture-counter" class="font-mono text-[10px] text-ink/60 bg-paper/75 backdrop-blur-sm px-2 py-0.5">0/9 PROBED</span>
+          </div>
           <div id="fracture-grid" class="fracture-ceramic-grid grid grid-cols-3 gap-1.5 w-full">
             <button type="button" data-cursor="TEST" data-vuln="CST4552: Penetration Testing methodology &amp; scoping" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
               <span class="font-serif italic text-xs text-ink/50">01</span>
@@ -979,6 +990,7 @@
 
     <!-- ==================== ROOM 07B: RULED ARCHIVAL LEDGER (CAPABILITIES + EDUCATION & EXPERIENCE) ==================== -->
     <section id="scene-log" data-hud="light" data-crumb="the ledger" data-chapter-num="08" class="scene-section ruled-ledger relative bg-paper text-ink px-5 sm:px-10 py-28 sm:py-36">
+      <div class="ledger-margin-draw" aria-hidden="true"></div>
       <div class="max-w-[1160px] mx-auto w-full sm:pl-10 space-y-20">
         <!-- Top Spread: Capabilities Specimen Index -->
         <div class="space-y-10">
@@ -1123,7 +1135,7 @@
     </section>
 
     <!-- ==================== ROOM 08: LONDON MIDNIGHT OUTRO — FULL MOON & IMPASTO PINK OIL CLOUDS ==================== -->
-    <section id="scene-end" data-hud="dark" data-crumb="— b." data-chapter-num="08" class="scene-section outro-sky-room relative min-h-screen bg-midnight text-paper overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-32 pb-12">
+    <section id="scene-end" data-hud="dark" data-crumb="— b." data-chapter-num="08" data-cursor="STAR ✦" class="scene-section outro-sky-room relative min-h-screen bg-midnight text-paper overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-32 pb-12">
       <!-- Twinkling Golden 4-Point Hand-Drawn Stars Canvas (owned by visuals-dev; no vector crescent moon) -->
       <canvas id="outro-sky-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
@@ -1222,6 +1234,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] text-paper/45">
+          <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-paper/40">click sky for shooting stars ✦</span>
           <button type="button" onclick="setViewMode('read')" class="hover:text-paper transition-colors">read raw .md</button>
           <span>BUILD / BREAK / INVESTIGATE</span>
           <span>&copy; <span id="yr-now"></span></span>
@@ -1656,12 +1669,49 @@ BUILD / BREAK / INVESTIGATE`;
     const _shellCommands = new Map();
     const _clues = new Set();
     const _clueLabels = {};
+    const _scrambleTimers = new WeakMap();
     let _shellCtrl = {
       open: () => {},
       close: () => {},
       printLine: () => {},
       runCmd: async () => {},
     };
+
+    function scrambleDecode(el, targetText, durationMs = 460) {
+      if (!el) return;
+      const text = String(targetText ?? '');
+      const prev = _scrambleTimers.get(el);
+      if (prev) cancelAnimationFrame(prev);
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !text || durationMs <= 0) {
+        el.textContent = text;
+        return;
+      }
+      const alphabet = '0123456789abcdef';
+      const start = performance.now();
+      const len = text.length;
+      function frame(now) {
+        const p = Math.min(1, (now - start) / durationMs);
+        const locked = Math.floor(p * len);
+        let out = '';
+        for (let i = 0; i < len; i++) {
+          const ch = text[i];
+          if (i < locked || ch === ' ' || ch === '\n' || ch === ':' || ch === '·' || ch === '-') {
+            out += ch;
+          } else {
+            out += alphabet[(Math.floor(now * 0.09) + i * 7) % alphabet.length];
+          }
+        }
+        el.textContent = out;
+        if (p < 1) {
+          _scrambleTimers.set(el, requestAnimationFrame(frame));
+        } else {
+          el.textContent = text;
+          _scrambleTimers.delete(el);
+        }
+      }
+      _scrambleTimers.set(el, requestAnimationFrame(frame));
+    }
 
     window.BENJAMIN = {
       isReady: false,
@@ -1670,6 +1720,7 @@ BUILD / BREAK / INVESTIGATE`;
       _shellCommands,
       RAW_MARKDOWN,
       sha256,
+      scrambleDecode,
       showToast,
       copyText,
       SFX,
@@ -1821,7 +1872,7 @@ BUILD / BREAK / INVESTIGATE`;
           sealEl.textContent = 'ALL 4 SEALED ✓';
           sealEl.className = 'text-phosphor font-medium';
           hashBox.classList.remove('hidden');
-          hashBox.textContent = `EVIDENCE BUNDLE LOCKED · SHA-256: ${digest}`;
+          scrambleDecode(hashBox, `EVIDENCE BUNDLE LOCKED · SHA-256: ${digest}`, 520);
           SFX.play(['C5', 'E5', 'G5', 'C6']);
           window.BENJAMIN.reportClue('carver', 'Carved 4 Hex Artefacts');
         }
@@ -1942,10 +1993,46 @@ BUILD / BREAK / INVESTIGATE`;
 
       _shellCtrl = { open: openShell, close: closeShell, printLine, runCmd };
 
+      const cmdHistory = [];
+      let historyIdx = -1;
+      const BUILTIN_CMDS = ['help', 'whoami', 'nmap benjamin', 'ls projects', 'projects', 'skills', 'sha256', 'mode read', 'mode watch', 'download', 'clear'];
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') {
+          if (!cmdHistory.length) return;
+          e.preventDefault();
+          historyIdx = Math.min(cmdHistory.length - 1, historyIdx + 1);
+          input.value = cmdHistory[cmdHistory.length - 1 - historyIdx];
+          setTimeout(() => input.setSelectionRange(input.value.length, input.value.length), 0);
+        } else if (e.key === 'ArrowDown') {
+          if (historyIdx < 0) return;
+          e.preventDefault();
+          historyIdx--;
+          input.value = historyIdx < 0 ? '' : cmdHistory[cmdHistory.length - 1 - historyIdx];
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const cur = input.value.trim().toLowerCase();
+          if (!cur) return;
+          const allCmds = Array.from(new Set([...BUILTIN_CMDS, ...Array.from(_shellCommands.keys())]));
+          const matches = allCmds.filter((c) => c.startsWith(cur));
+          if (matches.length === 1) {
+            input.value = matches[0] + (matches[0].includes(' ') ? '' : ' ');
+            SFX.play('A5');
+          } else if (matches.length > 1) {
+            printLine(`<span class="text-paper/45">completions:</span> <span class="text-phosphor">${matches.map(escapeHtml).join(' · ')}</span>`);
+          }
+        }
+      });
+
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const val = input.value;
+        const val = input.value.trim();
         input.value = '';
+        if (val) {
+          cmdHistory.push(val);
+          if (cmdHistory.length > 50) cmdHistory.shift();
+          historyIdx = -1;
+        }
         runCmd(val);
       });
 
@@ -1980,32 +2067,22 @@ BUILD / BREAK / INVESTIGATE`;
 
       const tableBtn = document.getElementById('hero-prop-table');
       const loupeWhispers = [
-        'Brass Loupe 10× — Every finding requires file, offset, and SHA-256.',
+        'Brass Loupe 10× — Hidden hex watermark revealed on Klein Cobalt.',
         'Forensic Bench — Drop any local file in Room 04 to inspect magic bytes.',
         'Field Hint — Press Cmd/Ctrl+K and run "ctf" to unlock the forensic shell challenge.'
       ];
       let loupeIdx = 0;
       tableBtn?.addEventListener('click', () => {
+        const revealed = heroSection?.classList.toggle('loupe-revealed');
         SFX.play(['G5', 'D6']);
         showToast(loupeWhispers[loupeIdx % loupeWhispers.length]);
         loupeIdx++;
+        window.dispatchEvent(new CustomEvent('benjamin:loupe', { detail: { revealed: Boolean(revealed) } }));
       });
 
       const tjBtn = document.getElementById('hero-prop-figure');
-      const chaseWhispers = [
-        'Cat & Mouse — Red Team breaks in, Blue Team investigates.',
-        'Zero-Day Chase — Jerry is holding the root key; Tom is verifying the SHA-256 trail.',
-        'Forensic Hint — Press Cmd/Ctrl+K and run "ctf" to catch the flag.'
-      ];
-      let chaseIdx = 0;
       tjBtn?.addEventListener('click', () => {
-        SFX.play(['E5', 'G5', 'C6']);
-        showToast(chaseWhispers[chaseIdx % chaseWhispers.length]);
-        chaseIdx++;
-        tjBtn.classList.remove('is-hopping');
-        void tjBtn.offsetWidth;
-        tjBtn.classList.add('is-hopping');
-        setTimeout(() => tjBtn.classList.remove('is-hopping'), 520);
+        window.dispatchEvent(new CustomEvent('benjamin:chase', { detail: { target: tjBtn } }));
       });
 
       // Smooth anchor links
@@ -2059,8 +2136,15 @@ BUILD / BREAK / INVESTIGATE`;
 
       // --- ROOM 03: FRAMELESS 3x3 CERAMIC FRACTURE GRID ---
       const fracReadout = document.getElementById('fracture-readout');
+      const fracCounter = document.getElementById('fracture-counter');
       const tiles = document.querySelectorAll('.fracture-tile');
       let hadBrokenTile = false;
+      function updateFractureCounter() {
+        if (!fracCounter) return;
+        let count = 0;
+        tiles.forEach((t) => { if (t.dataset.broken === '1') count++; });
+        fracCounter.textContent = `${count}/9 PROBED`;
+      }
       tiles.forEach((tile, idx) => {
         tile.addEventListener('click', () => {
           const broken = tile.dataset.broken === '1';
@@ -2085,6 +2169,7 @@ BUILD / BREAK / INVESTIGATE`;
               window.BENJAMIN.reportClue('fracture', 'Stress-Tested & Re-Hardened Surface');
             }
           }
+          updateFractureCounter();
         });
       });
 
@@ -2095,6 +2180,7 @@ BUILD / BREAK / INVESTIGATE`;
           t.classList.remove('bg-signal', 'text-paper', 'border-ink');
           t.classList.add(i === 4 ? 'bg-cream/95' : 'bg-paper/95', 'text-ink');
         });
+        updateFractureCounter();
         if (fracReadout) fracReadout.textContent = '> Surface re-hardened. Symmetry restored.';
         SFX.play('C6');
         if (hadBrokenTile) {
@@ -2154,12 +2240,14 @@ BUILD / BREAK / INVESTIGATE`;
         }
       };
 
-      async function renderAff(item) {
+      async function renderAff(item, animate = true) {
         const digest = await sha256(item.raw);
         document.getElementById('aff-raw-out').textContent = item.raw;
         document.getElementById('aff-loc-out').textContent = item.loc;
         document.getElementById('aff-mnf-out').textContent = `MNF-${digest.slice(0, 4).toUpperCase()}-${digest.slice(4, 8).toUpperCase()}`;
-        document.getElementById('aff-digest-out').textContent = digest;
+        const digEl = document.getElementById('aff-digest-out');
+        if (animate) scrambleDecode(digEl, digest, 460);
+        else if (digEl) digEl.textContent = digest;
         document.getElementById('aff-finding-out').textContent = item.finding;
         const pill = document.getElementById('aff-status-pill');
         pill.textContent = item.pill;
@@ -2285,7 +2373,7 @@ BUILD / BREAK / INVESTIGATE`;
       document.getElementById('pcap-seal-btn')?.addEventListener('click', async () => {
         const digest = await sha256(JSON.stringify(pBuffer.slice(0, 10)));
         if (pcapBadge) pcapBadge.textContent = 'SEALED ✓';
-        pcapOut.textContent = `PCAPLENS CHAIN OF CUSTODY\nFrames: ${pCount} | Flags: ${fCount}\nTime: ${new Date().toISOString()}\nSHA-256:\n${digest}`;
+        scrambleDecode(pcapOut, `PCAPLENS CHAIN OF CUSTODY\nFrames: ${pCount} | Flags: ${fCount}\nTime: ${new Date().toISOString()}\nSHA-256:\n${digest}`, 520);
         SFX.play('G6');
         showToast('Chain-of-Custody report sealed with SHA-256');
       });

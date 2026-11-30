@@ -71,6 +71,84 @@
     return false;
   }
 
+  function prefersReducedMotion() {
+    try {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function scrambleText(el, targetText, durationMs) {
+    if (!el) return;
+    const text = String(targetText == null ? '' : targetText);
+    if (typeof api().scrambleDecode === 'function') {
+      api().scrambleDecode(el, text, durationMs == null ? 460 : durationMs);
+      return;
+    }
+    el.textContent = text;
+  }
+
+  function animateNumber(fromVal, toVal, durationMs, onTick, onDone) {
+    if (prefersReducedMotion() || durationMs <= 0 || fromVal === toVal) {
+      onTick(toVal);
+      if (onDone) onDone();
+      return null;
+    }
+    const start = performance.now();
+    let rafId = null;
+    function step(now) {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      onTick(fromVal + (toVal - fromVal) * eased);
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        onTick(toVal);
+        if (onDone) onDone();
+      }
+    }
+    rafId = requestAnimationFrame(step);
+    return () => { if (rafId) cancelAnimationFrame(rafId); };
+  }
+
+  function countHashBitDiff(hexA, hexB) {
+    let bits = 0;
+    let chars = 0;
+    const len = Math.min(hexA.length, hexB.length);
+    for (let i = 0; i < len; i++) {
+      const a = parseInt(hexA[i], 16);
+      const b = parseInt(hexB[i], 16);
+      if (a !== b) chars++;
+      let x = a ^ b;
+      while (x) {
+        bits += x & 1;
+        x >>= 1;
+      }
+    }
+    const totalBits = len * 4;
+    return {
+      bits,
+      totalBits,
+      chars,
+      totalChars: len,
+      pct: totalBits ? ((bits / totalBits) * 100).toFixed(1) : '0.0',
+    };
+  }
+
+  function renderDiffHexHtml(origHex, newHex) {
+    let out = '';
+    for (let i = 0; i < newHex.length; i++) {
+      const ch = esc(newHex[i]);
+      if (origHex[i] !== newHex[i]) {
+        out += `<span class="text-signal font-semibold">${ch}</span>`;
+      } else {
+        out += `<span class="text-phosphor/65">${ch}</span>`;
+      }
+    }
+    return out;
+  }
+
   async function sha256Bytes(input) {
     if (typeof api().sha256 === 'function') {
       return api().sha256(input);
@@ -353,6 +431,10 @@
 
     const samples = buildBuiltInSamples();
     let lastReport = null;
+    let baseFileState = null; // { filename, bytes, digest, magicLen, isMismatch }
+    let avalancheActive = false;
+    let displayedEntropy = 0;
+    let cancelEntropyAnim = null;
 
     mount.innerHTML = `
       <div class="space-y-8">
@@ -453,12 +535,18 @@
                 <dt class="text-[10px] uppercase tracking-[0.18em] text-paper/45 shrink-0">Detected Format</dt>
                 <dd id="fh-magic-type" class="text-paper text-right">—</dd>
               </div>
-              <div class="py-3.5 space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
+              <div class="py-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <dt class="text-[10px] uppercase tracking-[0.18em] text-paper/45">SHA-256 Digest (Web Crypto)</dt>
-                  <button type="button" id="fh-copy-sha" class="text-[10px] uppercase tracking-[0.18em] text-paper/60 hover:text-phosphor border-b border-paper/25 pb-0.5 transition-colors">copy</button>
+                  <div class="flex items-center gap-3.5">
+                    <button type="button" id="fh-avalanche-btn" data-cursor="FLIP BIT" aria-pressed="false" class="text-[10px] uppercase tracking-[0.16em] text-signal hover:text-paper border-b border-signal/60 hover:border-paper pb-0.5 transition-colors">
+                      Flip 1 Bit (Avalanche Test)
+                    </button>
+                    <button type="button" id="fh-copy-sha" class="text-[10px] uppercase tracking-[0.18em] text-paper/60 hover:text-phosphor border-b border-paper/25 pb-0.5 transition-colors">copy</button>
+                  </div>
                 </div>
                 <dd id="fh-sha256" class="text-phosphor text-[11px] break-all leading-relaxed select-all">—</dd>
+                <div id="fh-avalanche-readout" class="hidden pt-2 border-t border-paper/10 space-y-1 text-[10px]"></div>
               </div>
             </dl>
 
@@ -511,6 +599,8 @@
     const magicHexEl = mount.querySelector('#fh-magic-hex');
     const magicTypeEl = mount.querySelector('#fh-magic-type');
     const shaEl = mount.querySelector('#fh-sha256');
+    const avalancheBtn = mount.querySelector('#fh-avalanche-btn');
+    const avalancheReadout = mount.querySelector('#fh-avalanche-readout');
     const entropyValEl = mount.querySelector('#fh-entropy-val');
     const entropyBarEl = mount.querySelector('#fh-entropy-bar');
     const entropyVerdictEl = mount.querySelector('#fh-entropy-verdict');
@@ -519,21 +609,23 @@
     const copyShaBtn = mount.querySelector('#fh-copy-sha');
     const downloadBtn = mount.querySelector('#fh-download-json');
 
-    function renderByteInfo(idx, byteVal, magicLen, isMismatch) {
+    function renderByteInfo(idx, byteVal, magicLen, isMismatch, flippedIdx) {
       const hex = byteVal.toString(16).padStart(2, '0').toUpperCase();
       const bin = byteVal.toString(2).padStart(8, '0');
       const chr = byteVal >= 32 && byteVal <= 126 ? String.fromCharCode(byteVal) : '.';
       const offset = `0x${idx.toString(16).padStart(4, '0').toUpperCase()}`;
-      const role = idx < magicLen
-        ? (isMismatch ? '<span class="text-signal">MAGIC (MISMATCH)</span>' : '<span class="text-phosphor">MAGIC HEADER</span>')
-        : '<span class="text-paper/40">PAYLOAD</span>';
+      const role = idx === flippedIdx
+        ? '<span class="text-signal font-medium">1 BIT FLIPPED (LSB ^ 1)</span>'
+        : idx < magicLen
+          ? (isMismatch ? '<span class="text-signal">MAGIC (MISMATCH)</span>' : '<span class="text-phosphor">MAGIC HEADER</span>')
+          : '<span class="text-paper/40">PAYLOAD</span>';
       byteInspectorEl.innerHTML = `
-        <span><strong class="text-mineral">${offset}</strong> · Hex <strong class="text-paper">0x${hex}</strong> · Dec ${byteVal} · Bin <span class="text-paper/75">${bin}</span> · ASCII <strong class="text-ochre">'${esc(chr)}'</strong></span>
+        <span><strong class="text-mineral">OFFSET ${offset}</strong> · <strong class="text-paper">HEX ${hex}</strong> · DEC ${byteVal} · BIN <span class="text-paper/80">${bin}</span> · ASCII <strong class="text-ochre">'${esc(chr)}'</strong></span>
         ${role}
       `;
     }
 
-    function renderHexDump(bytes, magicLen, isMismatch) {
+    function renderHexDump(bytes, magicLen, isMismatch, flippedIdx) {
       const slice = bytes.subarray(0, Math.min(64, bytes.length));
       if (slice.length === 0) {
         hexDumpEl.innerHTML = '<p class="text-paper/45 py-4 text-center">Empty file (0 bytes)</p>';
@@ -552,13 +644,21 @@
             const h = b.toString(16).padStart(2, '0').toUpperCase();
             const ch = b >= 32 && b <= 126 ? String.fromCharCode(b) : '.';
             const isMagic = idx < magicLen;
-            const magicCls = isMagic
-              ? (isMismatch
-                ? 'bg-signal/25 text-paper border border-signal/80 font-medium'
-                : 'bg-phosphor/15 text-phosphor border border-phosphor/45 font-medium')
-              : 'text-paper/75 hover:bg-paper/10';
+            const isFlipped = idx === flippedIdx;
+            const magicCls = isFlipped
+              ? 'bg-signal text-paper border border-signal font-semibold'
+              : isMagic
+                ? (isMismatch
+                  ? 'bg-signal/25 text-paper border border-signal/80 font-medium'
+                  : 'bg-phosphor/15 text-phosphor border border-phosphor/45 font-medium')
+                : 'text-paper/75 hover:bg-paper/10';
+            const asciiBaseCls = isFlipped
+              ? 'bg-signal text-paper font-semibold'
+              : isMagic
+                ? (isMismatch ? 'text-signal font-medium' : 'text-phosphor font-medium')
+                : 'text-paper/60';
             hexCells += `<button type="button" data-bidx="${idx}" class="fh-hex-cell px-0.5 py-0.5 text-center transition-colors ${magicCls}">${h}</button>`;
-            asciiCells += `<span data-aidx="${idx}" class="fh-ascii-cell inline-block w-[0.65rem] text-center ${isMagic ? (isMismatch ? 'text-signal font-medium' : 'text-phosphor font-medium') : 'text-paper/60'}">${esc(ch)}</span>`;
+            asciiCells += `<span data-aidx="${idx}" class="fh-ascii-cell inline-block w-[0.65rem] text-center cursor-pointer transition-colors ${asciiBaseCls}">${esc(ch)}</span>`;
           } else {
             hexCells += `<span class="px-0.5 py-0.5 text-paper/15 text-center">--</span>`;
             asciiCells += `<span class="inline-block w-[0.65rem] text-center text-paper/15"> </span>`;
@@ -578,13 +678,13 @@
       function highlightByte(idx) {
         if (idx === activeIdx || idx < 0 || idx >= slice.length) return;
         if (activeIdx >= 0) {
-          hexDumpEl.querySelector(`[data-bidx="${activeIdx}"]`)?.classList.remove('bg-cobalt', 'text-paper');
-          hexDumpEl.querySelector(`[data-aidx="${activeIdx}"]`)?.classList.remove('bg-cobalt', 'text-paper');
+          hexDumpEl.querySelector(`[data-bidx="${activeIdx}"]`)?.classList.remove('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
+          hexDumpEl.querySelector(`[data-aidx="${activeIdx}"]`)?.classList.remove('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
         }
         activeIdx = idx;
-        hexDumpEl.querySelector(`[data-bidx="${idx}"]`)?.classList.add('bg-cobalt', 'text-paper');
-        hexDumpEl.querySelector(`[data-aidx="${idx}"]`)?.classList.add('bg-cobalt', 'text-paper');
-        renderByteInfo(idx, slice[idx], magicLen, isMismatch);
+        hexDumpEl.querySelector(`[data-bidx="${idx}"]`)?.classList.add('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
+        hexDumpEl.querySelector(`[data-aidx="${idx}"]`)?.classList.add('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
+        renderByteInfo(idx, slice[idx], magicLen, isMismatch, flippedIdx);
       }
 
       hexDumpEl.onmouseover = (e) => {
@@ -603,12 +703,70 @@
         }
       };
 
-      highlightByte(0);
+      highlightByte(flippedIdx >= 0 && flippedIdx < slice.length ? flippedIdx : 0);
+    }
+
+    function resetAvalancheUI() {
+      avalancheActive = false;
+      if (avalancheBtn) {
+        avalancheBtn.textContent = 'Flip 1 Bit (Avalanche Test)';
+        avalancheBtn.setAttribute('aria-pressed', 'false');
+        avalancheBtn.className = 'text-[10px] uppercase tracking-[0.16em] text-signal hover:text-paper border-b border-signal/60 hover:border-paper pb-0.5 transition-colors';
+      }
+      if (avalancheReadout) {
+        avalancheReadout.classList.add('hidden');
+        avalancheReadout.innerHTML = '';
+      }
+    }
+
+    async function toggleAvalancheTest() {
+      if (!baseFileState || !baseFileState.bytes || baseFileState.bytes.length === 0) return;
+
+      if (avalancheActive) {
+        resetAvalancheUI();
+        scrambleText(shaEl, baseFileState.digest, 420);
+        renderHexDump(baseFileState.bytes, baseFileState.magicLen, baseFileState.isMismatch, -1);
+        playSfx('E5');
+        toast('Restored original file bytes & SHA-256');
+        return;
+      }
+
+      const flipIdx = baseFileState.bytes.length > 16 ? 16 : 0;
+      const mutated = new Uint8Array(baseFileState.bytes);
+      mutated[flipIdx] = mutated[flipIdx] ^ 0x01;
+      const mutatedDigest = await sha256Bytes(mutated);
+      const diff = countHashBitDiff(baseFileState.digest, mutatedDigest);
+
+      avalancheActive = true;
+      if (avalancheBtn) {
+        avalancheBtn.textContent = 'Restore Original Bytes ↺';
+        avalancheBtn.setAttribute('aria-pressed', 'true');
+        avalancheBtn.className = 'text-[10px] uppercase tracking-[0.16em] text-phosphor hover:text-paper border-b border-phosphor pb-0.5 transition-colors';
+      }
+
+      shaEl.innerHTML = renderDiffHexHtml(baseFileState.digest, mutatedDigest);
+      if (avalancheReadout) {
+        const offsetHex = `0x${flipIdx.toString(16).padStart(4, '0').toUpperCase()}`;
+        avalancheReadout.classList.remove('hidden');
+        avalancheReadout.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-signal font-medium">1 BIT FLIPPED (${offsetHex}) → ${diff.pct}% HASH CHANGED</span>
+            <span class="text-paper/55">${diff.bits}/256 bits · ${diff.chars}/64 hex chars flipped</span>
+          </div>
+          <div class="text-paper/35 break-all">ORIGINAL: ${esc(baseFileState.digest)}</div>
+        `;
+      }
+
+      renderHexDump(mutated, baseFileState.magicLen, baseFileState.isMismatch, flipIdx);
+      playSfx(['D4', 'A4', 'E5']);
+      toast(`Avalanche Test: 1 bit flipped → ${diff.pct}% of SHA-256 changed!`);
+      reportClue('hasher', 'Analyzed File Entropy & Magic Bytes');
     }
 
     async function analyzeFileBytes(filename, bytes, opts) {
       const options = opts || {};
       const safeName = String(filename || 'unnamed_artifact.bin');
+      resetAvalancheUI();
       statusChip.textContent = 'HASHING...';
       shaEl.textContent = 'Computing SHA-256 locally...';
 
@@ -619,12 +777,26 @@
       const isMismatch = magic.status === 'mismatch';
       const isHighEntropy = entropy >= 7.2;
 
+      baseFileState = {
+        filename: safeName,
+        bytes,
+        digest,
+        magicLen: magic.magicLen,
+        isMismatch,
+      };
+
       metaName.textContent = safeName;
       metaSize.textContent = `${formatBytes(bytes.length)} · ${magic.declaredExt}`;
-      magicHexEl.textContent = magic.magicHex || '(empty)';
       magicHexEl.className = isMismatch ? 'text-signal font-medium' : 'text-phosphor font-medium';
       magicTypeEl.textContent = magic.detected;
-      shaEl.textContent = digest;
+
+      if (options.userInitiated) {
+        scrambleText(magicHexEl, magic.magicHex || '(empty)', 260);
+        scrambleText(shaEl, digest, 480);
+      } else {
+        magicHexEl.textContent = magic.magicHex || '(empty)';
+        shaEl.textContent = digest;
+      }
 
       if (isMismatch) {
         magicBadge.textContent = 'MISMATCH ✗';
@@ -637,7 +809,12 @@
         magicBadge.className = 'text-[10px] uppercase tracking-[0.14em] text-ochre font-medium';
       }
 
-      entropyValEl.innerHTML = `<span class="${entInfo.textClass}">${entropy.toFixed(2)}</span> <span class="font-mono not-italic text-[11px] text-paper/45">/ 8.00 bits/byte</span>`;
+      if (cancelEntropyAnim) cancelEntropyAnim();
+      const startEntropy = options.userInitiated ? displayedEntropy : entropy;
+      cancelEntropyAnim = animateNumber(startEntropy, entropy, options.userInitiated ? 460 : 0, (val) => {
+        displayedEntropy = val;
+        entropyValEl.innerHTML = `<span class="${entInfo.textClass}">${val.toFixed(2)}</span> <span class="font-mono not-italic text-[11px] text-paper/45">/ 8.00 bits/byte</span>`;
+      });
       entropyBarEl.style.width = `${Math.min(100, (entropy / 8) * 100).toFixed(1)}%`;
       entropyBarEl.className = `h-full transition-all duration-500 ease-expo-out ${entInfo.barClass}`;
       entropyVerdictEl.innerHTML = `<strong class="font-mono text-[11px] ${entInfo.textClass}">${esc(entInfo.label)}</strong> — ${esc(entInfo.detail)}`;
@@ -678,7 +855,7 @@
         `;
       }
 
-      renderHexDump(bytes, magic.magicLen, isMismatch);
+      renderHexDump(bytes, magic.magicLen, isMismatch, -1);
 
       sampleBtns.forEach((b) => {
         const key = b.getAttribute('data-fh-sample');
@@ -787,9 +964,13 @@
       });
     });
 
+    if (avalancheBtn) {
+      avalancheBtn.addEventListener('click', toggleAvalancheTest);
+    }
+
     copyShaBtn.addEventListener('click', () => {
       if (!lastReport) return;
-      copyStr(lastReport.artifact.sha256, 'SHA-256 digest');
+      copyStr(shaEl.textContent || lastReport.artifact.sha256, 'SHA-256 digest');
     });
 
     downloadBtn.addEventListener('click', () => {
@@ -942,8 +1123,24 @@
     let currentMode = 'red';
     const scenarioState = { ssh: 'idle', prompt: 'idle', apk: 'idle', dns: 'idle' };
     let activePackets = [];
+    let activeRings = []; // { x, y, r, maxR, opacity, color }
     let animFrameId = null;
     let pendingTimers = [];
+    let displayedPct = 0;
+    let cancelPctAnim = null;
+    let sceneVisible = false;
+    let ambientTimer = null;
+
+    // 4-Wave Live Breach Drill State
+    const DRILL_WAVE_LIMIT_MS = 12000;
+    const drill = {
+      active: false,
+      waveIdx: -1,
+      waveStartTs: 0,
+      rafId: null,
+      sparkInterval: null,
+      results: [], // { scenarioId, contained, timeMs }
+    };
 
     function getScenario(id) {
       return SCENARIOS.find((s) => s.id === (id || activeScenarioId)) || SCENARIOS[0];
@@ -1014,11 +1211,31 @@
               BLUE TEAM · Deploy Countermeasure
             </button>
           </div>
-          <div class="flex flex-wrap items-center gap-4">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
             <span id="kc-active-scenario-pill" class="font-typewriter text-xs text-paper/65">Active: <strong class="font-mono text-signal">SSH Brute-Force (T1110)</strong></span>
+            <button type="button" id="kc-drill-btn" data-kc-action="drill" data-cursor="DRILL" class="px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors">
+              ▶ Run Live Breach Drill
+            </button>
             <button type="button" id="kc-launch-btn" data-kc-action="launch" data-cursor="LAUNCH" class="px-4 py-2 bg-signal text-paper hover:bg-paper hover:text-ink font-mono text-[11px] uppercase tracking-[0.18em] font-medium transition-colors">
               ▶ Launch Attack
             </button>
+          </div>
+        </div>
+
+        <!-- Live 4-Wave Breach Drill Telemetry & Grade HUD (Shown During/After Drill) -->
+        <div id="kc-drill-hud" class="hidden border-l-2 border-signal bg-[#120E10] px-5 py-3.5 font-mono text-xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="kc-drill-wave" class="text-signal font-semibold uppercase tracking-[0.18em]">WAVE 1 / 4</span>
+              <span id="kc-drill-status" class="text-paper/85">Deploy matching Blue Team countermeasure before breach hits EVIDENCE VAULT!</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span id="kc-drill-clock" class="text-phosphor font-medium tabular-nums">0 ms</span>
+              <span id="kc-drill-grade" class="hidden font-serif italic text-2xl leading-none text-phosphor">GRADE S</span>
+            </div>
+          </div>
+          <div class="h-[2px] bg-paper/12 overflow-hidden">
+            <div id="kc-drill-timer-bar" class="h-full w-full bg-signal transition-[width] duration-75"></div>
           </div>
         </div>
 
@@ -1061,7 +1278,8 @@
                 <line id="kc-link-app-vault" x1="729" y1="118" x2="778" y2="118" stroke="rgba(244,239,232,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
               </g>
 
-              <!-- Animated Signal Packets -->
+              <!-- Animated Signal Packets & Radar Rings -->
+              <g id="kc-ring-layer"></g>
               <g id="kc-packet-layer"></g>
 
               <!-- 5 Braun Architectural Nodes -->
@@ -1136,6 +1354,13 @@
     const modeRedBtn = mount.querySelector('#kc-mode-red');
     const modeBlueBtn = mount.querySelector('#kc-mode-blue');
     const launchBtn = mount.querySelector('#kc-launch-btn');
+    const drillBtn = mount.querySelector('#kc-drill-btn');
+    const drillHud = mount.querySelector('#kc-drill-hud');
+    const drillWaveEl = mount.querySelector('#kc-drill-wave');
+    const drillStatusEl = mount.querySelector('#kc-drill-status');
+    const drillClockEl = mount.querySelector('#kc-drill-clock');
+    const drillGradeEl = mount.querySelector('#kc-drill-grade');
+    const drillTimerBarEl = mount.querySelector('#kc-drill-timer-bar');
     const activePillEl = mount.querySelector('#kc-active-scenario-pill');
     const briefEl = mount.querySelector('#kc-scenario-brief');
     const defenseHintEl = mount.querySelector('#kc-defense-hint');
@@ -1144,6 +1369,7 @@
     const feedDot = mount.querySelector('#kc-feed-dot');
     const custodySealEl = mount.querySelector('#kc-custody-seal');
     const packetLayer = mount.querySelector('#kc-packet-layer');
+    const ringLayer = mount.querySelector('#kc-ring-layer');
 
     function appendLog(kind, tag, msg) {
       const row = document.createElement('div');
@@ -1221,47 +1447,91 @@
       }
     }
 
-    function spawnPacketBurst(pathIds, color) {
+    function ensureAnimLoop() {
+      if (!animFrameId && !prefersReducedMotion()) {
+        animFrameId = requestAnimationFrame(tickPackets);
+      }
+    }
+
+    function spawnNodePulse(nodeId, color) {
+      const node = NODE_MAP[nodeId];
+      if (!node || prefersReducedMotion()) return;
+      activeRings.push({
+        x: node.x,
+        y: node.y,
+        r: 42,
+        maxR: 92,
+        opacity: 0.75,
+        color: color || '#5D9DC5',
+      });
+      ensureAnimLoop();
+    }
+
+    function spawnPacketBurst(pathIds, color, opts) {
+      const o = opts || {};
+      const countPerHop = o.ambient ? 1 : 3;
+      const baseSpeed = o.ambient ? 0.013 : 0.024;
       for (let i = 0; i < pathIds.length - 1; i++) {
         const fromNode = NODE_MAP[pathIds[i]];
         const toNode = NODE_MAP[pathIds[i + 1]];
         if (!fromNode || !toNode) continue;
-        for (let k = 0; k < 3; k++) {
+        for (let k = 0; k < countPerHop; k++) {
           activePackets.push({
             x1: fromNode.x,
             y1: fromNode.y,
             x2: toNode.x,
             y2: toNode.y,
-            progress: -(i * 0.45 + k * 0.22),
-            speed: 0.022 + k * 0.003,
+            progress: -(i * (o.ambient ? 0.85 : 0.42) + k * 0.2),
+            speed: baseSpeed + k * 0.003,
             color,
+            ambient: Boolean(o.ambient),
           });
         }
       }
-      if (!animFrameId) {
-        animFrameId = requestAnimationFrame(tickPackets);
-      }
+      ensureAnimLoop();
     }
 
     function tickPackets() {
-      const next = [];
-      let svgMarkup = '';
+      const nextPackets = [];
+      let packetMarkup = '';
       for (let i = 0; i < activePackets.length; i++) {
         const p = activePackets[i];
         p.progress += p.speed;
-        if (p.progress < 1.05) {
-          next.push(p);
+        if (p.progress < 1.08) {
+          nextPackets.push(p);
           if (p.progress >= 0 && p.progress <= 1) {
             const x = p.x1 + (p.x2 - p.x1) * p.progress;
             const y = p.y1 + (p.y2 - p.y1) * p.progress;
-            svgMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${p.color}" opacity="0.95" />`;
-            svgMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${p.color}" opacity="0.22" />`;
+            const dir = p.x2 >= p.x1 ? 1 : -1;
+            const tailX = x - dir * (p.ambient ? 12 : 18);
+            const alpha = p.ambient ? 0.45 : 0.96;
+            const coreR = p.ambient ? 2.5 : 4.2;
+            packetMarkup += `<line x1="${tailX.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${p.color}" stroke-width="${p.ambient ? 1.2 : 2.2}" stroke-linecap="round" opacity="${(alpha * 0.65).toFixed(2)}" />`;
+            packetMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${coreR}" fill="${p.color}" opacity="${alpha}" />`;
+            if (!p.ambient) {
+              packetMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="${p.color}" opacity="0.22" />`;
+            }
           }
         }
       }
-      activePackets = next;
-      if (packetLayer) packetLayer.innerHTML = svgMarkup;
-      if (activePackets.length > 0) {
+      activePackets = nextPackets;
+      if (packetLayer) packetLayer.innerHTML = packetMarkup;
+
+      const nextRings = [];
+      let ringMarkup = '';
+      for (let i = 0; i < activeRings.length; i++) {
+        const rg = activeRings[i];
+        rg.r += 1.85;
+        rg.opacity *= 0.93;
+        if (rg.r < rg.maxR && rg.opacity > 0.03) {
+          nextRings.push(rg);
+          ringMarkup += `<rect x="${(rg.x - rg.r).toFixed(1)}" y="${(rg.y - rg.r * 0.68).toFixed(1)}" width="${(rg.r * 2).toFixed(1)}" height="${(rg.r * 1.36).toFixed(1)}" rx="2" fill="none" stroke="${rg.color}" stroke-width="1.2" opacity="${rg.opacity.toFixed(2)}" />`;
+        }
+      }
+      activeRings = nextRings;
+      if (ringLayer) ringLayer.innerHTML = ringMarkup;
+
+      if (activePackets.length > 0 || activeRings.length > 0) {
         animFrameId = requestAnimationFrame(tickPackets);
       } else {
         animFrameId = null;
@@ -1274,7 +1544,11 @@
       const containedCount = Object.values(scenarioState).filter((v) => v === 'contained').length;
       const pct = st === 'contained' ? 100 : (st === 'attacking' ? 0 : Math.round((containedCount / SCENARIOS.length) * 100));
 
-      scorePctEl.textContent = `${pct}%`;
+      if (cancelPctAnim) cancelPctAnim();
+      cancelPctAnim = animateNumber(displayedPct, pct, 360, (v) => {
+        displayedPct = v;
+        scorePctEl.textContent = `${Math.round(v)}%`;
+      });
       scorePctEl.className = pct === 100
         ? 'font-serif italic text-6xl sm:text-7xl leading-none text-phosphor'
         : st === 'attacking'
@@ -1424,6 +1698,7 @@
             }
           }
           styleNode(nodeId, 'red', sc.nodeStatusRed[nodeId]);
+          spawnNodePulse(nodeId, '#FC4109');
           playSfx('D4');
         }, idx * 240);
         pendingTimers.push(t);
@@ -1472,29 +1747,237 @@
             }
           }
           styleNode(nodeId, 'blue', sc.nodeStatusBlue[nodeId]);
-        }, idx * 170);
+          spawnNodePulse(nodeId, '#C8F560');
+        }, idx * 160);
         pendingTimers.push(t);
       });
 
       sc.blueLogs.forEach((entry, idx) => {
         const t = setTimeout(() => {
           appendLog('blue', entry.tag, entry.msg);
-        }, (idx + 1) * 240);
+        }, (idx + 1) * 220);
         pendingTimers.push(t);
       });
 
       updateContainmentUI();
       playSfx(['C5', 'E5', 'G5', 'C6']);
-      toast(`Contained ${sc.name} via ${sc.defenseName} — 100%`);
       reportClue('killchain', 'Contained Kill-Chain Attack');
 
+      if (drill.active) {
+        const elapsedMs = Math.max(50, Math.round(performance.now() - drill.waveStartTs));
+        stopDrillTimersOnly();
+        drill.results.push({ scenarioId: sc.id, contained: true, timeMs: elapsedMs });
+        if (drillStatusEl) {
+          drillStatusEl.innerHTML = `<span class="text-phosphor font-medium">WAVE ${drill.waveIdx + 1} CONTAINED IN ${elapsedMs.toLocaleString()} ms ✓</span> — Loading next incident...`;
+        }
+        if (drillClockEl) drillClockEl.textContent = `${elapsedMs.toLocaleString()} ms`;
+        if (drillTimerBarEl) {
+          drillTimerBarEl.style.width = '100%';
+          drillTimerBarEl.className = 'h-full bg-phosphor transition-[width] duration-200';
+        }
+        appendLog('blue', `DRILL // WAVE ${drill.waveIdx + 1}`, `${sc.name} neutralized in ${elapsedMs.toLocaleString()} ms before EVIDENCE VAULT impact.`);
+        toast(`Wave ${drill.waveIdx + 1}/4 contained in ${elapsedMs.toLocaleString()} ms!`);
+        const nextWaveTimer = setTimeout(() => {
+          if (!drill.active) return;
+          if (drill.waveIdx + 1 < SCENARIOS.length) {
+            startDrillWave(drill.waveIdx + 1);
+          } else {
+            finishDrill();
+          }
+        }, 1050);
+        pendingTimers.push(nextWaveTimer);
+      } else {
+        toast(`Contained ${sc.name} via ${sc.defenseName} — 100%`);
+      }
+
       const seal = await sha256Bytes(`${sc.id}|${sc.defenseId}|CONTAINED`);
-      custodySealEl.textContent = `SEALED · SHA-256: ${seal.slice(0, 20)}...`;
+      scrambleText(custodySealEl, `SEALED · SHA-256: ${seal.slice(0, 20)}...`, 460);
       appendLog('info', 'CUSTODY', `Containment report sealed for ${sc.name} (SHA-256 ${seal.slice(0, 16)}…).`);
+    }
+
+    function stopDrillTimersOnly() {
+      if (drill.rafId) {
+        cancelAnimationFrame(drill.rafId);
+        drill.rafId = null;
+      }
+      if (drill.sparkInterval) {
+        clearInterval(drill.sparkInterval);
+        drill.sparkInterval = null;
+      }
+    }
+
+    function stopBreachDrill(hideHud) {
+      stopDrillTimersOnly();
+      clearPendingTimers();
+      drill.active = false;
+      drill.waveIdx = -1;
+      if (drillBtn) {
+        drillBtn.textContent = '▶ Run Live Breach Drill';
+        drillBtn.className = 'px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors';
+      }
+      if (hideHud && drillHud) {
+        drillHud.classList.add('hidden');
+      }
+    }
+
+    async function finishDrill() {
+      stopDrillTimersOnly();
+      drill.active = false;
+      if (drillBtn) {
+        drillBtn.textContent = '▶ Run Live Breach Drill';
+        drillBtn.className = 'px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors';
+      }
+
+      const containedList = drill.results.filter((r) => r.contained);
+      const containedCount = containedList.length;
+      const mttc = containedCount > 0
+        ? Math.round(containedList.reduce((acc, r) => acc + r.timeMs, 0) / containedCount)
+        : DRILL_WAVE_LIMIT_MS;
+      const grade = containedCount === 4 && mttc <= 5000
+        ? 'S'
+        : containedCount >= 3
+          ? 'A'
+          : 'B';
+
+      if (drillHud) {
+        drillHud.classList.remove('hidden');
+        drillHud.className = 'border-l-2 border-phosphor bg-[#120E10] px-5 py-3.5 font-mono text-xs space-y-2';
+      }
+      if (drillWaveEl) {
+        drillWaveEl.textContent = 'DRILL COMPLETE';
+        drillWaveEl.className = 'text-phosphor font-semibold uppercase tracking-[0.18em]';
+      }
+      if (drillStatusEl) {
+        drillStatusEl.textContent = `${containedCount}/4 waves contained · Mean Time to Contain (MTTC): ${mttc.toLocaleString()} ms`;
+      }
+      if (drillClockEl) drillClockEl.textContent = `MTTC ${mttc.toLocaleString()} ms`;
+      if (drillGradeEl) {
+        drillGradeEl.textContent = `GRADE ${grade}`;
+        drillGradeEl.className = `font-serif italic text-2xl leading-none ${grade === 'S' ? 'text-phosphor' : grade === 'A' ? 'text-mineral' : 'text-ochre'}`;
+        drillGradeEl.classList.remove('hidden');
+      }
+      if (drillTimerBarEl) {
+        drillTimerBarEl.style.width = `${Math.round((containedCount / 4) * 100)}%`;
+        drillTimerBarEl.className = 'h-full bg-phosphor transition-[width] duration-500';
+      }
+
+      playSfx(['C5', 'E5', 'G5', 'C6']);
+      appendLog('blue', `DRILL // GRADE ${grade}`, `4-Wave Incident Drill complete: ${containedCount}/4 contained, MTTC ${mttc.toLocaleString()} ms.`);
+      toast(`Breach Drill Complete — Grade ${grade} (MTTC ${mttc.toLocaleString()} ms)`);
+      const drillDigest = await sha256Bytes(`DRILL|${grade}|${containedCount}|${mttc}`);
+      scrambleText(custodySealEl, `DRILL GRADE ${grade} · SHA-256: ${drillDigest.slice(0, 18)}...`, 480);
+    }
+
+    function startDrillWave(idx) {
+      stopDrillTimersOnly();
+      clearPendingTimers();
+      drill.waveIdx = idx;
+      drill.waveStartTs = performance.now();
+
+      const sc = SCENARIOS[idx];
+      activeScenarioId = sc.id;
+      scenarioState[sc.id] = 'attacking';
+      setMode('blue');
+      resetTopologyVisuals();
+      updateContainmentUI();
+
+      if (drillHud) {
+        drillHud.classList.remove('hidden');
+        drillHud.className = 'border-l-2 border-signal bg-[#120E10] px-5 py-3.5 font-mono text-xs space-y-2.5';
+      }
+      if (drillWaveEl) {
+        drillWaveEl.textContent = `WAVE ${idx + 1} / 4 · ${sc.mitre}`;
+        drillWaveEl.className = 'text-signal font-semibold uppercase tracking-[0.18em]';
+      }
+      if (drillStatusEl) {
+        drillStatusEl.innerHTML = `Incoming <strong class="text-paper">${esc(sc.name)}</strong> — click the right Blue Team countermeasure below before vault breach!`;
+      }
+      if (drillGradeEl) drillGradeEl.classList.add('hidden');
+      if (drillTimerBarEl) {
+        drillTimerBarEl.style.width = '100%';
+        drillTimerBarEl.className = 'h-full bg-signal transition-[width] duration-75';
+      }
+
+      playSfx(['D4', 'A4']);
+      appendLog('red', `DRILL // WAVE ${idx + 1}`, `${sc.name} (${sc.mitre}) launched! Contain before ${DRILL_WAVE_LIMIT_MS / 1000}s vault breach.`);
+      spawnPacketBurst(sc.attackPath, '#FC4109');
+
+      // Stage node compromise progressively across the wave window
+      const stepDelay = Math.floor((DRILL_WAVE_LIMIT_MS * 0.72) / Math.max(1, sc.attackPath.length));
+      sc.attackPath.forEach((nodeId, stepIdx) => {
+        const t = setTimeout(() => {
+          if (!drill.active || drill.waveIdx !== idx || scenarioState[sc.id] !== 'attacking') return;
+          if (stepIdx > 0) {
+            const ln = getLinkElement(sc.attackPath[stepIdx - 1], nodeId);
+            if (ln) {
+              ln.setAttribute('stroke', '#FC4109');
+              ln.setAttribute('stroke-width', '2.5');
+            }
+          }
+          styleNode(nodeId, 'red', sc.nodeStatusRed[nodeId]);
+          spawnNodePulse(nodeId, '#FC4109');
+          if (sc.redLogs[stepIdx]) {
+            appendLog('red', sc.redLogs[stepIdx].tag, sc.redLogs[stepIdx].msg);
+          }
+          playSfx('D4');
+        }, stepIdx * stepDelay);
+        pendingTimers.push(t);
+      });
+
+      drill.sparkInterval = setInterval(() => {
+        if (!drill.active || scenarioState[sc.id] !== 'attacking') return;
+        spawnPacketBurst(sc.attackPath, '#FC4109');
+      }, 1500);
+
+      function tickDrillClock() {
+        if (!drill.active || drill.waveIdx !== idx) return;
+        const elapsed = Math.round(performance.now() - drill.waveStartTs);
+        const remainPct = Math.max(0, 100 - (elapsed / DRILL_WAVE_LIMIT_MS) * 100);
+        if (drillClockEl) drillClockEl.textContent = `${elapsed.toLocaleString()} ms`;
+        if (drillTimerBarEl) drillTimerBarEl.style.width = `${remainPct.toFixed(1)}%`;
+
+        if (elapsed >= DRILL_WAVE_LIMIT_MS) {
+          stopDrillTimersOnly();
+          drill.results.push({ scenarioId: sc.id, contained: false, timeMs: DRILL_WAVE_LIMIT_MS });
+          appendLog('warn', `DRILL // WAVE ${idx + 1}`, `Timeout! ${sc.name} reached EVIDENCE VAULT (${DRILL_WAVE_LIMIT_MS} ms). Advancing...`);
+          playSfx('C4');
+          const nextT = setTimeout(() => {
+            if (!drill.active) return;
+            if (idx + 1 < SCENARIOS.length) startDrillWave(idx + 1);
+            else finishDrill();
+          }, 900);
+          pendingTimers.push(nextT);
+          return;
+        }
+        drill.rafId = requestAnimationFrame(tickDrillClock);
+      }
+      drill.rafId = requestAnimationFrame(tickDrillClock);
+    }
+
+    function startBreachDrill() {
+      if (drill.active) {
+        stopBreachDrill(true);
+        appendLog('info', 'DRILL', 'Live Breach Drill stopped by analyst.');
+        playSfx('D5');
+        return;
+      }
+      Object.keys(scenarioState).forEach((k) => { scenarioState[k] = 'idle'; });
+      drill.active = true;
+      drill.results = [];
+      if (drillBtn) {
+        drillBtn.textContent = '■ Stop Breach Drill';
+        drillBtn.className = 'px-3.5 py-2 border border-signal text-signal hover:bg-signal hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors';
+      }
+      startDrillWave(0);
+    }
+
+    if (drillBtn) {
+      drillBtn.addEventListener('click', startBreachDrill);
     }
 
     mount.querySelectorAll('.kc-scenario-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (drill.active) stopBreachDrill(true);
         clearPendingTimers();
         activeScenarioId = btn.getAttribute('data-kc-scenario');
         applyScenarioVisualState();
@@ -1505,7 +1988,10 @@
       });
     });
 
-    modeRedBtn.addEventListener('click', () => launchAttack());
+    modeRedBtn.addEventListener('click', () => {
+      if (drill.active) stopBreachDrill(true);
+      launchAttack();
+    });
 
     modeBlueBtn.addEventListener('click', () => {
       setMode('blue');
@@ -1514,7 +2000,10 @@
       appendLog('info', 'BLUE TEAM', `Defensive console armed. Select "${sc.defenseName}" to neutralize ${sc.name}.`);
     });
 
-    launchBtn.addEventListener('click', () => launchAttack());
+    launchBtn.addEventListener('click', () => {
+      if (drill.active) stopBreachDrill(true);
+      launchAttack();
+    });
 
     mount.querySelectorAll('.kc-defense-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1534,6 +2023,7 @@
           : st === 'contained' && sc.nodeStatusBlue[nId]
             ? `CONTAINED (${sc.nodeStatusBlue[nId]})`
             : 'NOMINAL';
+        spawnNodePulse(nId, st === 'attacking' ? '#FC4109' : st === 'contained' ? '#C8F560' : '#5D9DC5');
         appendLog('info', `NODE // ${node.label}`, `${node.sub} (${node.ip}) — Status: ${posture}.`);
         playSfx('A5');
       });
@@ -1544,9 +2034,11 @@
     });
 
     resetBtn.addEventListener('click', () => {
-      clearPendingTimers();
+      stopBreachDrill(true);
       activePackets = [];
+      activeRings = [];
       if (packetLayer) packetLayer.innerHTML = '';
+      if (ringLayer) ringLayer.innerHTML = '';
       Object.keys(scenarioState).forEach((k) => { scenarioState[k] = 'idle'; });
       resetTopologyVisuals();
       setMode('red');
@@ -1554,6 +2046,27 @@
       appendLog('info', 'SOC', 'Signal table reset — all 4 kill-chain scenarios restored to standby.');
       playSfx('D5');
     });
+
+    // Subtle living heartbeat telemetry when Room 05 is visible and idle
+    const kcSection = document.getElementById('scene-killchain') || mount;
+    if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+      const obs = new IntersectionObserver((entries) => {
+        sceneVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (sceneVisible && !ambientTimer) {
+          ambientTimer = setInterval(() => {
+            if (!sceneVisible || drill.active || activePackets.length > 0) return;
+            const sc = getScenario();
+            const st = scenarioState[sc.id];
+            const color = st === 'contained' ? '#C8F560' : st === 'attacking' ? '#FC4109' : '#5D9DC5';
+            spawnPacketBurst(['internet', 'fw', 'api', 'app', 'vault'], color, { ambient: true });
+          }, 3200);
+        } else if (!sceneVisible && ambientTimer) {
+          clearInterval(ambientTimer);
+          ambientTimer = null;
+        }
+      }, { threshold: 0.2 });
+      obs.observe(kcSection);
+    }
 
     updateContainmentUI();
   }
@@ -1790,6 +2303,42 @@
         }
         playSfx('E5');
         toast('Opened Darkroom File Hasher & Entropy Lab');
+      },
+    });
+
+    // 6. avalanche <text> — flip 1 bit & visualize SHA-256 avalanche effect
+    reg('avalanche', {
+      usage: 'avalanche <text>',
+      description: 'Flip 1 bit & highlight SHA-256 avalanche diff',
+      handler: async (args, ctx) => {
+        const rawText = String(args || '').trim();
+        const text = rawText || 'BENJAMIN.md';
+        const origBytes = new TextEncoder().encode(text);
+        const flipBytes = new Uint8Array(origBytes);
+        const idx = flipBytes.length - 1;
+        const beforeHex = flipBytes[idx].toString(16).padStart(2, '0').toUpperCase();
+        flipBytes[idx] = flipBytes[idx] ^ 0x01;
+        const afterHex = flipBytes[idx].toString(16).padStart(2, '0').toUpperCase();
+
+        const [origHash, flipHash] = await Promise.all([
+          sha256Bytes(origBytes),
+          sha256Bytes(flipBytes),
+        ]);
+        const diff = countHashBitDiff(origHash, flipHash);
+
+        ctx.printLine(
+          `<div class="p-3 border-l-2 border-signal bg-paper/[0.03] space-y-1.5">` +
+          `<div class="flex flex-wrap items-center justify-between gap-2">` +
+          `<span class="text-signal font-medium">SHA-256 AVALANCHE TEST</span>` +
+          `<span class="text-ochre font-medium">1 BIT FLIPPED → ${diff.pct}% BITS CHANGED (${diff.bits}/256)</span>` +
+          `</div>` +
+          `<div class="text-paper/55 text-[11px]">Input: "${esc(text.slice(0, 48))}${text.length > 48 ? '…' : ''}" · Byte[${idx}] 0x${beforeHex} → 0x${afterHex} (LSB ^ 1)</div>` +
+          `<div class="text-[11px] break-all"><span class="text-paper/45">ORIG:</span> <span class="text-phosphor">${esc(origHash)}</span></div>` +
+          `<div class="text-[11px] break-all"><span class="text-signal">FLIP:</span> ${renderDiffHexHtml(origHash, flipHash)}</div>` +
+          `<div class="text-[10px] text-paper/45">${diff.chars}/64 hex characters altered (highlighted in <span class="text-signal">#FC4109</span>).${rawText ? '' : ' Tip: try avalanche &lt;any-text&gt;'}</div>` +
+          `</div>`
+        );
+        playSfx(['D4', 'A4', 'E5']);
       },
     });
   }

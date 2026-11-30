@@ -1,13 +1,17 @@
 /**
- * BENJAMIN.md — Peak Studio Edition:
+ * BENJAMIN.md — Peak Studio Edition (Phase 4: Living Diorama & Deep Interactivity):
  * Live GitHub Editorial Ledger, Archival Recruiter Folio & Field Clearance Certificate
  * Owned exclusively by @github-dev.
  *
  * Mounts:
- *  - #mount-github         : Swiss Editorial Repository Ledger in Room 07A (#scene-github, bg-cobalt) + `github` shell cmd
- *  - #recruiter-modal-root : Archival Paper Executive Folio Modal (triggered by #dossier-open-btn)
+ *  - #mount-github         : Swiss Editorial Repository Ledger in Room 07A (#scene-github, bg-cobalt)
+ *                            with interactive language ribbon, accordion repo quick-inspect drawer,
+ *                            commit pulse strip, and `github` shell command
+ *  - #recruiter-modal-root : Archival Paper Executive Folio Modal (triggered by #dossier-open-btn,
+ *                            keyboard ArrowLeft/ArrowRight lens switching, smooth folio transitions)
  *  - #clearance-hud-slot   : Quiet utility trigger inside Ochre Index gallery floor (#index-overlay)
  *  - #ctf-modal-root       : Field Investigation Clearance Modal & real SHA-256 Signed Certificate
+ *                            with hardware-cipher `scrambleDecode` + `clearance` shell command
  */
 (function () {
   'use strict';
@@ -39,6 +43,19 @@
     const str = String(url || '').trim();
     if (/^https?:\/\//i.test(str)) return str;
     return fallback || `https://github.com/${GITHUB_USER}`;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function scrambleEl(el, text, durationMs) {
+    if (!el) return;
+    if (typeof api().scrambleDecode === 'function') {
+      api().scrambleDecode(el, text, durationMs);
+    } else {
+      el.textContent = String(text == null ? '' : text);
+    }
   }
 
   function playSfx(note) {
@@ -83,6 +100,21 @@
     return '0'.repeat(64);
   }
 
+  function animateModalCardIn(modalEl) {
+    if (!modalEl || prefersReducedMotion()) return;
+    const card = modalEl.firstElementChild;
+    if (!card) return;
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(12px) scale(0.985)';
+    card.style.transition = 'opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1)';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+  }
+
   /* ==================== RELATIVE TIME HELPER ==================== */
   function formatRelativeTime(isoDate) {
     if (!isoDate) return 'recently';
@@ -110,24 +142,28 @@
       description: 'Python DFIR triage framework using local LLMs via Ollama with SHA-256 hashed citations, evidence fencing, and replayable manifests.',
       language: 'Python',
       tag: 'DFIR // OLLAMA',
+      stackNote: 'Python · Ollama · SHA-256 Manifests · Evidence Fencing',
     },
     pcaplens: {
       featured: true,
       description: 'PCAP investigator that triages packet captures into an auditable chain-of-custody findings report.',
       language: 'Python',
       tag: 'NETWORK FORENSICS',
+      stackNote: 'Python · PCAP Triage · Chain-of-Custody Digest',
     },
     'gamemaster007.github.io': {
       featured: true,
-      description: 'BENJAMIN.md — Sculptural cybersecurity, digital forensics & software engineering dossier with WebGL, live DFIR labs, and Kill-Chain simulator.',
+      description: 'BENJAMIN.md — Sculptural cybersecurity, digital forensics & software engineering dossier with living dioramas, live DFIR labs, and Kill-Chain simulator.',
       language: 'HTML/JS',
       tag: 'PORTFOLIO // LIVE',
+      stackNote: 'HTML · Tailwind · GSAP · Lenis · Web Crypto SHA-256',
     },
     'pequalnp-proofs': {
       featured: true,
       description: 'Lean 4 formal proofs exploring complexity theory gaps from the public AI attempt at P vs NP (pequalnp.com).',
       language: 'Lean',
       tag: 'FORMAL PROOFS // LEAN 4',
+      stackNote: 'Lean 4 · Formal Verification · Complexity Theory',
     },
   };
 
@@ -142,6 +178,7 @@
       updated_at: '2026-11-12T13:27:11Z',
       html_url: `https://github.com/${GITHUB_USER}/auto-forensics`,
       fork: false,
+      default_branch: 'main',
     },
     {
       name: 'pcaplens',
@@ -153,6 +190,7 @@
       updated_at: '2026-10-25T22:22:06Z',
       html_url: `https://github.com/${GITHUB_USER}/pcaplens`,
       fork: false,
+      default_branch: 'main',
     },
     {
       name: 'GameMaster007.github.io',
@@ -164,6 +202,7 @@
       updated_at: '2026-11-28T12:14:47Z',
       html_url: `https://github.com/${GITHUB_USER}/GameMaster007.github.io`,
       fork: false,
+      default_branch: 'main',
     },
     {
       name: 'pequalnp-proofs',
@@ -175,6 +214,7 @@
       updated_at: '2026-11-25T19:13:36Z',
       html_url: `https://github.com/${GITHUB_USER}/pequalnp-proofs`,
       fork: true,
+      default_branch: 'main',
     },
     {
       name: 'NewsScraper',
@@ -186,6 +226,7 @@
       updated_at: '2024-05-01T21:13:05Z',
       html_url: `https://github.com/${GITHUB_USER}/NewsScraper`,
       fork: false,
+      default_branch: 'main',
     },
     {
       name: 'Portfolio',
@@ -197,6 +238,7 @@
       updated_at: '2024-09-05T22:04:16Z',
       html_url: `https://github.com/${GITHUB_USER}/Portfolio`,
       fork: false,
+      default_branch: 'main',
     },
   ];
 
@@ -261,6 +303,8 @@
     const desc = (raw && raw.description && String(raw.description).trim())
       || (enrich && enrich.description)
       || 'Public engineering repository on GitHub.';
+    const branch = String((raw && raw.default_branch) || 'main');
+    const topics = Array.isArray(raw && raw.topics) ? raw.topics.slice(0, 5) : [];
     return {
       name,
       description: desc,
@@ -269,9 +313,13 @@
       forks: Number(raw && raw.forks_count) || 0,
       updatedAt: (raw && (raw.pushed_at || raw.updated_at)) || '',
       url: safeUrl(raw && raw.html_url, `https://github.com/${GITHUB_USER}/${encodeURIComponent(name)}`),
+      cloneCmd: `git clone https://github.com/${GITHUB_USER}/${name}.git`,
+      branch,
+      topics,
       isFork: Boolean(raw && raw.fork),
       featured: Boolean(enrich && enrich.featured),
       tag: enrich ? enrich.tag : (raw && raw.fork ? 'OPEN SOURCE // FORK' : 'PUBLIC REPO'),
+      stackNote: (enrich && enrich.stackNote) || (topics.length ? topics.join(' · ') : `${lang} · branch: ${branch}`),
     };
   }
 
@@ -364,8 +412,69 @@
     repos: FALLBACK_REPOS.map(normalizeRepo),
     events: FALLBACK_EVENTS.map(summarizeEvent),
     activeLang: 'All',
+    expandedRepo: null,
     loading: false,
+    statsAnimated: false,
   };
+  let githubStatsObserver = null;
+
+  function animateStatCounter(el, target, durationMs) {
+    if (!el) return;
+    const endVal = Math.max(0, Number(target) || 0);
+    if (prefersReducedMotion() || endVal === 0) {
+      el.textContent = String(endVal);
+      return;
+    }
+    const start = performance.now();
+    const dur = durationMs || 560;
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.max(1, Math.round(eased * endVal)));
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = String(endVal);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function observeGitHubCounters(mount, repoCount, langCount) {
+    if (!mount || githubState.statsAnimated) return;
+    const trigger = () => {
+      if (githubState.statsAnimated) return;
+      githubState.statsAnimated = true;
+      animateStatCounter(mount.querySelector('#gh-stat-repos'), repoCount, 580);
+      animateStatCounter(mount.querySelector('#gh-stat-langs'), langCount, 460);
+    };
+    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+      githubState.statsAnimated = true;
+      return;
+    }
+    if (githubStatsObserver) githubStatsObserver.disconnect();
+    githubStatsObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        trigger();
+        if (githubStatsObserver) {
+          githubStatsObserver.disconnect();
+          githubStatsObserver = null;
+        }
+      }
+    }, { threshold: 0.18 });
+    githubStatsObserver.observe(mount);
+  }
+
+  function buildActivitySparklineHtml(events) {
+    const bins = [3, 5, 4, 7, 6, 8, 5, 9];
+    const list = Array.isArray(events) ? events : [];
+    const bars = bins.map((base, idx) => {
+      const ev = list[idx];
+      const boost = ev ? (ev.badge === 'PUSH' ? 3 : 2) : 0;
+      const h = Math.min(14, Math.max(4, base + boost));
+      const delay = (idx * 90) % 540;
+      const tone = idx >= 6 ? 'bg-phosphor' : 'bg-paper/45';
+      return `<span class="inline-block w-[2px] ${tone} transition-all duration-500" style="height:${h}px;opacity:${0.55 + idx * 0.05};animation-delay:${delay}ms"></span>`;
+    }).join('');
+    return `<span class="inline-flex items-end gap-[2px] h-[14px] ml-1.5" aria-hidden="true" title="Recent commit activity pulse">${bars}</span>`;
+  }
 
   function sortReposForDisplay(repos) {
     const priority = {
@@ -400,9 +509,11 @@
       .sort((a, b) => b.count - a.count || a.lang.localeCompare(b.lang));
   }
 
-  function renderGitHubRadar() {
+  function renderGitHubRadar(opts) {
     const mount = document.getElementById('mount-github');
     if (!mount) return;
+    const animateRows = Boolean(opts && opts.animateRows);
+    const decodeSync = Boolean(opts && opts.decodeSync);
 
     const sortedRepos = sortReposForDisplay(githubState.repos);
     const langStats = computeLanguageStats(sortedRepos);
@@ -422,7 +533,9 @@
 
     const langRibbonHtml = langStats.map((l) => {
       const width = Math.max(4, l.pct);
-      return `<div title="${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)}" class="h-full transition-all duration-500"></div>`;
+      const dimmed = githubState.activeLang !== 'All' && githubState.activeLang !== l.lang;
+      const opacity = dimmed ? '0.24' : '1';
+      return `<button type="button" data-gh-lang="${esc(l.lang)}" title="Filter by ${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)};opacity:${opacity}" class="gh-ribbon-seg h-full cursor-pointer transition-all duration-300 hover:opacity-100 focus:outline-none"></button>`;
     }).join('');
 
     const filterLinksHtml = [
@@ -436,7 +549,7 @@
       const dot = item.color
         ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(item.color)}"></span>`
         : '';
-      return `<button type="button" data-gh-lang="${esc(item.lang)}" class="${cls}">
+      return `<button type="button" data-gh-lang="${esc(item.lang)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls}">
         ${dot}
         <span>${esc(item.lang)}</span>
         <span class="font-serif italic text-sm opacity-75">${item.count}</span>
@@ -446,6 +559,7 @@
     const ledgerRowsHtml = filtered.map((repo, idx) => {
       const num = String(idx + 1).padStart(2, '0');
       const dotColor = LANG_COLORS[repo.language] || LANG_COLORS.Other;
+      const isExpanded = githubState.expandedRepo === repo.name;
       const extraSignals = [];
       if (repo.stars > 0) extraSignals.push(`★ ${repo.stars}`);
       if (repo.forks > 0) extraSignals.push(`⑂ ${repo.forks}`);
@@ -453,46 +567,85 @@
         ? `<span class="text-paper/55">${esc(extraSignals.join(' · '))}</span>`
         : '';
 
+      const latestEv = githubState.events.find((e) => e.repo.toLowerCase() === repo.name.toLowerCase());
+      const topicTagsHtml = repo.topics && repo.topics.length
+        ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5">${repo.topics.map((t) => `<span class="px-2 py-0.5 border border-paper/20 text-[10px] text-paper/75">#${esc(t)}</span>`).join('')}</div>`
+        : '';
+      const drawerHtml = isExpanded ? `
+        <div class="gh-repo-drawer px-2 sm:pl-11 pb-6 pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center font-mono text-[11px] bg-paper/[0.04] border-t border-paper/12">
+          <div class="lg:col-span-7 space-y-2 min-w-0">
+            <p class="font-display font-light text-sm text-paper/85 leading-relaxed">${esc(repo.description)}</p>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-paper/55">
+              <span>${esc(repo.stackNote)}</span>
+              <span>· branch: ${esc(repo.branch)}</span>
+              ${latestEv ? `<span class="text-phosphor">· latest: ${esc(latestEv.badge)} ${esc(latestEv.when)}</span>` : ''}
+            </div>
+            ${topicTagsHtml}
+            <div class="flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
+              <span class="text-signal shrink-0">$</span>
+              <code class="truncate select-all">${esc(repo.cloneCmd)}</code>
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3 text-[11px]">
+            <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink transition-colors font-medium">
+              Copy Clone
+            </button>
+            <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor transition-colors">
+              Shell &gt;_
+            </button>
+            <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush transition-colors">
+              Open on GitHub ↗
+            </a>
+          </div>
+        </div>
+      ` : '';
+
       return `
-        <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline py-6 px-2 -mx-2 hover:bg-paper/[0.045] transition-colors">
-          <!-- Index & Repo Identity -->
-          <div class="md:col-span-4 flex items-baseline gap-4 min-w-0">
-            <span class="font-serif italic text-2xl ${repo.featured ? 'text-blush' : 'text-paper/40'} shrink-0 w-7">${num}</span>
-            <div class="min-w-0">
-              <h3 class="font-display font-medium text-xl sm:text-2xl tracking-tight text-paper group-hover:text-blush transition-colors truncate">
-                ${esc(repo.name)}
-              </h3>
-              <span class="block font-mono text-[10px] uppercase tracking-[0.2em] ${repo.featured ? 'text-phosphor/90' : 'text-paper/45'} mt-0.5">
-                ${esc(repo.tag)}
-              </span>
+        <div class="gh-ledger-item ${isExpanded ? 'bg-paper/[0.03]' : ''}" data-gh-row="${esc(repo.name)}">
+          <div data-gh-row-toggle="${esc(repo.name)}" class="gh-row-toggle cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline py-6 px-2 -mx-2 hover:bg-paper/[0.045] transition-colors">
+            <!-- Index & Repo Identity -->
+            <div class="md:col-span-4 flex items-baseline gap-4 min-w-0">
+              <span class="font-serif italic text-2xl ${repo.featured ? 'text-blush' : 'text-paper/40'} shrink-0 w-7">${num}</span>
+              <div class="min-w-0">
+                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-display font-medium text-xl sm:text-2xl tracking-tight text-paper hover:text-blush transition-colors block truncate">
+                  ${esc(repo.name)}
+                </a>
+                <span class="block font-mono text-[10px] uppercase tracking-[0.2em] ${repo.featured ? 'text-phosphor/90' : 'text-paper/45'} mt-0.5">
+                  ${esc(repo.tag)}
+                </span>
+              </div>
+            </div>
+
+            <!-- Editorial Description -->
+            <p class="md:col-span-5 text-sm font-light text-paper/75 leading-relaxed">
+              ${esc(repo.description)}
+            </p>
+
+            <!-- Language, Recency & Quick-Inspect / Link -->
+            <div class="md:col-span-3 flex flex-wrap md:flex-col md:items-end justify-between gap-1.5 font-mono text-[11px]">
+              <div class="flex items-center gap-3 text-paper/85">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${esc(dotColor)}"></span>
+                  <span>${esc(repo.language)}</span>
+                </span>
+                ${extraMeta}
+              </div>
+              <div class="flex items-center gap-3 text-paper/55">
+                <span>updated ${esc(formatRelativeTime(repo.updatedAt))}</span>
+                <button type="button" data-gh-inspect="${esc(repo.name)}" aria-expanded="${isExpanded ? 'true' : 'false'}" class="gh-inspect-btn text-paper/75 hover:text-phosphor transition-colors underline-offset-4 hover:underline">
+                  ${isExpanded ? 'close −' : 'inspect +'}
+                </button>
+                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(repo.name)} on GitHub" data-cursor="GITHUB" class="text-paper/75 hover:text-blush transition-transform hover:translate-x-0.5 hover:-translate-y-0.5">↗</a>
+              </div>
             </div>
           </div>
-
-          <!-- Editorial Description -->
-          <p class="md:col-span-5 text-sm font-light text-paper/75 leading-relaxed">
-            ${esc(repo.description)}
-          </p>
-
-          <!-- Language, Recency & Link Arrow -->
-          <div class="md:col-span-3 flex flex-wrap md:flex-col md:items-end justify-between gap-1.5 font-mono text-[11px]">
-            <div class="flex items-center gap-3 text-paper/85">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full shrink-0" style="background:${esc(dotColor)}"></span>
-                <span>${esc(repo.language)}</span>
-              </span>
-              ${extraMeta}
-            </div>
-            <div class="flex items-center gap-2 text-paper/50">
-              <span>updated ${esc(formatRelativeTime(repo.updatedAt))}</span>
-              <span aria-hidden="true" class="text-paper/75 group-hover:text-blush group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
-            </div>
-          </div>
-        </a>
+          ${drawerHtml}
+        </div>
       `;
     }).join('');
 
     const pulseRowsHtml = githubState.events.slice(0, 6).map((ev) => `
-      <a href="${esc(ev.repoUrl)}" target="_blank" rel="noopener noreferrer" class="group flex items-baseline justify-between gap-4 py-3 border-b border-paper/12 hover:border-paper/35 transition-colors">
+      <a href="${esc(ev.repoUrl)}" target="_blank" rel="noopener noreferrer" data-pulse-repo="${esc(ev.repo)}" class="gh-pulse-item group flex items-baseline justify-between gap-4 py-3 border-b border-paper/12 hover:border-paper/35 transition-colors">
         <div class="flex items-baseline gap-3 min-w-0">
           <span class="px-1.5 py-0.5 border font-mono text-[9px] uppercase tracking-wider shrink-0 ${ev.badgeCls}">${esc(ev.badge)}</span>
           <span class="font-mono text-xs text-paper group-hover:text-blush transition-colors shrink-0">${esc(ev.repo)}</span>
@@ -517,17 +670,21 @@
           <div class="lg:col-span-5 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-paper/20 pt-5 lg:pt-0 lg:pl-8 font-mono">
             <div>
               <span class="block text-[10px] uppercase tracking-[0.2em] text-paper/50">Public Repos</span>
-              <span class="block font-serif italic text-3xl sm:text-4xl text-paper mt-1 leading-none">${sortedRepos.length}</span>
+              <span id="gh-stat-repos" class="block font-serif italic text-3xl sm:text-4xl text-paper mt-1 leading-none">${sortedRepos.length}</span>
             </div>
             <div>
               <span class="block text-[10px] uppercase tracking-[0.2em] text-paper/50">Languages</span>
-              <span class="block font-serif italic text-3xl sm:text-4xl text-paper mt-1 leading-none">${activeLangs}</span>
+              <span id="gh-stat-langs" class="block font-serif italic text-3xl sm:text-4xl text-paper mt-1 leading-none">${activeLangs}</span>
             </div>
             <div>
               <span class="block text-[10px] uppercase tracking-[0.2em] text-paper/50">Telemetry</span>
               <span class="inline-flex items-center gap-1.5 text-xs text-paper mt-2">
-                <span class="w-1.5 h-1.5 rounded-full ${syncDotColor}"></span>
-                <span>${esc(syncLabel)}</span>
+                <span class="relative flex h-2 w-2 shrink-0">
+                  <span class="${isLive ? 'animate-ping ' : ''}absolute inline-flex h-full w-full rounded-full ${syncDotColor} opacity-65"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 ${syncDotColor}"></span>
+                </span>
+                <span id="gh-sync-label">${esc(syncLabel)}</span>
+                ${buildActivitySparklineHtml(githubState.events)}
               </span>
               <button type="button" id="gh-refresh-btn" class="block mt-1 text-[10px] text-paper/55 hover:text-blush underline-offset-4 hover:underline transition-colors">
                 ${githubState.loading ? 'syncing...' : 'sync live ↻'}
@@ -536,9 +693,9 @@
           </div>
         </div>
 
-        <!-- Razor-Sharp Language Ribbon + Inline Hairline Filters -->
+        <!-- Interactive Razor-Sharp Language Ribbon + Inline Hairline Filters -->
         <div class="space-y-4">
-          <div class="w-full h-[3px] bg-paper/15 overflow-hidden flex gap-0.5" role="img" aria-label="Proportional repository language breakdown">
+          <div class="w-full h-[4px] bg-paper/15 overflow-hidden flex gap-0.5" role="group" aria-label="Proportional repository language breakdown">
             ${langRibbonHtml}
           </div>
           <div class="flex flex-wrap items-center justify-between gap-4">
@@ -574,13 +731,112 @@
       </div>
     `;
 
-    mount.querySelectorAll('.gh-lang-btn').forEach((btn) => {
+    // Stagger-reveal ledger rows on filter change
+    if (animateRows && !prefersReducedMotion()) {
+      const items = mount.querySelectorAll('.gh-ledger-item');
+      items.forEach((item, idx) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(8px)';
+        item.style.transition = `opacity 320ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 35}ms, transform 360ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 35}ms`;
+      });
+      requestAnimationFrame(() => {
+        items.forEach((item) => {
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        });
+      });
+    }
+
+    if (decodeSync) {
+      const syncEl = mount.querySelector('#gh-sync-label');
+      if (syncEl) scrambleEl(syncEl, syncLabel, 340);
+    }
+
+    // Wire language filter buttons AND interactive ribbon segments
+    mount.querySelectorAll('.gh-lang-btn, .gh-ribbon-seg').forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.getAttribute('data-gh-lang') || 'All';
-        if (githubState.activeLang === lang) return;
-        githubState.activeLang = lang;
+        const nextLang = btn.classList.contains('gh-ribbon-seg') && githubState.activeLang === lang ? 'All' : lang;
+        if (githubState.activeLang === nextLang) return;
+        githubState.activeLang = nextLang;
+        githubState.expandedRepo = null;
         playSfx('E5');
-        renderGitHubRadar();
+        renderGitHubRadar({ animateRows: true });
+      });
+    });
+
+    // Wire inline repo quick-inspect drawers (click anywhere on row OR inspect button, without breaking direct links)
+    const toggleRepoDrawer = (repoName) => {
+      if (!repoName) return;
+      githubState.expandedRepo = githubState.expandedRepo === repoName ? null : repoName;
+      playSfx(githubState.expandedRepo ? 'G5' : 'D5');
+      renderGitHubRadar();
+      if (githubState.expandedRepo && !prefersReducedMotion()) {
+        const drawer = mount.querySelector('.gh-repo-drawer');
+        if (drawer) {
+          drawer.style.opacity = '0';
+          drawer.style.transform = 'translateY(-6px)';
+          drawer.style.transition = 'opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1)';
+          requestAnimationFrame(() => {
+            drawer.style.opacity = '1';
+            drawer.style.transform = 'translateY(0)';
+          });
+        }
+      }
+    };
+
+    mount.querySelectorAll('.gh-inspect-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleRepoDrawer(btn.getAttribute('data-gh-inspect'));
+      });
+    });
+
+    mount.querySelectorAll('.gh-row-toggle').forEach((row) => {
+      row.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('a, button')) return;
+        toggleRepoDrawer(row.getAttribute('data-gh-row-toggle'));
+      });
+    });
+
+    observeGitHubCounters(mount, sortedRepos.length, activeLangs);
+
+    mount.querySelectorAll('.gh-copy-clone').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cmd = btn.getAttribute('data-gh-copy') || '';
+        const name = btn.getAttribute('data-gh-repo') || 'repo';
+        copyVal(cmd, `${name} clone command`);
+      });
+    });
+
+    mount.querySelectorAll('.gh-run-shell').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-gh-shell') || '';
+        if (typeof api().openShell === 'function') api().openShell();
+        setTimeout(() => {
+          if (typeof api().runShellCommand === 'function') {
+            api().runShellCommand(`github ${name}`);
+          }
+        }, 80);
+      });
+    });
+
+    // Hovering a commit pulse item subtly highlights matching repo row in the ledger
+    mount.querySelectorAll('.gh-pulse-item').forEach((el) => {
+      const targetName = (el.getAttribute('data-pulse-repo') || '').toLowerCase();
+      if (!targetName) return;
+      el.addEventListener('mouseenter', () => {
+        mount.querySelectorAll('.gh-ledger-item').forEach((row) => {
+          const match = (row.getAttribute('data-gh-row') || '').toLowerCase() === targetName;
+          row.classList.toggle('bg-paper/[0.06]', match);
+        });
+      });
+      el.addEventListener('mouseleave', () => {
+        mount.querySelectorAll('.gh-ledger-item').forEach((row) => {
+          const name = row.getAttribute('data-gh-row');
+          row.classList.toggle('bg-paper/[0.06]', false);
+          if (githubState.expandedRepo === name) row.classList.add('bg-paper/[0.03]');
+        });
       });
     });
 
@@ -650,7 +906,7 @@
       if (forceRefresh) toast('GitHub API rate-limited — showing verified snapshot');
     } finally {
       githubState.loading = false;
-      renderGitHubRadar();
+      renderGitHubRadar({ decodeSync: Boolean(forceRefresh) });
     }
 
     return githubState;
@@ -659,7 +915,7 @@
   function registerGitHubShellCommand() {
     if (typeof api().registerShellCommand !== 'function') return;
     api().registerShellCommand('github', {
-      usage: 'github [lang|refresh]',
+      usage: 'github [lang|repo|refresh]',
       description: 'Inspect live/cached GitHub repositories for GameMaster007',
       handler: async (args, ctx) => {
         const arg = String(args || '').trim();
@@ -668,9 +924,9 @@
           await fetchGitHubData(true);
         }
         const repos = sortReposForDisplay(githubState.repos);
-        const langQuery = arg && arg.toLowerCase() !== 'refresh' ? arg.toLowerCase() : '';
-        const list = langQuery
-          ? repos.filter((r) => r.language.toLowerCase().includes(langQuery) || r.name.toLowerCase().includes(langQuery))
+        const query = arg && arg.toLowerCase() !== 'refresh' ? arg.toLowerCase() : '';
+        const list = query
+          ? repos.filter((r) => r.language.toLowerCase().includes(query) || r.name.toLowerCase().includes(query))
           : repos.slice(0, 8);
 
         const modeBadge = githubState.source === 'live'
@@ -776,6 +1032,7 @@
     },
   };
 
+  const LENS_ORDER = ['dfir', 'android', 'pentest'];
   let activeLensKey = 'dfir';
   let dossierModalEl = null;
 
@@ -805,7 +1062,7 @@
     return lines.join('\n');
   }
 
-  function renderDossierModalContent() {
+  function renderDossierModalContent(animateSwitch) {
     if (!dossierModalEl) return;
     const lens = ROLE_LENSES[activeLensKey] || ROLE_LENSES.dfir;
 
@@ -821,7 +1078,7 @@
     }).join('');
 
     const highlightsHtml = lens.highlights.map((h, i) => `
-      <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
+      <div class="dossier-fade-item py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
         <div class="sm:col-span-5 space-y-0.5">
           <div class="flex items-baseline gap-2.5">
             <span class="font-serif italic text-xl text-signal">0${i + 1}</span>
@@ -834,7 +1091,7 @@
     `).join('');
 
     const toolsHtml = lens.tools.map((t, i) => (
-      `${i > 0 ? '<span class="text-ink/25">·</span>' : ''}<span class="font-mono text-xs text-ink">${esc(t)}</span>`
+      `${i > 0 ? '<span class="text-ink/25">·</span>' : ''}<button type="button" data-tool-copy="${esc(t)}" title="Copy ${esc(t)}" class="dossier-tool-chip font-mono text-xs text-ink hover:text-signal transition-colors">${esc(t)}</button>`
     )).join(' ');
 
     const body = dossierModalEl.querySelector('#dossier-modal-body');
@@ -843,7 +1100,7 @@
       <!-- Hairline Role-Fit Lens Switcher -->
       <div class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">
-          <span>Select Role-Fit Lens</span>
+          <span>Select Role-Fit Lens (← / →)</span>
           <span class="text-cobalt">Adapts summary, evidence &amp; toolkit</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-ink/15">
@@ -852,8 +1109,8 @@
       </div>
 
       <!-- Tailored Executive Pitch -->
-      <div class="pl-5 border-l-2 border-signal space-y-1.5">
-        <span class="block font-typewriter text-xs text-signal uppercase tracking-wider">Executive Summary // ${esc(lens.label)}</span>
+      <div class="dossier-fade-item pl-5 border-l-2 border-signal space-y-1.5">
+        <span id="dossier-lens-tag" class="block font-typewriter text-xs text-signal uppercase tracking-wider">Executive Summary // ${esc(lens.label)}</span>
         <p class="font-display font-light text-lg sm:text-xl text-ink leading-relaxed">${esc(lens.pitch)}</p>
       </div>
 
@@ -887,12 +1144,29 @@
 
       <!-- Matched Stack Specimen Line -->
       <div class="pt-3 border-t border-ink/15 space-y-2">
-        <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45">Matched Toolkit &amp; Standards</span>
+        <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45">Matched Toolkit &amp; Standards (click any to copy)</span>
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 leading-relaxed">
           ${toolsHtml}
         </div>
       </div>
     `;
+
+    if (animateSwitch && !prefersReducedMotion()) {
+      const items = body.querySelectorAll('.dossier-fade-item');
+      items.forEach((el, idx) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = `opacity 240ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 35}ms, transform 280ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 35}ms`;
+      });
+      requestAnimationFrame(() => {
+        items.forEach((el) => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      });
+      const tagEl = body.querySelector('#dossier-lens-tag');
+      if (tagEl) scrambleEl(tagEl, `Executive Summary // ${lens.label}`, 240);
+    }
 
     body.querySelectorAll('.dossier-lens-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -900,7 +1174,14 @@
         if (!next || next === activeLensKey || !ROLE_LENSES[next]) return;
         activeLensKey = next;
         playSfx('F5');
-        renderDossierModalContent();
+        renderDossierModalContent(true);
+      });
+    });
+
+    body.querySelectorAll('.dossier-tool-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-tool-copy') || '';
+        if (val) copyVal(val, val);
       });
     });
   }
@@ -951,13 +1232,14 @@
     `;
 
     dossierModalEl = document.getElementById('recruiter-modal');
-    renderDossierModalContent();
+    renderDossierModalContent(false);
 
     function openDossier() {
       if (!dossierModalEl) return;
       closeIndexIfOpen();
-      renderDossierModalContent();
+      renderDossierModalContent(false);
       dossierModalEl.classList.remove('hidden');
+      animateModalCardIn(dossierModalEl);
       playSfx(['D5', 'A5']);
       const closeBtn = document.getElementById('dossier-close-btn');
       if (closeBtn) setTimeout(() => closeBtn.focus(), 30);
@@ -979,8 +1261,18 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && dossierModalEl && !dossierModalEl.classList.contains('hidden')) {
+      if (!dossierModalEl || dossierModalEl.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
         closeDossier();
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+        const curIdx = LENS_ORDER.indexOf(activeLensKey);
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        activeLensKey = LENS_ORDER[(curIdx + delta + LENS_ORDER.length) % LENS_ORDER.length];
+        playSfx('F5');
+        renderDossierModalContent(true);
       }
     });
 
@@ -1054,8 +1346,10 @@
     },
   ];
 
+  const SECRET_DIAL_CLUE = 'dial';
   const MILESTONE_IDS = new Set(MILESTONES.map((m) => m.id));
   const unlockedClues = new Set();
+  let bonusDialUnlocked = false;
   const certState = {
     tier: null,
     clueKey: '',
@@ -1071,6 +1365,7 @@
       store.forEach((id) => {
         const norm = String(id || '').trim().toLowerCase();
         if (MILESTONE_IDS.has(norm)) unlockedClues.add(norm);
+        if (norm === SECRET_DIAL_CLUE) bonusDialUnlocked = true;
       });
     }
   }
@@ -1089,12 +1384,14 @@
       certState.hash = '';
       return;
     }
-    const sorted = Array.from(unlockedClues).sort().join(',');
+    const allIds = Array.from(unlockedClues).sort();
+    if (bonusDialUnlocked) allIds.push(SECRET_DIAL_CLUE);
+    const sorted = allIds.join(',');
     const key = `${tierInfo.name}|${sorted}`;
     if (certState.clueKey === key && certState.hash) return;
 
     const issuedAt = new Date().toISOString();
-    const payload = `BENJAMIN.md|FIELD_CLEARANCE|${tierInfo.name}|${count}/5|${sorted}|${issuedAt}`;
+    const payload = `BENJAMIN.md|FIELD_CLEARANCE|${tierInfo.name}|${count}/5${bonusDialUnlocked ? '+DIAL' : ''}|${sorted}|${issuedAt}`;
     const digest = await computeSha256(payload);
     certState.tier = tierInfo.name;
     certState.clueKey = key;
@@ -1108,8 +1405,9 @@
     if (!slot) return;
     const count = unlockedClues.size;
     const total = MILESTONES.length;
+    const bonusSuffix = bonusDialUnlocked ? ' (+1 ★)' : '';
 
-    const dotCls = count >= 5
+    const dotCls = count >= 5 || bonusDialUnlocked
       ? 'bg-signal'
       : count >= 3
         ? 'bg-cobalt'
@@ -1121,7 +1419,7 @@
     slot.innerHTML = `
       <button type="button" id="clearance-hud-btn" title="Open Field Investigation Clearance Tracker" class="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink underline-offset-4 hover:underline transition-opacity">
         <span class="w-2 h-2 rounded-full ${dotCls} shrink-0"></span>
-        <span>Field Clues: ${count}/${total}</span>
+        <span>Field Clues: ${count}/${total}${bonusSuffix}</span>
       </button>
     `;
 
@@ -1135,7 +1433,7 @@
     }
   }
 
-  async function renderClearanceModalBody() {
+  async function renderClearanceModalBody(animateDecode) {
     if (!clearanceModalEl) return;
     const body = clearanceModalEl.querySelector('#clearance-modal-body');
     if (!body) return;
@@ -1174,8 +1472,20 @@
     let certSectionHtml = '';
     if (tierInfo.unlocked && certState.hash) {
       certSectionHtml = `
-        <div class="bg-obsidian text-paper border border-ink/25 p-6 space-y-5">
-          <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-paper/15 pb-4">
+        <div class="relative bg-obsidian text-paper border border-ink/25 p-6 space-y-5 overflow-hidden">
+          <!-- Tactile Signal Vermilion Archival Wax-Seal Stamp -->
+          <div id="clearance-wax-seal" aria-hidden="true" class="pointer-events-none select-none absolute -top-2 right-4 sm:right-6 w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_6px_14px_rgba(252,65,9,0.45)]">
+              <circle cx="50" cy="50" r="44" fill="#FC4109" />
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#F4EFE8" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.85" />
+              <circle cx="50" cy="50" r="30" fill="none" stroke="#F4EFE8" stroke-width="1" opacity="0.7" />
+              <text x="50" y="42" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" letter-spacing="1.4">SEALED</text>
+              <text x="50" y="55" text-anchor="middle" fill="#F4EFE8" font-family="Instrument Serif, serif" font-style="italic" font-size="14">SHA-256</text>
+              <text x="50" y="66" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2">BENJAMIN.md</text>
+            </svg>
+          </div>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-paper/15 pb-4 pr-20 sm:pr-24">
             <div>
               <span class="block font-typewriter text-[11px] uppercase tracking-[0.18em] text-phosphor">SHA-256 Signed Credential</span>
               <h3 class="font-serif italic text-2xl sm:text-3xl text-paper mt-0.5">BENJAMIN.md Field Clearance Certificate</h3>
@@ -1188,11 +1498,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b border-paper/12 pb-4 font-mono text-[11px]">
             <div>
               <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Certificate ID</span>
-              <span class="text-blush mt-1 block">${esc(certState.certId)}</span>
+              <span id="clearance-cert-id" class="text-blush mt-1 block">${esc(certState.certId)}</span>
             </div>
             <div>
               <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Milestones Verified</span>
-              <span class="text-phosphor mt-1 block">${count} / ${total} CLUES</span>
+              <span class="text-phosphor mt-1 block">${count} / ${total} CLUES${bonusDialUnlocked ? ' + ★ DIAL' : ''}</span>
             </div>
             <div>
               <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Issued (UTC)</span>
@@ -1205,7 +1515,7 @@
               <span class="text-paper/45 uppercase tracking-[0.18em]">SHA-256 Verification Hash</span>
               <span class="text-phosphor">INTEGRITY SEALED ✓</span>
             </div>
-            <p class="font-mono text-[11px] text-phosphor break-all select-all p-3 bg-[#121113] border border-paper/10">${esc(certState.hash)}</p>
+            <p id="clearance-cert-hash" class="font-mono text-[11px] text-phosphor break-all select-all p-3 bg-[#121113] border border-paper/10">${esc(certState.hash)}</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 font-mono text-xs pt-1">
@@ -1233,20 +1543,40 @@
       `;
     }
 
+    const bonusDialHtml = `
+      <div class="p-4 border ${bonusDialUnlocked ? 'border-signal/60 bg-signal/[0.06]' : 'border-dashed border-ink/20 bg-cream/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-0.5 min-w-0">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-serif italic text-xl text-signal">★</span>
+            <h4 class="font-display font-medium text-sm sm:text-base text-ink">Bonus Secret Stamp: Mechanical Brass Cipher Dial</h4>
+          </div>
+          <p class="font-mono text-[11px] text-ink/60 pl-6">
+            ${bonusDialUnlocked ? 'Unlocked in Room 01 (360° brass dial alignment) — stamped into your signed certificate.' : 'Hidden in Room 01 (What This File Is): drag the brass mechanical gear dial a full 360° to crack the cipher.'}
+          </p>
+        </div>
+        ${bonusDialUnlocked
+          ? '<span class="px-2.5 py-0.5 bg-signal text-paper font-mono text-[10px] uppercase tracking-wider shrink-0">SECRET SEALED ★</span>'
+          : '<button type="button" id="clearance-jump-dial" class="font-mono text-[11px] text-ink hover:text-signal border-b border-ink/35 hover:border-signal pb-0.5 transition-colors shrink-0">Inspect Room 01 →</button>'}
+      </div>
+    `;
+
     body.innerHTML = `
       <!-- Hairline Progress Bar -->
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs">
-          <span class="text-ink/70 uppercase tracking-[0.16em]">Field Progress: ${count} / ${total}</span>
+          <span class="text-ink/70 uppercase tracking-[0.16em]">Field Progress: ${count} / ${total}${bonusDialUnlocked ? ' (+1 SECRET)' : ''}</span>
           <span class="px-2.5 py-0.5 text-[10px] uppercase tracking-wider ${tierInfo.badgeCls}">Tier: ${esc(tierInfo.name)}</span>
         </div>
         <div class="w-full h-[3px] bg-ink/15 overflow-hidden">
-          <div style="width:${pct}%" class="h-full bg-signal transition-all duration-500"></div>
+          <div id="clearance-progress-fill" style="width:${animateDecode && !prefersReducedMotion() ? 0 : pct}%" class="h-full bg-signal transition-all duration-500"></div>
         </div>
       </div>
 
       <!-- Signed Certificate Plate -->
       ${certSectionHtml}
+
+      <!-- Bonus Secret Dial Stamp -->
+      ${bonusDialHtml}
 
       <!-- Milestone Ledger -->
       <div class="space-y-1">
@@ -1256,6 +1586,47 @@
         </div>
       </div>
     `;
+
+    // Animate progress bar + hardware-cipher hash decode + tactile Signal Vermilion wax-seal drop
+    if (animateDecode) {
+      requestAnimationFrame(() => {
+        const fill = body.querySelector('#clearance-progress-fill');
+        if (fill) fill.style.width = `${pct}%`;
+      });
+      if (tierInfo.unlocked && certState.hash) {
+        const idEl = body.querySelector('#clearance-cert-id');
+        const hashEl = body.querySelector('#clearance-cert-hash');
+        const sealEl = body.querySelector('#clearance-wax-seal');
+        if (idEl) scrambleEl(idEl, certState.certId, 340);
+        if (hashEl) scrambleEl(hashEl, certState.hash, 540);
+        if (sealEl) {
+          if (prefersReducedMotion()) {
+            sealEl.style.transform = 'rotate(-9deg)';
+          } else {
+            sealEl.style.opacity = '0';
+            sealEl.style.transform = 'scale(1.9) rotate(-24deg) translateY(-10px)';
+            sealEl.style.transition = 'opacity 260ms ease-out 140ms, transform 480ms cubic-bezier(0.22, 1.35, 0.36, 1) 140ms';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                sealEl.style.opacity = '1';
+                sealEl.style.transform = 'scale(1) rotate(-9deg) translateY(0)';
+              });
+            });
+          }
+        }
+      }
+    } else {
+      const sealEl = body.querySelector('#clearance-wax-seal');
+      if (sealEl) sealEl.style.transform = 'rotate(-9deg)';
+    }
+
+    body.querySelector('#clearance-jump-dial')?.addEventListener('click', () => {
+      closeClearanceModal();
+      playSfx('E5');
+      if (typeof api().scrollToSelector === 'function') {
+        api().scrollToSelector('#scene-about');
+      }
+    });
 
     body.querySelectorAll('.clearance-jump-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1292,11 +1663,13 @@
     const copyCertBtn = body.querySelector('#clearance-copy-cert-btn');
     if (copyCertBtn) {
       copyCertBtn.addEventListener('click', () => {
+        const clueList = Array.from(unlockedClues).sort();
+        if (bonusDialUnlocked) clueList.push('dial (secret)');
         const certText = [
           '=== BENJAMIN.md FIELD CLEARANCE CERTIFICATE ===',
           `Certificate ID : ${certState.certId}`,
           `Clearance Tier : ${certState.tier}`,
-          `Milestones     : ${unlockedClues.size}/5 (${Array.from(unlockedClues).sort().join(', ')})`,
+          `Milestones     : ${unlockedClues.size}/5${bonusDialUnlocked ? ' + ★ Brass Dial Secret' : ''} (${clueList.join(', ')})`,
           `Issued (UTC)   : ${certState.issuedAt}`,
           `SHA-256 Digest : ${certState.hash}`,
           `Portfolio      : https://gamemaster007.github.io/`,
@@ -1311,8 +1684,9 @@
     closeIndexIfOpen();
     syncExistingClues();
     clearanceModalEl.classList.remove('hidden');
+    animateModalCardIn(clearanceModalEl);
     playSfx(['E5', 'B5']);
-    renderClearanceModalBody();
+    renderClearanceModalBody(true);
     const closeBtn = document.getElementById('clearance-close-btn');
     if (closeBtn) setTimeout(() => closeBtn.focus(), 30);
   }
@@ -1320,6 +1694,36 @@
   function closeClearanceModal() {
     if (!clearanceModalEl) return;
     clearanceModalEl.classList.add('hidden');
+  }
+
+  function registerClearanceShellCommand() {
+    if (typeof api().registerShellCommand !== 'function') return;
+    api().registerShellCommand('clearance', {
+      usage: 'clearance [open]',
+      description: 'Inspect Field Investigation Clearance clues & SHA-256 certificate',
+      handler: async (args, ctx) => {
+        syncExistingClues();
+        if (String(args || '').trim().toLowerCase() === 'open') {
+          ctx.closeShell();
+          openClearanceModal();
+          return;
+        }
+        const count = unlockedClues.size;
+        const tier = getClearanceTier(count);
+        ctx.printLine(`<span class="text-phosphor">[FIELD CLEARANCE]</span> <span class="text-paper font-medium">${count}/${MILESTONES.length} clues verified${bonusDialUnlocked ? ' (+1 ★ dial secret)' : ''}</span> · Tier: <span class="text-blush">${esc(tier.name)}</span>`);
+        MILESTONES.forEach((m) => {
+          const ok = unlockedClues.has(m.id);
+          ctx.printLine(`${ok ? '<span class="text-phosphor">[✓]</span>' : '<span class="text-paper/35">[ ]</span>'} <span class="${ok ? 'text-paper' : 'text-paper/55'}">${esc(m.title)}</span>`);
+        });
+        ctx.printLine(`${bonusDialUnlocked ? '<span class="text-signal">[★]</span>' : '<span class="text-paper/35">[·]</span>'} <span class="${bonusDialUnlocked ? 'text-blush' : 'text-paper/45'}">Bonus Secret: Mechanical Brass Cipher Dial (Room 01)</span>`);
+        if (tier.unlocked) {
+          await ensureCertificateHash();
+          ctx.printLine(`<span class="text-phosphor">Cert ${esc(certState.certId)} SHA-256:</span> <span class="text-paper/85 break-all">${esc(certState.hash)}</span>`);
+        } else {
+          ctx.printLine('<span class="text-paper/50">Unlock 3+ clues to mint a SHA-256 certificate, or run "clearance open" to inspect hints.</span>');
+        }
+      },
+    });
   }
 
   function initFieldClearance() {
@@ -1362,19 +1766,29 @@
     window.addEventListener('benjamin:clue', async (e) => {
       const detail = (e && e.detail) || {};
       const norm = String(detail.id || '').trim().toLowerCase();
-      if (!MILESTONE_IDS.has(norm)) return;
-      const wasNew = !unlockedClues.has(norm);
-      unlockedClues.add(norm);
+      const isCore = MILESTONE_IDS.has(norm);
+      const isDial = norm === SECRET_DIAL_CLUE;
+      if (!isCore && !isDial) return;
+      let wasNew = false;
+      if (isCore) {
+        wasNew = !unlockedClues.has(norm);
+        unlockedClues.add(norm);
+      } else if (isDial) {
+        wasNew = !bonusDialUnlocked;
+        bonusDialUnlocked = true;
+      }
       renderClearanceHudPill(wasNew);
       if (unlockedClues.size >= 3) {
         await ensureCertificateHash();
       }
-      if (wasNew && (unlockedClues.size === 3 || unlockedClues.size === 5)) {
+      if (wasNew && isCore && (unlockedClues.size === 3 || unlockedClues.size === 5)) {
         const tier = getClearanceTier(unlockedClues.size);
         toast(`Clearance unlocked: ${tier.name} (${unlockedClues.size}/5) — open Index → Field Clues`);
+      } else if (wasNew && isDial) {
+        toast('Bonus secret stamp unlocked: Mechanical Brass Cipher Dial (★)');
       }
       if (clearanceModalEl && !clearanceModalEl.classList.contains('hidden')) {
-        renderClearanceModalBody();
+        renderClearanceModalBody(true);
       }
     });
   }
@@ -1386,6 +1800,7 @@
 
     renderGitHubRadar();
     registerGitHubShellCommand();
+    registerClearanceShellCommand();
     fetchGitHubData(false);
 
     initRecruiterDossier();

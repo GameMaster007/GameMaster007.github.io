@@ -209,24 +209,47 @@ html {
   position: fixed;
   top: 0;
   left: 0;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 999px;
   background: var(--signal);
-  box-shadow: 0 0 18px rgba(252, 65, 9, 0.42);
+  box-shadow: 0 0 18px rgba(252, 65, 9, 0.45);
   pointer-events: none;
   z-index: 42;
   opacity: 0;
+  cursor: pointer;
   will-change: transform, opacity;
   transition: opacity 0.45s var(--ease-expo);
 }
 
 #signal-dot.is-active {
-  opacity: 0.9;
+  opacity: 0.92;
+  pointer-events: auto;
+}
+
+#signal-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 65, 9, 0.7);
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+}
+
+#signal-dot.is-pinging::after {
+  animation: signalDotRadar 0.72s var(--ease-expo) forwards;
+}
+
+@keyframes signalDotRadar {
+  0% { opacity: 0.95; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(3.4); }
 }
 
 body.index-open #signal-dot {
   opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* ============================================================================
@@ -357,6 +380,110 @@ body.at-end #scroll-cue {
 
 .hero-title-stage {
   text-shadow: 0 10px 36px rgba(7, 30, 102, 0.32);
+}
+
+.hero-letter,
+.hero-dot,
+.hero-md {
+  cursor: default;
+  will-change: transform;
+  transition: color 0.25s ease;
+}
+
+.hero-letter:hover,
+.hero-md:hover {
+  color: #FFFDF8;
+}
+
+/* Sunlit golden dust motes canvas (illuminates only when .lamp-lit is active) */
+.hero-dust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 19;
+  opacity: 0;
+  transition: opacity 0.75s var(--ease-expo);
+}
+
+#scene-hero.lamp-lit .hero-dust-canvas {
+  opacity: 1;
+}
+
+/* Secret hex watermark revealed by clicking the oak table's brass forensic loupe */
+.hero-secret-hex {
+  position: absolute;
+  left: clamp(1.25rem, 3.8vw, 3.25rem);
+  top: 34%;
+  z-index: 15;
+  font-family: var(--f-code);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 232, 0.62);
+  border-left: 1px solid rgba(252, 65, 9, 0.72);
+  padding-left: 0.65rem;
+  opacity: 0;
+  transform: translate3d(-8px, 0, 0);
+  transition: opacity 0.6s var(--ease-expo), transform 0.65s var(--ease-expo);
+}
+
+#scene-hero.loupe-revealed .hero-secret-hex {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Warm optical brass loupe ring following pointer over Hero while .loupe-revealed is active */
+#hero-loupe-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 164px;
+  height: 164px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(235, 198, 128, 0.78);
+  box-shadow:
+    inset 0 0 28px rgba(255, 240, 200, 0.16),
+    0 0 36px rgba(235, 198, 128, 0.22);
+  background: radial-gradient(circle, rgba(255, 244, 214, 0.1) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 26;
+  opacity: 0;
+  transform: translate3d(-200px, -200px, 0) translate(-50%, -50%) scale(0.85);
+  transition: opacity 0.4s var(--ease-expo);
+}
+
+#scene-hero.loupe-revealed #hero-loupe-ring.is-visible {
+  opacity: 1;
+}
+
+/* Magnifying glass glint spark during Tom & Jerry chase */
+.chase-loupe-glint {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 252, 232, 0.95) 0%, rgba(255, 224, 146, 0.45) 40%, transparent 72%);
+  pointer-events: none;
+  z-index: 5;
+  animation: chaseGlintFlash 0.48s var(--ease-expo) forwards;
+}
+
+@keyframes chaseGlintFlash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.45) rotate(35deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(75deg); }
+}
+
+@media (max-width: 767px) {
+  .hero-secret-hex {
+    top: 29%;
+    left: 1rem;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
 }
 
 /* Volumetric golden spotlight cone anchored strictly inside/below the lamp shade mouth */
@@ -551,6 +678,30 @@ body.at-end #scroll-cue {
   opacity: 0.55;
 }
 
+/* Playful travertine dust puff particles spawned during Tom & Jerry chase */
+.chase-dust-puff {
+  position: absolute;
+  bottom: 4%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(244, 239, 232, 0.85) 0%, rgba(213, 200, 183, 0.35) 55%, transparent 75%);
+  pointer-events: none;
+  z-index: 4;
+  animation: chaseDustPuff 0.56s var(--ease-expo) forwards;
+}
+
+@keyframes chaseDustPuff {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(0, 0, 0) scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 26px), var(--dy, -18px), 0) scale(2.1);
+  }
+}
+
 .hero-prop-lamp {
   right: clamp(0.5%, 1.8vw, 3%);
   bottom: 13%;
@@ -671,6 +822,8 @@ body.at-end #scroll-cue {
 
 .idx-card {
   --card-rot: -1.6deg;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   padding: 0.55rem;
@@ -686,6 +839,28 @@ body.at-end #scroll-cue {
     opacity 0.45s ease,
     box-shadow 0.4s var(--ease-expo),
     border-color 0.3s ease;
+}
+
+/* Glossy diagonal light-sheen sweep on archival specimen cards */
+.idx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 255, 255, 0.08) 56%,
+    transparent 74%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.72s var(--ease-expo);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.index-overlay.is-open .idx-card:hover::after {
+  transform: translateX(135%);
 }
 
 .idx-card:nth-child(2n) { --card-rot: 1.7deg; }
@@ -759,8 +934,54 @@ body.at-end #scroll-cue {
 }
 
 .about-gear-img {
-  transform: scale(1.16);
+  transform: scale(1.16) rotate(var(--gear-deg, 0deg));
   will-change: transform;
+}
+
+#about-gear-plate {
+  touch-action: none;
+}
+
+#about-gear-plate.is-unlocked {
+  border-color: var(--signal);
+  box-shadow: 0 10px 26px -10px rgba(252, 65, 9, 0.35);
+}
+
+/* Room 03 Magritte Full-Bleed Invisible Interactive Hotspots (subtle reticle on hover/focus ONLY) */
+.magritte-hotspot {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: box-shadow 0.4s var(--ease-expo), background-color 0.4s ease;
+}
+
+#magritte-hotspot-arch {
+  border-radius: 120px 120px 4px 4px;
+}
+
+.magritte-hotspot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px dashed rgba(244, 239, 232, 0.65);
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.35s var(--ease-expo), transform 0.4s var(--ease-expo);
+  pointer-events: none;
+}
+
+.magritte-hotspot:hover::after,
+.magritte-hotspot:focus-visible::after {
+  opacity: 0.85;
+  transform: scale(1);
+}
+
+.magritte-hotspot.is-pulsing::after {
+  opacity: 1;
+  border-color: var(--phosphor);
+  transform: scale(1.12);
 }
 
 .studio-plate {
@@ -822,7 +1043,26 @@ body.at-end #scroll-cue {
 
 .iso-slab {
   position: relative;
+  overflow: hidden;
   box-shadow: -10px 18px 28px -16px rgba(18, 39, 92, 0.42);
+}
+
+.iso-slab.is-active::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--signal), #FFF4D6, transparent);
+  animation: slabBorderTrace 2.4s var(--ease-expo) infinite;
+  pointer-events: none;
+}
+
+@keyframes slabBorderTrace {
+  0% { left: -40%; opacity: 0.2; }
+  45% { opacity: 1; }
+  100% { left: 105%; opacity: 0.15; }
 }
 
 @media (min-width: 768px) {
@@ -844,7 +1084,47 @@ body.at-end #scroll-cue {
   border-color: var(--signal);
 }
 
-/* Room 03: Full-Bleed Magritte Break Room Scrim (Left-only readability veil, center figure & arch 100% clear) */
+/* Room 03: Full-Bleed Magritte Break Room Backdrop Parallax & Scrim */
+.break-room-backdrop {
+  transform: scale(1.05) translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0);
+  will-change: transform;
+  transition: transform 0.25s ease-out;
+}
+
+/* Floating emerald cryptographic pulse ring spawned on padlock hotspot click */
+.magritte-lock-ripple {
+  position: absolute;
+  border-radius: 999px;
+  border: 1.5px solid rgba(200, 245, 96, 0.85);
+  box-shadow: 0 0 18px rgba(200, 245, 96, 0.35);
+  pointer-events: none;
+  z-index: 25;
+  animation: magritteLockPulse 0.85s var(--ease-expo) forwards;
+}
+
+@keyframes magritteLockPulse {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+}
+
+/* Minimalist tactile click ripple across interactive rooms */
+.tactile-click-ripple {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 65, 9, 0.55);
+  pointer-events: none;
+  z-index: 65;
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: tactileClickRipple 0.55s var(--ease-expo) forwards;
+}
+
+@keyframes tactileClickRipple {
+  0% { opacity: 0.52; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+}
+
 .break-room-scrim {
   background:
     linear-gradient(
@@ -892,17 +1172,25 @@ body.at-end #scroll-cue {
   );
 }
 
+/* Scroll-drawn crimson vertical ledger margin rule */
+.ledger-margin-draw {
+  display: none;
+}
+
 @media (min-width: 640px) {
-  .ruled-ledger::before {
-    content: "";
+  .ledger-margin-draw {
+    display: block;
     position: absolute;
     top: 0;
     bottom: 0;
     left: clamp(2rem, 6vw, 5.5rem);
     width: 1px;
-    background: rgba(252, 65, 9, 0.34);
+    background: rgba(252, 65, 9, 0.38);
+    transform-origin: top center;
+    transform: scaleY(0);
     pointer-events: none;
     z-index: 1;
+    will-change: transform;
   }
 }
 
@@ -1351,6 +1639,10 @@ body.xray-mode #xray-telemetry-hud {
 
   #manifesto-scrub .scrub-word {
     opacity: 1 !important;
+  }
+
+  .ledger-margin-draw {
+    transform: scaleY(1) !important;
   }
 }
 
