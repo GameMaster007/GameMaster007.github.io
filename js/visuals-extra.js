@@ -1,6 +1,6 @@
 /**
- * BENJAMIN.md — Peak Studio Edition Visuals, Three.js Prism/Cryptex,
- * Midnight Sky Canvas, Pinned GSAP ScrollTrigger, Adaptive HUD, Tracking Eye,
+ * BENJAMIN.md — Phase 3 Theatrical Studio Motion, Parallax Diorama,
+ * Golden 4-Point Starry Midnight Sky, Pinned GSAP ScrollTrigger, Adaptive HUD,
  * Custom Cursor, Forensic X-Ray Inspector & Keyboard Navigation
  * Owned exclusively by @visuals-dev
  */
@@ -26,581 +26,109 @@
   }
 
   /* ============================================================================
-   * 1. BESPOKE THREE.JS SCULPTURAL FORENSIC PRISM & OBSIDIAN CRYPTEX MONOLITH
-   * Positioned cleanly in lower-right third above Travertine floor (0 overlap)
-   * Drag-to-orbit + click-to-morph (01 Build / 02 Break / 03 Investigate)
+   * 1. ROOM 00: THEATRICAL STUDIO HERO PARALLAX DIORAMA
+   * Pointer-driven subtle depth parallax on oak table, figure & vermilion lamp
+   * Note: Lamp spotlight & table loupe clicks are already wired in index.html
    * ============================================================================ */
 
-  function createCryptexTexture() {
-    const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 128;
-    const ctx = c.getContext('2d');
-    if (!ctx) return null;
+  function initHeroTheatricalParallax() {
+    const hero = document.getElementById('scene-hero');
+    const props = Array.from(document.querySelectorAll('#hero-stage-props .hero-prop[data-parallax]'));
+    if (!hero || !props.length) return;
 
-    ctx.fillStyle = '#1C1A1B';
-    ctx.fillRect(0, 0, c.width, c.height);
+    if (prefersReducedMotion() || !isFinePointer()) return;
 
-    // Subtle brushed anodized horizontal hairlines
-    ctx.strokeStyle = 'rgba(244, 239, 232, 0.06)';
-    ctx.lineWidth = 1;
-    for (let y = 8; y < c.height; y += 8) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(c.width, y);
-      ctx.stroke();
-    }
+    const states = props.map((el) => ({
+      el,
+      depth: parseFloat(el.getAttribute('data-parallax') || '0.12'),
+      cx: 0,
+      cy: 0,
+    }));
 
-    // Fine engraved radial forensic calibration ticks
-    for (let x = 0; x < c.width; x += 16) {
-      const major = x % 64 === 0;
-      ctx.strokeStyle = major
-        ? 'rgba(244, 239, 232, 0.42)'
-        : 'rgba(244, 239, 232, 0.16)';
-      ctx.lineWidth = major ? 1.5 : 1;
-      ctx.beginPath();
-      ctx.moveTo(x, major ? 18 : 30);
-      ctx.lineTo(x, major ? 110 : 96);
-      ctx.stroke();
-    }
+    let targetNX = 0;
+    let targetNY = 0;
+    let heroVisible = true;
+    let rafId = null;
 
-    // Etched archival hex markers
-    ctx.fillStyle = 'rgba(213, 200, 183, 0.52)';
-    ctx.font = '600 13px "JetBrains Mono", monospace';
-    const marks = ['0x00', 'SHA', '4D5A', 'DFIR', 'D4C3', '7F45', '256', 'B.MD'];
-    marks.forEach((m, idx) => {
-      ctx.fillText(m, idx * 64 + 10, 69);
-    });
-
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.ClampToEdgeWrapping;
-    return tex;
-  }
-
-  function createContactShadowTexture() {
-    const c = document.createElement('canvas');
-    c.width = 256;
-    c.height = 256;
-    const ctx = c.getContext('2d');
-    if (!ctx) return null;
-
-    const grad = ctx.createRadialGradient(128, 128, 10, 128, 128, 122);
-    grad.addColorStop(0, 'rgba(28, 26, 27, 0.42)');
-    grad.addColorStop(0.45, 'rgba(28, 26, 27, 0.18)');
-    grad.addColorStop(1, 'rgba(28, 26, 27, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 256, 256);
-
-    return new THREE.CanvasTexture(c);
-  }
-
-  function renderHero2DFallback(wrap) {
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    const c = document.createElement('canvas');
-    c.id = 'hero-webgl-canvas';
-    c.className = 'block w-full h-full pointer-events-none';
-    wrap.appendChild(c);
-    const ctx = c.getContext('2d');
-    if (!ctx) return;
-
-    function draw() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = wrap.clientWidth || window.innerWidth;
-      const h = wrap.clientHeight || window.innerHeight;
-      c.width = Math.round(w * dpr);
-      c.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      const cx = w >= 1024 ? w * 0.74 : w * 0.5;
-      const cy = w >= 1024 ? h * 0.56 : h * 0.5;
-      const r = Math.min(w, h) * (w >= 1024 ? 0.17 : 0.16);
-
-      // Soft contact shadow on travertine floor
-      const sh = ctx.createRadialGradient(cx, h * 0.77, 4, cx, h * 0.77, r * 1.15);
-      sh.addColorStop(0, 'rgba(28, 26, 27, 0.34)');
-      sh.addColorStop(1, 'rgba(28, 26, 27, 0)');
-      ctx.fillStyle = sh;
-      ctx.beginPath();
-      ctx.ellipse(cx, h * 0.77, r * 1.15, r * 0.24, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Faceted prism silhouette
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - r * 1.25);
-      ctx.lineTo(cx + r * 0.85, cy);
-      ctx.lineTo(cx, cy + r * 1.15);
-      ctx.lineTo(cx - r * 0.85, cy);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(244, 239, 232, 0.16)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(244, 239, 232, 0.65)';
-      ctx.lineWidth = 1.25;
-      ctx.stroke();
-
-      // Living signal heart
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * 0.15, 0, Math.PI * 2);
-      ctx.fillStyle = '#FC4109';
-      ctx.fill();
-    }
-
-    draw();
-    window.addEventListener('resize', draw);
-  }
-
-  function initHeroPrismWebGL() {
-    const wrap = document.getElementById('hero-webgl-wrap');
-    const canvas = document.getElementById('hero-webgl-canvas');
-    const heroSection = document.getElementById('scene-hero');
-    const hintEl = document.getElementById('hero-monolith-hint');
-    if (!wrap || !canvas || !heroSection) return;
-
-    if (typeof THREE === 'undefined') {
-      renderHero2DFallback(wrap);
-      return;
-    }
-
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: 'high-performance',
-      });
-    } catch (_err) {
-      renderHero2DFallback(wrap);
-      return;
-    }
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      36,
-      Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight),
-      0.1,
-      100
-    );
-    camera.position.set(0, 0.2, 8.6);
-    camera.lookAt(0, -0.1, 0);
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-    renderer.setClearColor(0x000000, 0);
-
-    // Studio Gallery Lighting Rig
-    const ambient = new THREE.AmbientLight(0xf4efe8, 0.65);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.35);
-    keyLight.position.set(5, 6.5, 6);
-    scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0x5d9dc5, 1.0);
-    rimLight.position.set(-6, 3, -3.5);
-    scene.add(rimLight);
-
-    const floorBounce = new THREE.DirectionalLight(0xd5c8b7, 0.7);
-    floorBounce.position.set(1.5, -5, 3);
-    scene.add(floorBounce);
-
-    // Root anchor positioned in lower-right third so hero typography stays 100% clear
-    const anchor = new THREE.Group();
-    scene.add(anchor);
-
-    const sculpture = new THREE.Group();
-    anchor.add(sculpture);
-
-    // 1. Grounded Travertine Floor Contact Shadow
-    const shadowTex = createContactShadowTexture();
-    const shadowPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.2, 1.35),
-      new THREE.MeshBasicMaterial({
-        map: shadowTex,
-        transparent: true,
-        opacity: 0.78,
-        depthWrite: false,
-      })
-    );
-    shadowPlane.rotation.x = -Math.PI / 2.25;
-    shadowPlane.position.set(0, -1.78, 0);
-    anchor.add(shadowPlane);
-
-    // 2. Outer Faceted Forensic Crystal Prism
-    const prismGeo = new THREE.OctahedronGeometry(1.32, 0);
-    prismGeo.scale(0.92, 1.28, 0.92);
-    const prismMat = new THREE.MeshStandardMaterial({
-      color: 0xeaf0ff,
-      roughness: 0.14,
-      metalness: 0.18,
-      transparent: true,
-      opacity: 0.24,
-      flatShading: true,
-      depthWrite: false,
-    });
-    const prismMesh = new THREE.Mesh(prismGeo, prismMat);
-    sculpture.add(prismMesh);
-
-    const prismEdges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(prismGeo),
-      new THREE.LineBasicMaterial({
-        color: 0xf4efe8,
-        transparent: true,
-        opacity: 0.58,
-      })
-    );
-    prismMesh.add(prismEdges);
-
-    // 3. Inner Anodized Obsidian Cryptex Core (3 stacked slabs + brushed brass collars)
-    const cryptexTex = createCryptexTexture();
-    const slabMat = new THREE.MeshStandardMaterial({
-      color: 0x262427,
-      roughness: 0.34,
-      metalness: 0.78,
-      map: cryptexTex || null,
-    });
-    const collarMat = new THREE.MeshStandardMaterial({
-      color: 0xd5c8b7,
-      roughness: 0.28,
-      metalness: 0.82,
-    });
-
-    const slabs = [];
-    const slabRadii = [0.5, 0.62, 0.5];
-    const slabBaseY = [0.42, 0, -0.42];
-
-    for (let i = 0; i < 3; i++) {
-      const slabGroup = new THREE.Group();
-      slabGroup.position.y = slabBaseY[i];
-
-      const cyl = new THREE.Mesh(
-        new THREE.CylinderGeometry(slabRadii[i], slabRadii[i], 0.3, 40),
-        slabMat
-      );
-      slabGroup.add(cyl);
-
-      const collarTop = new THREE.Mesh(
-        new THREE.TorusGeometry(slabRadii[i] + 0.012, 0.016, 12, 64),
-        collarMat
-      );
-      collarTop.rotation.x = Math.PI / 2;
-      collarTop.position.y = 0.145;
-      slabGroup.add(collarTop);
-
-      const collarBot = collarTop.clone();
-      collarBot.position.y = -0.145;
-      slabGroup.add(collarBot);
-
-      sculpture.add(slabGroup);
-      slabs.push(slabGroup);
-    }
-
-    // 4. Living Signal Vermilion Core Heart + Point Light
-    const heartMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.18, 28, 28),
-      new THREE.MeshBasicMaterial({ color: 0xfc4109 })
-    );
-    sculpture.add(heartMesh);
-
-    const heartLight = new THREE.PointLight(0xfc4109, 2.2, 6.5);
-    sculpture.add(heartLight);
-
-    // 5. Precision Calibration Orbitals & Scan Ring
-    const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0xf4efe8,
-      transparent: true,
-      opacity: 0.42,
-    });
-    const outerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.92, 0.011, 12, 128),
-      outerRingMat
-    );
-    outerRing.rotation.x = Math.PI / 2.65;
-    outerRing.rotation.y = 0.35;
-    sculpture.add(outerRing);
-
-    const accentRingMat = new THREE.MeshBasicMaterial({
-      color: 0xfc4109,
-      transparent: true,
-      opacity: 0.55,
-    });
-    const accentRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.58, 0.008, 12, 128),
-      accentRingMat
-    );
-    accentRing.rotation.x = -Math.PI / 3.2;
-    accentRing.rotation.z = 0.4;
-    sculpture.add(accentRing);
-
-    // Horizontal laser calibration ring (illuminates in 03 Investigate state)
-    const scanRingMat = new THREE.MeshBasicMaterial({
-      color: 0xc8f560,
-      transparent: true,
-      opacity: 0.0,
-    });
-    const scanRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.18, 0.014, 10, 96),
-      scanRingMat
-    );
-    scanRing.rotation.x = Math.PI / 2;
-    sculpture.add(scanRing);
-
-    // 6. Restrained Archival Dust Motes (36 fine particles)
-    const moteCount = 36;
-    const motePos = new Float32Array(moteCount * 3);
-    for (let i = 0; i < moteCount; i++) {
-      const r = 1.85 + Math.random() * 1.15;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      motePos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      motePos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.85;
-      motePos[i * 3 + 2] = r * Math.cos(phi);
-    }
-    const moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-    const moteMat = new THREE.PointsMaterial({
-      color: 0xf4efe8,
-      size: 0.036,
-      transparent: true,
-      opacity: 0.52,
-    });
-    const motes = new THREE.Points(moteGeo, moteMat);
-    sculpture.add(motes);
-
-    // 3 Curated Architectural Morph States (Click prism to cycle)
-    const states = [
-      {
-        name: '01 build',
-        prismScale: 1.0,
-        slabSpread: 1.0,
-        slabTilt: 0.0,
-        speed: 1.0,
-        heartHex: 0xfc4109,
-        lightIntensity: 2.1,
-        scanOpacity: 0.0,
-        ringHex: 0xfc4109,
-      },
-      {
-        name: '02 break',
-        prismScale: 1.12,
-        slabSpread: 1.72,
-        slabTilt: 0.24,
-        speed: 1.9,
-        heartHex: 0xfc4109,
-        lightIntensity: 3.4,
-        scanOpacity: 0.0,
-        ringHex: 0xfc4109,
-      },
-      {
-        name: '03 investigate',
-        prismScale: 0.96,
-        slabSpread: 1.18,
-        slabTilt: 0.04,
-        speed: 1.35,
-        heartHex: 0xc8f560,
-        lightIntensity: 2.8,
-        scanOpacity: 0.78,
-        ringHex: 0xc8f560,
-      },
-    ];
-    let stateIndex = 0;
-    let curSpread = 1.0;
-    let curTilt = 0.0;
-    let curPrismScale = 1.0;
-
-    function applyResponsivePlacement() {
-      const w = wrap.clientWidth || window.innerWidth;
-      const h = wrap.clientHeight || window.innerHeight;
-      const aspect = Math.max(1, w) / Math.max(1, h);
-      camera.aspect = aspect;
-
-      if (w >= 1280) {
-        camera.position.set(0, 0.2, 8.6);
-        anchor.position.set(2.35, -0.34, 0);
-        anchor.scale.setScalar(1.0);
-      } else if (w >= 1024) {
-        camera.position.set(0, 0.2, 8.6);
-        anchor.position.set(2.05, -0.34, 0);
-        anchor.scale.setScalar(0.92);
-      } else if (w >= 640) {
-        camera.position.set(0, 0.2, 9.0);
-        anchor.position.set(0, -0.18, 0);
-        anchor.scale.setScalar(0.78);
-      } else {
-        // Portrait mobile: pull camera back so 0.76-scale sculpture + orbital rings never clip at 375–390px
-        camera.position.set(0, 0.2, Math.max(10.6, 5.1 / Math.max(0.42, aspect)));
-        anchor.position.set(0, -0.16, 0);
-        anchor.scale.setScalar(0.76);
-      }
-
-      camera.lookAt(0, -0.1, 0);
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    }
-    applyResponsivePlacement();
-    window.addEventListener('resize', applyResponsivePlacement);
-
-    // Drag-to-orbit + click-to-morph
-    let isDragging = false;
-    let downX = 0;
-    let downY = 0;
-    let prevX = 0;
-    let prevY = 0;
-    let dragDist = 0;
-    let dragRotY = -0.35;
-    let dragRotX = 0.14;
-    let velY = 0;
-    let velX = 0;
-    let mouseX = 0;
-    let mouseY = 0;
-
-    function cyclePrismState() {
-      stateIndex = (stateIndex + 1) % states.length;
-      const st = states[stateIndex];
-      heartMesh.material.color.setHex(st.heartHex);
-      heartLight.color.setHex(st.heartHex);
-      accentRingMat.color.setHex(st.ringHex);
-      velY += 0.08;
-      if (hintEl) {
-        hintEl.textContent = `${st.name} · drag prism to orbit · click to morph`;
-      }
-      if (API.SFX && typeof API.SFX.play === 'function') {
-        API.SFX.play(
-          stateIndex === 1 ? ['D4', 'A4'] : stateIndex === 2 ? ['E5', 'B5'] : ['C5', 'G5']
-        );
-      }
-    }
-
-    canvas.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      downX = prevX = e.clientX;
-      downY = prevY = e.clientY;
-      dragDist = 0;
-    });
-
-    window.addEventListener(
+    hero.addEventListener(
       'pointermove',
       (e) => {
-        mouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.32;
-        mouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.24;
-        if (!isDragging) return;
-        const dx = e.clientX - prevX;
-        const dy = e.clientY - prevY;
-        prevX = e.clientX;
-        prevY = e.clientY;
-        dragDist += Math.hypot(dx, dy);
-        velY = dx * 0.0085;
-        velX = dy * 0.0065;
-        dragRotY += velY;
-        dragRotX = Math.max(-0.8, Math.min(0.8, dragRotX + velX));
+        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        const rect = hero.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetNX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetNY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
       },
       { passive: true }
     );
 
-    window.addEventListener('pointerup', (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      const total = Math.hypot(e.clientX - downX, e.clientY - downY);
-      if (dragDist < 8 && total < 8) {
-        cyclePrismState();
-      }
+    hero.addEventListener('pointerleave', () => {
+      targetNX = 0;
+      targetNY = 0;
     });
 
-    // Render loop gated by IntersectionObserver so off-screen hero uses zero GPU
-    let heroVisible = true;
-    let rafId = null;
-    const clock = new THREE.Clock();
-
-    function renderFrame() {
-      if (!heroVisible || (typeof API.getMode === 'function' && API.getMode() === 'read')) {
+    function tick() {
+      if (!heroVisible || prefersReducedMotion()) {
         rafId = null;
         return;
       }
-      rafId = requestAnimationFrame(renderFrame);
 
-      const t = clock.getElapsedTime();
-      const st = states[stateIndex];
-      const reduced = prefersReducedMotion();
-      const motionMult = reduced ? 0.15 : st.speed;
-
-      if (!isDragging) {
-        velY *= 0.93;
-        velX *= 0.93;
-        dragRotY += velY;
-        dragRotX = Math.max(-0.8, Math.min(0.8, dragRotX + velX));
+      for (let i = 0; i < states.length; i++) {
+        const s = states[i];
+        const tx = -targetNX * s.depth * 36;
+        const ty = -targetNY * s.depth * 14;
+        s.cx += (tx - s.cx) * 0.085;
+        s.cy += (ty - s.cy) * 0.085;
+        s.el.style.setProperty('--px', `${s.cx.toFixed(2)}px`);
+        s.el.style.setProperty('--py', `${s.cy.toFixed(2)}px`);
       }
 
-      // Gentle levitation + coupled floor contact shadow breath
-      const hoverY = reduced ? 0 : Math.sin(t * 1.15) * 0.09;
-      sculpture.position.y = hoverY;
-      const shadowScale = 1 - hoverY * 0.45;
-      shadowPlane.scale.set(shadowScale, shadowScale, 1);
-
-      // Smooth morph interpolation
-      curSpread += (st.slabSpread - curSpread) * 0.07;
-      curTilt += (st.slabTilt - curTilt) * 0.07;
-      curPrismScale += (st.prismScale - curPrismScale) * 0.07;
-
-      prismMesh.scale.setScalar(curPrismScale);
-      prismMesh.rotation.y += 0.0022 * motionMult;
-
-      slabs.forEach((slab, idx) => {
-        const dir = idx === 1 ? -1 : 1;
-        slab.rotation.y += 0.0042 * dir * motionMult;
-        slab.position.y = slabBaseY[idx] * curSpread;
-        slab.rotation.z = (idx - 1) * curTilt;
-      });
-
-      outerRing.rotation.z -= 0.0028 * motionMult;
-      accentRing.rotation.y += 0.0036 * motionMult;
-      motes.rotation.y += 0.0012 * motionMult;
-
-      // Living signal heart breath
-      const pulse = 1 + Math.sin(t * 2.4) * 0.08;
-      heartMesh.scale.setScalar(pulse);
-      heartLight.intensity += (st.lightIntensity - heartLight.intensity) * 0.08;
-
-      // Forensic scan ring sweep
-      scanRingMat.opacity += (st.scanOpacity - scanRingMat.opacity) * 0.08;
-      scanRing.position.y = Math.sin(t * 2.1) * 1.15;
-      const sweepScale = Math.max(0.28, 1 - Math.abs(scanRing.position.y) * 0.48);
-      scanRing.scale.set(sweepScale, sweepScale, 1);
-
-      // Smooth damped camera/orbit target
-      sculpture.rotation.y += (mouseX + dragRotY - sculpture.rotation.y) * 0.08;
-      sculpture.rotation.x += (mouseY + dragRotX - sculpture.rotation.x) * 0.08;
-
-      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(tick);
     }
 
-    function ensureRenderLoop() {
-      if (!rafId && heroVisible) {
-        clock.getDelta();
-        rafId = requestAnimationFrame(renderFrame);
-      }
+    function ensureLoop() {
+      if (!rafId && heroVisible) rafId = requestAnimationFrame(tick);
     }
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
           heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
-          if (heroVisible) ensureRenderLoop();
+          if (heroVisible) ensureLoop();
         },
         { threshold: 0.02 }
       );
-      io.observe(heroSection);
+      io.observe(hero);
     }
-
-    window.addEventListener('benjamin:mode', ensureRenderLoop);
-    ensureRenderLoop();
+    ensureLoop();
   }
 
   /* ============================================================================
-   * 2. LONDON MIDNIGHT SKY CANVAS (#outro-sky-canvas) — ROOM 08 SIGN-OFF
-   * Twinkling archival stars, subtle constellation hairlines & crescent moon
+   * 2. ROOM 08: LONDON MIDNIGHT SKY — GOLDEN 4-POINT HAND-DRAWN STARS CANVAS
+   * (Photorealistic full moon is rendered via #outro-moon-img screen blend!)
    * ============================================================================ */
+
+  function drawFourPointStar(ctx, x, y, radius, alpha, colorRgb) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = `rgba(${colorRgb}, ${alpha.toFixed(3)})`;
+    ctx.beginPath();
+    const inner = radius * 0.22;
+    for (let i = 0; i < 4; i++) {
+      const a0 = (i * Math.PI) / 2;
+      const a1 = a0 + Math.PI / 4;
+      const ox = Math.cos(a0) * radius;
+      const oy = Math.sin(a0) * radius;
+      const ix = Math.cos(a1) * inner;
+      const iy = Math.sin(a1) * inner;
+      if (i === 0) ctx.moveTo(ox, oy);
+      else ctx.lineTo(ox, oy);
+      ctx.quadraticCurveTo(ix * 0.85, iy * 0.85, ix, iy);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 
   function initOutroMidnightSky() {
     const canvas = document.getElementById('outro-sky-canvas');
@@ -614,33 +142,39 @@
     let visible = false;
     let rafId = null;
 
-    // Deterministic seeded stars so layout looks artistically balanced
-    const stars = [];
-    for (let i = 0; i < 110; i++) {
+    // Seeded delicate pinhole stars + 28 golden 4-point hand-drawn sparkle stars
+    const pinStars = [];
+    for (let i = 0; i < 95; i++) {
       const s1 = Math.sin(i * 12.9898) * 43758.5453;
       const s2 = Math.sin(i * 78.233) * 43758.5453;
       const s3 = Math.sin(i * 39.425) * 43758.5453;
-      stars.push({
+      pinStars.push({
         x: s1 - Math.floor(s1),
-        y: (s2 - Math.floor(s2)) * 0.78,
-        r: 0.55 + (s3 - Math.floor(s3)) * 1.35,
-        phase: (i * 0.73) % (Math.PI * 2),
-        speed: 0.55 + (i % 5) * 0.22,
-        warm: i % 9 === 0,
+        y: (s2 - Math.floor(s2)) * 0.82,
+        r: 0.5 + (s3 - Math.floor(s3)) * 1.15,
+        phase: (i * 0.81) % (Math.PI * 2),
+        speed: 0.6 + (i % 5) * 0.24,
+        warm: i % 3 === 0,
       });
     }
 
-    // Subtle geometric constellation near top-left/center sky
-    const constellation = [
-      [0.14, 0.16],
-      [0.21, 0.22],
-      [0.28, 0.17],
-      [0.36, 0.24],
-      [0.43, 0.19],
-    ];
+    const goldStars = [];
+    for (let i = 0; i < 28; i++) {
+      const s1 = Math.sin((i + 41) * 19.193) * 43758.5453;
+      const s2 = Math.sin((i + 17) * 63.712) * 43758.5453;
+      const s3 = Math.sin((i + 7) * 29.511) * 43758.5453;
+      goldStars.push({
+        x: 0.04 + (s1 - Math.floor(s1)) * 0.92,
+        y: 0.04 + (s2 - Math.floor(s2)) * 0.72,
+        size: 4.5 + (s3 - Math.floor(s3)) * 6.5,
+        phase: (i * 1.13) % (Math.PI * 2),
+        speed: 0.75 + (i % 4) * 0.28,
+        color: i % 3 === 0 ? '244, 239, 232' : '246, 222, 154',
+      });
+    }
 
     let meteor = null;
-    let nextMeteorAt = performance.now() + 4500;
+    let nextMeteorAt = performance.now() + 4200;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -661,103 +195,60 @@
       const t = now * 0.001;
       const reduced = prefersReducedMotion();
 
-      // Deep zenith-to-horizon London midnight gradient
-      const bg = ctx.createLinearGradient(0, 0, 0, height);
-      bg.addColorStop(0, '#101325');
-      bg.addColorStop(0.55, '#161A30');
-      bg.addColorStop(1, '#1B1F38');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
-      // Subtle constellation hairlines
-      ctx.save();
-      ctx.strokeStyle = 'rgba(244, 239, 232, 0.09)';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath();
-      constellation.forEach(([cx, cy], idx) => {
-        const px = cx * width;
-        const py = cy * height;
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
-      ctx.stroke();
-      constellation.forEach(([cx, cy]) => {
-        ctx.fillStyle = 'rgba(244, 239, 232, 0.55)';
-        ctx.beginPath();
-        ctx.arc(cx * width, cy * height, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.restore();
-
-      // Archival twinkling stars
-      for (let i = 0; i < stars.length; i++) {
-        const st = stars[i];
-        const twinkle = reduced
-          ? 0.58
-          : 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+      // Fine pinhole star field
+      for (let i = 0; i < pinStars.length; i++) {
+        const st = pinStars[i];
+        const alpha = reduced
+          ? 0.55
+          : 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
         ctx.fillStyle = st.warm
-          ? `rgba(243, 196, 208, ${twinkle.toFixed(2)})`
-          : `rgba(244, 239, 232, ${twinkle.toFixed(2)})`;
+          ? `rgba(246, 222, 154, ${alpha.toFixed(2)})`
+          : `rgba(244, 239, 232, ${alpha.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(st.x * width, st.y * height, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Painterly Archival Crescent Moon (upper-right sky)
-      const moonX = width >= 768 ? width * 0.84 : width * 0.82;
-      const moonY = Math.max(96, height * 0.16);
-      const moonR = width >= 768 ? 30 : 21;
-
-      const halo = ctx.createRadialGradient(moonX, moonY, moonR * 0.4, moonX, moonY, moonR * 3.8);
-      halo.addColorStop(0, 'rgba(244, 239, 232, 0.16)');
-      halo.addColorStop(0.5, 'rgba(243, 196, 208, 0.05)');
-      halo.addColorStop(1, 'rgba(22, 26, 48, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, moonR * 3.8, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Crescent silhouette using offscreen-free composite trick
-      ctx.save();
-      ctx.fillStyle = '#F4EFE8';
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#13172B';
-      ctx.beginPath();
-      ctx.arc(moonX + moonR * 0.36, moonY - moonR * 0.16, moonR * 0.88, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      // Golden 4-point hand-drawn twinkling stars
+      for (let i = 0; i < goldStars.length; i++) {
+        const gs = goldStars[i];
+        const pulse = reduced
+          ? 0.78
+          : 0.36 + 0.62 * (0.5 + 0.5 * Math.sin(t * gs.speed + gs.phase));
+        const r = gs.size * (0.85 + 0.2 * pulse);
+        drawFourPointStar(ctx, gs.x * width, gs.y * height, r, pulse, gs.color);
+      }
 
       // Rare distant shooting star
       if (!reduced) {
         if (!meteor && now >= nextMeteorAt) {
           meteor = {
-            x: width * (0.35 + Math.random() * 0.45),
-            y: height * (0.08 + Math.random() * 0.18),
-            vx: -7.5,
-            vy: 3.1,
+            x: width * (0.3 + Math.random() * 0.45),
+            y: height * (0.06 + Math.random() * 0.16),
+            vx: -7.2,
+            vy: 2.9,
             life: 0,
             maxLife: 28,
           };
-          nextMeteorAt = now + 8500 + Math.random() * 5000;
+          nextMeteorAt = now + 8500 + Math.random() * 5500;
         }
         if (meteor) {
           meteor.x += meteor.vx;
           meteor.y += meteor.vy;
           meteor.life += 1;
-          const alpha = Math.sin((meteor.life / meteor.maxLife) * Math.PI) * 0.65;
+          const alpha = Math.sin((meteor.life / meteor.maxLife) * Math.PI) * 0.72;
           const grad = ctx.createLinearGradient(
             meteor.x,
             meteor.y,
             meteor.x - meteor.vx * 8,
             meteor.y - meteor.vy * 8
           );
-          grad.addColorStop(0, `rgba(244, 239, 232, ${alpha.toFixed(2)})`);
-          grad.addColorStop(1, 'rgba(244, 239, 232, 0)');
+          grad.addColorStop(0, `rgba(246, 222, 154, ${alpha.toFixed(2)})`);
+          grad.addColorStop(1, 'rgba(246, 222, 154, 0)');
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.25;
           ctx.beginPath();
           ctx.moveTo(meteor.x, meteor.y);
           ctx.lineTo(meteor.x - meteor.vx * 8, meteor.y - meteor.vy * 8);
@@ -789,24 +280,21 @@
   }
 
   /* ============================================================================
-   * 3. TRACKING OCULAR FORENSIC LENS EMBLEM (#hud-eye) & CUSTOM CURSOR
+   * 3. CONTEXT-AWARE TACTILE CURSOR (#custom-cursor) & CERAMIC MUG MICRO-TILT
    * ============================================================================ */
 
-  function initTrackingEyeAndCursor() {
+  function initMugAndCursor() {
     if (!isFinePointer()) return;
-
-    const eyeSvg = document.getElementById('hud-eye');
-    const pupil = eyeSvg ? eyeSvg.querySelector('.eye-pupil') : null;
 
     const cursorWrap = document.getElementById('custom-cursor');
     const cursorPill = document.getElementById('cursor-pill');
+    const mugWrap = document.getElementById('hud-eye');
 
     let ptrX = window.innerWidth * 0.5;
     let ptrY = window.innerHeight * 0.5;
     let curX = -100;
     let curY = -100;
-    let eyeX = 0;
-    let eyeY = 0;
+    let mugTilt = 0;
     let cursorActive = false;
 
     window.addEventListener(
@@ -839,25 +327,16 @@
     );
 
     function loop() {
-      // Smooth cursor pill
       if (cursorWrap) {
         curX += (ptrX - curX) * 0.22;
         curY += (ptrY - curY) * 0.22;
         cursorWrap.style.transform = `translate3d(${curX.toFixed(1)}px, ${(curY - 28).toFixed(1)}px, 0) translate(-50%, -50%)`;
       }
 
-      // Smooth ocular pupil tracking
-      if (eyeSvg && pupil && !prefersReducedMotion()) {
-        const rect = eyeSvg.getBoundingClientRect();
-        const cx = rect.left + rect.width * 0.5;
-        const cy = rect.top + rect.height * 0.5;
-        const angle = Math.atan2(ptrY - cy, ptrX - cx);
-        const dist = Math.min(1, Math.hypot(ptrX - cx, ptrY - cy) / 260);
-        const tx = Math.cos(angle) * 3.6 * dist;
-        const ty = Math.sin(angle) * 2.1 * dist;
-        eyeX += (tx - eyeX) * 0.16;
-        eyeY += (ty - eyeY) * 0.16;
-        pupil.setAttribute('transform', `translate(${eyeX.toFixed(2)}, ${eyeY.toFixed(2)})`);
+      if (mugWrap && !prefersReducedMotion()) {
+        const targetTilt = ((ptrX / Math.max(1, window.innerWidth)) - 0.5) * 6.5;
+        mugTilt += (targetTilt - mugTilt) * 0.1;
+        mugWrap.style.transform = `rotate(${mugTilt.toFixed(2)}deg)`;
       }
 
       requestAnimationFrame(loop);
@@ -898,7 +377,7 @@
       gsap.registerPlugin(ScrollTrigger);
     }
 
-    // 2. Adaptive HUD Theme, Quiet Breadcrumb, Scroll Cue & Living Signal Dot
+    // 2. Pin-safe Adaptive HUD Theme, Breadcrumb, Hero-only Scroll Pill & Living Signal Dot
     const scenes = Array.from(document.querySelectorAll('.scene-section'));
     const crumbEl = document.getElementById('hud-crumb');
     const signalDot = document.getElementById('signal-dot');
@@ -907,6 +386,7 @@
     function updateAdaptiveHud() {
       const mode = typeof API.getMode === 'function' ? API.getMode() : 'watch';
       document.body.classList.toggle('scrolled-past-hero', (window.scrollY || 0) > 140);
+
       if (mode === 'read') {
         document.body.setAttribute('data-hud', 'dark');
         if (crumbEl) {
@@ -947,7 +427,6 @@
         currentSceneId = active.id;
       }
 
-      // Choreograph persistent living #signal-dot along the right architectural margin
       if (signalDot && window.innerWidth >= 1024 && !prefersReducedMotion()) {
         const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, (window.scrollY || 0) / docH));
@@ -968,7 +447,7 @@
     window.addEventListener('benjamin:index', updateAdaptiveHud);
     updateAdaptiveHud();
 
-    // 3. Dignified GSAP Hero Entrance & Pinned Room 01 Word-by-Word Manifesto
+    // 3. GSAP Hero Entrance, Pinned Room 01 Manifesto, Brass Cipher & Outro Clouds
     if (typeof gsap === 'undefined' || prefersReducedMotion()) {
       document.querySelectorAll('#manifesto-scrub .scrub-word').forEach((w) => {
         w.style.opacity = '1';
@@ -976,8 +455,8 @@
       return;
     }
 
-    gsap.from('.hero-kicker, .hero-wordmark, .hero-manifesto-line', {
-      y: 22,
+    gsap.from('.hero-wordmark, .hero-manifesto-line', {
+      y: 20,
       opacity: 0,
       duration: 0.9,
       stagger: 0.08,
@@ -985,14 +464,24 @@
       clearProps: 'opacity,transform',
     });
 
+    gsap.from('#hero-stage-props .hero-prop', {
+      y: 26,
+      opacity: 0,
+      duration: 1.05,
+      stagger: 0.1,
+      delay: 0.12,
+      ease: 'expo.out',
+      clearProps: 'opacity',
+    });
+
     if (typeof ScrollTrigger !== 'undefined') {
+      // Room 01: Word-by-word scroll-illuminated manifesto (pinned on desktop)
       const words = document.querySelectorAll('#manifesto-scrub .scrub-word');
       const aboutRoom = document.getElementById('scene-about');
 
       if (words.length && aboutRoom) {
         const mm = gsap.matchMedia();
 
-        // Desktop: Pinned Room 01 word-by-word illumination (human-md.ai signature beat)
         mm.add('(min-width: 1024px)', () => {
           gsap.to(words, {
             opacity: 1,
@@ -1010,7 +499,6 @@
           });
         });
 
-        // Mobile & Tablet: Smooth non-pinned scrub so touch scroll stays effortless
         mm.add('(max-width: 1023px)', () => {
           gsap.to(words, {
             opacity: 1,
@@ -1021,6 +509,40 @@
               start: 'top 82%',
               end: 'bottom 45%',
               scrub: 0.35,
+            },
+          });
+        });
+      }
+
+      // Room 01: Scroll-reactive gentle rotation on Brass Cipher specimen plate
+      const gearImg = document.querySelector('#about-gear-plate .about-gear-img');
+      if (gearImg && aboutRoom) {
+        gsap.to(gearImg, {
+          rotation: 42,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: aboutRoom,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+      }
+
+      // Room 08: Gentle parallax drift on ambient blush-pink impasto oil clouds
+      const outroRoom = document.getElementById('scene-end');
+      const clouds = document.querySelectorAll('.outro-cloud[data-cloud-speed]');
+      if (outroRoom && clouds.length) {
+        clouds.forEach((cloud) => {
+          const speed = parseFloat(cloud.getAttribute('data-cloud-speed') || '0.1');
+          gsap.to(cloud, {
+            x: speed * 360,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: outroRoom,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.8,
             },
           });
         });
@@ -1322,14 +844,12 @@
       const key = e.key;
       const lower = key.toLowerCase();
 
-      // Allow `I` to both open and close the gallery index
       if (lower === 'i') {
         e.preventDefault();
         if (typeof API.toggleIndex === 'function') API.toggleIndex();
         return;
       }
 
-      // If index overlay is open, ignore scroll/jump shortcuts
       if (typeof API.isIndexOpen === 'function' && API.isIndexOpen()) return;
 
       if (lower === 'x') {
@@ -1440,9 +960,9 @@
     });
 
     registerShellCommands();
-    initHeroPrismWebGL();
+    initHeroTheatricalParallax();
     initOutroMidnightSky();
-    initTrackingEyeAndCursor();
+    initMugAndCursor();
     initScrollAndChoreography();
     initKeyboardShortcuts();
   }

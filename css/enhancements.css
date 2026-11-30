@@ -1,7 +1,8 @@
 /* ============================================================================
- * BENJAMIN.md — Peak Studio Edition Stylesheet
- * Architectural Rooms, Painterly Tokens, Film Grain, Circular Clip-Path Index,
- * Isometric Slabs, Ruled Ledger, Darkroom Instruments, X-Ray HUD & Print CV
+ * BENJAMIN.md — Phase 3 Theatrical Studio Photography & Tactile Surface Edition
+ * Venetian Plaster Walls, Travertine Stone, Grounded Hero Diorama, Volumetric
+ * Spotlight, Photorealistic Index Deck, Magritte Break Room, Impasto Oil Cloud
+ * Outro, Forensic X-Ray HUD & A4 Print CV
  * Owned exclusively by @visuals-dev
  * ============================================================================ */
 
@@ -30,12 +31,6 @@
 
   --pad: clamp(20px, 2.8vw, 44px);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --fs-word: clamp(48px, 7vw, 136px);
-  --fs-say: clamp(34px, 4.8vw, 92px);
-  --fs-head: clamp(30px, 4.2vw, 84px);
-  --fs-cap: clamp(20px, 2.3vw, 42px);
-  --fs-mono: clamp(13px, 1.15vw, 18px);
 }
 
 /* ============================================================================
@@ -78,7 +73,6 @@ html {
   scrollbar-color: rgba(244, 239, 232, 0.24) transparent;
 }
 
-/* Crisp editorial :focus-visible outlines */
 :focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 3px;
@@ -99,7 +93,92 @@ html {
 }
 
 /* ============================================================================
- * 2. GLOBAL 35MM FILM GRAIN & CHOREOGRAPHED LIVING SIGNAL DOT
+ * 2. HAND-TROWELED VENETIAN PLASTER WALLS & TRAVERTINE STONE MATERIALITY
+ * Zero flat digital hex surfaces — organic lime plaster light + micro-grain
+ * ============================================================================ */
+
+.plaster-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.028' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.plaster-cobalt {
+  background:
+    radial-gradient(ellipse 75% 65% at 52% 38%, rgba(34, 96, 238, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 78%, rgba(6, 36, 122, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 60% at 88% 22%, rgba(28, 86, 224, 0.32) 0%, transparent 68%),
+    #0B41C2;
+}
+
+.plaster-ochre {
+  background:
+    radial-gradient(ellipse 80% 65% at 28% 24%, rgba(224, 178, 92, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 65% at 82% 84%, rgba(154, 108, 34, 0.42) 0%, transparent 70%),
+    #C7963C;
+}
+
+.plaster-mineral {
+  background:
+    radial-gradient(ellipse 72% 60% at 30% 25%, rgba(124, 180, 214, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 80% 70%, rgba(56, 108, 146, 0.35) 0%, transparent 70%),
+    #5D9DC5;
+}
+
+.plaster-obsidian {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 18%, rgba(54, 48, 52, 0.45) 0%, transparent 68%),
+    #1B191B;
+}
+
+.plaster-crimson {
+  background:
+    radial-gradient(ellipse 65% 55% at 75% 30%, rgba(68, 22, 26, 0.45) 0%, transparent 65%),
+    #181315;
+}
+
+.plaster-cream {
+  background:
+    radial-gradient(ellipse 80% 55% at 25% 20%, rgba(247, 241, 232, 0.65) 0%, transparent 65%),
+    linear-gradient(180deg, #EAE2D5 0%, #EAE2D5 78%, #DFD2C5 78.05%, #DFD2C5 100%);
+}
+
+/* Warm grainy travertine stone floor */
+.stone-travertine {
+  background:
+    linear-gradient(180deg, rgba(168, 152, 132, 0.45) 0%, rgba(213, 200, 183, 0.1) 18%, rgba(224, 212, 196, 0.4) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(130, 114, 96, 0.03) 0px,
+      rgba(130, 114, 96, 0.03) 140px,
+      rgba(255, 250, 242, 0.05) 140px,
+      rgba(255, 250, 242, 0.05) 280px
+    ),
+    #D5C8B7;
+  box-shadow: inset 0 22px 32px -20px rgba(28, 26, 27, 0.32);
+}
+
+.stone-travertine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background-repeat: repeat;
+  background-size: 260px 140px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140' viewBox='0 0 260 140'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.18' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='140' filter='url(%23t)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ============================================================================
+ * 3. GLOBAL 35MM FILM GRAIN & CHOREOGRAPHED LIVING SIGNAL DOT
  * ============================================================================ */
 
 .film-grain {
@@ -109,7 +188,7 @@ html {
   height: 124%;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.045;
+  opacity: 0.042;
   mix-blend-mode: overlay;
   background-repeat: repeat;
   background-size: 240px 240px;
@@ -126,7 +205,6 @@ html {
   100% { transform: translate3d(0, 0, 0); }
 }
 
-/* Choreographed living signal vermilion dot traveling gently along room margins */
 #signal-dot {
   position: fixed;
   top: 0;
@@ -144,7 +222,7 @@ html {
 }
 
 #signal-dot.is-active {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 body.index-open #signal-dot {
@@ -152,7 +230,7 @@ body.index-open #signal-dot {
 }
 
 /* ============================================================================
- * 3. WHISPER-QUIET TRANSPARENT ADAPTIVE TOP CHROME & SCROLL CUE
+ * 4. WHISPER-QUIET ADAPTIVE TOP CHROME, CERAMIC MUG EMBLEM & HERO SCROLL PILL
  * ============================================================================ */
 
 #top-chrome {
@@ -172,9 +250,54 @@ body.index-open #top-chrome {
   color: var(--ink) !important;
 }
 
-/* Hero-only high-contrast dark scroll pill (fades out once scrolled > 140px) */
+/* Iconic Ceramic Eye-Keyhole Mug Emblem */
+.hud-mug-wrap {
+  transition: transform 0.45s var(--ease-expo);
+  transform-origin: center 65%;
+}
+
+.hud-mug-img {
+  filter: drop-shadow(0 5px 10px rgba(28, 26, 27, 0.28));
+  transition: transform 0.45s var(--ease-expo), filter 0.35s ease;
+}
+
+#brand-pill:hover .hud-mug-img {
+  transform: rotate(-7deg) translateY(-1px) scale(1.06);
+  filter: drop-shadow(0 8px 14px rgba(28, 26, 27, 0.38));
+}
+
+#hud-crumb {
+  transform: translate3d(-8px, 0, 0);
+  transition: opacity 0.45s var(--ease-expo), transform 0.55s var(--ease-expo);
+}
+
+#hud-crumb.is-visible {
+  opacity: 0.72;
+  transform: translate3d(0, 0, 0);
+}
+
+#hud-dot,
+#hero-signal-dot {
+  box-shadow: 0 0 0 0 rgba(252, 65, 9, 0.45);
+  animation: signalBreath 3.2s ease-in-out infinite;
+}
+
+@keyframes signalBreath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(252, 65, 9, 0.42); }
+  50% { box-shadow: 0 0 0 6px rgba(252, 65, 9, 0); }
+}
+
+#index-open-btn.is-open .index-bars span:first-child {
+  transform: translateY(2.75px) rotate(45deg);
+}
+
+#index-open-btn.is-open .index-bars span:last-child {
+  transform: translateY(-2.75px) rotate(-45deg);
+}
+
+/* Crisp dark hero-only scroll pill (fades out once scrolled > 140px) */
 #scroll-cue {
-  bottom: 18px !important;
+  bottom: 16px !important;
   flex-direction: row !important;
   height: 30px;
   padding: 0 14px;
@@ -192,6 +315,30 @@ body.index-open #top-chrome {
   width: 1px;
   background: var(--paper);
   opacity: 0.72;
+  transform-origin: top center;
+  animation: scrollLineBreath 2.4s var(--ease-expo) infinite;
+}
+
+@media (max-width: 639px) {
+  #scroll-cue {
+    bottom: 10px !important;
+    height: 24px;
+    padding: 0 11px;
+    gap: 6px;
+  }
+  #scroll-cue > span:first-child {
+    font-size: 9px !important;
+    letter-spacing: 0.18em;
+  }
+  #scroll-cue .scroll-cue-line {
+    height: 9px;
+  }
+}
+
+@keyframes scrollLineBreath {
+  0% { transform: scaleY(0.25); opacity: 0.25; }
+  50% { transform: scaleY(1); opacity: 0.85; }
+  100% { transform: scaleY(0.25); opacity: 0.25; }
 }
 
 body.scrolled-past-hero #scroll-cue,
@@ -202,65 +349,272 @@ body.at-end #scroll-cue {
   pointer-events: none;
 }
 
-/* Quiet chapter breadcrumb sliding open past Hero */
-#hud-crumb {
-  transform: translate3d(-8px, 0, 0);
-  transition: opacity 0.45s var(--ease-expo), transform 0.55s var(--ease-expo);
+/* ============================================================================
+ * 5. ROOM 00: THEATRICAL STUDIO HERO DIORAMA & INTERACTIVE LAMP SPOTLIGHT
+ * Modeled directly on human-md.ai's grounded architectural gallery composition
+ * ============================================================================ */
+
+.hero-room {
+  min-height: 100svh;
 }
 
-#hud-crumb.is-visible {
-  opacity: 0.68;
-  transform: translate3d(0, 0, 0);
+.hero-title-stage {
+  text-shadow: 0 10px 36px rgba(7, 30, 102, 0.32);
 }
 
-/* Living header dot micro-pulse */
-#hud-dot,
-#hero-signal-dot {
-  box-shadow: 0 0 0 0 rgba(252, 65, 9, 0.45);
-  animation: signalBreath 3.2s ease-in-out infinite;
+/* Volumetric golden spotlight cone anchored strictly inside/below the lamp shade mouth */
+.hero-lamp-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.72s var(--ease-expo);
 }
 
-@keyframes signalBreath {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(252, 65, 9, 0.42);
+.hero-lamp-beam::before {
+  content: "";
+  position: absolute;
+  top: 28%;
+  right: 12.5%;
+  width: 58vw;
+  height: 68vh;
+  background: radial-gradient(
+    ellipse 62% 76% at 88% 8%,
+    rgba(255, 241, 206, 0.44) 0%,
+    rgba(255, 224, 152, 0.24) 38%,
+    rgba(255, 210, 124, 0.08) 66%,
+    transparent 86%
+  );
+  clip-path: polygon(84% 2%, 96% 12%, 44% 100%, 4% 84%);
+  filter: blur(11px);
+  transform-origin: 88% 6%;
+  transform: scale(0.95);
+  transition: transform 0.85s var(--ease-expo);
+}
+
+.hero-lamp-beam::after {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  right: 16%;
+  width: 46vw;
+  height: 17vh;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 238, 186, 0.44) 0%,
+    rgba(255, 216, 138, 0.16) 52%,
+    transparent 76%
+  );
+  filter: blur(16px);
+}
+
+#scene-hero.lamp-lit .hero-lamp-beam {
+  opacity: 1;
+}
+
+#scene-hero.lamp-lit .hero-lamp-beam::before {
+  transform: scale(1);
+}
+
+#scene-hero.lamp-lit .hero-prop-figure img {
+  filter: drop-shadow(-8px 10px 18px rgba(10, 22, 68, 0.32)) brightness(1.06) contrast(1.03);
+}
+
+#scene-hero.lamp-lit .hero-prop-lamp img {
+  filter: drop-shadow(-6px 8px 18px rgba(255, 214, 120, 0.28)) brightness(1.05);
+}
+
+/* Three Grounded Interactive Studio Props Layer */
+.hero-stage-props {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-prop {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-prop img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: filter 0.45s var(--ease-expo), transform 0.55s var(--ease-expo);
+}
+
+/* Realistic directional studio floor contact shadows beneath each prop */
+.hero-prop-shadow {
+  position: absolute;
+  bottom: -2%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(28, 26, 27, 0.46) 0%,
+    rgba(28, 26, 27, 0.2) 52%,
+    transparent 76%
+  );
+  filter: blur(7px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Desktop theatrical placement (clear of upper BENJAMIN.md AND central travertine manifesto) */
+.hero-prop-table {
+  left: clamp(-10px, 0.8vw, 24px);
+  bottom: 10.5%;
+  height: clamp(320px, 54vh, 520px);
+  cursor: pointer;
+}
+
+.hero-prop-table .hero-prop-shadow {
+  width: 88%;
+  height: 28px;
+  bottom: -1%;
+}
+
+.hero-prop-table img {
+  filter: drop-shadow(10px 12px 22px rgba(10, 22, 68, 0.24));
+}
+
+.hero-prop-table:hover img {
+  transform: translateY(-3px);
+}
+
+.hero-prop-figure {
+  right: clamp(16%, 18.5vw, 21.5%);
+  bottom: 6.5%;
+  height: clamp(360px, 60vh, 580px);
+}
+
+.hero-prop-figure .hero-prop-shadow {
+  width: 96%;
+  height: 24px;
+  bottom: -1.5%;
+}
+
+.hero-prop-figure img {
+  filter: drop-shadow(-8px 12px 20px rgba(10, 22, 68, 0.28));
+}
+
+.hero-prop-lamp {
+  right: clamp(0.5%, 2vw, 3.2%);
+  bottom: 12.5%;
+  height: clamp(410px, 72vh, 680px);
+  cursor: pointer;
+}
+
+.hero-prop-lamp .hero-prop-shadow {
+  width: 56%;
+  height: 20px;
+  left: 62%;
+  bottom: -0.5%;
+}
+
+.hero-prop-lamp img {
+  filter: drop-shadow(-10px 10px 22px rgba(10, 22, 68, 0.26));
+}
+
+.hero-prop-lamp:hover img {
+  transform: translateY(-3px);
+}
+
+/* Travertine Floor Manifesto Positioning (Desktop: centered in luminous opening between table & shoes) */
+.hero-floor-manifesto {
+  margin-left: clamp(240px, 26.5vw, 385px);
+  max-width: 520px;
+  padding-bottom: 14px;
+}
+
+/* Tablet framing (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .hero-prop-table {
+    height: 44vh;
+    left: -12px;
+    bottom: 13%;
   }
-  50% {
-    box-shadow: 0 0 0 6px rgba(252, 65, 9, 0);
+  .hero-prop-figure {
+    height: 50vh;
+    right: 17%;
+    bottom: 10%;
+  }
+  .hero-prop-lamp {
+    height: 58vh;
+    right: -6px;
+    bottom: 14%;
+  }
+  .hero-floor-manifesto {
+    margin-left: 225px;
+    max-width: 390px;
+    padding-bottom: 18px;
   }
 }
 
-/* Animated blush index pill (= -> x) */
-#index-open-btn.is-open .index-bars span:first-child {
-  transform: translateY(2.75px) rotate(45deg);
-}
-
-#index-open-btn.is-open .index-bars span:last-child {
-  transform: translateY(-2.75px) rotate(-45deg);
-}
-
-/* Whisper-quiet vertical scroll hairline breath */
-.scroll-cue-line {
-  transform-origin: top center;
-  animation: scrollLineBreath 2.4s var(--ease-expo) infinite;
-}
-
-@keyframes scrollLineBreath {
-  0% {
-    transform: scaleY(0.25);
-    opacity: 0.2;
+/* Mobile framing (< 768px — e.g. 390x844): clean stacked diorama above travertine manifesto */
+@media (max-width: 767px) {
+  .hero-wall-plane {
+    height: 67% !important;
   }
-  50% {
-    transform: scaleY(1);
-    opacity: 0.72;
+  .hero-floor-plane {
+    height: 33% !important;
   }
-  100% {
-    transform: scaleY(0.25);
-    opacity: 0.2;
+  .hero-title-stage {
+    padding-top: 5.5rem !important;
+  }
+  .hero-lamp-beam::before {
+    top: 43%;
+    right: 16%;
+    width: 76vw;
+    height: 50vh;
+    clip-path: polygon(82% 2%, 96% 12%, 48% 100%, 6% 84%);
+  }
+  .hero-prop-table {
+    height: 32vh;
+    left: -14px;
+    bottom: 28.5%;
+  }
+  .hero-prop-figure {
+    height: 37vh;
+    right: 22%;
+    bottom: 27%;
+  }
+  .hero-prop-lamp {
+    height: 42vh;
+    right: -10px;
+    bottom: 29%;
+  }
+  .hero-floor-manifesto {
+    margin-left: 0;
+    max-width: 100%;
+    padding-bottom: 6px;
+    font-size: 11px;
+    line-height: 1.42;
   }
 }
 
 /* ============================================================================
- * 4. CIRCULAR CLIP-PATH OCHRE EVIDENCE-CARD INDEX OVERLAY (#index-overlay)
+ * 6. CIRCULAR CLIP-PATH OCHRE EVIDENCE-CARD INDEX OVERLAY (#index-overlay)
  * ============================================================================ */
 
 .index-overlay {
@@ -278,7 +632,6 @@ body.at-end #scroll-cue {
   pointer-events: auto !important;
 }
 
-/* Tactile museum specimen cards on the Ochre wall */
 .idx-card {
   --card-rot: -1.6deg;
   display: flex;
@@ -288,7 +641,7 @@ body.at-end #scroll-cue {
   background: #F3EAD8;
   color: var(--ink);
   border: 1px solid rgba(28, 26, 27, 0.14);
-  box-shadow: 0 18px 34px -18px rgba(28, 26, 27, 0.42);
+  box-shadow: 0 18px 34px -18px rgba(28, 26, 27, 0.44);
   transform: translate3d(0, 26px, 0) rotate(var(--card-rot));
   opacity: 0;
   transition:
@@ -326,7 +679,7 @@ body.at-end #scroll-cue {
 .index-overlay.is-open .idx-card:focus-visible {
   transition-delay: 0s;
   transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.03);
-  box-shadow: 0 28px 48px -18px rgba(28, 26, 27, 0.55);
+  box-shadow: 0 28px 48px -18px rgba(28, 26, 27, 0.56);
   border-color: rgba(28, 26, 27, 0.38);
   z-index: 4;
 }
@@ -336,6 +689,14 @@ body.at-end #scroll-cue {
   aspect-ratio: 16 / 10;
   border-radius: 2px;
   border: 1px solid rgba(28, 26, 27, 0.1);
+}
+
+.idx-card-art img {
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.idx-card:hover .idx-card-art img {
+  transform: scale(1.06);
 }
 
 .idx-card-meta {
@@ -350,37 +711,29 @@ body.at-end #scroll-cue {
 }
 
 /* ============================================================================
- * 5. ARCHITECTURAL ROOMS — STUDIO LIGHTING, ISOMETRIC SLABS & RULED LEDGER
+ * 7. ROOMS 01–08: STUDIO SPECIMEN PLATES, MAGRITTE SCRIM, SLABS & LEDGER
  * ============================================================================ */
 
-/* Room 00: Klein Cobalt Wall studio radial lighting & Travertine floor sheen */
-.hero-wall-plane {
-  background: radial-gradient(
-    ellipse 85% 75% at 72% 48%,
-    #1452DE 0%,
-    #0B41C2 54%,
-    #08329B 100%
-  );
-}
-
-.hero-floor-plane {
-  background: linear-gradient(
-    180deg,
-    #CEC0AC 0%,
-    #D5C8B7 26%,
-    #DDD1C1 100%
-  );
-  box-shadow: inset 0 18px 28px -18px rgba(28, 26, 27, 0.28);
-}
-
-/* Room 01: Word-by-word scroll-illuminated manifesto */
+/* Room 01: Word-by-word scroll-illuminated manifesto & brass cipher plate */
 #manifesto-scrub .scrub-word {
   display: inline-block;
   opacity: 0.26;
   will-change: opacity;
 }
 
-/* Subtle archival paper stock grain on paper rooms */
+.about-gear-img {
+  transform: scale(1.16);
+  will-change: transform;
+}
+
+.studio-plate {
+  transition: transform 0.5s var(--ease-expo), box-shadow 0.5s var(--ease-expo), border-color 0.35s ease;
+}
+
+.studio-plate:hover {
+  transform: translateY(-3px);
+}
+
 #scene-about::before {
   content: "";
   position: absolute;
@@ -399,7 +752,32 @@ body.at-end #scroll-cue {
   z-index: 2;
 }
 
-/* Room 02: Isometric Exploded Architectural Slab Sculpture */
+/* Room 02: Museum Gallery Still-Life Plate + Isometric Slabs */
+#build-art-plate img {
+  transition: transform 0.65s var(--ease-expo), filter 0.45s ease;
+}
+
+#build-art-plate[data-active-slab="0"] {
+  border-color: rgba(11, 65, 194, 0.55);
+}
+
+#build-art-plate[data-active-slab="1"] {
+  border-color: rgba(252, 65, 9, 0.55);
+}
+
+#build-art-plate[data-active-slab="1"] img {
+  transform: scale(1.045);
+}
+
+#build-art-plate[data-active-slab="2"] {
+  border-color: rgba(18, 39, 92, 0.8);
+}
+
+#build-art-plate[data-active-slab="2"] img {
+  transform: scale(1.08);
+  filter: contrast(1.06);
+}
+
 .iso-slab-stack {
   perspective: 1200px;
   transform-style: preserve-3d;
@@ -412,16 +790,14 @@ body.at-end #scroll-cue {
 
 @media (min-width: 768px) {
   .iso-slab {
-    transform: rotateX(14deg) rotateY(-12deg) rotateZ(1.5deg) translate3d(0, 0, 0);
+    transform: rotateX(12deg) rotateY(-10deg) rotateZ(1deg) translate3d(0, 0, 0);
   }
-
   .iso-slab:hover {
-    transform: rotateX(10deg) rotateY(-8deg) rotateZ(0.5deg) translate3d(8px, -4px, 16px);
+    transform: rotateX(8deg) rotateY(-6deg) rotateZ(0.3deg) translate3d(8px, -3px, 14px);
     box-shadow: -18px 26px 38px -16px rgba(18, 39, 92, 0.56);
   }
-
   .iso-slab.is-active {
-    transform: rotateX(8deg) rotateY(-6deg) rotateZ(0deg) translate3d(14px, -6px, 28px);
+    transform: rotateX(6deg) rotateY(-4deg) rotateZ(0deg) translate3d(12px, -5px, 24px);
     border-color: var(--signal);
     box-shadow: -22px 32px 46px -16px rgba(18, 39, 92, 0.62);
   }
@@ -431,29 +807,52 @@ body.at-end #scroll-cue {
   border-color: var(--signal);
 }
 
-/* Room 03: Archival Ceramic Porcelain Tile highlight */
+/* Room 03: Full-Bleed Magritte Break Room Scrim (Left-only readability veil, center figure & arch 100% clear) */
+.break-room-scrim {
+  background:
+    linear-gradient(
+      96deg,
+      rgba(168, 184, 114, 0.88) 0%,
+      rgba(168, 184, 114, 0.72) 25%,
+      rgba(168, 184, 114, 0.24) 40%,
+      rgba(168, 184, 114, 0) 54%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(168, 184, 114, 0.24) 0%,
+      transparent 20%,
+      transparent 82%,
+      rgba(124, 48, 22, 0.36) 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .break-room-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(168, 184, 114, 0.86) 0%,
+      rgba(168, 184, 114, 0.42) 45%,
+      rgba(124, 48, 22, 0.58) 100%
+    );
+  }
+}
+
 .fracture-tile {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 14px 24px -12px rgba(28, 26, 27, 0.34);
+    0 10px 20px -10px rgba(28, 26, 27, 0.38);
 }
 
-/* Room 06: Cream Wall / Subtle Clay Floor seam */
-#scene-work {
-  background: linear-gradient(180deg, #EAE2D5 0%, #EAE2D5 78%, #DFD2C5 78.05%, #DFD2C5 100%);
-}
-
-/* Room 07B: Ruled Archival Ledger Paper (horizontal cobalt rules + single vermilion margin rule) */
+/* Room 07B: Ruled Archival Ledger Paper */
 .ruled-ledger {
   background-color: var(--paper);
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 35px,
-      rgba(11, 65, 194, 0.085) 35px,
-      rgba(11, 65, 194, 0.085) 36px
-    );
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(11, 65, 194, 0.085) 35px,
+    rgba(11, 65, 194, 0.085) 36px
+  );
 }
 
 @media (min-width: 640px) {
@@ -475,7 +874,127 @@ body.at-end #scroll-cue {
   z-index: 2;
 }
 
-/* Room 08: Blinking editorial caret on closing wordmark */
+/* ============================================================================
+ * 8. ROOM 08: LONDON MIDNIGHT OUTRO — PHOTOREALISTIC MOON & IMPASTO OIL CLOUDS
+ * Modeled directly on human-md.ai/11_scroll_99pct.png
+ * ============================================================================ */
+
+.outro-sky-room {
+  background: radial-gradient(
+    ellipse 85% 65% at 82% 16%,
+    #212746 0%,
+    #161A30 56%,
+    #101325 100%
+  );
+}
+
+/* Glowing photorealistic full moon blended seamlessly via radial mask + screen (zero square seam) */
+.outro-moon {
+  position: absolute;
+  top: clamp(72px, 10vh, 112px);
+  right: clamp(24px, 5vw, 72px);
+  width: clamp(140px, 15.5vw, 220px);
+  height: auto;
+  border-radius: 9999px;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle, #000 46%, transparent 69%);
+  mask-image: radial-gradient(circle, #000 46%, transparent 69%);
+  z-index: 4;
+  opacity: 0.96;
+}
+
+/* Ambient drifting blush-pink impasto oil clouds */
+.outro-cloud {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  will-change: transform;
+  opacity: 0.62;
+  filter: drop-shadow(0 18px 30px rgba(8, 10, 22, 0.36));
+}
+
+.outro-cloud-1 {
+  top: 7%;
+  left: -6%;
+  width: clamp(200px, 26vw, 390px);
+  opacity: 0.56;
+}
+
+.outro-cloud-2 {
+  top: 26%;
+  right: -5%;
+  width: clamp(220px, 28vw, 420px);
+  opacity: 0.5;
+  transform: scaleX(-1);
+}
+
+.outro-cloud-3 {
+  bottom: 18%;
+  left: 56%;
+  width: clamp(180px, 22vw, 320px);
+  opacity: 0.42;
+}
+
+/* Centerpiece Poetic Quote Over Thick-Impasto Blush-Pink Oil Cloud */
+.outro-cloud-banner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem !important;
+  padding: clamp(1.5rem, 3.4vw, 2.9rem) clamp(2.1rem, 5vw, 4.7rem);
+  margin-left: -0.4rem;
+}
+
+@media (min-width: 640px) {
+  .outro-cloud-banner {
+    margin-top: 1.85rem !important;
+  }
+}
+
+.outro-cloud-hero-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 114%;
+  height: 152%;
+  max-width: none;
+  transform: translate(-50%, -48%);
+  object-fit: fill;
+  z-index: 1;
+  filter: drop-shadow(0 24px 40px rgba(8, 10, 24, 0.45));
+}
+
+.outro-cloud-quote {
+  color: var(--ink) !important;
+  text-shadow: 0 1px 12px rgba(243, 196, 208, 0.52);
+}
+
+@media (max-width: 639px) {
+  .outro-moon {
+    width: 114px;
+    top: 64px;
+    right: 16px;
+  }
+  .outro-quote-stage {
+    padding-top: 4.5rem;
+  }
+  .outro-cloud-1,
+  .outro-cloud-2,
+  .outro-cloud-3 {
+    opacity: 0.36;
+  }
+  .outro-cloud-banner {
+    margin-top: 1.35rem !important;
+    padding: 1.4rem 2.05rem;
+    margin-left: 0;
+  }
+  .outro-cloud-hero-img {
+    width: 122%;
+    height: 156%;
+  }
+}
+
 .end-caret {
   animation: endCaretBlink 1.15s steps(1) infinite;
 }
@@ -486,7 +1005,7 @@ body.at-end #scroll-cue {
 }
 
 /* ============================================================================
- * 6. DARKROOM & KILL-CHAIN PRECISION ANIMATIONS (labs-extra & github-live)
+ * 9. DARKROOM & KILL-CHAIN PRECISION ANIMATIONS (labs-extra & github-live)
  * ============================================================================ */
 
 @keyframes packetPulse {
@@ -554,7 +1073,7 @@ body.at-end #scroll-cue {
 }
 
 /* ============================================================================
- * 7. FORENSIC X-RAY BLUEPRINT INSPECTOR MODE (body.xray-mode)
+ * 10. FORENSIC X-RAY BLUEPRINT INSPECTOR MODE (body.xray-mode)
  * ============================================================================ */
 
 body.xray-mode::before {
@@ -608,6 +1127,7 @@ body.xray-mode #scene-hero::after {
 
 body.xray-mode .iso-slab,
 body.xray-mode .fracture-tile,
+body.xray-mode .studio-plate,
 body.xray-mode .exhibit-tab,
 body.xray-mode .repo-card,
 body.xray-mode .killchain-card,
@@ -618,7 +1138,6 @@ body.xray-mode #mount-github > * {
   outline-offset: 2px;
 }
 
-/* Floating Live Telemetry Micro-HUD Strip (only visible in X-Ray mode; never blocks clicks) */
 #xray-telemetry-hud {
   position: fixed;
   top: 4.9rem;
@@ -731,7 +1250,7 @@ body.xray-mode #xray-telemetry-hud {
 }
 
 /* ============================================================================
- * 8. KEYBOARD SHORTCUT LEGEND CARD
+ * 11. KEYBOARD SHORTCUT LEGEND CARD
  * ============================================================================ */
 
 #keys-legend-toast {
@@ -776,7 +1295,7 @@ body.xray-mode #xray-telemetry-hud {
 }
 
 /* ============================================================================
- * 9. REDUCED MOTION PREFERENCE
+ * 12. REDUCED MOTION PREFERENCE
  * ============================================================================ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -799,8 +1318,7 @@ body.xray-mode #xray-telemetry-hud {
 }
 
 /* ============================================================================
- * 10. PRINT / SAVE PDF DOSSIER STYLESHEET (@media print)
- * Clean high-contrast ink-on-white typography showing #read-view (BENJAMIN.md)
+ * 13. PRINT / SAVE PDF DOSSIER STYLESHEET (@media print)
  * ============================================================================ */
 
 @page {

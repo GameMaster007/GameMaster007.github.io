@@ -18,19 +18,24 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BENJAMIN.md — Benjamin Christy" />
-  <meta name="twitter:description" content="Cybersecurity, digital forensics &amp; software engineering portfolio with sculptural DFIR labs, Kill-Chain workbench, and interactive shell." />
+  <meta name="twitter:description" content="Cybersecurity, digital forensics &amp; software engineering portfolio with museum-grade editorial rooms, DFIR labs, Kill-Chain workbench, and interactive shell." />
   <meta name="twitter:image" content="https://gamemaster007.github.io/social-card.png" />
+
+  <!-- Preload Hero Studio Photography Cutouts -->
+  <link rel="preload" as="image" href="assets/art/mug-emblem.png" />
+  <link rel="preload" as="image" href="assets/art/hero-figure.png" />
+  <link rel="preload" as="image" href="assets/art/hero-table.png" />
+  <link rel="preload" as="image" href="assets/art/hero-lamp.png" />
 
   <!-- Peak 3-Voice Editorial Typography: Bricolage Grotesque, Instrument Serif (reg & italic), Cutive Mono, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Cutive+Mono&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Motion, 3D & Audio Libraries (Choreography & WebGL owned by js/visuals-extra.js) -->
+  <!-- Motion & Audio Libraries (Choreography, Parallax & Sky Canvas owned by js/visuals-extra.js) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
 
   <!-- Tailwind CSS CDN Mapped to Peak Design System Tokens -->
@@ -72,7 +77,7 @@
     };
   </script>
 
-  <!-- Peak Editorial Tokens, Architectural Rooms, Film Grain, Index Deck & Print Styles (owned by visuals-dev) -->
+  <!-- Theatrical Studio Photography, Venetian Plaster Textures, Index Deck & Print Styles (owned by visuals-dev) -->
   <link rel="stylesheet" href="css/enhancements.css" />
 </head>
 
@@ -85,7 +90,7 @@
   <!-- ==================== CONTEXT-AWARE TACTILE CURSOR (visuals-dev) ==================== -->
   <div id="custom-cursor" aria-hidden="true" class="fixed top-0 left-0 z-[95] hidden lg:flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-200">
     <div id="cursor-pill" class="px-3 py-1 rounded-full bg-ink text-paper border border-paper/20 font-mono text-[10px] tracking-widest uppercase shadow-lg scale-75 transition-transform duration-200 ease-expo-out whitespace-nowrap">
-      ORBIT
+      INSPECT
     </div>
   </div>
 
@@ -95,17 +100,12 @@
   <!-- ==================== WHISPER-QUIET TRANSPARENT ADAPTIVE TOP CHROME ==================== -->
   <header id="top-chrome" class="fixed top-0 inset-x-0 z-50 px-4 sm:px-10 py-4 sm:py-6 pointer-events-none">
     <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-3 sm:gap-4">
-      <!-- Left: Ocular Forensic Lens Emblem + BENJAMIN.md + Signal Dot + Quiet Breadcrumb -->
+      <!-- Left: Iconic Ceramic Eye-Keyhole Mug Emblem + BENJAMIN.md + Signal Dot + Quiet Breadcrumb -->
       <div class="pointer-events-auto flex items-center gap-2.5 sm:gap-4 min-w-0">
         <a href="#scene-hero" id="brand-pill" data-cursor="TOP" class="hud-brand inline-flex items-center gap-2 sm:gap-3 group shrink-0">
-          <svg id="hud-eye" viewBox="0 0 42 42" width="38" height="38" aria-hidden="true" class="w-8 h-8 sm:w-[38px] sm:h-[38px] shrink-0 overflow-visible">
-            <circle cx="21" cy="21" r="19" fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.72" />
-            <path d="M8 21 C13 13.5, 29 13.5, 34 21 C29 28.5, 13 28.5, 8 21 Z" fill="none" stroke="currentColor" stroke-width="1.25" />
-            <g class="eye-pupil">
-              <circle cx="21" cy="21" r="4.6" fill="currentColor" />
-              <circle cx="22.4" cy="19.6" r="1.4" fill="#FC4109" />
-            </g>
-          </svg>
+          <span id="hud-eye" class="hud-mug-wrap inline-flex items-center justify-center shrink-0">
+            <img src="assets/art/mug-emblem.png" alt="BENJAMIN.md" width="255" height="220" class="hud-mug-img w-8 sm:w-11 h-auto object-contain select-none" />
+          </span>
           <span class="inline-flex items-baseline gap-0.5 tracking-tight">
             <span class="font-display font-bold text-sm sm:text-base">BENJAMIN</span>
             <span class="font-serif italic text-base sm:text-[18px] leading-none">.md</span>
@@ -134,15 +134,15 @@
     </div>
   </header>
 
-  <!-- ==================== SINGLE CENTERED BOTTOM SCROLL CUE ==================== -->
-  <div id="scroll-cue" aria-hidden="true" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2 pointer-events-none transition-opacity duration-500">
-    <span class="font-typewriter text-[11px] tracking-[0.2em] uppercase opacity-75">scroll</span>
-    <span class="scroll-cue-line block w-[1px] h-7 bg-current opacity-60"></span>
+  <!-- ==================== SINGLE CENTERED BOTTOM SCROLL CUE (HERO ONLY) ==================== -->
+  <div id="scroll-cue" aria-hidden="true" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 pointer-events-none transition-opacity duration-500">
+    <span class="font-typewriter text-[11px] tracking-[0.2em] uppercase">scroll</span>
+    <span class="scroll-cue-line block w-[1px] h-3 bg-current opacity-70"></span>
   </div>
 
-  <!-- ==================== OCHRE ARCHIVAL EVIDENCE-CARD INDEX OVERLAY ==================== -->
-  <div id="index-overlay" role="dialog" aria-modal="true" aria-label="Archival Chapter Index" data-open="false" class="index-overlay fixed inset-0 z-[70] bg-ochre text-ink overflow-y-auto pointer-events-none opacity-0">
-    <div class="max-w-[1360px] mx-auto px-5 sm:px-10 pt-24 pb-10 min-h-screen flex flex-col justify-between gap-10">
+  <!-- ==================== OCHRE VENETIAN PLASTER EVIDENCE-CARD INDEX OVERLAY ==================== -->
+  <div id="index-overlay" role="dialog" aria-modal="true" aria-label="Archival Chapter Index" data-open="false" class="index-overlay plaster-wall plaster-ochre fixed inset-0 z-[70] bg-ochre text-ink overflow-y-auto pointer-events-none opacity-0">
+    <div class="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-10 pt-24 pb-10 min-h-screen flex flex-col justify-between gap-10">
       <!-- Top Quiet Header -->
       <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-ink/20 pb-4">
         <div>
@@ -154,34 +154,24 @@
         <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/55 hidden sm:inline">press esc to return</span>
       </div>
 
-      <!-- 2-Row Tilted Archival Specimen Card Deck -->
+      <!-- 2-Row Tilted Archival Specimen Card Deck (100% Real Studio Photography) -->
       <nav aria-label="Portfolio Rooms" class="index-deck grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 py-2">
         <!-- B: Hero -->
         <button type="button" data-jump="#scene-hero" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-cobalt relative overflow-hidden">
-            <div class="absolute inset-x-0 bottom-0 h-[34%] bg-travertine"></div>
-            <svg viewBox="0 0 120 72" class="relative z-10 w-full h-full">
-              <polygon points="78,12 96,26 88,48 68,46 62,24" fill="none" stroke="#F4EFE8" stroke-width="1.2" opacity="0.85" />
-              <circle cx="42" cy="30" r="4.5" fill="#FC4109" />
-              <text x="14" y="34" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="11">BEN</text>
-            </svg>
+            <img src="assets/art/card-00-hero.jpg" alt="BENJAMIN.md portrait on Klein cobalt plaster" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover object-top" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">B</span>
             <p class="font-display font-medium text-sm leading-tight mt-1.5">BENJAMIN.md</p>
-            <span class="font-typewriter text-[10px] text-ink/55">hero monolith</span>
+            <span class="font-typewriter text-[10px] text-ink/55">theatrical stage</span>
           </div>
         </button>
 
         <!-- 01: What This File Is -->
         <button type="button" data-jump="#scene-about" class="idx-card idx-link group text-left">
-          <div class="idx-card-art bg-paper relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <line x1="16" y1="22" x2="104" y2="22" stroke="#1C1A1B" stroke-width="2" opacity="0.85" />
-              <line x1="16" y1="34" x2="88" y2="34" stroke="#0B41C2" stroke-width="2" opacity="0.8" />
-              <line x1="16" y1="46" x2="72" y2="46" stroke="#1C1A1B" stroke-width="1.2" opacity="0.25" />
-              <circle cx="96" cy="46" r="3" fill="#FC4109" />
-            </svg>
+          <div class="idx-card-art bg-signal relative overflow-hidden">
+            <img src="assets/art/card-01-gear.jpg" alt="Brass cipher gear on vermilion" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">01</span>
@@ -193,12 +183,7 @@
         <!-- 02: Build -->
         <button type="button" data-jump="#scene-build" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-mineral relative overflow-hidden">
-            <div class="absolute inset-x-0 bottom-0 h-[34%] bg-blueprint"></div>
-            <svg viewBox="0 0 120 72" class="relative z-10 w-full h-full">
-              <polygon points="60,12 94,24 60,36 26,24" fill="#F4EFE8" opacity="0.92" />
-              <polygon points="60,24 94,36 60,48 26,36" fill="#F4EFE8" opacity="0.62" />
-              <polygon points="60,36 94,48 60,60 26,48" fill="#F4EFE8" opacity="0.32" />
-            </svg>
+            <img src="assets/art/card-02-build.jpg" alt="Floating cobalt glass, aluminium, and ceramic architectural slabs" width="900" height="900" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">02</span>
@@ -210,15 +195,7 @@
         <!-- 03: Break -->
         <button type="button" data-jump="#scene-break" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-sage relative overflow-hidden">
-            <div class="absolute inset-x-0 bottom-0 h-[32%] bg-terracotta"></div>
-            <svg viewBox="0 0 120 72" class="relative z-10 w-full h-full">
-              <rect x="34" y="12" width="14" height="14" rx="1.5" fill="#F4EFE8" />
-              <rect x="52" y="12" width="14" height="14" rx="1.5" fill="#F4EFE8" />
-              <rect x="70" y="12" width="14" height="14" rx="1.5" fill="#F4EFE8" />
-              <rect x="34" y="30" width="14" height="14" rx="1.5" fill="#F4EFE8" />
-              <rect x="54" y="29" width="14" height="14" rx="1.5" fill="#FC4109" transform="rotate(11 61 36)" />
-              <rect x="70" y="30" width="14" height="14" rx="1.5" fill="#F4EFE8" />
-            </svg>
+            <img src="assets/art/card-03-break.jpg" alt="Surrealist bowler-hatted padlock figure beside Klein cobalt arch" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">03</span>
@@ -230,11 +207,7 @@
         <!-- 04: Investigate -->
         <button type="button" data-jump="#scene-investigate" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-obsidian relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <text x="16" y="26" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="9">D4 C3 B2 A1</text>
-              <text x="16" y="42" fill="#F4EFE8" opacity="0.45" font-family="JetBrains Mono, monospace" font-size="9">7F 45 4C 46</text>
-              <line x1="16" y1="54" x2="104" y2="54" stroke="#FC4109" stroke-width="1.2" />
-            </svg>
+            <img src="assets/art/card-04-darkroom.jpg" alt="Forensic brass loupe on darkroom light table" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">04</span>
@@ -246,12 +219,7 @@
         <!-- 05: Kill-Chain -->
         <button type="button" data-jump="#scene-killchain" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-crimson relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <line x1="18" y1="36" x2="102" y2="36" stroke="#F4EFE8" stroke-opacity="0.25" stroke-dasharray="3 3" />
-              <circle cx="24" cy="36" r="5" fill="#FC4109" />
-              <circle cx="60" cy="36" r="5" fill="none" stroke="#F4EFE8" stroke-width="1.2" />
-              <circle cx="96" cy="36" r="5" fill="#C8F560" />
-            </svg>
+            <img src="assets/art/card-05-killchain.jpg" alt="Braun industrial signal console" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">05</span>
@@ -263,12 +231,7 @@
         <!-- 06: Selected Works -->
         <button type="button" data-jump="#scene-work" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-cream relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <rect x="14" y="16" width="42" height="42" fill="#F4EFE8" stroke="#1C1A1B" stroke-opacity="0.18" />
-              <rect x="64" y="16" width="42" height="42" fill="#1B191B" />
-              <line x1="72" y1="30" x2="98" y2="30" stroke="#C8F560" stroke-width="1.5" />
-              <line x1="72" y1="40" x2="92" y2="40" stroke="#F4EFE8" stroke-opacity="0.4" stroke-width="1.2" />
-            </svg>
+            <img src="assets/art/card-06-work.jpg" alt="Linen forensic folios and wax seal still life" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">06</span>
@@ -280,12 +243,7 @@
         <!-- 07: Live GitHub -->
         <button type="button" data-jump="#scene-github" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-cobalt relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <line x1="16" y1="22" x2="104" y2="22" stroke="#F4EFE8" stroke-opacity="0.3" />
-              <line x1="16" y1="38" x2="104" y2="38" stroke="#F4EFE8" stroke-opacity="0.3" />
-              <line x1="16" y1="54" x2="104" y2="54" stroke="#F4EFE8" stroke-opacity="0.3" />
-              <circle cx="24" cy="15" r="2.5" fill="#C8F560" />
-            </svg>
+            <img src="assets/art/card-07-github.jpg" alt="Vermilion telegraph tape spool" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">07</span>
@@ -297,12 +255,7 @@
         <!-- 08: The Ledger -->
         <button type="button" data-jump="#scene-log" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-paper relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <line x1="26" y1="0" x2="26" y2="72" stroke="#FC4109" stroke-opacity="0.45" stroke-width="1" />
-              <line x1="0" y1="18" x2="120" y2="18" stroke="#0B41C2" stroke-opacity="0.16" />
-              <line x1="0" y1="34" x2="120" y2="34" stroke="#0B41C2" stroke-opacity="0.16" />
-              <line x1="0" y1="50" x2="120" y2="50" stroke="#0B41C2" stroke-opacity="0.16" />
-            </svg>
+            <img src="assets/art/card-08-ledger.jpg" alt="Archival spiral ledger notebook on vermilion" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">08</span>
@@ -313,14 +266,8 @@
 
         <!-- — b.: Sign-Off -->
         <button type="button" data-jump="#scene-end" class="idx-card idx-link group text-left">
-          <div class="idx-card-art bg-midnight relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <circle cx="88" cy="22" r="9" fill="#F4EFE8" opacity="0.9" />
-              <circle cx="92" cy="20" r="8" fill="#161A30" />
-              <circle cx="26" cy="20" r="1.2" fill="#F4EFE8" />
-              <circle cx="48" cy="14" r="1" fill="#F4EFE8" opacity="0.7" />
-              <text x="18" y="54" fill="#F4EFE8" font-family="Instrument Serif, serif" font-style="italic" font-size="18">— b.</text>
-            </svg>
+          <div class="idx-card-art bg-midnight relative overflow-hidden flex items-center justify-center">
+            <img src="assets/art/outro-moon.jpg" alt="Warm cratered full moon over midnight sky" width="720" height="720" loading="eager" decoding="async" class="w-[74%] h-[74%] object-contain mix-blend-screen" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">— b.</span>
@@ -329,13 +276,19 @@
           </div>
         </button>
 
-        <!-- #: Read .md -->
+        <!-- #: Read .md (Authentic Dark Plain-Text Miniature Preview) -->
         <button type="button" data-action="read" class="idx-card idx-action group text-left">
-          <div class="idx-card-art bg-ink relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <text x="14" y="28" fill="#FC4109" font-family="Cutive Mono, monospace" font-size="11"># BENJAMIN.md</text>
-              <text x="14" y="45" fill="#F4EFE8" opacity="0.65" font-family="Cutive Mono, monospace" font-size="8">&gt; plain text</text>
-            </svg>
+          <div class="idx-card-art bg-obsidian relative overflow-hidden p-3 flex flex-col justify-between font-typewriter text-[8.5px] leading-[1.45] text-paper/75">
+            <div class="flex items-center gap-1.5 border-b border-paper/15 pb-1.5 text-[7.5px] text-paper/45 font-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+              <span>BENJAMIN.md</span>
+            </div>
+            <div class="space-y-1 my-auto">
+              <p class="text-paper font-bold text-[9.5px]"># BENJAMIN.md</p>
+              <p class="text-signal">&gt; builds apps.</p>
+              <p class="text-paper/65">&gt; breaks (legally).</p>
+              <p class="text-phosphor">&gt; cites sha-256.</p>
+            </div>
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">#</span>
@@ -344,13 +297,10 @@
           </div>
         </button>
 
-        <!-- D: Recruiter Dossier -->
+        <!-- D: Recruiter Dossier (Zoomed Wax Seal & Linen Folios) -->
         <button type="button" data-action="dossier" class="idx-card idx-action group text-left">
-          <div class="idx-card-art bg-paper relative overflow-hidden">
-            <svg viewBox="0 0 120 72" class="w-full h-full">
-              <rect x="14" y="14" width="92" height="44" fill="none" stroke="#1C1A1B" stroke-width="1" stroke-opacity="0.35" />
-              <text x="60" y="40" text-anchor="middle" fill="#1C1A1B" font-family="Instrument Serif, serif" font-style="italic" font-size="11.5">Executive Folio</text>
-            </svg>
+          <div class="idx-card-art bg-cream relative overflow-hidden">
+            <img src="assets/art/card-06-work.jpg" alt="Executive linen dossier and vermilion wax seal" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover object-center scale-[1.35]" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">D</span>
@@ -422,49 +372,62 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- VIEW A: WATCH MODE — NINE ARCHITECTURAL EDITORIAL ROOMS                   -->
+  <!-- VIEW A: WATCH MODE — NINE THEATRICAL STUDIO ROOMS                         -->
   <!-- ========================================================================= -->
   <main id="watch-view" class="relative">
 
-    <!-- ==================== ROOM 00: HERO MONOLITH (KLEIN COBALT WALL / TRAVERTINE FLOOR) ==================== -->
-    <section id="scene-hero" data-hud="dark" data-crumb="BENJAMIN.md" data-chapter-num="00" data-cursor="ORBIT" class="scene-section hero-room relative min-h-screen overflow-hidden flex flex-col justify-between bg-cobalt text-paper">
-      <!-- Two-Plane Architectural Wall & Floor Horizon -->
-      <div class="hero-wall-plane absolute inset-x-0 top-0 h-[68%] bg-cobalt pointer-events-none" aria-hidden="true"></div>
-      <div class="hero-floor-plane absolute inset-x-0 bottom-0 h-[32%] bg-travertine border-t border-ink/10 pointer-events-none" aria-hidden="true"></div>
+    <!-- ==================== ROOM 00: THEATRICAL STUDIO HERO STAGE (KLEIN COBALT PLASTER / TRAVERTINE STONE) ==================== -->
+    <section id="scene-hero" data-hud="dark" data-crumb="BENJAMIN.md" data-chapter-num="00" class="scene-section hero-room relative min-h-screen overflow-hidden flex flex-col justify-between bg-cobalt text-paper">
+      <!-- Hand-Troweled Venetian Plaster Cobalt Wall (77%) + Grainy Travertine Stone Floor (23%) -->
+      <div class="hero-wall-plane plaster-wall plaster-cobalt absolute inset-x-0 top-0 h-[77%] bg-cobalt pointer-events-none" aria-hidden="true"></div>
+      <div class="hero-floor-plane stone-travertine absolute inset-x-0 bottom-0 h-[23%] bg-travertine border-t border-ink/12 pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Bespoke Three.js Forensic Prism & Obsidian Cryptex Monolith (owned exclusively by visuals-dev) -->
-      <div id="hero-webgl-wrap" class="absolute inset-0 z-10 pointer-events-none">
-        <canvas id="hero-webgl-canvas" class="block w-full h-full pointer-events-auto cursor-grab active:cursor-grabbing"></canvas>
-      </div>
+      <!-- Interactive Volumetric Spotlight Cone (toggled by clicking #hero-prop-lamp) -->
+      <div id="hero-lamp-beam" class="hero-lamp-beam pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Upper Klein Blue Wall: Monumental Wordmark (Zero Zigzag, Zero Pill Spam) -->
-      <div class="relative z-20 max-w-[1360px] w-full mx-auto px-5 sm:px-10 pt-28 sm:pt-32 pointer-events-none">
-        <p class="hero-kicker font-typewriter text-xs sm:text-sm text-paper/75 tracking-wide mb-3 sm:mb-4">
-          # a working engineering &amp; forensics file
-        </p>
-        <h1 aria-label="BENJAMIN.md" class="hero-wordmark leading-[0.86] select-none flex flex-wrap items-baseline">
-          <span class="font-display font-extrabold tracking-[-0.045em] text-[clamp(3.2rem,11.2vw,10.5rem)] text-paper">BENJAMIN</span>
-          <span id="hero-signal-dot" class="inline-block w-[clamp(0.7rem,1.4vw,1.35rem)] h-[clamp(0.7rem,1.4vw,1.35rem)] rounded-full bg-signal mx-1.5 sm:mx-2.5 self-baseline -translate-y-1 sm:-translate-y-2" aria-hidden="true"></span>
-          <span class="font-serif font-normal text-[clamp(2.8rem,8.4vw,7.8rem)] text-paper/95 tracking-[-0.02em]">md</span>
+      <!-- Monumental Centered Upper-Wall Wordmark (Zero Eyebrow Clutter) -->
+      <div class="hero-title-stage relative z-20 max-w-[1400px] w-full mx-auto px-5 sm:px-10 pt-24 sm:pt-28 text-center pointer-events-none">
+        <h1 aria-label="BENJAMIN.md" class="hero-wordmark leading-[0.84] select-none inline-flex flex-wrap items-baseline justify-center">
+          <span class="font-display font-extrabold tracking-[-0.048em] text-[clamp(3.6rem,11.4vw,11.2rem)] text-paper">BENJAMIN</span>
+          <span id="hero-signal-dot" class="inline-block w-[clamp(0.75rem,1.5vw,1.45rem)] h-[clamp(0.75rem,1.5vw,1.45rem)] rounded-full bg-signal mx-1.5 sm:mx-3 self-baseline -translate-y-1 sm:-translate-y-2.5" aria-hidden="true"></span>
+          <span class="font-serif font-normal text-[clamp(3.1rem,8.8vw,8.4rem)] text-paper/95 tracking-[-0.02em]">md</span>
         </h1>
       </div>
 
-      <!-- Lower Travertine Floor: Quiet Cutive Mono Manifesto & Corner Colophon -->
-      <div class="relative z-20 max-w-[1360px] w-full mx-auto px-5 sm:px-10 pb-14 sm:pb-16 pt-6 text-ink pointer-events-none">
-        <div class="max-w-xl space-y-1.5 font-typewriter text-sm sm:text-base leading-relaxed text-ink/90">
+      <!-- Three Grounded Interactive Studio Props Resting on the Travertine Floor -->
+      <div id="hero-stage-props" class="hero-stage-props" aria-label="Studio diorama props">
+        <button id="hero-prop-table" type="button" data-cursor="LOUPE" data-parallax="0.16" aria-label="Inspect oak table with ceramic boot planter and brass forensic loupe" class="hero-prop hero-prop-table">
+          <span class="hero-prop-shadow" aria-hidden="true"></span>
+          <img src="assets/art/hero-table.png" alt="Oak table with pink ceramic boot-hand fern planter and brass forensic loupe" width="626" height="947" loading="eager" decoding="async" />
+        </button>
+
+        <figure id="hero-prop-figure" data-cursor="BENJAMIN" data-parallax="0.08" class="hero-prop hero-prop-figure">
+          <span class="hero-prop-shadow" aria-hidden="true"></span>
+          <img src="assets/art/hero-figure.png" alt="Benjamin Christy in Klein cobalt and cream striped suit holding ceramic mug" width="359" height="1126" loading="eager" decoding="async" />
+        </figure>
+
+        <button id="hero-prop-lamp" type="button" aria-pressed="false" data-cursor="LAMP" data-parallax="0.22" aria-label="Toggle studio vermilion floor lamp spotlight" class="hero-prop hero-prop-lamp">
+          <span class="hero-prop-shadow" aria-hidden="true"></span>
+          <img src="assets/art/hero-lamp.png" alt="Mid-century glossy vermilion arched floor lamp" width="407" height="1100" loading="eager" decoding="async" />
+        </button>
+      </div>
+
+      <!-- Travertine Floor Typography & Corner Colophon -->
+      <div id="hero-floor-copy" class="hero-floor-copy relative z-30 max-w-[1400px] w-full mx-auto px-5 sm:px-10 pb-11 sm:pb-6 pt-4 text-ink pointer-events-none">
+        <div class="hero-floor-manifesto space-y-1 font-typewriter text-xs sm:text-sm md:text-[15px] leading-relaxed text-ink/90">
           <p class="hero-manifesto-line">&gt; builds apps. breaks into them (legally). investigates.</p>
           <p class="hero-manifesto-line text-ink/75">&gt; cybersecurity / digital forensics / software engineering.</p>
           <p class="hero-manifesto-line text-ink/65">&gt; northolt, london · full uk right to work · immediate start.</p>
         </div>
 
-        <div class="mt-7 pt-4 border-t border-ink/15 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60">
+        <div class="mt-4 pt-3 border-t border-ink/15 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60">
           <span>BENJAMIN CHRISTY</span>
-          <span>MIDDLESEX · LONDON</span>
+          <span>NORTHOLT · LONDON</span>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ROOM 01: "## what this file is" (ARCHIVAL PAPER — PINNED MANIFESTO) ==================== -->
+    <!-- ==================== ROOM 01: "## what this file is" (ARCHIVAL PAPER — PINNED MANIFESTO + BRASS CIPHER) ==================== -->
     <section id="scene-about" data-hud="light" data-crumb="what this file is" data-chapter-num="01" class="scene-section relative min-h-screen bg-paper text-ink px-5 sm:px-10 py-28 sm:py-36 flex items-center">
       <div class="max-w-[1200px] mx-auto w-full space-y-16 sm:space-y-24">
         <div class="flex items-center justify-between gap-4 border-b border-ink/15 pb-4">
@@ -477,9 +440,9 @@
           <span class="scrub-word">A</span> <span class="scrub-word">working</span> <span class="scrub-word">dossier</span> <span class="scrub-word">where</span> <span class="scrub-word">software</span> <span class="scrub-word">meets</span> <span class="scrub-word">security</span> <span class="scrub-word">—</span> <span class="scrub-word">built</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-cobalt">hold up,</span> <span class="scrub-word">tested</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-signal">break,</span> <span class="scrub-word">and</span> <span class="scrub-word">proven</span> <span class="scrub-word">with</span> <span class="scrub-word font-serif italic text-cobalt">hashes.</span>
         </p>
 
-        <!-- Hairline Editorial Bio & Unboxed YAML Colophon -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pt-8 border-t border-ink/15 items-start">
-          <div class="lg:col-span-7 space-y-6 text-lg sm:text-xl font-light leading-relaxed text-ink/85">
+        <!-- Hairline Editorial Bio + Brass Cipher Specimen Plate + Unboxed YAML Colophon -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-8 border-t border-ink/15 items-start">
+          <div class="lg:col-span-6 space-y-6 text-lg sm:text-xl font-light leading-relaxed text-ink/85">
             <p>
               Cybersecurity &amp; Digital Forensics graduate, now pursuing a <em class="font-serif italic text-2xl sm:text-[1.7rem] text-ink">Master's at Middlesex University</em>. I write <strong class="font-medium text-ink">Kotlin and Java for Android</strong>, <strong class="font-medium text-ink">Python for DFIR tooling</strong>, and treat every build like someone will try to break it.
             </p>
@@ -489,7 +452,17 @@
             </p>
           </div>
 
-          <dl class="lg:col-span-5 divide-y divide-ink/12 font-mono text-xs border-y border-ink/12">
+          <!-- Sculptural Scroll-Reactive Brass Cipher Specimen Plate -->
+          <div class="lg:col-span-2 flex justify-start lg:justify-center">
+            <figure id="about-gear-plate" class="studio-plate w-28 sm:w-32 lg:w-full max-w-[152px] border border-ink/15 bg-cream p-1.5 shadow-sm">
+              <div class="overflow-hidden aspect-square bg-signal">
+                <img src="assets/art/card-01-gear.jpg" alt="Brass cipher mechanism specimen" width="760" height="760" loading="lazy" decoding="async" class="about-gear-img w-full h-full object-cover" />
+              </div>
+              <figcaption class="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/50 pt-1.5 text-center">FIG 01 · CIPHER</figcaption>
+            </figure>
+          </div>
+
+          <dl class="lg:col-span-4 divide-y divide-ink/12 font-mono text-xs border-y border-ink/12">
             <div class="py-3 flex justify-between gap-4">
               <dt class="text-ink/50">location</dt>
               <dd class="text-ink font-medium text-right">Northolt, Greater London</dd>
@@ -515,137 +488,147 @@
       </div>
     </section>
 
-    <!-- ==================== ROOM 02: "### 1. build" (MINERAL BLUE WALL / BLUEPRINT INDIGO FLOOR) ==================== -->
-    <section id="scene-build" data-hud="light" data-crumb="1. build" data-chapter-num="02" class="scene-section build-room relative min-h-screen bg-mineral text-ink overflow-hidden flex flex-col justify-between">
-      <!-- Two-Plane Architectural Horizon -->
-      <div class="absolute inset-x-0 bottom-0 h-[22%] bg-blueprint border-t border-paper/20 pointer-events-none" aria-hidden="true"></div>
+    <!-- ==================== ROOM 02: "### 1. build" (MINERAL BLUE PLASTER WALL / BLUEPRINT INDIGO FLOOR) ==================== -->
+    <section id="scene-build" data-hud="light" data-crumb="1. build" data-chapter-num="02" class="scene-section build-room plaster-wall plaster-mineral relative min-h-screen bg-mineral text-ink overflow-hidden flex flex-col justify-between">
+      <!-- Blueprint Indigo Architectural Floor -->
+      <div class="absolute inset-x-0 bottom-0 h-[21%] bg-blueprint border-t border-paper/20 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-32 pb-20 sm:pb-24 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-32 pb-20 sm:pb-24 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-5 pb-4">
+        <div class="lg:col-span-5 space-y-5 pb-4">
           <p class="font-typewriter text-sm sm:text-base text-ink/75">### 1. build</p>
-          <h2 class="font-display font-light text-[clamp(2.6rem,5.4vw,5.4rem)] leading-[0.98] tracking-[-0.035em] text-ink">
+          <h2 class="font-display font-light text-[clamp(2.5rem,5vw,5rem)] leading-[0.98] tracking-[-0.035em] text-ink">
             build things<br />that <em class="font-serif italic">hold up.</em>
           </h2>
           <p class="text-base sm:text-lg font-light text-ink/85 leading-relaxed max-w-lg">
             From native Android apps structured with <strong class="font-medium text-ink">MVVM, Coroutines, and Retrofit</strong> to containerized <strong class="font-medium text-ink">Python</strong> utilities and <strong class="font-medium text-ink">C++</strong> fundamentals — clean architecture is the first layer of defence.
           </p>
-          <p class="font-mono text-xs tracking-wide text-ink/80 pt-2 border-t border-ink/20 max-w-lg leading-relaxed">
+          <p class="font-mono text-xs tracking-wide text-ink/85 pt-2 border-t border-ink/20 max-w-lg leading-relaxed">
             Kotlin · Java · Android SDK · MVVM · Coroutines · Retrofit · Python · C++ · SQL · Docker · Git
           </p>
         </div>
 
-        <!-- Right: Isometric Exploded Architectural Slab Sculpture -->
-        <div class="lg:col-span-6 flex flex-col items-center lg:items-end justify-center gap-8">
-          <div id="iso-slab-stack" class="iso-slab-stack w-full max-w-md space-y-3" data-cursor="INSPECT">
-            <button type="button" data-slab="0" data-layer-info="Layer 01 // Presentation — Android SDK, XML layouts, Activity & Fragment lifecycle management engineered for smooth, resilient state handling." class="build-layer iso-slab is-active w-full text-left px-6 py-5 border border-ink/20 bg-paper/95 text-ink transition-all duration-500 ease-expo-out">
+        <!-- Right: Museum Gallery Still-Life Print + Interactive 3-Layer Stack -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center pb-4">
+          <figure id="build-art-plate" data-active-slab="0" class="studio-plate sm:col-span-5 border border-ink/20 bg-paper p-2 shadow-xl">
+            <div class="overflow-hidden aspect-square bg-mineral">
+              <img src="assets/art/card-02-build.jpg" alt="Floating cobalt glass, brushed aluminium, and travertine slabs with smartphone monolith" width="900" height="900" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/55 pt-2 flex justify-between">
+              <span>FIG 02 · STACK</span>
+              <span id="build-plate-layer">LAYER 01</span>
+            </figcaption>
+          </figure>
+
+          <div id="iso-slab-stack" class="iso-slab-stack sm:col-span-7 w-full space-y-3" data-cursor="INSPECT">
+            <button type="button" data-slab="0" data-layer-info="Layer 01 // Presentation — Android SDK, XML layouts, Activity & Fragment lifecycle management engineered for smooth, resilient state handling." class="build-layer iso-slab is-active w-full text-left px-5 py-4 border border-ink/20 bg-paper/95 text-ink transition-all duration-500 ease-expo-out">
               <div class="flex items-baseline justify-between gap-4">
                 <span class="font-serif italic text-lg text-cobalt">01</span>
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">Presentation</span>
               </div>
-              <p class="font-display font-medium text-lg mt-1">Android SDK · XML Layouts · Lifecycle</p>
+              <p class="font-display font-medium text-base sm:text-lg mt-1">Android SDK · XML Layouts · Lifecycle</p>
             </button>
 
-            <button type="button" data-slab="1" data-layer-info="Layer 02 // Architecture — Clean MVVM separation paired with Kotlin Coroutines for safe asynchronous work without blocking the UI thread." class="build-layer iso-slab w-full text-left px-6 py-5 border border-ink/20 bg-paper/80 text-ink transition-all duration-500 ease-expo-out">
+            <button type="button" data-slab="1" data-layer-info="Layer 02 // Architecture — Clean MVVM separation paired with Kotlin Coroutines for safe asynchronous work without blocking the UI thread." class="build-layer iso-slab w-full text-left px-5 py-4 border border-ink/20 bg-paper/85 text-ink transition-all duration-500 ease-expo-out">
               <div class="flex items-baseline justify-between gap-4">
                 <span class="font-serif italic text-lg text-cobalt">02</span>
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">Architecture</span>
               </div>
-              <p class="font-display font-medium text-lg mt-1">MVVM Concepts · Kotlin Coroutines</p>
+              <p class="font-display font-medium text-base sm:text-lg mt-1">MVVM Concepts · Kotlin Coroutines</p>
             </button>
 
-            <button type="button" data-slab="2" data-layer-info="Layer 03 // Data & Ops — Typed REST clients via Retrofit, JSON parsing, SQL persistence, and reproducible Git + Docker pipelines." class="build-layer iso-slab w-full text-left px-6 py-5 border border-paper/30 bg-blueprint/90 text-paper transition-all duration-500 ease-expo-out">
+            <button type="button" data-slab="2" data-layer-info="Layer 03 // Data & Ops — Typed REST clients via Retrofit, JSON parsing, SQL persistence, and reproducible Git + Docker pipelines." class="build-layer iso-slab w-full text-left px-5 py-4 border border-paper/30 bg-blueprint/95 text-paper transition-all duration-500 ease-expo-out">
               <div class="flex items-baseline justify-between gap-4">
                 <span class="font-serif italic text-lg text-blush">03</span>
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/60">Data &amp; Ops</span>
               </div>
-              <p class="font-display font-medium text-lg mt-1">Retrofit · REST / JSON · Docker · Git</p>
+              <p class="font-display font-medium text-base sm:text-lg mt-1">Retrofit · REST / JSON · Docker · Git</p>
             </button>
           </div>
-          <div class="iso-floor-shadow w-64 h-4 rounded-full bg-ink/35 blur-md" aria-hidden="true"></div>
         </div>
       </div>
 
       <!-- Quiet Blueprint Floor Spec Strip -->
-      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pb-12 pt-4 text-paper">
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pb-10 pt-4 text-paper">
         <div class="border-t border-paper/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p id="build-layer-readout" class="font-typewriter text-xs sm:text-sm text-paper/90 max-w-3xl leading-relaxed">
             &gt; Layer 01 // Presentation — Android SDK, XML layouts, Activity &amp; Fragment lifecycle management engineered for smooth, resilient state handling.
           </p>
-          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50 shrink-0">SELECT SLAB TO EXPLODE</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50 shrink-0">SELECT SLAB TO INSPECT</span>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ROOM 03: "### 2. break (legally)" (SAGE WALL / TERRACOTTA FLOOR) ==================== -->
+    <!-- ==================== ROOM 03: "### 2. break (legally)" (FULL-BLEED MAGRITTE THEATRICAL ROOM SET) ==================== -->
     <section id="scene-break" data-hud="light" data-crumb="2. break (legally)" data-chapter-num="03" class="scene-section break-room relative min-h-screen bg-sage text-ink overflow-hidden flex flex-col justify-between">
-      <!-- Two-Plane Architectural Horizon -->
-      <div class="absolute inset-x-0 bottom-0 h-[23%] bg-terracotta border-t border-ink/15 pointer-events-none" aria-hidden="true"></div>
+      <!-- Full-Bleed Magritte Theatrical Gallery Photograph (Sage Plaster · Emerald Padlock Figure · Klein Cobalt Arch · Terracotta Tiles) -->
+      <img src="assets/art/room-03-break.jpg" alt="" aria-hidden="true" width="1600" height="900" loading="lazy" decoding="async" class="break-room-backdrop absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+      <div class="break-room-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-32 pb-16 sm:pb-20 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left: Frameless 3x3 Archival Ceramic Fracture Grid -->
-        <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center lg:items-start">
-          <div id="fracture-grid" class="fracture-ceramic-grid grid grid-cols-3 gap-3 w-full max-w-[390px]">
-            <button type="button" data-cursor="TEST" data-vuln="CST4552: Penetration Testing methodology &amp; scoping" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">01</span>
-              <span class="font-medium text-xs tracking-wider">PENTEST</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="Metasploit: Controlled exploitation &amp; verification" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">02</span>
-              <span class="font-medium text-xs tracking-wider">EXPLOIT</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="Vulnerability Assessment: Surface mapping &amp; risk triage" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">03</span>
-              <span class="font-medium text-xs tracking-wider">AUDIT</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="Red / Blue Team: Live adversarial attack &amp; defence drills" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">04</span>
-              <span class="font-medium text-xs tracking-wider">RED TEAM</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="Prompt Injection Fencing: Isolating hostile artifacts from LLM rules" class="fracture-tile aspect-square bg-cream text-ink border border-signal/50 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-signal">05</span>
-              <span class="font-medium text-xs tracking-wider">FENCE</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="Malware Analysis: Dissecting payloads &amp; persistence mechanics" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">06</span>
-              <span class="font-medium text-xs tracking-wider">MALWARE</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="Threat Detection: Catching anomalies before lateral movement" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">07</span>
-              <span class="font-medium text-xs tracking-wider">DETECT</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="Incident Response: Containment, eradication &amp; recovery" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">08</span>
-              <span class="font-medium text-xs tracking-wider">RESPOND</span>
-            </button>
-            <button type="button" data-cursor="TEST" data-vuln="OSINT Recon: Self-hosted, private target surface discovery" class="fracture-tile aspect-square bg-paper text-ink border border-ink/15 p-3.5 flex flex-col justify-between font-mono text-left shadow-[0_14px_24px_-12px_rgba(28,26,27,0.32)] transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
-              <span class="font-serif italic text-base text-ink/45">09</span>
-              <span class="font-medium text-xs tracking-wider">RECON</span>
-            </button>
-          </div>
-          <div class="w-72 h-3.5 mt-4 rounded-full bg-ink/30 blur-md" aria-hidden="true"></div>
+      <!-- Spacious Upper-Left Sage Wall Copy + Compact Left Porcelain Probe Grid (Center Figure & Cobalt Arch 100% Unobstructed!) -->
+      <div class="relative z-10 max-w-[1360px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-28 pb-6 flex-1 flex flex-col justify-between gap-8">
+        <!-- Upper-Left Copy (Strictly Left 38% so Bowler-Hatted Figure & Archway Breathe Completely Clear) -->
+        <div class="max-w-sm lg:max-w-[36%] space-y-4">
+          <p class="font-typewriter text-xs sm:text-sm text-ink/80">### 2. break (legally)</p>
+          <h2 class="font-display font-light text-[clamp(2.2rem,4vw,4rem)] leading-[1.02] tracking-[-0.035em] text-ink">
+            Every assumption is a <em class="font-serif italic">rule.</em>
+          </h2>
+          <p class="text-sm sm:text-[15px] font-light text-ink/85 leading-relaxed">
+            <strong class="font-medium text-ink">CST4552 Penetration Testing</strong>, Metasploit &amp; Red/Blue drills — probing blind spots before an adversary does.
+          </p>
         </div>
 
-        <!-- Right Copy -->
-        <div class="lg:col-span-6 order-1 lg:order-2 space-y-5 pb-6">
-          <p class="font-typewriter text-sm sm:text-base text-ink/75">### 2. break (legally)</p>
-          <h2 class="font-display font-light text-[clamp(2.5rem,5vw,5rem)] leading-[1.02] tracking-[-0.035em] text-ink">
-            Every assumption is a <em class="font-serif italic">rule.</em> Test it before an adversary does.
-          </h2>
-          <p class="text-base sm:text-lg font-light text-ink/85 leading-relaxed max-w-xl">
-            Through <strong class="font-medium text-ink">CST4552 Penetration Testing</strong>, Red/Blue team exercises, and Metasploit workflows, I probe surfaces systematically to expose blind spots before someone else does.
+        <!-- Compact Sleek 3x3 Porcelain Fracture Surface Drawer/Panel (Left Margin Only) -->
+        <div class="w-full max-w-[264px] space-y-2.5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70 bg-paper/75 backdrop-blur-sm inline-block px-2 py-0.5">
+            PROBE SURFACE // 3×3 TILES
           </p>
-          <p class="font-typewriter text-sm text-ink/80 border-l border-ink pl-4">
-            "Treat every build like someone will try to break it."
-          </p>
+          <div id="fracture-grid" class="fracture-ceramic-grid grid grid-cols-3 gap-1.5 w-full">
+            <button type="button" data-cursor="TEST" data-vuln="CST4552: Penetration Testing methodology &amp; scoping" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">01</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">PENTEST</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="Metasploit: Controlled exploitation &amp; verification" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">02</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">EXPLOIT</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="Vulnerability Assessment: Surface mapping &amp; risk triage" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">03</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">AUDIT</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="Red / Blue Team: Live adversarial attack &amp; defence drills" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">04</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">RED TEAM</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="Prompt Injection Fencing: Isolating hostile artifacts from LLM rules" class="fracture-tile aspect-square bg-cream/95 text-ink border border-signal/60 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-signal">05</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">FENCE</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="Malware Analysis: Dissecting payloads &amp; persistence mechanics" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">06</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">MALWARE</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="Threat Detection: Catching anomalies before lateral movement" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">07</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">DETECT</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="Incident Response: Containment, eradication &amp; recovery" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">08</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">RESPOND</span>
+            </button>
+            <button type="button" data-cursor="TEST" data-vuln="OSINT Recon: Self-hosted, private target surface discovery" class="fracture-tile aspect-square bg-paper/95 text-ink border border-ink/20 p-2 flex flex-col justify-between font-mono text-left shadow-md transition-all duration-500 ease-expo-out hover:-translate-y-0.5">
+              <span class="font-serif italic text-xs text-ink/50">09</span>
+              <span class="font-medium text-[9px] tracking-wider leading-tight">RECON</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Terracotta Floor Telemetry & Restore Control -->
-      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pb-12 pt-4 text-paper">
-        <div class="border-t border-paper/25 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Quiet Terracotta Floor Telemetry Bar -->
+      <div class="relative z-10 w-full bg-ink/75 backdrop-blur-md text-paper border-t border-paper/15">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p id="fracture-readout" class="font-typewriter text-xs sm:text-sm text-paper/95 leading-relaxed">
-            &gt; Tap any porcelain tile above to fracture symmetry and inspect the attack surface.
+            &gt; Tap any porcelain tile on the left to fracture symmetry and inspect the attack surface.
           </p>
           <button type="button" id="reset-fracture-btn" class="font-mono text-xs uppercase tracking-widest text-paper border-b border-paper/50 hover:border-paper pb-0.5 shrink-0 self-start sm:self-auto transition-colors">
             restore symmetry ↺
@@ -655,17 +638,17 @@
     </section>
 
     <!-- ==================== ROOM 04: "### 3. investigate" (WARM DARKROOM OBSIDIAN) ==================== -->
-    <section id="scene-investigate" data-hud="dark" data-crumb="3. investigate" data-chapter-num="04" class="scene-section relative min-h-screen bg-obsidian text-paper px-5 sm:px-10 py-28 sm:py-36 flex items-center">
-      <div class="max-w-[1280px] mx-auto w-full space-y-12">
-        <!-- Editorial Header -->
+    <section id="scene-investigate" data-hud="dark" data-crumb="3. investigate" data-chapter-num="04" class="scene-section plaster-wall plaster-obsidian relative min-h-screen bg-obsidian text-paper px-5 sm:px-10 py-28 sm:py-36 flex items-center">
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full space-y-12">
+        <!-- Editorial Header + Framed Darkroom Loupe Specimen Stamp -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-paper/15 pb-8">
-          <div class="lg:col-span-7 space-y-3">
+          <div class="lg:col-span-6 space-y-3">
             <p class="font-typewriter text-sm sm:text-base text-paper/60">### 3. investigate</p>
             <h2 class="font-display font-light text-[clamp(2.6rem,5.4vw,5.4rem)] leading-[0.98] tracking-[-0.035em]">
               investigate. <em class="font-serif italic text-phosphor">cite the hash.</em>
             </h2>
           </div>
-          <div class="lg:col-span-5 space-y-3">
+          <div class="lg:col-span-4 space-y-3">
             <p class="text-sm sm:text-base font-light text-paper/70 leading-relaxed">
               File system investigations, artefact recovery, network forensics, and verifiable evidence handling across <strong class="font-medium text-paper">Autopsy, EnCase, Wireshark</strong>, and custom Python DFIR pipelines.
             </p>
@@ -673,9 +656,14 @@
               NO CITATION = NO FINDING · REPLAYABLE FROM MANIFEST
             </p>
           </div>
+          <div class="lg:col-span-2 hidden lg:flex justify-end">
+            <figure class="studio-plate w-28 border border-paper/15 bg-[#121113] p-1">
+              <img src="assets/art/card-04-darkroom.jpg" alt="Forensic brass loupe on darkroom light table" width="800" height="800" loading="lazy" decoding="async" class="w-full aspect-square object-cover" />
+            </figure>
+          </div>
         </div>
 
-        <!-- Unified 2-Tab Darkroom Instrument Switcher (Eliminates Vertical Bloat) -->
+        <!-- Unified 2-Tab Darkroom Instrument Switcher -->
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-paper/12 pb-3">
           <div class="flex flex-wrap items-center gap-6 sm:gap-10" role="tablist" aria-label="Darkroom Instruments">
             <button type="button" role="tab" aria-selected="true" data-darkroom-tab="carver" class="darkroom-tab is-active font-mono text-xs sm:text-sm tracking-wide pb-3 -mb-[13px] border-b-2 border-signal text-paper transition-colors">
@@ -704,7 +692,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Hairline Hex Sector Matrix -->
             <div class="lg:col-span-7 border border-paper/15 bg-[#121113] p-5 sm:p-6 font-mono text-xs space-y-3">
               <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-paper/40 pb-2 border-b border-paper/10">
                 <span>OFFSET 0x04A0..0x04BF</span>
@@ -713,7 +700,6 @@
               <div id="hex-sector-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
             </div>
 
-            <!-- Carved Artefact Ledger -->
             <div class="lg:col-span-5 border border-paper/15 bg-[#121113] p-5 sm:p-6 font-mono text-xs space-y-4">
               <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-paper/45 border-b border-paper/10 pb-2">
                 <span>RECOVERED ARTEFACTS</span>
@@ -735,14 +721,23 @@
     </section>
 
     <!-- ==================== ROOM 05: RED VS BLUE KILL-CHAIN SIGNAL ROOM (owned by labs-dev) ==================== -->
-    <section id="scene-killchain" data-hud="dark" data-crumb="kill-chain" data-chapter-num="05" class="scene-section relative min-h-screen bg-crimson text-paper px-5 sm:px-10 py-28 sm:py-36 flex items-center border-y border-paper/10 overflow-hidden">
-      <div id="mount-killchain" class="max-w-[1280px] mx-auto w-full"></div>
+    <section id="scene-killchain" data-hud="dark" data-crumb="kill-chain" data-chapter-num="05" class="scene-section plaster-wall plaster-crimson relative min-h-screen bg-crimson text-paper px-5 sm:px-10 py-28 sm:py-36 flex items-center border-y border-paper/10 overflow-hidden">
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full space-y-8">
+        <div class="flex items-center justify-between gap-4 border-b border-paper/10 pb-4">
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/45">05 // SIGNAL TOPOLOGY BENCH</span>
+          <figure class="studio-plate hidden sm:flex items-center gap-3">
+            <img src="assets/art/card-05-killchain.jpg" alt="Braun industrial signal console specimen" width="800" height="800" loading="lazy" decoding="async" class="w-12 h-12 object-cover border border-paper/20" />
+            <figcaption class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">FIG 05 · CONSOLE</figcaption>
+          </figure>
+        </div>
+        <div id="mount-killchain" class="w-full"></div>
+      </div>
     </section>
 
-    <!-- ==================== ROOM 06: "## selected projects" (CREAM WALL / CLAY FLOOR — MUSEUM FOLIOS) ==================== -->
-    <section id="scene-work" data-hud="light" data-crumb="selected projects" data-chapter-num="06" class="scene-section relative bg-cream text-ink px-5 sm:px-10 py-28 sm:py-36">
-      <div class="max-w-[1280px] mx-auto w-full space-y-12">
-        <!-- Editorial Header -->
+    <!-- ==================== ROOM 06: "## selected projects" (CREAM PLASTER WALL — MUSEUM FOLIOS) ==================== -->
+    <section id="scene-work" data-hud="light" data-crumb="selected projects" data-chapter-num="06" class="scene-section plaster-wall plaster-cream relative bg-cream text-ink px-5 sm:px-10 py-28 sm:py-36">
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full space-y-12">
+        <!-- Editorial Header + Framed Linen Folio Stamp -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-ink/15 pb-8">
           <div class="space-y-2">
             <p class="font-typewriter text-sm sm:text-base text-signal">## selected projects</p>
@@ -750,9 +745,14 @@
               Three Working <em class="font-serif italic">Exhibits.</em>
             </h2>
           </div>
-          <p class="text-sm sm:text-base font-light text-ink/70 max-w-md leading-relaxed">
-            Inspect each open museum folio — every exhibit runs a live in-browser instrument demonstrating its core engineering mechanism.
-          </p>
+          <div class="flex items-end gap-5">
+            <p class="text-sm sm:text-base font-light text-ink/70 max-w-sm leading-relaxed">
+              Inspect each open museum folio — every exhibit runs a live in-browser instrument demonstrating its core engineering mechanism.
+            </p>
+            <figure class="studio-plate hidden lg:block w-24 border border-ink/15 bg-paper p-1 shrink-0">
+              <img src="assets/art/card-06-work.jpg" alt="Forensic folio and wax seal still life" width="800" height="800" loading="lazy" decoding="async" class="w-full aspect-square object-cover" />
+            </figure>
+          </div>
         </div>
 
         <!-- Clean Hairline Editorial Tabs -->
@@ -820,7 +820,6 @@
             </div>
           </div>
 
-          <!-- Darkroom Hairline Triage Manifest Instrument -->
           <div class="lg:col-span-7 bg-obsidian text-paper border border-ink/20 p-6 sm:p-8 font-mono text-xs space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper/15 pb-3">
               <span class="text-paper/50 uppercase tracking-[0.18em] text-[10px]">OLLAMA TRIAGE MANIFEST</span>
@@ -965,9 +964,18 @@
       </div>
     </section>
 
-    <!-- ==================== ROOM 07A: SWISS EDITORIAL LIVE GITHUB RADAR (owned by github-dev) ==================== -->
-    <section id="scene-github" data-hud="dark" data-crumb="live github" data-chapter-num="07" class="scene-section relative bg-cobalt text-paper px-5 sm:px-10 py-28 sm:py-36 overflow-hidden">
-      <div id="mount-github" class="max-w-[1280px] mx-auto w-full"></div>
+    <!-- ==================== ROOM 07A: SWISS EDITORIAL LIVE GITHUB RADAR (KLEIN COBALT PLASTER) ==================== -->
+    <section id="scene-github" data-hud="dark" data-crumb="live github" data-chapter-num="07" class="scene-section plaster-wall plaster-cobalt relative bg-cobalt text-paper px-5 sm:px-10 py-28 sm:py-36 overflow-hidden">
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full space-y-8">
+        <div class="flex items-center justify-between gap-4 border-b border-paper/15 pb-4">
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/60">07 // TELEGRAPH DISPATCH · GAMEMASTER007</span>
+          <figure class="studio-plate hidden sm:flex items-center gap-3">
+            <img src="assets/art/card-07-github.jpg" alt="Vermilion telegraph tape spool specimen" width="800" height="800" loading="lazy" decoding="async" class="w-12 h-12 object-cover border border-paper/25" />
+            <figcaption class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/60">FIG 07 · DISPATCH</figcaption>
+          </figure>
+        </div>
+        <div id="mount-github" class="w-full"></div>
+      </div>
     </section>
 
     <!-- ==================== ROOM 07B: RULED ARCHIVAL LEDGER (CAPABILITIES + EDUCATION & EXPERIENCE) ==================== -->
@@ -982,9 +990,14 @@
                 Build. Defend. <em class="font-serif italic">Govern.</em>
               </h2>
             </div>
-            <div class="w-full md:w-72">
-              <label for="toolkit-filter" class="sr-only">Filter capabilities</label>
-              <input id="toolkit-filter" type="text" placeholder="Filter stack (Kotlin, Wireshark, ISO)..." class="w-full bg-transparent border-b border-ink/35 focus:border-signal focus:outline-none py-2 font-mono text-xs text-ink placeholder-ink/45" />
+            <div class="flex items-end gap-5 w-full md:w-auto">
+              <div class="w-full md:w-64">
+                <label for="toolkit-filter" class="sr-only">Filter capabilities</label>
+                <input id="toolkit-filter" type="text" placeholder="Filter stack (Kotlin, Wireshark)..." class="w-full bg-transparent border-b border-ink/35 focus:border-signal focus:outline-none py-2 font-mono text-xs text-ink placeholder-ink/45" />
+              </div>
+              <figure class="studio-plate hidden lg:block w-20 border border-ink/15 bg-cream p-1 shrink-0">
+                <img src="assets/art/card-08-ledger.jpg" alt="Archival spiral ledger notebook specimen" width="800" height="800" loading="lazy" decoding="async" class="w-full aspect-square object-cover" />
+              </figure>
             </div>
           </div>
 
@@ -1110,24 +1123,43 @@
       </div>
     </section>
 
-    <!-- ==================== ROOM 08: LONDON MIDNIGHT SIGN-OFF & CONTACT ==================== -->
-    <section id="scene-end" data-hud="dark" data-crumb="— b." data-chapter-num="08" class="scene-section relative min-h-screen bg-midnight text-paper overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-32 pb-12">
-      <!-- Midnight Sky Stars & Archival Moon Canvas (owned exclusively by visuals-dev) -->
+    <!-- ==================== ROOM 08: LONDON MIDNIGHT OUTRO — FULL MOON & IMPASTO PINK OIL CLOUDS ==================== -->
+    <section id="scene-end" data-hud="dark" data-crumb="— b." data-chapter-num="08" class="scene-section outro-sky-room relative min-h-screen bg-midnight text-paper overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-32 pb-12">
+      <!-- Twinkling Golden 4-Point Hand-Drawn Stars Canvas (owned by visuals-dev; no vector crescent moon) -->
       <canvas id="outro-sky-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
+      <!-- Photorealistic Cratered Full Moon (mix-blend-mode: screen) -->
+      <img id="outro-moon-img" src="assets/art/outro-moon.jpg" alt="" aria-hidden="true" width="720" height="720" loading="eager" decoding="async" class="outro-moon pointer-events-none select-none" />
+
+      <!-- Ambient Drifting Blush-Pink Impasto Oil Clouds -->
+      <img src="assets/art/outro-cloud.png" alt="" aria-hidden="true" width="900" height="412" loading="eager" decoding="async" class="outro-cloud outro-cloud-1 pointer-events-none select-none" data-cloud-speed="0.14" />
+      <img src="assets/art/outro-cloud.png" alt="" aria-hidden="true" width="900" height="412" loading="eager" decoding="async" class="outro-cloud outro-cloud-2 pointer-events-none select-none" data-cloud-speed="-0.1" />
+      <img src="assets/art/outro-cloud.png" alt="" aria-hidden="true" width="900" height="412" loading="eager" decoding="async" class="outro-cloud outro-cloud-3 pointer-events-none select-none" data-cloud-speed="0.08" />
+
       <div class="relative z-10 max-w-[1200px] mx-auto w-full space-y-16 flex-1 flex flex-col justify-center">
-        <!-- Poetic Closing Beat -->
-        <div class="space-y-6 max-w-3xl">
-          <p class="font-display font-light text-[clamp(2rem,4.6vw,4.8rem)] leading-[1.08] tracking-[-0.03em] text-paper">
-            I'd rather prove one finding with a <em class="font-serif italic text-blush">hash</em> than guess ten.
-          </p>
-          <p class="font-serif italic text-5xl sm:text-6xl text-paper/95 pt-1">— b.</p>
-          <p class="font-typewriter text-xs sm:text-sm text-paper/55 tracking-wide">
+        <!-- Poetic Sky + Painted Oil Cloud Quote Composition (Modeled on human-md.ai/11_scroll_99pct.png) -->
+        <div id="outro-quote-stage" class="outro-quote-stage space-y-6 max-w-4xl">
+          <div class="space-y-2">
+            <!-- Line 1 floats in luminous ivory over the starry midnight sky -->
+            <p class="font-display font-light text-[clamp(2rem,4.6vw,4.7rem)] leading-[1.08] tracking-[-0.03em] text-paper">
+              I'd rather prove one finding
+            </p>
+            <!-- Line 2 sits in crisp dark ink directly across the centerpiece impasto blush-pink oil cloud -->
+            <div class="outro-cloud-banner relative inline-block mt-5 sm:mt-6">
+              <img src="assets/art/outro-cloud.png" alt="" aria-hidden="true" width="900" height="412" loading="eager" decoding="async" class="outro-cloud-hero-img pointer-events-none select-none" />
+              <p class="outro-cloud-quote relative z-10 font-display font-medium text-[clamp(1.75rem,4vw,4.1rem)] leading-[1.1] tracking-[-0.03em] text-ink">
+                with a <em class="font-serif italic font-normal">hash</em> than guess ten.
+              </p>
+            </div>
+          </div>
+
+          <p class="font-serif italic text-5xl sm:text-6xl text-paper/95 pt-3">— b.</p>
+          <p class="font-typewriter text-xs sm:text-sm text-paper/60 tracking-wide">
             last touched in northolt, greater london · available immediately · full uk right to work
           </p>
         </div>
 
-        <!-- Clean Sculptural Contact Rows (No Boxy Cards) -->
+        <!-- Clean Sculptural Contact Rows -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t border-paper/15 items-start">
           <div class="lg:col-span-7 divide-y divide-paper/12">
             <button type="button" data-cursor="COPY" onclick="copyText('513benchri@gmail.com', 'Email')" class="w-full py-4 flex items-baseline justify-between gap-4 text-left group">
@@ -1204,7 +1236,6 @@
   <!-- ========================================================================= -->
   <article id="read-view" class="hidden min-h-screen bg-obsidian text-paper pt-24 pb-24 px-5 sm:px-10">
     <div class="max-w-[780px] mx-auto border border-paper/15 bg-[#121113]">
-      <!-- Quiet 44px File Titlebar -->
       <div class="h-11 px-4 sm:px-5 flex items-center justify-between gap-3 border-b border-paper/12 font-mono text-[11px] no-print">
         <div class="flex items-center gap-2 text-paper/65 min-w-0">
           <span class="w-2 h-2 rounded-full bg-signal shrink-0"></span>
@@ -1219,7 +1250,6 @@
         </div>
       </div>
 
-      <!-- Rendered Markdown Source Document -->
       <div id="markdown-source" class="p-6 sm:p-10 font-typewriter text-[14px] sm:text-[16px] leading-[1.85] text-paper/85 space-y-5 break-words"></div>
     </div>
   </article>
@@ -1228,17 +1258,14 @@
   <div id="recruiter-modal-root"></div>
   <div id="ctf-modal-root"></div>
 
-  <!-- ==================== CORE ENGINE & window.BENJAMIN API (VISUALS OWNED BY visuals-extra.js) ==================== -->
+  <!-- ==================== CORE ENGINE & window.BENJAMIN API ==================== -->
   <script>
     /**
-     * BENJAMIN.md — Peak Studio Core Engine
+     * BENJAMIN.md — Phase 3 Theatrical Studio Core Engine
      * Owns: RAW_MARKDOWN, Read/Watch switcher, SHA-256, SFX, Toast, Clipboard,
-     * Index overlay state, Darkroom switcher, Hex Carver, Build Slabs, Ceramic Break Grid,
+     * Index overlay state, Hero prop interactions (lamp spotlight + loupe whisper),
+     * Darkroom switcher, Hex Carver, Build Slabs, Ceramic Break Grid,
      * Forensic Shell, Selected Works Exhibits, Ledger Filter, and window.BENJAMIN API.
-     *
-     * Note: Bespoke Three.js WebGL (#hero-webgl-canvas), Midnight Sky (#outro-sky-canvas),
-     * Lenis/GSAP pinned choreography, adaptive HUD, tracking eye, living dot, and custom cursor
-     * are owned exclusively by js/visuals-extra.js.
      */
 
     /* ==================== 1. RAW MARKDOWN SOURCE & MODE SWITCHER ==================== */
@@ -1929,18 +1956,40 @@ BUILD / BREAK / INVESTIGATE`;
       });
     }
 
-    /* ==================== 8. INTERACTIVE ROOM EXHIBITS ==================== */
+    /* ==================== 8. INTERACTIVE ROOM EXHIBITS & HERO PROPS ==================== */
     function initInteractiveExhibits() {
       // Top Chrome & Index Overlay controls
       document.getElementById('mode-toggle-btn')?.addEventListener('click', () => {
         setViewMode(currentMode === 'watch' ? 'read' : 'watch');
       });
       document.getElementById('index-open-btn')?.addEventListener('click', toggleIndex);
-      document.getElementById('index-close-btn')?.addEventListener('click', closeIndex);
       document.getElementById('sfx-toggle')?.addEventListener('click', SFX.toggle);
 
       document.getElementById('end-dossier-btn')?.addEventListener('click', () => {
         document.getElementById('dossier-open-btn')?.click();
+      });
+
+      // --- ROOM 00: INTERACTIVE HERO STUDIO PROPS (LAMP SPOTLIGHT + LOUPE WHISPER) ---
+      const heroSection = document.getElementById('scene-hero');
+      const lampBtn = document.getElementById('hero-prop-lamp');
+      lampBtn?.addEventListener('click', () => {
+        const lit = heroSection?.classList.toggle('lamp-lit');
+        lampBtn.setAttribute('aria-pressed', lit ? 'true' : 'false');
+        SFX.play(lit ? ['E5', 'B5'] : 'C4');
+        showToast(lit ? 'Studio lamp ON — warm spotlight beam active' : 'Studio lamp OFF');
+      });
+
+      const tableBtn = document.getElementById('hero-prop-table');
+      const loupeWhispers = [
+        'Brass Loupe 10× — Every finding requires file, offset, and SHA-256.',
+        'Forensic Bench — Drop any local file in Room 04 to inspect magic bytes.',
+        'Field Hint — Press Cmd/Ctrl+K and run "ctf" to unlock the forensic shell challenge.'
+      ];
+      let loupeIdx = 0;
+      tableBtn?.addEventListener('click', () => {
+        SFX.play(['G5', 'D6']);
+        showToast(loupeWhispers[loupeIdx % loupeWhispers.length]);
+        loupeIdx++;
       });
 
       // Smooth anchor links
@@ -1976,12 +2025,17 @@ BUILD / BREAK / INVESTIGATE`;
         if (e.key === 'Escape' && indexOpen) closeIndex();
       });
 
-      // --- ROOM 02: ISOMETRIC BUILD ARCHITECTURE SLABS ---
+      // --- ROOM 02: ISOMETRIC BUILD ARCHITECTURE SLABS + GALLERY PLATE SYNC ---
       const layerReadout = document.getElementById('build-layer-readout');
+      const plateEl = document.getElementById('build-art-plate');
+      const plateLayer = document.getElementById('build-plate-layer');
       const slabs = document.querySelectorAll('.build-layer');
       slabs.forEach((btn) => {
         btn.addEventListener('click', () => {
+          const idx = btn.getAttribute('data-slab') || '0';
           slabs.forEach((s) => s.classList.toggle('is-active', s === btn));
+          if (plateEl) plateEl.setAttribute('data-active-slab', idx);
+          if (plateLayer) plateLayer.textContent = `LAYER 0${Number(idx) + 1}`;
           if (layerReadout) layerReadout.textContent = `> ${btn.getAttribute('data-layer-info')}`;
           SFX.play('G5');
         });
@@ -1997,10 +2051,10 @@ BUILD / BREAK / INVESTIGATE`;
           if (!broken) {
             hadBrokenTile = true;
             const rx = Math.round((Math.random() - 0.5) * 18);
-            const tx = Math.round((Math.random() - 0.5) * 12);
-            const ty = Math.round((Math.random() - 0.5) * 12);
+            const tx = Math.round((Math.random() - 0.5) * 10);
+            const ty = Math.round((Math.random() - 0.5) * 10);
             tile.style.transform = `translate(${tx}px, ${ty}px) rotate(${rx}deg) scale(0.94)`;
-            tile.classList.remove('bg-paper', 'bg-cream', 'text-ink');
+            tile.classList.remove('bg-paper/95', 'bg-cream/95', 'text-ink');
             tile.classList.add('bg-signal', 'text-paper', 'border-ink');
             tile.dataset.broken = '1';
             if (fracReadout) fracReadout.textContent = `> [BREACHED] ${tile.getAttribute('data-vuln')}`;
@@ -2008,7 +2062,7 @@ BUILD / BREAK / INVESTIGATE`;
           } else {
             tile.style.transform = '';
             tile.classList.remove('bg-signal', 'text-paper', 'border-ink');
-            tile.classList.add(idx === 4 ? 'bg-cream' : 'bg-paper', 'text-ink');
+            tile.classList.add(idx === 4 ? 'bg-cream/95' : 'bg-paper/95', 'text-ink');
             tile.dataset.broken = '0';
             SFX.play('A5');
             if (hadBrokenTile) {
@@ -2023,7 +2077,7 @@ BUILD / BREAK / INVESTIGATE`;
           t.style.transform = '';
           t.dataset.broken = '0';
           t.classList.remove('bg-signal', 'text-paper', 'border-ink');
-          t.classList.add(i === 4 ? 'bg-cream' : 'bg-paper', 'text-ink');
+          t.classList.add(i === 4 ? 'bg-cream/95' : 'bg-paper/95', 'text-ink');
         });
         if (fracReadout) fracReadout.textContent = '> Surface re-hardened. Symmetry restored.';
         SFX.play('C6');
