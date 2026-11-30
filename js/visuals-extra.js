@@ -280,7 +280,7 @@
   }
 
   /* ============================================================================
-   * 3. CONTEXT-AWARE TACTILE CURSOR (#custom-cursor) & CERAMIC MUG MICRO-TILT
+   * 3. CONTEXT-AWARE TACTILE CURSOR (#custom-cursor)
    * ============================================================================ */
 
   function initMugAndCursor() {
@@ -288,13 +288,12 @@
 
     const cursorWrap = document.getElementById('custom-cursor');
     const cursorPill = document.getElementById('cursor-pill');
-    const mugWrap = document.getElementById('hud-eye');
+    if (!cursorWrap || !cursorPill) return;
 
     let ptrX = window.innerWidth * 0.5;
     let ptrY = window.innerHeight * 0.5;
     let curX = -100;
     let curY = -100;
-    let mugTilt = 0;
     let cursorActive = false;
 
     window.addEventListener(
@@ -304,41 +303,30 @@
         ptrX = e.clientX;
         ptrY = e.clientY;
 
-        if (cursorWrap && cursorPill) {
-          const target = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
-          const label = target ? target.getAttribute('data-cursor') : '';
-          if (label) {
-            cursorPill.textContent = label;
-            if (!cursorActive) {
-              cursorActive = true;
-              cursorWrap.classList.remove('opacity-0');
-              cursorPill.classList.remove('scale-75');
-              cursorPill.classList.add('scale-100');
-            }
-          } else if (cursorActive) {
-            cursorActive = false;
-            cursorWrap.classList.add('opacity-0');
-            cursorPill.classList.remove('scale-100');
-            cursorPill.classList.add('scale-75');
+        const target = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
+        const label = target ? target.getAttribute('data-cursor') : '';
+        if (label) {
+          cursorPill.textContent = label;
+          if (!cursorActive) {
+            cursorActive = true;
+            cursorWrap.classList.remove('opacity-0');
+            cursorPill.classList.remove('scale-75');
+            cursorPill.classList.add('scale-100');
           }
+        } else if (cursorActive) {
+          cursorActive = false;
+          cursorWrap.classList.add('opacity-0');
+          cursorPill.classList.remove('scale-100');
+          cursorPill.classList.add('scale-75');
         }
       },
       { passive: true }
     );
 
     function loop() {
-      if (cursorWrap) {
-        curX += (ptrX - curX) * 0.22;
-        curY += (ptrY - curY) * 0.22;
-        cursorWrap.style.transform = `translate3d(${curX.toFixed(1)}px, ${(curY - 28).toFixed(1)}px, 0) translate(-50%, -50%)`;
-      }
-
-      if (mugWrap && !prefersReducedMotion()) {
-        const targetTilt = ((ptrX / Math.max(1, window.innerWidth)) - 0.5) * 6.5;
-        mugTilt += (targetTilt - mugTilt) * 0.1;
-        mugWrap.style.transform = `rotate(${mugTilt.toFixed(2)}deg)`;
-      }
-
+      curX += (ptrX - curX) * 0.22;
+      curY += (ptrY - curY) * 0.22;
+      cursorWrap.style.transform = `translate3d(${curX.toFixed(1)}px, ${(curY - 28).toFixed(1)}px, 0) translate(-50%, -50%)`;
       requestAnimationFrame(loop);
     }
 
@@ -464,14 +452,14 @@
       clearProps: 'opacity,transform',
     });
 
-    gsap.from('#hero-stage-props .hero-prop', {
-      y: 26,
+    gsap.from('#hero-stage-props .hero-prop img', {
+      y: 22,
       opacity: 0,
-      duration: 1.05,
+      duration: 1.0,
       stagger: 0.1,
       delay: 0.12,
       ease: 'expo.out',
-      clearProps: 'opacity',
+      clearProps: 'opacity,transform',
     });
 
     if (typeof ScrollTrigger !== 'undefined') {

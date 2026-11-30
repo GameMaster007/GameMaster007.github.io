@@ -22,8 +22,7 @@
   <meta name="twitter:image" content="https://gamemaster007.github.io/social-card.png" />
 
   <!-- Preload Hero Studio Photography Cutouts -->
-  <link rel="preload" as="image" href="assets/art/mug-emblem.png" />
-  <link rel="preload" as="image" href="assets/art/hero-figure.png" />
+  <link rel="preload" as="image" href="assets/art/hero-tom-jerry.png" />
   <link rel="preload" as="image" href="assets/art/hero-table.png" />
   <link rel="preload" as="image" href="assets/art/hero-lamp.png" />
 
@@ -100,11 +99,11 @@
   <!-- ==================== WHISPER-QUIET TRANSPARENT ADAPTIVE TOP CHROME ==================== -->
   <header id="top-chrome" class="fixed top-0 inset-x-0 z-50 px-4 sm:px-10 py-4 sm:py-6 pointer-events-none">
     <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-3 sm:gap-4">
-      <!-- Left: Iconic Ceramic Eye-Keyhole Mug Emblem + BENJAMIN.md + Signal Dot + Quiet Breadcrumb -->
+      <!-- Left: Minimalist Architectural B. Monogram + BENJAMIN.md + Signal Dot + Quiet Breadcrumb -->
       <div class="pointer-events-auto flex items-center gap-2.5 sm:gap-4 min-w-0">
         <a href="#scene-hero" id="brand-pill" data-cursor="TOP" class="hud-brand inline-flex items-center gap-2 sm:gap-3 group shrink-0">
-          <span id="hud-eye" class="hud-mug-wrap inline-flex items-center justify-center shrink-0">
-            <img src="assets/art/mug-emblem.png" alt="BENJAMIN.md" width="255" height="220" class="hud-mug-img w-8 sm:w-11 h-auto object-contain select-none" />
+          <span id="hud-eye" class="hud-monogram inline-flex items-center justify-center w-[30px] h-[30px] border border-current/45 shrink-0 select-none" aria-hidden="true">
+            <span class="font-display font-extrabold text-[15px] leading-none tracking-tight">B</span><span class="inline-block w-[4px] h-[4px] rounded-full bg-signal ml-[1px] self-end mb-[3px]"></span>
           </span>
           <span class="inline-flex items-baseline gap-0.5 tracking-tight">
             <span class="font-display font-bold text-sm sm:text-base">BENJAMIN</span>
@@ -159,12 +158,12 @@
         <!-- B: Hero -->
         <button type="button" data-jump="#scene-hero" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-cobalt relative overflow-hidden">
-            <img src="assets/art/card-00-hero.jpg" alt="BENJAMIN.md portrait on Klein cobalt plaster" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover object-top" />
+            <img src="assets/art/card-00-hero.jpg" alt="Detective Tom with magnifying glass and arms-crossed Jerry on Klein cobalt plaster" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover object-center" />
           </div>
           <div class="idx-card-meta">
             <span class="font-serif italic text-xl text-signal leading-none">B</span>
             <p class="font-display font-medium text-sm leading-tight mt-1.5">BENJAMIN.md</p>
-            <span class="font-typewriter text-[10px] text-ink/55">theatrical stage</span>
+            <span class="font-typewriter text-[10px] text-ink/55">cat &amp; mouse</span>
           </div>
         </button>
 
@@ -401,10 +400,10 @@
           <img src="assets/art/hero-table.png" alt="Oak table with pink ceramic boot-hand fern planter and brass forensic loupe" width="626" height="947" loading="eager" decoding="async" />
         </button>
 
-        <figure id="hero-prop-figure" data-cursor="BENJAMIN" data-parallax="0.08" class="hero-prop hero-prop-figure">
-          <span class="hero-prop-shadow" aria-hidden="true"></span>
-          <img src="assets/art/hero-figure.png" alt="Benjamin Christy in Klein cobalt and cream striped suit holding ceramic mug" width="359" height="1126" loading="eager" decoding="async" />
-        </figure>
+        <button id="hero-prop-figure" type="button" data-cursor="CHASE" data-parallax="0.09" aria-label="Inspect Tom and Jerry cat-and-mouse forensic diorama" class="hero-prop hero-prop-figure hero-prop-tom-jerry">
+          <span class="hero-prop-shadow hero-prop-shadow-wide" aria-hidden="true"></span>
+          <img src="assets/art/hero-tom-jerry.png" alt="Tom and Jerry chasing across the forensic stage — Red Team vs. Blue Team" width="1154" height="472" loading="eager" decoding="async" />
+        </button>
 
         <button id="hero-prop-lamp" type="button" aria-pressed="false" data-cursor="LAMP" data-parallax="0.22" aria-label="Toggle studio vermilion floor lamp spotlight" class="hero-prop hero-prop-lamp">
           <span class="hero-prop-shadow" aria-hidden="true"></span>
@@ -1990,6 +1989,23 @@ BUILD / BREAK / INVESTIGATE`;
         SFX.play(['G5', 'D6']);
         showToast(loupeWhispers[loupeIdx % loupeWhispers.length]);
         loupeIdx++;
+      });
+
+      const tjBtn = document.getElementById('hero-prop-figure');
+      const chaseWhispers = [
+        'Cat & Mouse — Red Team breaks in, Blue Team investigates.',
+        'Zero-Day Chase — Jerry is holding the root key; Tom is verifying the SHA-256 trail.',
+        'Forensic Hint — Press Cmd/Ctrl+K and run "ctf" to catch the flag.'
+      ];
+      let chaseIdx = 0;
+      tjBtn?.addEventListener('click', () => {
+        SFX.play(['E5', 'G5', 'C6']);
+        showToast(chaseWhispers[chaseIdx % chaseWhispers.length]);
+        chaseIdx++;
+        tjBtn.classList.remove('is-hopping');
+        void tjBtn.offsetWidth;
+        tjBtn.classList.add('is-hopping');
+        setTimeout(() => tjBtn.classList.remove('is-hopping'), 520);
       });
 
       // Smooth anchor links

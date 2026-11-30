@@ -250,20 +250,17 @@ body.index-open #top-chrome {
   color: var(--ink) !important;
 }
 
-/* Iconic Ceramic Eye-Keyhole Mug Emblem */
-.hud-mug-wrap {
-  transition: transform 0.45s var(--ease-expo);
-  transform-origin: center 65%;
+/* Minimalist Architectural B. Monogram Emblem (adapts cleanly to dark/light rooms) */
+.hud-monogram {
+  border-color: currentColor;
+  border-radius: 2px;
+  transition: transform 0.4s var(--ease-expo), border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.hud-mug-img {
-  filter: drop-shadow(0 5px 10px rgba(28, 26, 27, 0.28));
-  transition: transform 0.45s var(--ease-expo), filter 0.35s ease;
-}
-
-#brand-pill:hover .hud-mug-img {
-  transform: rotate(-7deg) translateY(-1px) scale(1.06);
-  filter: drop-shadow(0 8px 14px rgba(28, 26, 27, 0.38));
+#brand-pill:hover .hud-monogram {
+  transform: translateY(-1px);
+  border-color: var(--signal);
+  background-color: rgba(252, 65, 9, 0.08);
 }
 
 #hud-crumb {
@@ -480,17 +477,17 @@ body.at-end #scroll-cue {
   pointer-events: none;
 }
 
-/* Desktop theatrical placement (clear of upper BENJAMIN.md AND central travertine manifesto) */
+/* Desktop theatrical placement (Tom & Jerry centered prominently under BENJAMIN.md, clear of floor manifesto) */
 .hero-prop-table {
-  left: clamp(-10px, 0.8vw, 24px);
-  bottom: 10.5%;
-  height: clamp(320px, 54vh, 520px);
+  left: clamp(-10px, 0.5vw, 20px);
+  bottom: 11%;
+  height: clamp(290px, 47vh, 450px);
   cursor: pointer;
 }
 
 .hero-prop-table .hero-prop-shadow {
   width: 88%;
-  height: 28px;
+  height: 26px;
   bottom: -1%;
 }
 
@@ -502,26 +499,62 @@ body.at-end #scroll-cue {
   transform: translateY(-3px);
 }
 
-.hero-prop-figure {
-  right: clamp(16%, 18.5vw, 21.5%);
-  bottom: 6.5%;
-  height: clamp(360px, 60vh, 580px);
+.hero-prop-figure,
+.hero-prop-tom-jerry {
+  left: 51.5%;
+  right: auto;
+  bottom: 19.5%;
+  width: clamp(460px, 50vw, 760px);
+  height: auto;
+  cursor: pointer;
+  transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0);
 }
 
-.hero-prop-figure .hero-prop-shadow {
-  width: 96%;
+.hero-prop-tom-jerry img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 20px rgba(10, 22, 68, 0.26));
+}
+
+.hero-prop-tom-jerry:hover img {
+  transform: translateY(-3px);
+}
+
+.hero-prop-shadow-wide {
+  width: 94%;
   height: 24px;
-  bottom: -1.5%;
+  bottom: -5px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(28, 26, 27, 0.38) 0%,
+    rgba(28, 26, 27, 0.16) 55%,
+    transparent 80%
+  );
+  filter: blur(8px);
+  transition: transform 0.35s var(--ease-expo), opacity 0.35s ease;
 }
 
-.hero-prop-figure img {
-  filter: drop-shadow(-8px 12px 20px rgba(10, 22, 68, 0.28));
+@keyframes tomJerryHop {
+  0%   { transform: translateY(0) scale(1); }
+  32%  { transform: translateY(-16px) scale(1.02); }
+  62%  { transform: translateY(2px) scale(0.99); }
+  82%  { transform: translateY(-5px) scale(1.005); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.hero-prop-tom-jerry.is-hopping img {
+  animation: tomJerryHop 0.52s var(--ease-expo);
+}
+
+.hero-prop-tom-jerry.is-hopping .hero-prop-shadow-wide {
+  transform: translateX(-50%) scaleX(0.9);
+  opacity: 0.55;
 }
 
 .hero-prop-lamp {
-  right: clamp(0.5%, 2vw, 3.2%);
-  bottom: 12.5%;
-  height: clamp(410px, 72vh, 680px);
+  right: clamp(0.5%, 1.8vw, 3%);
+  bottom: 13%;
+  height: clamp(390px, 68vh, 640px);
   cursor: pointer;
 }
 
@@ -540,38 +573,40 @@ body.at-end #scroll-cue {
   transform: translateY(-3px);
 }
 
-/* Travertine Floor Manifesto Positioning (Desktop: centered in luminous opening between table & shoes) */
+/* Travertine Floor Manifesto Positioning (Desktop: crisp single-line block centered below Tom & Jerry) */
 .hero-floor-manifesto {
-  margin-left: clamp(240px, 26.5vw, 385px);
-  max-width: 520px;
-  padding-bottom: 14px;
+  margin-left: auto;
+  margin-right: auto;
+  width: fit-content;
+  max-width: 720px;
+  padding-bottom: 10px;
 }
 
 /* Tablet framing (768px - 1023px) */
 @media (max-width: 1023px) and (min-width: 768px) {
   .hero-prop-table {
-    height: 44vh;
-    left: -12px;
+    height: 36vh;
+    left: -16px;
     bottom: 13%;
   }
-  .hero-prop-figure {
-    height: 50vh;
-    right: 17%;
-    bottom: 10%;
+  .hero-prop-figure,
+  .hero-prop-tom-jerry {
+    left: 50%;
+    width: clamp(380px, 56vw, 520px);
+    bottom: 20.5%;
   }
   .hero-prop-lamp {
-    height: 58vh;
-    right: -6px;
+    height: 52vh;
+    right: -8px;
     bottom: 14%;
   }
   .hero-floor-manifesto {
-    margin-left: 225px;
-    max-width: 390px;
-    padding-bottom: 18px;
+    max-width: 560px;
+    padding-bottom: 12px;
   }
 }
 
-/* Mobile framing (< 768px — e.g. 390x844): clean stacked diorama above travertine manifesto */
+/* Mobile framing (< 768px — e.g. 390x844): prominent centered Tom & Jerry + arched lamp above travertine manifesto */
 @media (max-width: 767px) {
   .hero-wall-plane {
     height: 67% !important;
@@ -583,29 +618,31 @@ body.at-end #scroll-cue {
     padding-top: 5.5rem !important;
   }
   .hero-lamp-beam::before {
-    top: 43%;
-    right: 16%;
-    width: 76vw;
+    top: 38%;
+    right: 12%;
+    width: 78vw;
     height: 50vh;
     clip-path: polygon(82% 2%, 96% 12%, 48% 100%, 6% 84%);
   }
   .hero-prop-table {
-    height: 32vh;
-    left: -14px;
-    bottom: 28.5%;
+    display: none;
   }
-  .hero-prop-figure {
-    height: 37vh;
-    right: 22%;
-    bottom: 27%;
+  .hero-prop-figure,
+  .hero-prop-tom-jerry {
+    left: 46%;
+    width: min(84vw, 345px);
+    height: auto;
+    bottom: 29.5%;
   }
   .hero-prop-lamp {
-    height: 42vh;
-    right: -10px;
-    bottom: 29%;
+    height: 44vh;
+    right: -12px;
+    bottom: 30%;
   }
   .hero-floor-manifesto {
     margin-left: 0;
+    margin-right: 0;
+    width: 100%;
     max-width: 100%;
     padding-bottom: 6px;
     font-size: 11px;
