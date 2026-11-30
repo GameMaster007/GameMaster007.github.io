@@ -1,0 +1,753 @@
+/* ============================================================================
+ * BENJAMIN.md — Visual Polish, Forensic X-Ray Mode, Kinetic Craft & Print CSS
+ * Owned exclusively by @visuals-dev
+ * Palette:
+ *   cobalt:    #1739E8   blueprint: #102382   paper:     #F6F2E9
+ *   cream:     #EFE9DC   ink:       #111113   vermilion: #DF3224
+ *   obsidian:  #0E1014   acid:      #D8FF2A   blush:     #EED5CE
+ *   pine:      #0D382E   butter:    #F6D96B   ochre:     #EBB73E
+ * ============================================================================ */
+
+:root {
+  --bm-cobalt: #1739E8;
+  --bm-blueprint: #102382;
+  --bm-paper: #F6F2E9;
+  --bm-cream: #EFE9DC;
+  --bm-ink: #111113;
+  --bm-vermilion: #DF3224;
+  --bm-obsidian: #0E1014;
+  --bm-acid: #D8FF2A;
+  --bm-pine: #0D382E;
+  --bm-ochre: #EBB73E;
+  --bm-sky: #7DD3FC;
+  --bm-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================================
+ * 1. SMOOTH SCROLLBARS & ACCESSIBILITY FOCUS RINGS
+ * ============================================================================ */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 255, 42, 0.45) #0E1014;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(23, 57, 232, 0.85), rgba(216, 255, 42, 0.72));
+  border-radius: 999px;
+  border: 2px solid #0E1014;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D8FF2A;
+}
+
+/* Compact thin scrollbars inside embedded forensic terminals & tables */
+#shell-output,
+#pcap-stream,
+#pcap-out,
+#osint-console,
+#mount-killchain,
+#mount-file-hasher,
+#mount-github {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 255, 42, 0.35) transparent;
+}
+
+/* Crisp :focus-visible outlines — Acid (#D8FF2A) on dark, Electric Cobalt (#1739E8) on light */
+:focus-visible {
+  outline: 2px solid var(--bm-acid);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+#scene-about :focus-visible,
+#scene-work :focus-visible,
+#scene-log :focus-visible,
+#scene-end :focus-visible,
+#read-view :focus-visible,
+.bg-paper :focus-visible,
+.bg-cream :focus-visible,
+.bg-blush :focus-visible,
+.bg-ochre :focus-visible {
+  outline: 2px solid var(--bm-cobalt);
+  outline-offset: 3px;
+}
+
+/* Nested dark panels inside light scenes revert to high-contrast acid focus */
+#scene-work .bg-ink :focus-visible,
+#scene-work .exhibit-tab.bg-ink:focus-visible,
+#scene-work .bg-obsidian :focus-visible,
+#scene-log .bg-ink :focus-visible,
+#scene-end .bg-ink :focus-visible,
+#top-chrome :focus-visible,
+#chapter-hud :focus-visible,
+#shell-modal :focus-visible,
+#index-overlay :focus-visible {
+  outline: 2px solid var(--bm-acid);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+ * 2. TACTILE MATERIALITY — ARCHIVAL PAPER GRAIN TEXTURE
+ * Subtle inline SVG fractalNoise at 0.035 opacity on paper/cream sections
+ * ============================================================================ */
+
+#read-view {
+  position: relative;
+}
+
+#scene-about::before,
+#scene-end::before,
+#read-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+#scene-about > *,
+#scene-end > *,
+#read-view > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================================
+ * 3. FORENSIC X-RAY / BLUEPRINT INSPECTOR MODE (body.xray-mode)
+ * All overlays & pseudo-elements strictly pointer-events: none
+ * ============================================================================ */
+
+/* Active state on top-chrome X-Ray toggle pill */
+#xray-toggle-btn[aria-pressed="true"] {
+  background-color: var(--bm-acid);
+  color: var(--bm-ink);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(216, 255, 42, 0.75), 0 0 18px rgba(216, 255, 42, 0.32);
+}
+
+/* Full-viewport architectural blueprint grid overlay */
+body.xray-mode::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none !important;
+  z-index: 44;
+  background-image:
+    linear-gradient(to right, rgba(125, 211, 252, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(125, 211, 252, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.16) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.25);
+}
+
+/* Delicate 1px dashed telemetry outlines on sections */
+body.xray-mode .scene-section {
+  outline: 1px dashed rgba(125, 211, 252, 0.42);
+  outline-offset: -1px;
+}
+
+body.xray-mode #scene-about,
+body.xray-mode #scene-work,
+body.xray-mode #scene-log,
+body.xray-mode #scene-end {
+  outline: 1px dashed rgba(23, 57, 232, 0.42);
+}
+
+/* Section coordinate micro-stamp (pointer-events: none) */
+body.xray-mode .scene-section::after {
+  content: "SEC " attr(data-chapter-num) " // " attr(data-chapter-name);
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  z-index: 25;
+  pointer-events: none !important;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  color: var(--bm-sky);
+  background: rgba(14, 16, 20, 0.84);
+  border: 1px dashed rgba(125, 211, 252, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+body.xray-mode #scene-hero::after {
+  top: auto;
+  left: auto;
+  bottom: 0.85rem;
+  right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  body.xray-mode .scene-section::after {
+    left: 2.5rem;
+  }
+  body.xray-mode #scene-hero::after {
+    left: auto;
+    right: 2.5rem;
+  }
+}
+
+/* Delicate 1px dashed telemetry outlines on interactive cards & labs */
+body.xray-mode .exhibit-tab,
+body.xray-mode .exhibit-stage,
+body.xray-mode .repo-card,
+body.xray-mode .killchain-card,
+body.xray-mode .build-layer,
+body.xray-mode .fracture-tile,
+body.xray-mode [data-tilt],
+body.xray-mode #mount-file-hasher > *,
+body.xray-mode #mount-killchain > *,
+body.xray-mode #mount-github > * {
+  outline: 1px dashed rgba(216, 255, 42, 0.48);
+  outline-offset: 2px;
+}
+
+body.xray-mode #scene-work .exhibit-tab,
+body.xray-mode #scene-work .exhibit-stage,
+body.xray-mode #scene-about .bg-cream,
+body.xray-mode #scene-end .bg-cream {
+  outline: 1px dashed rgba(23, 57, 232, 0.48);
+  outline-offset: 2px;
+}
+
+/* Floating Live Telemetry Micro-HUD Strip (top-right below #top-chrome) */
+#xray-telemetry-hud {
+  position: fixed;
+  top: 4.5rem;
+  right: 0.75rem;
+  z-index: 48;
+  max-width: calc(100vw - 1.5rem);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -10px, 0) scale(0.98);
+  transition:
+    opacity 0.28s var(--bm-ease-expo),
+    transform 0.32s var(--bm-ease-expo),
+    visibility 0.28s linear;
+}
+
+@media (min-width: 640px) {
+  #xray-telemetry-hud {
+    top: 4.85rem;
+    right: 1.75rem;
+  }
+}
+
+body.xray-mode #xray-telemetry-hud {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.xray-hud-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 1rem;
+  background: rgba(14, 16, 20, 0.92);
+  color: var(--bm-paper);
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(23, 57, 232, 0.25) inset;
+  backdrop-filter: blur(12px);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.xray-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--bm-acid);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.xray-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bm-acid);
+  box-shadow: 0 0 8px rgba(216, 255, 42, 0.85);
+  animation: xrayBeacon 1.6s ease-in-out infinite;
+}
+
+.xray-hud-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(246, 242, 233, 0.18);
+}
+
+.xray-hud-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  white-space: nowrap;
+}
+
+.xray-hud-label {
+  color: rgba(125, 211, 252, 0.78);
+  text-transform: uppercase;
+  font-size: 9px;
+}
+
+.xray-hud-val {
+  color: var(--bm-paper);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.xray-hud-val.is-fps-good {
+  color: var(--bm-acid);
+}
+
+.xray-hud-val.is-fps-mid {
+  color: var(--bm-ochre);
+}
+
+.xray-hud-val.is-fps-low {
+  color: var(--bm-vermilion);
+}
+
+.xray-hud-close {
+  pointer-events: auto;
+  margin-left: 0.15rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 242, 233, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(246, 242, 233, 0.8);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.xray-hud-close:hover {
+  background: var(--bm-acid);
+  color: var(--bm-ink);
+  border-color: var(--bm-acid);
+}
+
+@keyframes xrayBeacon {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* ============================================================================
+ * 4. 3D HOVER TILT, RADIAL SPECULAR HIGHLIGHT & MAGNETIC PULL
+ * ============================================================================ */
+
+[data-tilt],
+.exhibit-tab,
+.repo-card,
+.killchain-card {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Radial specular sheen layer (strictly non-blocking) */
+[data-tilt]::after,
+.exhibit-tab::after,
+.repo-card::after,
+.killchain-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--specular-o, 0);
+  background: radial-gradient(
+    240px circle at var(--specular-x, 50%) var(--specular-y, 50%),
+    rgba(255, 255, 255, 0.18),
+    rgba(216, 255, 42, 0.06) 38%,
+    transparent 72%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 3;
+}
+
+/* Subtle dark-ink specular tint on light cards */
+#scene-work .exhibit-tab:not(.bg-ink)::after {
+  background: radial-gradient(
+    240px circle at var(--specular-x, 50%) var(--specular-y, 50%),
+    rgba(23, 57, 232, 0.12),
+    rgba(255, 255, 255, 0.35) 35%,
+    transparent 72%
+  );
+}
+
+/* Active rAF tilt transform — does not fight Tailwind hover color transitions */
+[data-tilting="true"] {
+  will-change: transform;
+  transform: perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) translateZ(0);
+  transition-property: background-color, border-color, color, box-shadow !important;
+}
+
+/* Subtle magnetic hover pull using individual CSS translate (composes with transform) */
+[data-magnetic],
+#brand-pill,
+#sfx-toggle,
+#top-chrome button[onclick*="copyText"] {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+}
+
+[data-magnetic-active="true"] {
+  will-change: translate;
+}
+
+/* ============================================================================
+ * 5. PACKET PULSE KEYFRAMES & DROPZONE ACTIVE STATES
+ * Utility animations for #mount-killchain and #mount-file-hasher
+ * ============================================================================ */
+
+@keyframes packetPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(216, 255, 42, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(216, 255, 42, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(216, 255, 42, 0);
+  }
+}
+
+@keyframes packetPulseRed {
+  0% {
+    box-shadow: 0 0 0 0 rgba(223, 50, 36, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(223, 50, 36, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(223, 50, 36, 0);
+  }
+}
+
+@keyframes packetFlowDash {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 0;
+  }
+}
+
+@keyframes dropzonePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(216, 255, 42, 0.32), inset 0 0 24px rgba(23, 57, 232, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(216, 255, 42, 0.08), inset 0 0 36px rgba(216, 255, 42, 0.12);
+  }
+}
+
+@keyframes forensicScanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+/* Kill-Chain pulse & state utility classes */
+.packet-pulse {
+  animation: packetPulse 1.9s var(--bm-ease-expo) infinite;
+}
+
+.packet-pulse-red,
+.killchain-breached {
+  animation: packetPulseRed 1.5s var(--bm-ease-expo) infinite;
+}
+
+.killchain-contained {
+  box-shadow: 0 0 0 1px rgba(216, 255, 42, 0.55), 0 0 24px rgba(216, 255, 42, 0.14);
+}
+
+.packet-flow-line {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(216, 255, 42, 0.7) 0 10px,
+    transparent 10px 20px
+  );
+  background-size: 40px 2px;
+  animation: packetFlowDash 1.1s linear infinite;
+}
+
+.packet-flow-line.is-hostile {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(223, 50, 36, 0.85) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+#mount-killchain .killchain-card {
+  transition: border-color 0.28s var(--bm-ease-expo), box-shadow 0.28s var(--bm-ease-expo), background-color 0.28s ease;
+}
+
+/* File Hasher dropzone active & drag-over states */
+#mount-file-hasher .dropzone-active,
+#mount-file-hasher .drag-over,
+#mount-file-hasher .is-dragover,
+#mount-file-hasher [data-dragover="true"],
+#mount-file-hasher [data-dropzone="active"],
+.dropzone-active {
+  border-color: var(--bm-acid) !important;
+  background-color: rgba(23, 57, 232, 0.18) !important;
+  transform: scale(1.008);
+  animation: dropzonePulse 1.4s ease-in-out infinite;
+}
+
+.forensic-scan-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.forensic-scan-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(216, 255, 42, 0.24), transparent);
+  pointer-events: none;
+  animation: forensicScanSweep 2.4s var(--bm-ease-expo) infinite;
+}
+
+/* ============================================================================
+ * 6. KEYBOARD SHORTCUT LEGEND TOAST CARD
+ * ============================================================================ */
+
+#keys-legend-toast {
+  pointer-events: auto;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background: rgba(14, 16, 20, 0.96);
+  color: var(--bm-paper);
+  border: 1px solid rgba(216, 255, 42, 0.45);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(12px);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.keys-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 0.85rem;
+  margin-top: 0.55rem;
+}
+
+.keys-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(246, 242, 233, 0.85);
+}
+
+.bm-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(216, 255, 42, 0.45);
+  color: var(--bm-acid);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ============================================================================
+ * 7. REDUCED MOTION PREFERENCE
+ * ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-tilt],
+  .exhibit-tab,
+  .repo-card,
+  .killchain-card {
+    transform: none !important;
+  }
+
+  [data-magnetic],
+  #brand-pill,
+  #sfx-toggle,
+  #top-chrome button[onclick*="copyText"] {
+    translate: none !important;
+  }
+}
+
+/* ============================================================================
+ * 8. PRINT / SAVE PDF DOSSIER STYLESHEET (@media print)
+ * Clean, high-contrast ink-on-white typography showing #read-view (BENJAMIN.md)
+ * ============================================================================ */
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111113 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Strip all interactive chrome, overlays, canvases, custom cursor & X-Ray artifacts */
+  #top-chrome,
+  #chapter-hud,
+  #custom-cursor,
+  #toast-stack,
+  #shell-modal,
+  #index-overlay,
+  #recruiter-modal-root,
+  #ctf-modal-root,
+  #xray-telemetry-hud,
+  #hero-webgl-wrap,
+  #hero-webgl-canvas,
+  #watch-view,
+  .no-print,
+  canvas,
+  button {
+    display: none !important;
+  }
+
+  body.xray-mode::before,
+  body.xray-mode .scene-section::after,
+  #read-view::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Force the rendered BENJAMIN.md dossier view to display cleanly in print */
+  #read-view {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #111113 !important;
+  }
+
+  #read-view > div {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #markdown-source {
+    font-family: "Inter", system-ui, -apple-system, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+    color: #111113 !important;
+  }
+
+  #markdown-source > * + * {
+    margin-top: 0.45rem !important;
+  }
+
+  #markdown-source h1 {
+    font-family: "Bricolage Grotesque", "Inter", sans-serif !important;
+    font-size: 22pt !important;
+    line-height: 1.1 !important;
+    color: #1739E8 !important;
+    margin-bottom: 0.35rem !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  #markdown-source h2 {
+    font-family: "Bricolage Grotesque", "Inter", sans-serif !important;
+    font-size: 13pt !important;
+    line-height: 1.25 !important;
+    color: #111113 !important;
+    border-bottom: 1.5pt solid #111113 !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.2rem !important;
+    margin-top: 0.9rem !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  #markdown-source h3 {
+    font-family: "JetBrains Mono", ui-monospace, monospace !important;
+    font-size: 10.5pt !important;
+    color: #1739E8 !important;
+    padding-top: 0.35rem !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  #markdown-source p {
+    color: #111113 !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  #markdown-source p.italic {
+    border-left: 2pt solid #1739E8 !important;
+    padding-left: 0.65rem !important;
+    color: #27272A !important;
+  }
+
+  #markdown-source hr {
+    border-color: #D4D4D8 !important;
+    margin: 0.75rem 0 !important;
+  }
+}

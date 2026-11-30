@@ -1,27 +1,30 @@
-# Benjamin Christy — Portfolio
+# BENJAMIN.md — Benjamin Christy
 
 Live at https://gamemaster007.github.io/.
 
-The animated “Build. Break. Investigate.” portfolio includes a playable pixel runner (Bug Hunt) with double jump, shields, sound and project-themed stages, a 60-second summary card, project case studies, six hidden collectible chips, a level-map journey, tilting project panels, project filters, skills tabs, a local SHA-256 evidence lab, terminal navigator, FAQs, and motion controls. It is responsive and respects reduced-motion preferences.
+A working engineering & digital forensics portfolio dossier by Benjamin Christy — **Builds apps. Breaks into them (legally). Investigates.**
+
+## Highlights & Interactive Labs
+
+- **Watch / Read `.md` Dual Mode**: Scroll-choreographed editorial dioramas (GSAP + Lenis + Three.js WebGL morphing evidence core) paired with a downloadable plain-text `BENJAMIN.md` view.
+- **Forensic Hex Carver & Client-Side File Hasher**: Carve magic-byte headers from raw disk sectors, or drop any local file (zero upload) to compute real SHA-256, Shannon entropy, magic-byte vs extension mismatch detection, hex+ASCII dump, and Custody JSON export.
+- **Red vs. Blue Kill-Chain Workbench**: Playable SVG network topology simulating MITRE ATT&CK scenarios (SSH Brute-Force, LLM Prompt Injection, Trojanized APK Sideload, C2 DNS Beaconing) with live Blue Team countermeasures and containment scoring.
+- **Live Project Exhibits**: Interactive simulations of **Auto Forensics Framework**, **OSINT Insight Framework**, and **pcaplens**.
+- **Live GitHub Radar**: Public repository showcase and recent commit pulse for `GameMaster007` with language filtering and resilient offline fallback.
+- **Interactive Forensic Shell (`Cmd/Ctrl + K`)**: Built-in recon commands (`nmap`, `sha256`, `entropy`, `hex`, `github`, `xray`, `redteam`, and a playable 3-stage `ctf`).
+- **Recruiter Quick-Brief Dossier & Print/PDF Mode**: Role-fit lens switcher (`Security/DFIR`, `Android/Software`, `Pentest/Red Team`) and clean print stylesheet.
+- **Forensic X-Ray Mode (`X`) & Field Clearance Tracker**: Blueprint inspector HUD with live viewport/FPS telemetry and a 5-clue investigation tracker issuing a SHA-256-signed Clearance Certificate.
+
+## Structure
+
+- `index.html` — Core `BENJAMIN.md` experience, WebGL diorama, base exhibits, and `window.BENJAMIN` extension API.
+- `css/enhancements.css` — Forensic X-Ray mode, paper grain texture, 3D tilt/magnetic micro-interactions, and `@media print` stylesheet.
+- `js/visuals-extra.js` — X-Ray inspector telemetry HUD, keyboard shortcuts (`1`–`9`, `X`, `M`, `D`, `?`), and kinetic polish.
+- `js/labs-extra.js` — Client-side File Hasher & Entropy Inspector, Red vs. Blue Kill-Chain Workbench, and extra Forensic Shell commands (`entropy`, `hex`, `ctf`, `killchain`).
+- `js/github-live.js` — Live GitHub Radar (`GameMaster007`), Recruiter Quick-Brief Dossier modal, and Field Investigation Clearance tracker.
 
 ## Hosting
 
-GitHub Pages serves the pre-built files from the repository root. No backend, ChatGPT login, API key, or database is required. The source project is under `source/`.
+Served directly by GitHub Pages from the `main` branch with `.nojekyll` (zero build step required).
 
-## Editing and rebuilding
-
-Use Node.js 22.13 or later:
-
-```sh
-cd source
-npm ci
-npm run check
-npm test
-SITE_URL=https://gamemaster007.github.io/ npm run build
-```
-
-Copy the contents of `source/out/` to the repository root, preserving `.nojekyll`, this README, and `source/`. Remove obsolete hashed files under the root `assets/` directory when publishing a replacement build. Do not copy `node_modules/`.
-
-See `source/README.md` for the content structure and implementation details. The CV PDF is intentionally not published. CV links open an email request rather than downloading a file.
-
-Contact: 513benchri@gmail.com · [LinkedIn](https://www.linkedin.com/in/benjamin-christy-919194186) · [GitHub](https://github.com/GameMaster007)
+Contact: 513benchri@gmail.com · [LinkedIn](https://linkedin.com/in/benjamin-christy) · [GitHub](https://github.com/GameMaster007)
