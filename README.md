@@ -27,4 +27,4 @@ A working engineering & digital forensics portfolio dossier by Benjamin Christy 
 
 Served directly by GitHub Pages from the `main` branch with `.nojekyll` (zero build step required).
 
-Contact: 513benchri@gmail.com · [LinkedIn](https://linkedin.com/in/benjamin-christy) · [GitHub](https://github.com/GameMaster007)
+Contact: 513benchri@gmail.com · [LinkedIn](https://www.linkedin.com/in/benjamin-christy-919194186) · [GitHub](https://github.com/GameMaster007)

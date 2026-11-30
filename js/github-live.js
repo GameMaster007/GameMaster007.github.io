@@ -797,7 +797,7 @@
       ``,
       `CONTACT`,
       `Email: 513benchri@gmail.com | Phone: +44 7470 019737`,
-      `GitHub: https://github.com/GameMaster007 | LinkedIn: https://linkedin.com/in/benjamin-christy`,
+      `GitHub: https://github.com/GameMaster007 | LinkedIn: https://www.linkedin.com/in/benjamin-christy-919194186`,
       `Portfolio: https://gamemaster007.github.io`,
     ];
     return lines.join('\n');
