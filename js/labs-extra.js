@@ -264,19 +264,80 @@
     return out;
   }
 
-  async function sha256Bytes(input) {
-    if (typeof api().sha256 === 'function') {
-      return api().sha256(input);
+  const SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ]);
+
+  function sha256Fallback(bytes) {
+    const ml = bytes.length * 8;
+    const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+    const msg = new Uint8Array(padLen);
+    msg.set(bytes);
+    msg[bytes.length] = 0x80;
+    const dv = new DataView(msg.buffer);
+    dv.setUint32(padLen - 8, Math.floor(ml / 0x100000000), false);
+    dv.setUint32(padLen - 4, ml >>> 0, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+
+    for (let i = 0; i < padLen; i += 64) {
+      for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
+      for (let j = 16; j < 64; j++) {
+        const w15 = w[j - 15];
+        const w2 = w[j - 2];
+        const s0 = ((w15 >>> 7) | (w15 << 25)) ^ ((w15 >>> 18) | (w15 << 14)) ^ (w15 >>> 3);
+        const s1 = ((w2 >>> 17) | (w2 << 15)) ^ ((w2 >>> 19) | (w2 << 13)) ^ (w2 >>> 10);
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let j = 0; j < 64; j++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + SHA256_K[j] + w[j]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
     }
+    return [h0, h1, h2, h3, h4, h5, h6, h7]
+      .map((x) => (x >>> 0).toString(16).padStart(8, '0'))
+      .join('');
+  }
+
+  async function sha256Bytes(input) {
     const bytes = input instanceof Uint8Array
       ? input
       : input instanceof ArrayBuffer
         ? new Uint8Array(input)
         : new TextEncoder().encode(String(input));
-    const buf = await window.crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(buf))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
+    try {
+      if (typeof api().sha256 === 'function' && window.crypto && window.crypto.subtle) {
+        const res = await api().sha256(input);
+        if (typeof res === 'string' && res.length === 64) return res;
+      }
+    } catch (_) {}
+    try {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+    } catch (_) {}
+    return sha256Fallback(bytes);
   }
 
   function sha1Fallback(bytes) {
@@ -1367,7 +1428,10 @@
       toast(`Avalanche Test: 1 bit flipped → ${diff.pct}% of SHA-256 changed!`);
     }
 
+    let analyzeSeq = 0;
+
     async function analyzeFileBytes(filename, bytes, opts) {
+      const mySeq = ++analyzeSeq;
       const options = opts || {};
       const safeName = String(filename || 'unnamed_artifact.bin');
       resetAvalancheUI();
@@ -1379,6 +1443,7 @@
         sha256Bytes(bytes),
         sha1Bytes(bytes),
       ]);
+      if (mySeq !== analyzeSeq) return;
       const crc32 = crc32Hex(bytes);
       const entropy = computeShannonEntropy(bytes);
       const entInfo = entropyVerdict(entropy);
@@ -1870,7 +1935,16 @@
         const raw = localStorage.getItem(KC_BEST_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.mttc === 'number' && parsed.grade) return parsed;
+        if (
+          parsed &&
+          typeof parsed === 'object' &&
+          Number.isFinite(parsed.mttc) &&
+          parsed.mttc >= 0 &&
+          (parsed.grade === 'S' || parsed.grade === 'A' || parsed.grade === 'B')
+        ) {
+          const diff = parsed.difficulty === 'rapid' ? 'rapid' : 'standard';
+          return { grade: parsed.grade, mttc: parsed.mttc, difficulty: diff, savedAt: parsed.savedAt || '' };
+        }
       } catch (_) {}
       return null;
     }
@@ -1889,8 +1963,11 @@
 
     const drill = {
       active: false,
+      runId: 0,
       waveIdx: -1,
       waveStartTs: 0,
+      waveResolved: false,
+      lastToggleTs: 0,
       rafId: null,
       sparkInterval: null,
       results: [], // { scenarioId, contained, timeMs }
@@ -2643,6 +2720,7 @@
     }
 
     async function deployCountermeasure(defenseId) {
+      if (drill.active && drill.waveResolved) return;
       setMode('blue');
       const sc = getScenario();
 
@@ -2658,6 +2736,7 @@
         return;
       }
 
+      const myRunId = drill.runId;
       clearPendingTimers();
       scenarioState[sc.id] = 'contained';
       const reversePath = sc.attackPath.slice().reverse();
@@ -2682,6 +2761,7 @@
 
       sc.blueLogs.forEach((entry, idx) => {
         const t = setTimeout(() => {
+          if (scenarioState[sc.id] !== 'contained') return;
           appendLog('blue', entry.tag, entry.msg);
         }, (idx + 1) * 220);
         pendingTimers.push(t);
@@ -2693,6 +2773,7 @@
       reportClue('killchain', 'Contained Kill-Chain Attack');
 
       if (drill.active) {
+        drill.waveResolved = true;
         const elapsedMs = Math.max(50, Math.round(performance.now() - drill.waveStartTs));
         stopDrillTimersOnly();
         drill.results.push({ scenarioId: sc.id, contained: true, timeMs: elapsedMs });
@@ -2707,11 +2788,11 @@
         appendLog('blue', `DRILL // WAVE ${drill.waveIdx + 1}`, `${sc.name} neutralized in ${elapsedMs.toLocaleString()} ms before EVIDENCE VAULT impact.`);
         toast(`Wave ${drill.waveIdx + 1}/4 contained in ${elapsedMs.toLocaleString()} ms!`);
         const nextWaveTimer = setTimeout(() => {
-          if (!drill.active) return;
+          if (!drill.active || drill.runId !== myRunId) return;
           if (drill.waveIdx + 1 < SCENARIOS.length) {
             startDrillWave(drill.waveIdx + 1);
           } else {
-            finishDrill();
+            finishDrill(myRunId);
           }
         }, 1050);
         pendingTimers.push(nextWaveTimer);
@@ -2720,6 +2801,7 @@
       }
 
       const seal = await sha256Bytes(`${sc.id}|${sc.defenseId}|CONTAINED`);
+      if (drill.runId !== myRunId || scenarioState[sc.id] !== 'contained') return;
       scrambleText(custodySealEl, `SEALED · SHA-256: ${seal.slice(0, 20)}...`, 460);
       appendLog('info', 'CUSTODY', `Containment report sealed for ${sc.name} (SHA-256 ${seal.slice(0, 16)}…).`);
     }
@@ -2735,11 +2817,17 @@
       }
     }
 
-    function stopBreachDrill(hideHud) {
+    function clearAllDrillTimers() {
       stopDrillTimersOnly();
       clearPendingTimers();
+    }
+
+    function stopBreachDrill(hideHud) {
+      drill.runId++;
+      clearAllDrillTimers();
       drill.active = false;
       drill.waveIdx = -1;
+      drill.waveResolved = false;
       if (drillBtn) {
         drillBtn.textContent = '▶ Run Live Breach Drill';
         drillBtn.className = 'min-h-[40px] px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.14em] font-medium transition-colors';
@@ -2749,9 +2837,12 @@
       }
     }
 
-    async function finishDrill() {
-      stopDrillTimersOnly();
+    async function finishDrill(expectedRunId) {
+      if (typeof expectedRunId === 'number' && drill.runId !== expectedRunId) return;
+      const myRunId = drill.runId;
+      clearAllDrillTimers();
       drill.active = false;
+      drill.waveResolved = true;
       if (drillBtn) {
         drillBtn.textContent = '▶ Run Live Breach Drill';
         drillBtn.className = 'min-h-[40px] px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.14em] font-medium transition-colors';
@@ -2798,16 +2889,22 @@
       appendLog('blue', `DRILL // GRADE ${grade}`, `4-Wave Incident Drill complete: ${containedCount}/4 contained, MTTC ${mttc.toLocaleString()} ms.`);
       toast(`Breach Drill Complete — Grade ${grade} (MTTC ${mttc.toLocaleString()} ms)`);
       const drillDigest = await sha256Bytes(`DRILL|${grade}|${containedCount}|${mttc}`);
+      if (drill.runId !== myRunId) return;
       scrambleText(custodySealEl, `DRILL GRADE ${grade} · SHA-256: ${drillDigest.slice(0, 18)}...`, 480);
     }
 
     function startDrillWave(idx) {
-      stopDrillTimersOnly();
-      clearPendingTimers();
+      const myRunId = drill.runId;
+      clearAllDrillTimers();
       drill.waveIdx = idx;
       drill.waveStartTs = performance.now();
+      drill.waveResolved = false;
 
       const sc = SCENARIOS[idx];
+      if (!sc) {
+        finishDrill(myRunId);
+        return;
+      }
       activeScenarioId = sc.id;
       scenarioState[sc.id] = 'attacking';
       setMode('blue');
@@ -2841,7 +2938,7 @@
       const stepDelay = Math.floor((waveLimitMs * 0.72) / Math.max(1, sc.attackPath.length));
       sc.attackPath.forEach((nodeId, stepIdx) => {
         const t = setTimeout(() => {
-          if (!drill.active || drill.waveIdx !== idx || scenarioState[sc.id] !== 'attacking') return;
+          if (!drill.active || drill.runId !== myRunId || drill.waveIdx !== idx || drill.waveResolved || scenarioState[sc.id] !== 'attacking') return;
           if (stepIdx > 0) {
             const ln = getLinkElement(sc.attackPath[stepIdx - 1], nodeId);
             if (ln) {
@@ -2860,26 +2957,27 @@
       });
 
       drill.sparkInterval = setInterval(() => {
-        if (!drill.active || scenarioState[sc.id] !== 'attacking') return;
+        if (!drill.active || drill.runId !== myRunId || drill.waveResolved || scenarioState[sc.id] !== 'attacking') return;
         spawnPacketBurst(sc.attackPath, '#C83226');
       }, cfg.sparkMs);
 
       function tickDrillClock() {
-        if (!drill.active || drill.waveIdx !== idx) return;
+        if (!drill.active || drill.runId !== myRunId || drill.waveIdx !== idx || drill.waveResolved) return;
         const elapsed = Math.round(performance.now() - drill.waveStartTs);
         const remainPct = Math.max(0, 100 - (elapsed / waveLimitMs) * 100);
         if (drillClockEl) drillClockEl.textContent = `${elapsed.toLocaleString()} ms`;
         if (drillTimerBarEl) drillTimerBarEl.style.width = `${remainPct.toFixed(1)}%`;
 
         if (elapsed >= waveLimitMs) {
+          drill.waveResolved = true;
           stopDrillTimersOnly();
           drill.results.push({ scenarioId: sc.id, contained: false, timeMs: waveLimitMs });
           appendLog('warn', `DRILL // WAVE ${idx + 1}`, `Timeout! ${sc.name} reached EVIDENCE VAULT (${waveLimitMs} ms). Advancing...`);
           playSfx('C4');
           const nextT = setTimeout(() => {
-            if (!drill.active) return;
+            if (!drill.active || drill.runId !== myRunId) return;
             if (idx + 1 < SCENARIOS.length) startDrillWave(idx + 1);
-            else finishDrill();
+            else finishDrill(myRunId);
           }, 900);
           pendingTimers.push(nextT);
           return;
@@ -2890,14 +2988,20 @@
     }
 
     function startBreachDrill() {
+      const now = performance.now();
+      if (now - drill.lastToggleTs < 180) return;
+      drill.lastToggleTs = now;
       if (drill.active) {
         stopBreachDrill(true);
         appendLog('info', 'DRILL', 'Live Breach Drill stopped by analyst.');
         playSfx('D5');
         return;
       }
+      clearAllDrillTimers();
+      drill.runId++;
       Object.keys(scenarioState).forEach((k) => { scenarioState[k] = 'idle'; });
       drill.active = true;
+      drill.waveResolved = false;
       drill.results = [];
       if (drillBtn) {
         drillBtn.textContent = '■ Stop Breach Drill';

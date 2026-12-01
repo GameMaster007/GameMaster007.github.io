@@ -2474,12 +2474,64 @@ BUILD / BREAK / INVESTIGATE`;
       return { toggle, play, isOn: () => on };
     })();
 
-    /* ==================== 4. INDEX OVERLAY & DARKROOM TAB HELPERS ==================== */
+    /* ==================== 4. SAFE STORAGE, SCROLL-LOCK & OVERLAY HELPERS ==================== */
+    const MODAL_ROOT_IDS = [
+      'recruiter-modal-root',
+      'ctf-modal-root',
+      'case-study-modal-root',
+      'shortcuts-modal-root',
+      'spotlight-modal-root',
+    ];
+
+    const safeStorage = {
+      get(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (_) {
+          return null;
+        }
+      },
+      set(key, val) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      },
+      remove(key) {
+        try {
+          if (window.localStorage) window.localStorage.removeItem(key);
+        } catch (_) {}
+      },
+    };
+
+    function hasOpenDynamicModal() {
+      return MODAL_ROOT_IDS.some((id) => {
+        const root = document.getElementById(id);
+        return Boolean(root && root.firstElementChild && !root.firstElementChild.classList.contains('hidden'));
+      });
+    }
+
+    function isShellOpen() {
+      const shell = document.getElementById('shell-modal');
+      return Boolean(shell && !shell.classList.contains('hidden'));
+    }
+
+    function unlockBodyScrollIfIdle() {
+      if (!indexOpen && !isShellOpen() && !hasOpenDynamicModal()) {
+        document.body.style.overflow = '';
+        document.body.classList.remove('index-open');
+      }
+    }
+
     function openIndex() {
       const overlay = document.getElementById('index-overlay');
       const btn = document.getElementById('index-open-btn');
       const lbl = document.getElementById('index-pill-label');
       if (!overlay) return;
+      if (isShellOpen()) _shellCtrl.close();
       indexOpen = true;
       overlay.setAttribute('data-open', 'true');
       overlay.classList.add('is-open');
@@ -2505,6 +2557,7 @@ BUILD / BREAK / INVESTIGATE`;
       btn?.classList.remove('is-open');
       if (lbl) lbl.textContent = 'index';
       document.body.classList.remove('index-open');
+      unlockBodyScrollIfIdle();
       window.dispatchEvent(new CustomEvent('benjamin:index', { detail: { open: false } }));
     }
 
@@ -2572,8 +2625,7 @@ BUILD / BREAK / INVESTIGATE`;
           reducedMotion: document.body.classList.contains('reduced-motion-user'),
           lampLit: Boolean(hero && hero.classList.contains('lamp-lit')),
         };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        return true;
+        return safeStorage.set(STORAGE_KEY, JSON.stringify(payload));
       } catch (_) {
         return false;
       }
@@ -2653,13 +2705,17 @@ BUILD / BREAK / INVESTIGATE`;
 
     function restoreState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = safeStorage.get(STORAGE_KEY);
         if (!raw) {
           document.body.setAttribute('data-lighting', _lightingMode);
           return;
         }
         const data = JSON.parse(raw);
-        if (!data || typeof data !== 'object') return;
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          safeStorage.remove(STORAGE_KEY);
+          document.body.setAttribute('data-lighting', _lightingMode);
+          return;
+        }
         if (Array.isArray(data.clues)) {
           data.clues.forEach((id) => {
             if (typeof id === 'string' && id.trim()) {
@@ -2845,6 +2901,9 @@ BUILD / BREAK / INVESTIGATE`;
         window.dispatchEvent(new CustomEvent('benjamin:open-shortcuts'));
       },
       openSpotlight,
+      openDossier: () => document.getElementById('dossier-open-btn')?.click(),
+      safeStorage,
+      unlockScroll: unlockBodyScrollIfIdle,
       _toys,
       _toyLabels,
       reportToy,
@@ -2964,10 +3023,15 @@ BUILD / BREAK / INVESTIGATE`;
       const openShell = () => {
         if (indexOpen) closeIndex();
         modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
         setTimeout(() => input.focus(), 40);
         SFX.play(['E5', 'A5']);
       };
-      const closeShell = () => modal.classList.add('hidden');
+      const closeShell = () => {
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        unlockBodyScrollIfIdle();
+      };
 
       document.getElementById('shell-open-btn')?.addEventListener('click', openShell);
       document.getElementById('index-shell-btn')?.addEventListener('click', openShell);
@@ -2979,7 +3043,6 @@ BUILD / BREAK / INVESTIGATE`;
           e.preventDefault();
           modal.classList.contains('hidden') ? openShell() : closeShell();
         }
-        if (e.key === 'Escape') closeShell();
       });
 
       function printLine(html) {
@@ -3318,7 +3381,21 @@ BUILD / BREAK / INVESTIGATE`;
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && indexOpen) closeIndex();
+        if (e.key !== 'Escape') return;
+        // Let any topmost dynamic modal (Dossier / Case Study / Shortcuts / Clearance / Spotlight) handle Escape first
+        if (hasOpenDynamicModal()) return;
+        if (isShellOpen()) {
+          _shellCtrl.close();
+          return;
+        }
+        if (indexOpen) {
+          closeIndex();
+          return;
+        }
+        if (currentMode === 'read') {
+          setViewMode('watch');
+          unlockBodyScrollIfIdle();
+        }
       });
 
       // --- ROOM 02: ISOMETRIC BUILD ARCHITECTURE SLABS + GALLERY PLATE SYNC ---

@@ -18,6 +18,7 @@
   const EVENTS_API_URL = `https://api.github.com/users/${GITHUB_USER}/events/public?per_page=15`;
   const CACHE_KEY = 'benjamin_github_radar_v3';
   const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+  const FETCH_TIMEOUT_MS = 6500; // 6.5s AbortController guard
 
   let initialized = false;
 
@@ -120,30 +121,156 @@
     } catch (_) {}
   }
 
-  async function computeSha256(str) {
-    if (typeof api().sha256 === 'function') {
-      return api().sha256(str);
-    }
-    if (window.crypto && window.crypto.subtle) {
-      const bytes = new TextEncoder().encode(String(str));
-      const buf = await window.crypto.subtle.digest('SHA-256', bytes);
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-    return '0'.repeat(64);
+  function closeShellIfOpen() {
+    try {
+      const shellEl = document.getElementById('shell-modal');
+      if (shellEl && !shellEl.classList.contains('hidden')) {
+        if (typeof api().closeShell === 'function') api().closeShell();
+        else shellEl.classList.add('hidden');
+      }
+    } catch (_) {}
   }
 
-  /* ==================== RACE-SAFE SPRING MODAL HELPERS ==================== */
+  // RFC 6234 pure-JS SHA-256 fallback for non-HTTPS LAN origins where crypto.subtle is unavailable
+  function sha256Fallback(str) {
+    const bytes = typeof TextEncoder !== 'undefined'
+      ? new TextEncoder().encode(String(str))
+      : Array.from(unescape(encodeURIComponent(String(str))), (ch) => ch.charCodeAt(0));
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ];
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const len = bytes.length;
+    const paddedLen = (((len + 9) + 63) >> 6) << 6;
+    const msg = new Uint8Array(paddedLen);
+    msg.set(bytes);
+    msg[len] = 0x80;
+    const bitLenHi = Math.floor((len * 8) / 0x100000000);
+    const bitLenLo = (len * 8) >>> 0;
+    const view = new DataView(msg.buffer);
+    view.setUint32(paddedLen - 8, bitLenHi, false);
+    view.setUint32(paddedLen - 4, bitLenLo, false);
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map((v) => v.toString(16).padStart(8, '0')).join('');
+  }
+
+  async function computeSha256(str) {
+    try {
+      if (typeof api().sha256 === 'function') {
+        const res = await api().sha256(str);
+        if (typeof res === 'string' && res.length === 64) return res;
+      }
+    } catch (_) {}
+    try {
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+        const bytes = new TextEncoder().encode(String(str));
+        const buf = await window.crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch (_) {}
+    return sha256Fallback(str);
+  }
+
+  /* ==================== RACE-SAFE SINGLE-ACTIVE MODAL STACK & SCROLL-LOCK ==================== */
   const _modalAnimState = new WeakMap();
+  const _managedModals = new Set();
+  let _scrollLockActive = false;
+  let _savedBodyOverflow = '';
+
+  function registerManagedModal(modalEl) {
+    if (modalEl) _managedModals.add(modalEl);
+  }
+
+  function isManagedModalOpen(modalEl) {
+    return Boolean(modalEl && !modalEl.classList.contains('hidden') && modalEl.getAttribute('data-closing') !== 'true');
+  }
+
+  function syncModalScrollLock() {
+    let anyOpen = false;
+    _managedModals.forEach((m) => {
+      if (isManagedModalOpen(m)) anyOpen = true;
+    });
+
+    if (anyOpen && !_scrollLockActive) {
+      _savedBodyOverflow = document.body.style.overflow || '';
+      document.body.style.overflow = 'hidden';
+      document.documentElement.classList.add('gh-modal-open');
+      _scrollLockActive = true;
+    } else if (!anyOpen && _scrollLockActive) {
+      let otherOverlayOpen = false;
+      try {
+        if (typeof api().isIndexOpen === 'function' && api().isIndexOpen()) otherOverlayOpen = true;
+        const shellEl = document.getElementById('shell-modal');
+        if (shellEl && !shellEl.classList.contains('hidden')) otherOverlayOpen = true;
+      } catch (_) {}
+      if (!otherOverlayOpen) {
+        document.body.style.overflow = _savedBodyOverflow;
+        try {
+          if (typeof api().unlockScroll === 'function') api().unlockScroll();
+        } catch (_) {}
+      }
+      document.documentElement.classList.remove('gh-modal-open');
+      _scrollLockActive = false;
+    }
+  }
+
+  function closeAllManagedModals(immediate, exceptEl) {
+    _managedModals.forEach((m) => {
+      if (m && m !== exceptEl && !m.classList.contains('hidden')) {
+        closeAnimatedModal(m, { immediate: Boolean(immediate) });
+      }
+    });
+    syncModalScrollLock();
+  }
 
   function openAnimatedModal(modalEl) {
     if (!modalEl) return;
+    registerManagedModal(modalEl);
+
+    // Enforce strict single-active-modal discipline: close Index, Shell, and any other open modal first
+    closeIndexIfOpen();
+    closeShellIfOpen();
+    closeAllManagedModals(true, modalEl);
+
     const prev = _modalAnimState.get(modalEl) || { gen: 0, timer: null };
     if (prev.timer) clearTimeout(prev.timer);
     const gen = prev.gen + 1;
     _modalAnimState.set(modalEl, { gen, timer: null });
 
     const card = modalEl.firstElementChild;
+    modalEl.removeAttribute('data-closing');
     modalEl.classList.remove('hidden');
+    syncModalScrollLock();
 
     if (prefersReducedMotion()) {
       modalEl.style.opacity = '1';
@@ -174,16 +301,30 @@
     });
   }
 
-  function closeAnimatedModal(modalEl) {
-    if (!modalEl || modalEl.classList.contains('hidden')) return;
+  function closeAnimatedModal(modalEl, opts) {
+    if (!modalEl || modalEl.classList.contains('hidden')) {
+      syncModalScrollLock();
+      return;
+    }
+    const immediate = Boolean(opts && opts.immediate);
     const prev = _modalAnimState.get(modalEl) || { gen: 0, timer: null };
     if (prev.timer) clearTimeout(prev.timer);
     const gen = prev.gen + 1;
 
     const card = modalEl.firstElementChild;
-    if (prefersReducedMotion()) {
+    modalEl.setAttribute('data-closing', 'true');
+    syncModalScrollLock();
+
+    if (immediate || prefersReducedMotion()) {
       _modalAnimState.set(modalEl, { gen, timer: null });
       modalEl.classList.add('hidden');
+      modalEl.removeAttribute('data-closing');
+      modalEl.style.opacity = '';
+      if (card) {
+        card.style.opacity = '';
+        card.style.transform = '';
+      }
+      syncModalScrollLock();
       return;
     }
 
@@ -199,11 +340,13 @@
       const cur = _modalAnimState.get(modalEl);
       if (!cur || cur.gen !== gen) return;
       modalEl.classList.add('hidden');
+      modalEl.removeAttribute('data-closing');
       modalEl.style.opacity = '';
       if (card) {
         card.style.opacity = '';
         card.style.transform = '';
       }
+      syncModalScrollLock();
     }, 210);
     _modalAnimState.set(modalEl, { gen, timer });
   }
@@ -1350,6 +1493,40 @@
     tape.innerHTML = `<div class="github-telegraph-inner flex items-center w-max">${track}${track}</div>`;
   }
 
+  let ghFetchSeq = 0;
+  let ghActiveController = null;
+
+  function fetchWithTimeout(url, options, timeoutMs, parentSignal) {
+    const ms = Number(timeoutMs) > 0 ? Number(timeoutMs) : FETCH_TIMEOUT_MS;
+    if (typeof AbortController === 'undefined') {
+      return Promise.race([
+        fetch(url, options),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Request timed out')), ms)),
+      ]);
+    }
+    const ctrl = new AbortController();
+    const onParentAbort = () => {
+      try { ctrl.abort(); } catch (_) {}
+    };
+    if (parentSignal) {
+      if (parentSignal.aborted) {
+        onParentAbort();
+      } else {
+        parentSignal.addEventListener('abort', onParentAbort, { once: true });
+      }
+    }
+    const timer = setTimeout(() => {
+      try { ctrl.abort(); } catch (_) {}
+    }, ms);
+    const mergedOpts = Object.assign({}, options || {}, { signal: ctrl.signal });
+    return fetch(url, mergedOpts).finally(() => {
+      clearTimeout(timer);
+      if (parentSignal) {
+        try { parentSignal.removeEventListener('abort', onParentAbort); } catch (_) {}
+      }
+    });
+  }
+
   async function fetchGitHubData(forceRefresh) {
     if (!forceRefresh) {
       const cached = readSessionCache();
@@ -1365,31 +1542,48 @@
       }
     }
 
+    if (ghActiveController) {
+      try { ghActiveController.abort(); } catch (_) {}
+      ghActiveController = null;
+    }
+    const reqSeq = ++ghFetchSeq;
+    const batchController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    ghActiveController = batchController;
+
     githubState.loading = true;
     renderGitHubRadar();
 
     try {
-      const [reposRes, eventsRes] = await Promise.all([
-        fetch(REPOS_API_URL, { headers: { Accept: 'application/vnd.github+json' } }),
-        fetch(EVENTS_API_URL, { headers: { Accept: 'application/vnd.github+json' } }),
+      const headers = { Accept: 'application/vnd.github+json' };
+      const signal = batchController ? batchController.signal : null;
+      const [reposSettled, eventsSettled] = await Promise.allSettled([
+        fetchWithTimeout(REPOS_API_URL, { headers }, FETCH_TIMEOUT_MS, signal),
+        fetchWithTimeout(EVENTS_API_URL, { headers }, FETCH_TIMEOUT_MS, signal),
       ]);
 
-      if (!reposRes.ok) {
-        throw new Error(`GitHub API HTTP ${reposRes.status}`);
+      if (reqSeq !== ghFetchSeq) return githubState;
+
+      if (reposSettled.status !== 'fulfilled' || !reposSettled.value || !reposSettled.value.ok) {
+        const status = reposSettled.status === 'fulfilled' && reposSettled.value ? reposSettled.value.status : 'TIMEOUT';
+        throw new Error(`GitHub API ${status}`);
       }
-      const rawRepos = await reposRes.json();
+      const rawRepos = await reposSettled.value.json();
+      if (reqSeq !== ghFetchSeq) return githubState;
       if (!Array.isArray(rawRepos) || rawRepos.length === 0) {
         throw new Error('Empty GitHub repository response');
       }
 
       let rawEvents = FALLBACK_EVENTS;
-      if (eventsRes && eventsRes.ok) {
-        const parsedEvents = await eventsRes.json();
-        if (Array.isArray(parsedEvents) && parsedEvents.length > 0) {
-          rawEvents = parsedEvents;
-        }
+      if (eventsSettled.status === 'fulfilled' && eventsSettled.value && eventsSettled.value.ok) {
+        try {
+          const parsedEvents = await eventsSettled.value.json();
+          if (Array.isArray(parsedEvents) && parsedEvents.length > 0) {
+            rawEvents = parsedEvents;
+          }
+        } catch (_) {}
       }
 
+      if (reqSeq !== ghFetchSeq) return githubState;
       githubState.repos = rawRepos.map(normalizeRepo);
       githubState.events = rawEvents.map(summarizeEvent);
       githubState.source = 'live';
@@ -1397,13 +1591,19 @@
       writeSessionCache(rawRepos, rawEvents);
       if (forceRefresh) toast('Synced live GitHub telemetry');
     } catch (_) {
+      if (reqSeq !== ghFetchSeq) return githubState;
       if (githubState.source !== 'live') {
         githubState.source = 'snapshot';
       }
-      if (forceRefresh) toast('GitHub API rate-limited — showing verified snapshot');
+      if (forceRefresh) toast('GitHub API unavailable or timed out — showing verified snapshot');
     } finally {
-      githubState.loading = false;
-      renderGitHubRadar({ decodeSync: Boolean(forceRefresh) });
+      if (ghActiveController === batchController) {
+        ghActiveController = null;
+      }
+      if (reqSeq === ghFetchSeq) {
+        githubState.loading = false;
+        renderGitHubRadar({ decodeSync: Boolean(forceRefresh) });
+      }
     }
 
     return githubState;
@@ -3480,6 +3680,32 @@
     initSkillProofCrossLinker();
     initFieldClearance();
     initStudioToysHud();
+
+    // Register all modals with the single-active-modal stack & coordinate with Index / Shell
+    [dossierModalEl, caseStudyModalEl, shortcutsModalEl, clearanceModalEl, spotlightModalEl].forEach(registerManagedModal);
+    window.addEventListener('benjamin:index', (e) => {
+      if (e && e.detail && e.detail.open) closeAllManagedModals(true);
+    });
+    window.addEventListener('benjamin:close-modals', () => closeAllManagedModals(true));
+    document.getElementById('shell-open-btn')?.addEventListener('click', () => closeAllManagedModals(true));
+    document.getElementById('index-shell-btn')?.addEventListener('click', () => closeAllManagedModals(true));
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && String(e.key || '').toLowerCase() === 'k') {
+        closeAllManagedModals(true);
+      }
+    }, true);
+
+    if (window.BENJAMIN) {
+      if (typeof window.BENJAMIN.openDossier !== 'function') {
+        window.BENJAMIN.openDossier = openRecruiterDossierForLens;
+      }
+      if (typeof window.BENJAMIN.openRecruiterModal !== 'function') {
+        window.BENJAMIN.openRecruiterModal = openRecruiterDossierForLens;
+      }
+      if (typeof window.BENJAMIN.closeAllModals !== 'function') {
+        window.BENJAMIN.closeAllModals = () => closeAllManagedModals(true);
+      }
+    }
   }
 
   if (window.BENJAMIN && window.BENJAMIN.isReady) {

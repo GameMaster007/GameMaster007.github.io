@@ -953,9 +953,26 @@
 
     if ('ResizeObserver' in window) {
       new ResizeObserver(resizeDust).observe(hero);
+      if (lampPropEl) new ResizeObserver(updateLampBeamGeometry).observe(lampPropEl);
     }
-    window.addEventListener('resize', resizeDust, { passive: true });
-    window.addEventListener('load', resizeDust);
+
+    let lampResizeTimer = null;
+    function scheduleLampGeometryResync() {
+      resizeDust();
+      if (lampResizeTimer) clearTimeout(lampResizeTimer);
+      lampResizeTimer = setTimeout(() => {
+        lampResizeTimer = null;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            resizeDust();
+          });
+        });
+      }, 180);
+    }
+
+    window.addEventListener('resize', scheduleLampGeometryResync, { passive: true });
+    window.addEventListener('orientationchange', scheduleLampGeometryResync, { passive: true });
+    window.addEventListener('load', scheduleLampGeometryResync);
 
     if (dustCanvas && 'MutationObserver' in window) {
       resizeDust();
@@ -1442,14 +1459,28 @@
     }
 
     if (mhBtn && figBtn) {
-      syncMouseholeGeometry();
-      const figImg = figBtn.querySelector('img');
-      if (figImg && !figImg.complete) figImg.addEventListener('load', syncMouseholeGeometry);
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(syncMouseholeGeometry).observe(figBtn);
+      let mhResizeTimer = null;
+      function scheduleMouseholeResync() {
+        syncMouseholeGeometry();
+        if (mhResizeTimer) clearTimeout(mhResizeTimer);
+        mhResizeTimer = setTimeout(() => {
+          mhResizeTimer = null;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(syncMouseholeGeometry);
+          });
+        }, 180);
       }
-      window.addEventListener('resize', syncMouseholeGeometry, { passive: true });
-      window.addEventListener('load', syncMouseholeGeometry);
+
+      scheduleMouseholeResync();
+      const figImg = figBtn.querySelector('img');
+      if (figImg && !figImg.complete) figImg.addEventListener('load', scheduleMouseholeResync);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(scheduleMouseholeResync).observe(figBtn);
+        if (stagePropsEl) new ResizeObserver(scheduleMouseholeResync).observe(stagePropsEl);
+      }
+      window.addEventListener('resize', scheduleMouseholeResync, { passive: true });
+      window.addEventListener('orientationchange', scheduleMouseholeResync, { passive: true });
+      window.addEventListener('load', scheduleMouseholeResync);
 
       let peekTimer = null;
       mhBtn.addEventListener('click', (e) => {
@@ -3039,7 +3070,31 @@
     });
 
     window.addEventListener('scroll', updateAdaptiveHud, { passive: true });
-    window.addEventListener('resize', updateAdaptiveHud, { passive: true });
+    let lastStRefreshW = window.innerWidth;
+    let stRefreshTimer = null;
+    function scheduleScrollTriggerWidthRefresh() {
+      updateAdaptiveHud();
+      const curW = window.innerWidth;
+      if (Math.abs(curW - lastStRefreshW) < 24) return;
+      lastStRefreshW = curW;
+      if (stRefreshTimer) clearTimeout(stRefreshTimer);
+      stRefreshTimer = setTimeout(() => {
+        stRefreshTimer = null;
+        requestAnimationFrame(() => {
+          try {
+            if (typeof ScrollTrigger !== 'undefined' && typeof ScrollTrigger.refresh === 'function') {
+              ScrollTrigger.refresh();
+            }
+          } catch (_err) {}
+          updateAdaptiveHud();
+        });
+      }, 220);
+    }
+    window.addEventListener('resize', scheduleScrollTriggerWidthRefresh, { passive: true });
+    window.addEventListener('orientationchange', () => {
+      lastStRefreshW = -1;
+      scheduleScrollTriggerWidthRefresh();
+    }, { passive: true });
     window.addEventListener('benjamin:mode', updateAdaptiveHud);
     window.addEventListener('benjamin:index', updateAdaptiveHud);
     updateAdaptiveHud();
@@ -4510,6 +4565,32 @@
     let lastWipeAt = 0;
     let isWiping = false;
     let wipeEndTimer = null;
+    let wipeWatchdogTimer = null;
+
+    function resetStageVeil() {
+      if (wipeEndTimer) {
+        clearTimeout(wipeEndTimer);
+        wipeEndTimer = null;
+      }
+      if (wipeWatchdogTimer) {
+        clearTimeout(wipeWatchdogTimer);
+        wipeWatchdogTimer = null;
+      }
+      isWiping = false;
+      if (veil) {
+        veil.classList.remove('is-wiping');
+        veil.style.opacity = '';
+        veil.style.pointerEvents = 'none';
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isWiping) resetStageVeil();
+    });
+    window.addEventListener('pageshow', resetStageVeil);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isWiping) resetStageVeil();
+    });
 
     document.addEventListener(
       'pointerdown',
@@ -4563,15 +4644,14 @@
           }, 185);
 
           if (wipeEndTimer) clearTimeout(wipeEndTimer);
-          wipeEndTimer = setTimeout(() => {
-            veil.classList.remove('is-wiping');
-            isWiping = false;
-            wipeEndTimer = null;
-          }, 470);
+          wipeEndTimer = setTimeout(resetStageVeil, 470);
+
+          // Hard 1200ms failsafe watchdog so rapid clicks can never trap the transition veil
+          if (wipeWatchdogTimer) clearTimeout(wipeWatchdogTimer);
+          wipeWatchdogTimer = setTimeout(resetStageVeil, 1200);
           return;
         } catch (_err) {
-          isWiping = false;
-          veil.classList.remove('is-wiping');
+          resetStageVeil();
           return origScrollTo(targetOrSel, opts);
         }
       };
