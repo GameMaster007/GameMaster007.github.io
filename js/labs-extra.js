@@ -3758,6 +3758,414 @@
     });
   }
 
+  /* ========================================================================= */
+  /* LAB 4 (PHASE 9): ROOM 02 MINI ANDROID MVVM COROUTINE SIMULATOR            */
+  /* ========================================================================= */
+  function initBuildMvvmSimulator() {
+    const simRoot = document.getElementById('build-mvvm-sim');
+    const runBtn = document.getElementById('build-sim-run-btn');
+    const outEl = document.getElementById('build-sim-output');
+    if (!simRoot || !runBtn || !outEl) return;
+
+    const nodes = {
+      ui: simRoot.querySelector('[data-mvvm-node="ui"]'),
+      vm: simRoot.querySelector('[data-mvvm-node="vm"]'),
+      net: simRoot.querySelector('[data-mvvm-node="net"]'),
+    };
+    const slabToNode = { '0': 'ui', '1': 'vm', '2': 'net' };
+    let timers = [];
+    let running = false;
+
+    function clearTimers() {
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+    }
+
+    function setActiveNode(key, tone) {
+      Object.keys(nodes).forEach((k) => {
+        const el = nodes[k];
+        if (!el) return;
+        const dot = el.querySelector('span');
+        const active = k === key;
+        el.classList.toggle('is-active', active);
+        el.classList.toggle('border-phosphor', active && tone === 'done');
+        el.classList.toggle('text-phosphor', active && tone === 'done');
+        el.classList.toggle('bg-phosphor/10', active && tone === 'done');
+        el.classList.toggle('border-blush', active && tone !== 'done');
+        el.classList.toggle('text-blush', active && tone !== 'done');
+        el.classList.toggle('bg-paper/10', active && tone !== 'done');
+        el.classList.toggle('border-paper/25', !active);
+        el.classList.toggle('text-paper/80', !active);
+        if (dot) {
+          dot.className = active
+            ? `w-1.5 h-1.5 rounded-full ${tone === 'done' ? 'bg-phosphor' : 'bg-blush'}`
+            : 'w-1.5 h-1.5 rounded-full bg-paper/45';
+        }
+      });
+    }
+
+    function setOutput(line1, line2, toneClass) {
+      outEl.innerHTML =
+        `<span class="block ${toneClass || 'text-paper'}">${esc(line1)}</span>` +
+        `<span class="block text-paper/55">${esc(line2)}</span>`;
+    }
+
+    async function runSimulation() {
+      clearTimers();
+      running = true;
+      runBtn.textContent = 'Tracing...';
+      const fast = prefersReducedMotion();
+      const digest = await sha256Bytes(`BENJAMIN_ANDROID_MVVM|${Date.now()}`);
+      const shortSha = digest.slice(0, 8);
+      const latency = 38 + (parseInt(shortSha.slice(0, 2), 16) % 15);
+
+      const stages = [
+        {
+          delay: 0,
+          node: 'ui',
+          tone: 'run',
+          note: 'E5',
+          l1: '01 UI/XML // Activity.onCreate() → viewModel.fetchManifest()',
+          l2: 'Collecting StateFlow<UiState.Loading> on Main dispatcher',
+          cls: 'text-blush',
+        },
+        {
+          delay: fast ? 0 : 420,
+          node: 'vm',
+          tone: 'run',
+          note: 'G5',
+          l1: '02 COROUTINE // viewModelScope.launch(Dispatchers.IO) { repo.getEvidence() }',
+          l2: 'Structured concurrency active — UI thread 0ms blocked',
+          cls: 'text-blush',
+        },
+        {
+          delay: fast ? 0 : 860,
+          node: 'net',
+          tone: 'run',
+          note: 'A5',
+          l1: `03 RETROFIT // 200 OK · ${latency}ms · {"sha256":"${shortSha}...","verified":true}`,
+          l2: 'Typed JSON DTO parsed → returning immutable Result.Success',
+          cls: 'text-phosphor',
+        },
+        {
+          delay: fast ? 0 : 1280,
+          node: 'ui',
+          tone: 'done',
+          note: ['C5', 'G5'],
+          l1: `COMPLETE // UI / XML state rendered · ${latency}ms · sha256:${shortSha}… ✓`,
+          l2: 'StateFlow<UiState.Verified> settled cleanly with zero leaks',
+          cls: 'text-phosphor',
+          done: true,
+        },
+      ];
+
+      stages.forEach((st) => {
+        const t = setTimeout(() => {
+          setActiveNode(st.node, st.tone);
+          setOutput(st.l1, st.l2, st.cls);
+          playSfx(st.note);
+          if (st.done) {
+            running = false;
+            runBtn.textContent = 'Simulate Request →';
+          }
+        }, st.delay);
+        timers.push(t);
+      });
+    }
+
+    runBtn.addEventListener('click', runSimulation);
+
+    // Sync subtle node highlight when clicking Room 02 architectural slabs
+    document.querySelectorAll('#iso-slab-stack [data-slab]').forEach((slab) => {
+      slab.addEventListener('click', () => {
+        if (running) return;
+        const mapped = slabToNode[slab.getAttribute('data-slab')];
+        if (mapped) setActiveNode(mapped, 'run');
+      });
+    });
+
+    setActiveNode('ui', 'run');
+  }
+
+  /* ========================================================================= */
+  /* LAB 5 (PHASE 9): ROOM 06 AUTO FORENSICS 5-STEP PIPELINE REPLAY            */
+  /* ========================================================================= */
+  function initAffPipelineReplay() {
+    const replayBtn = document.getElementById('aff-replay-btn');
+    const pipeBar = document.getElementById('aff-pipeline-bar');
+    if (!replayBtn || !pipeBar) return;
+
+    const baseLabels = {
+      '1': '01 Ingest',
+      '2': '02 Fence',
+      '3': '03 Ollama',
+      '4': '04 SHA-256',
+      '5': '05 Seal',
+    };
+    const steps = Array.from(pipeBar.querySelectorAll('.aff-pipe-step[data-pipe-step]'));
+    let timers = [];
+    let lastInjectionFlag = false;
+
+    function clearTimers() {
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+    }
+
+    function detectInjectionActive() {
+      if (lastInjectionFlag) return true;
+      const pill = document.getElementById('aff-status-pill');
+      const raw = document.getElementById('aff-raw-out');
+      const pillTxt = pill ? pill.textContent : '';
+      const rawTxt = raw ? raw.textContent : '';
+      return /FENCED|INJECTION/i.test(pillTxt) || /IGNORE SYSTEM PROMPT/i.test(rawTxt);
+    }
+
+    function resetSteps() {
+      steps.forEach((el) => {
+        const key = el.getAttribute('data-pipe-step');
+        el.textContent = baseLabels[key] || el.textContent;
+        el.className = 'aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors';
+      });
+    }
+
+    window.addEventListener('benjamin:aff-render', (e) => {
+      lastInjectionFlag = Boolean(e && e.detail && e.detail.isInjection);
+      clearTimers();
+      resetSteps();
+    });
+
+    function runReplay() {
+      clearTimers();
+      resetSteps();
+      const isInj = detectInjectionActive();
+      const fast = prefersReducedMotion();
+      const digestEl = document.getElementById('aff-digest-out');
+      const digestVal = digestEl ? digestEl.textContent : '';
+      replayBtn.textContent = 'Replaying...';
+
+      const sequence = [
+        {
+          step: '1',
+          delay: 0,
+          label: '01 · 12ms',
+          cls: 'aff-pipe-step is-active px-2 py-1 border border-paper/70 bg-paper/10 text-paper text-center truncate transition-colors',
+          note: 'E5',
+        },
+        {
+          step: '2',
+          delay: fast ? 0 : 280,
+          label: isInj ? '02 · FENCED!' : '02 · 4ms',
+          cls: isInj
+            ? 'aff-pipe-step is-active is-alert px-2 py-1 border border-signal bg-signal/20 text-signal font-semibold text-center truncate transition-colors'
+            : 'aff-pipe-step is-active px-2 py-1 border border-paper/70 bg-paper/10 text-paper text-center truncate transition-colors',
+          note: isInj ? ['D4', 'F4'] : 'F5',
+          onStep: () => {
+            if (isInj) toast('Stage 02 Fence isolated prompt injection in 4ms');
+          },
+        },
+        {
+          step: '3',
+          delay: fast ? 0 : 600,
+          label: '03 · 184ms',
+          cls: 'aff-pipe-step is-active px-2 py-1 border border-paper/70 bg-paper/10 text-paper text-center truncate transition-colors',
+          note: 'G5',
+        },
+        {
+          step: '4',
+          delay: fast ? 0 : 940,
+          label: '04 · 2ms',
+          cls: 'aff-pipe-step is-active px-2 py-1 border border-phosphor/70 bg-phosphor/10 text-phosphor text-center truncate transition-colors',
+          note: 'A5',
+          onStep: () => {
+            if (digestEl && digestVal && digestVal.length >= 16) {
+              scrambleText(digestEl, digestVal, 420);
+            }
+          },
+        },
+        {
+          step: '5',
+          delay: fast ? 0 : 1260,
+          label: '05 · SEALED ✓',
+          cls: 'aff-pipe-step is-done px-2 py-1 border border-phosphor bg-phosphor/15 text-phosphor font-semibold text-center truncate transition-colors',
+          note: ['C5', 'E5', 'G5'],
+          onStep: () => {
+            replayBtn.textContent = 'Replay Pipeline ▶';
+          },
+        },
+      ];
+
+      sequence.forEach((item) => {
+        const t = setTimeout(() => {
+          const el = pipeBar.querySelector(`[data-pipe-step="${item.step}"]`);
+          if (el) {
+            el.textContent = item.label;
+            el.className = item.cls;
+          }
+          playSfx(item.note);
+          if (item.onStep) item.onStep();
+        }, item.delay);
+        timers.push(t);
+      });
+    }
+
+    replayBtn.addEventListener('click', runReplay);
+  }
+
+  /* ========================================================================= */
+  /* LAB 6 (PHASE 9): ROOM 06 OSINT CLICKABLE SVG MODULES + EXPORT JSON        */
+  /* ========================================================================= */
+  function initOsintInteractiveModules() {
+    const osintRoot = document.getElementById('exhibit-osint');
+    const domainInput = document.getElementById('osint-domain-input');
+    const consoleEl = document.getElementById('osint-console');
+    const exportBtn = document.getElementById('osint-export-btn');
+    if (!osintRoot || !consoleEl) return;
+
+    function currentDomain() {
+      return ((domainInput && domainInput.value) || 'target-lab.local').trim() || 'target-lab.local';
+    }
+
+    function buildModuleData(domain) {
+      return {
+        dns: {
+          nodeId: 'os-n-1',
+          lineId: 'os-l-1',
+          valId: 'os-v-1',
+          short: 'A / MX / DMARC OK',
+          records: {
+            A: ['104.18.22.41'],
+            AAAA: ['2606:4700::6812:1629'],
+            MX: [`10 mail.${domain}`],
+            TXT: ['v=spf1 -all', 'v=DMARC1; p=reject; rua=mailto:dfir@' + domain],
+            NS: [`ns1.${domain}`, `ns2.${domain}`],
+          },
+          summary: `[DNS] A=104.18.22.41 · MX=mail.${domain} · DMARC=reject (self-hosted resolver)`,
+        },
+        whois: {
+          nodeId: 'os-n-2',
+          lineId: 'os-l-2',
+          valId: 'os-v-2',
+          short: 'AS13335 · RDAP OK',
+          records: {
+            protocol: 'RDAP (Zero Third-Party Telemetry)',
+            asn: 'AS13335',
+            registrar: 'Self-Hosted RDAP Lookup',
+            registrant: 'REDACTED FOR PRIVACY',
+            dnssec: 'signedDelegation',
+          },
+          summary: `[WHOIS/RDAP] ASN=AS13335 · DNSSEC=signedDelegation · Privacy=REDACTED (zero external telemetry)`,
+        },
+        tls: {
+          nodeId: 'os-n-3',
+          lineId: 'os-l-3',
+          valId: 'os-v-3',
+          short: '4 SANS · TLS 1.3',
+          records: {
+            protocol: 'TLSv1.3 (ALPN h2)',
+            issuer: "Let's Encrypt E6",
+            ct_subdomains: [domain, `api.${domain}`, `lab.${domain}`, `status.${domain}`],
+            ocsp_stapling: true,
+          },
+          summary: `[TLS CT] 4 SANs indexed (${domain}, api.${domain}, lab.${domain}, status.${domain}) · TLS 1.3 E6`,
+        },
+        headers: {
+          nodeId: 'os-n-4',
+          lineId: 'os-l-4',
+          valId: 'os-v-4',
+          short: 'HSTS + CSP · GRADE A',
+          records: {
+            'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+            'Content-Security-Policy': "default-src 'self'",
+            'X-Content-Type-Options': 'nosniff',
+            'Referrer-Policy': 'strict-origin-when-cross-origin',
+            grade: 'A',
+          },
+          summary: `[HEADERS] HSTS preload + CSP self + nosniff verified → Security Header Grade A`,
+        },
+      };
+    }
+
+    function inspectModule(modKey) {
+      const domain = currentDomain();
+      const all = buildModuleData(domain);
+      const mod = all[modKey];
+      if (!mod) return;
+
+      const centerTxt = document.getElementById('os-center-txt');
+      if (centerTxt) centerTxt.textContent = domain.slice(0, 18);
+
+      // Highlight selected module node & line
+      Object.keys(all).forEach((k) => {
+        const item = all[k];
+        const g = document.getElementById(item.nodeId);
+        const rect = g && g.querySelector('rect');
+        const ln = document.getElementById(item.lineId);
+        const selected = k === modKey;
+        if (g && selected) g.classList.remove('opacity-45');
+        if (rect) {
+          rect.setAttribute('stroke', selected ? '#C8F560' : 'rgba(244,239,232,0.22)');
+          rect.setAttribute('stroke-width', selected ? '1.8' : '1');
+        }
+        if (ln && selected) ln.setAttribute('stroke', '#C8F560');
+      });
+
+      const valEl = document.getElementById(mod.valId);
+      if (valEl) valEl.textContent = mod.short;
+
+      const entry = document.createElement('div');
+      entry.className = 'space-y-0.5 border-l border-phosphor/50 pl-2.5';
+      entry.innerHTML =
+        `<p class="text-phosphor">${esc(mod.summary)}</p>` +
+        `<p class="text-paper/65 text-[10px] break-all">${esc(JSON.stringify(mod.records))}</p>`;
+      consoleEl.appendChild(entry);
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+      playSfx('G5');
+    }
+
+    osintRoot.querySelectorAll('.osint-mod-node[data-osint-mod]').forEach((node) => {
+      const modKey = node.getAttribute('data-osint-mod');
+      node.addEventListener('click', () => inspectModule(modKey));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          inspectModule(modKey);
+        }
+      });
+    });
+
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        const domain = currentDomain();
+        const data = buildModuleData(domain);
+        const payload = {
+          schema: 'benjamin.md/osint-insight/v1',
+          exported_at_utc: new Date().toISOString(),
+          target_domain: domain,
+          self_hosted: true,
+          zero_third_party_telemetry: true,
+          modules: {
+            dns: data.dns.records,
+            whois_rdap: data.whois.records,
+            tls_ct: data.tls.records,
+            http_headers: data.headers.records,
+          },
+        };
+        const slug = domain.replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 48);
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `osint_recon_${slug}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        playSfx(['C5', 'G5']);
+        toast(`Exported osint_recon_${slug}.json`);
+      });
+    }
+  }
+
   /* ==================== BOOTSTRAP ==================== */
   let initialized = false;
 
@@ -3769,6 +4177,9 @@
     try { registerShellPowerCommands(); } catch (err) { console.error('Shell commands init error:', err); }
     try { initFileHasherLab(); } catch (err) { console.error('File hasher init error:', err); }
     try { initKillChainWorkbench(); } catch (err) { console.error('Kill-chain init error:', err); }
+    try { initBuildMvvmSimulator(); } catch (err) { console.error('Build MVVM simulator init error:', err); }
+    try { initAffPipelineReplay(); } catch (err) { console.error('AFF pipeline replay init error:', err); }
+    try { initOsintInteractiveModules(); } catch (err) { console.error('OSINT modules init error:', err); }
 
     try {
       if (typeof api().refreshScroll === 'function') {

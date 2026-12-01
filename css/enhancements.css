@@ -1448,12 +1448,14 @@ body.mode-transitioning #read-view {
 }
 
 /* Room 07B: Hover ink-underline glide on ruled ledger rows */
-#scene-log .divide-y > div {
+#scene-log .divide-y > div,
+#scene-log .divide-y > details {
   position: relative;
   transition: background-color 0.35s ease;
 }
 
-#scene-log .divide-y > div::after {
+#scene-log .divide-y > div::after,
+#scene-log .divide-y > details::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1467,7 +1469,8 @@ body.mode-transitioning #read-view {
   pointer-events: none;
 }
 
-#scene-log .divide-y > div:hover::after {
+#scene-log .divide-y > div:hover::after,
+#scene-log .divide-y > details:hover::after {
   transform: scaleX(1);
 }
 
@@ -2400,12 +2403,14 @@ body.reduced-motion-user .editorial-underline::after {
 
 /* Subtle Scroll-Velocity Weight (±1.2deg max while scrolling, snaps cleanly to none at rest) */
 body.is-scroll-tilting #scene-log .divide-y > div,
+body.is-scroll-tilting #scene-log .divide-y > details,
 body.is-scroll-tilting #scene-github .repo-card {
   transform: perspective(1000px) rotateX(var(--scroll-tilt, 0deg));
   transform-origin: center center;
 }
 
 body.reduced-motion-user #scene-log .divide-y > div,
+body.reduced-motion-user #scene-log .divide-y > details,
 body.reduced-motion-user #scene-github .repo-card {
   transform: none !important;
 }
@@ -3107,6 +3112,337 @@ body.reduced-motion-user #scene-github .repo-card {
 }
 
 /* ============================================================================
+ * 12D. PHASE 9 — LIVING GALLERY WORLD & DEEP ROOM-BY-ROOM MAGIC
+ * Mouse-Hole Peek, Archival Ink Stamps, Magritte Sunbeam, MVVM Sim,
+ * Pipeline Bar, Telegraph Tape, Expandable Ledger & Gallery Lighting Modes
+ * ============================================================================ */
+
+/* 1. Hero Wooden Mouse-Hole Arch Trigger & Cheeky Blinking Golden Eyes */
+.hero-mousehole-trigger {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 50% 50% 4px 4px;
+  z-index: 24;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-mousehole-trigger .mousehole-eyes {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%) scale(0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.34s var(--ease-expo);
+}
+
+.hero-mousehole-trigger .mousehole-eyes span {
+  display: block;
+  width: 6px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #FFF8D6 0%, #F6CA4D 58%, #C98B12 100%);
+  box-shadow: 0 0 8px rgba(255, 224, 118, 0.85);
+}
+
+.hero-mousehole-trigger.is-peeking .mousehole-eyes {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hero-mousehole-trigger.is-peeking .mousehole-eyes span {
+  animation: mouseholeBlink 2.1s ease-in-out forwards;
+}
+
+@keyframes mouseholeBlink {
+  0%, 28%, 36%, 68%, 76%, 100% { transform: scaleY(1); }
+  32%, 72% { transform: scaleY(0.12); }
+}
+
+/* 2. Room 01 Archival Signal Vermilion Rubber Ink Stamps */
+.about-stamp-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.archival-ink-stamp {
+  position: absolute;
+  padding: 0.45rem 0.78rem;
+  border: 2px solid rgba(252, 65, 9, 0.78);
+  outline: 1px solid rgba(252, 65, 9, 0.35);
+  outline-offset: 2px;
+  color: rgba(252, 65, 9, 0.82);
+  background: rgba(252, 65, 9, 0.035);
+  font-family: var(--f-code);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+  transform: rotate(var(--stamp-rot, -7deg)) scale(1);
+  animation: rubberStampSlam 0.36s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+  transition: opacity 0.45s ease;
+}
+
+.archival-ink-stamp strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.archival-ink-stamp span {
+  display: block;
+  font-size: 8.5px;
+  opacity: 0.85;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+@keyframes rubberStampSlam {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--stamp-rot, -7deg)) scale(1.65);
+    filter: blur(1.5px);
+  }
+  65% {
+    opacity: 0.92;
+    transform: rotate(var(--stamp-rot, -7deg)) scale(0.95);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0.82;
+    transform: rotate(var(--stamp-rot, -7deg)) scale(1);
+  }
+}
+
+/* 3. Room 02 Mini Android MVVM Simulator Styling */
+#build-mvvm-sim .mvvm-node {
+  position: relative;
+  background: rgba(244, 239, 232, 0.03);
+  transition: border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+}
+
+#build-mvvm-sim .mvvm-node.is-active,
+#build-mvvm-sim .mvvm-node[data-active="true"] {
+  border-color: var(--phosphor) !important;
+  color: var(--paper) !important;
+  background: rgba(200, 245, 96, 0.11);
+  box-shadow: 0 0 16px -4px rgba(200, 245, 96, 0.4);
+}
+
+#build-mvvm-sim .mvvm-node.is-active > span:first-child,
+#build-mvvm-sim .mvvm-node[data-active="true"] > span:first-child {
+  background-color: var(--phosphor) !important;
+}
+
+/* 4. Room 03 Magritte Diagonal Gallery Sunbeam Wash */
+.magritte-sunbeam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    116deg,
+    transparent 48%,
+    rgba(255, 247, 224, 0.05) 60%,
+    rgba(255, 245, 214, 0.14) 71%,
+    rgba(255, 242, 206, 0.07) 80%,
+    transparent 91%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.78;
+  animation: magritteSunDrift 13s ease-in-out infinite;
+}
+
+@keyframes magritteSunDrift {
+  0%, 100% { opacity: 0.62; transform: translate3d(-1.2%, 0, 0); }
+  50% { opacity: 0.92; transform: translate3d(1.4%, 0, 0); }
+}
+
+/* 5. Room 06 Auto Forensics Pipeline Bar, OSINT Nodes & pcaplens Filter Bar */
+.aff-pipe-step {
+  position: relative;
+  background: rgba(244, 239, 232, 0.02);
+}
+
+.aff-pipe-step.is-running,
+.aff-pipe-step.is-active {
+  border-color: var(--phosphor) !important;
+  color: var(--phosphor) !important;
+  background: rgba(200, 245, 96, 0.1) !important;
+}
+
+.aff-pipe-step.is-done {
+  border-color: rgba(200, 245, 96, 0.5) !important;
+  color: var(--paper) !important;
+  background: rgba(200, 245, 96, 0.05) !important;
+}
+
+.aff-pipe-step.is-fenced,
+.aff-pipe-step.is-alert {
+  border-color: var(--signal) !important;
+  color: var(--signal) !important;
+  background: rgba(252, 65, 9, 0.14) !important;
+}
+
+.osint-mod-node {
+  outline: none;
+}
+
+.osint-mod-node rect {
+  transition: stroke 0.25s ease, fill 0.25s ease;
+}
+
+.osint-mod-node:hover rect,
+.osint-mod-node:focus-visible rect,
+.osint-mod-node.is-selected rect {
+  stroke: var(--phosphor) !important;
+  fill: #1A1B1E !important;
+}
+
+#pcap-filter-bar .pcap-filter-btn {
+  cursor: pointer;
+}
+
+/* 6. Room 07 Perforated Telegraph Commit Tape Ribbon */
+.github-telegraph-tape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  z-index: 12;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-color: #EFE8DA;
+  color: var(--ink);
+  border-top: 1px solid rgba(28, 26, 27, 0.22);
+  border-bottom: 1px solid rgba(28, 26, 27, 0.18);
+  background-image:
+    radial-gradient(circle, rgba(11, 65, 194, 0.52) 1.3px, transparent 1.5px),
+    radial-gradient(circle, rgba(11, 65, 194, 0.52) 1.3px, transparent 1.5px);
+  background-size: 16px 6px, 16px 6px;
+  background-position: 0 2px, 0 calc(100% - 2px);
+  background-repeat: repeat-x, repeat-x;
+  font-family: var(--f-code);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.github-telegraph-tape:empty {
+  display: none;
+}
+
+.github-telegraph-tape > .github-telegraph-inner,
+.github-telegraph-tape .telegraph-tape-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  animation: telegraphTapeScroll 42s linear infinite;
+}
+
+.github-telegraph-tape:hover > .github-telegraph-inner,
+.github-telegraph-tape:hover .telegraph-tape-track {
+  animation-play-state: paused;
+}
+
+@keyframes telegraphTapeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* 7. Room 08 Expandable Education & Experience Ledger (<details class="log-entry-expand">) */
+.log-entry-expand summary::-webkit-details-marker {
+  display: none;
+}
+
+.log-entry-expand[open] > div {
+  animation: logExpandFade 0.34s var(--ease-expo) forwards;
+}
+
+@keyframes logExpandFade {
+  0% { opacity: 0; transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 8. Curated Gallery Lighting Atmospheres (body[data-lighting="studio"|"golden"|"contrast"])
+ * Applied to #watch-view + fixed ::after wash so position:fixed chrome is NEVER disturbed! */
+body[data-lighting="golden"] #watch-view {
+  filter: sepia(0.1) saturate(1.06) brightness(1.01);
+  transition: filter 0.55s var(--ease-expo);
+}
+
+body[data-lighting="golden"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 43;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 214, 138, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 115% 115% at 50% 50%, transparent 56%, rgba(44, 24, 6, 0.22) 100%);
+  mix-blend-mode: soft-light;
+}
+
+body[data-lighting="contrast"] #watch-view {
+  filter: contrast(1.09) saturate(1.04);
+  transition: filter 0.4s var(--ease-expo);
+}
+
+body[data-lighting="contrast"] .film-grain {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+body[data-lighting="contrast"] .scene-section {
+  border-color: rgba(28, 26, 27, 0.28);
+}
+
+body[data-lighting="contrast"] #read-view {
+  filter: contrast(1.08);
+}
+
+/* 9. Global Spotlight Quick-Jump Modal Polish (#spotlight-modal-root) */
+#spotlight-modal-root .spotlight-item.is-selected,
+#spotlight-modal-root [aria-selected="true"] {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-color: rgba(28, 26, 27, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .github-telegraph-tape > .github-telegraph-inner,
+  .github-telegraph-tape .telegraph-tape-track,
+  .magritte-sunbeam {
+    animation: none !important;
+  }
+}
+
+body.reduced-motion-user .github-telegraph-tape > .github-telegraph-inner,
+body.reduced-motion-user .github-telegraph-tape .telegraph-tape-track,
+body.reduced-motion-user .magritte-sunbeam {
+  animation: none !important;
+}
+
+/* ============================================================================
  * 13. PRINT / SAVE PDF DOSSIER STYLESHEET (@media print)
  * ============================================================================ */
 
@@ -3139,6 +3475,10 @@ body.reduced-motion-user #scene-github .repo-card {
   #ctf-modal-root,
   #case-study-modal-root,
   #shortcuts-modal-root,
+  #spotlight-modal-root,
+  #about-stamp-layer,
+  .magritte-sunbeam,
+  .github-telegraph-tape,
   #xray-telemetry-hud,
   #konami-confetti-canvas,
   #watch-view,

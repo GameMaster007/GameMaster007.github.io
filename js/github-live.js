@@ -541,12 +541,26 @@
       summary = `Published release in ${shortRepo}`;
     }
 
+    const rawSha = (payload && payload.head)
+      || (Array.isArray(payload.commits) && payload.commits[0] && payload.commits[0].sha)
+      || '';
+    const fallbackShas = {
+      'gamemaster007.github.io': '8983f57',
+      'auto-forensics': 'a4c5e02',
+      pcaplens: 'd99f629',
+      'pequalnp-proofs': '4512c72',
+    };
+    const sha7 = rawSha
+      ? String(rawSha).slice(0, 7)
+      : (fallbackShas[shortRepo.toLowerCase()] || '7d34215');
+
     return {
       badge,
       badgeCls,
       repo: shortRepo,
       repoUrl: safeUrl(`https://github.com/${fullRepo}`),
       summary: summary.length > 82 ? `${summary.slice(0, 79)}...` : summary,
+      sha7,
       createdAt: (ev && ev.created_at) || '',
       when: formatRelativeTime(ev && ev.created_at),
     };
@@ -845,19 +859,22 @@
                 ${topicTagsHtml}
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                  <div class="lg:col-span-7 flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
+                  <div class="lg:col-span-6 flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
                     <span class="text-signal shrink-0">$</span>
                     <code class="truncate select-all">${esc(repo.cloneCmd)}</code>
                   </div>
-                  <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-2.5 text-[11px]">
+                  <div class="lg:col-span-6 flex flex-wrap lg:justify-end items-center gap-2 text-[11px]">
                     <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors font-medium">
                       Copy Clone
+                    </button>
+                    <button type="button" data-gh-badge-name="${esc(repo.name)}" data-gh-badge-lang="${esc(repo.language)}" data-gh-badge-url="${esc(repo.url)}" class="gh-copy-badge px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
+                      Copy MD Badge
                     </button>
                     <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
                       Shell &gt;_
                     </button>
                     <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
-                      Open on GitHub ↗
+                      GitHub ↗
                     </a>
                   </div>
                 </div>
@@ -925,6 +942,19 @@
         const cmd = btn.getAttribute('data-gh-copy') || '';
         const name = btn.getAttribute('data-gh-repo') || 'repo';
         copyVal(cmd, `${name} clone command`);
+      });
+    });
+
+    listEl.querySelectorAll('.gh-copy-badge').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = btn.getAttribute('data-gh-badge-name') || 'repo';
+        const lang = btn.getAttribute('data-gh-badge-lang') || 'Code';
+        const url = btn.getAttribute('data-gh-badge-url') || `https://github.com/${GITHUB_USER}/${name}`;
+        const encName = encodeURIComponent(name.replace(/-/g, '--'));
+        const encLang = encodeURIComponent(lang.replace(/-/g, '--'));
+        const mdBadge = `[![${name} — ${lang}](https://img.shields.io/badge/${encName}-${encLang}-0B41C2?style=flat-square)](${url})`;
+        copyVal(mdBadge, `${name} Markdown badge`);
       });
     });
 
@@ -1289,9 +1319,33 @@
       });
     }
 
+    renderTelegraphTape();
+
     if (typeof api().refreshScroll === 'function') {
       api().refreshScroll();
     }
+  }
+
+  function renderTelegraphTape() {
+    const tape = document.getElementById('github-telegraph-tape');
+    if (!tape) return;
+    const events = Array.isArray(githubState.events) && githubState.events.length
+      ? githubState.events.slice(0, 8)
+      : FALLBACK_EVENTS.map(summarizeEvent);
+
+    const segments = events.map((ev) => (
+      `<span class="inline-flex items-center gap-2 shrink-0">`
+      + `<span class="w-1.5 h-1.5 rounded-full bg-signal shrink-0"></span>`
+      + `<span class="font-semibold text-ink">${esc(ev.sha7 || '8983f57')}</span>`
+      + `<span class="text-ink/40">·</span>`
+      + `<span class="text-ink/90">${esc(ev.repo)}</span>`
+      + `<span class="text-ink/40">·</span>`
+      + `<span class="text-ink/55">${esc(ev.when)}</span>`
+      + `</span>`
+    )).join('<span class="text-ink/25 mx-4">◦</span>');
+
+    const track = `<div class="github-telegraph-track flex items-center whitespace-nowrap gap-2 pr-8 font-mono text-[10px] tracking-[0.14em] uppercase">${segments}<span class="text-ink/25 mx-4">◦</span></div>`;
+    tape.innerHTML = `<div class="github-telegraph-inner flex items-center w-max">${track}${track}</div>`;
   }
 
   async function fetchGitHubData(forceRefresh) {
@@ -3105,6 +3159,305 @@
     });
   }
 
+  /* ==================== FEATURE 8: GLOBAL SPOTLIGHT QUICK-JUMP NAVIGATOR ==================== */
+  let spotlightModalEl = null;
+
+  function fuzzyScore(query, text) {
+    const q = String(query || '').trim().toLowerCase();
+    const t = String(text || '').toLowerCase();
+    if (!q) return 1;
+    const subIdx = t.indexOf(q);
+    if (subIdx !== -1) return 100 - subIdx;
+    let qi = 0;
+    let score = 0;
+    let streak = 0;
+    for (let ti = 0; ti < t.length && qi < q.length; ti++) {
+      if (t[ti] === q[qi]) {
+        qi++;
+        streak++;
+        score += 10 + streak * 3;
+      } else {
+        streak = 0;
+      }
+    }
+    return qi === q.length ? score : 0;
+  }
+
+  function initSpotlightNavigator() {
+    const root = document.getElementById('spotlight-modal-root');
+    if (!root) return;
+
+    const actions = [
+      // All 9 Rooms (00..08 + Ledger)
+      { id: 'room-00', group: 'Rooms', title: '00 — Hero Stage (BENJAMIN.md)', hint: 'Tom & Jerry, Lamp, Gallery Wall', keywords: 'hero top home start tom jerry lamp clock', run: () => api().scrollToSelector && api().scrollToSelector('#scene-hero') },
+      { id: 'room-01', group: 'Rooms', title: '01 — What This File Is (Manifesto)', hint: 'Brass Cipher Dial & Rubber Stamp', keywords: 'about manifesto bio gear dial stamp', run: () => api().scrollToSelector && api().scrollToSelector('#scene-about') },
+      { id: 'room-02', group: 'Rooms', title: '02 — Build (Kotlin / Android / MVVM)', hint: 'Isometric Slabs & MVVM Simulator', keywords: 'build android kotlin java mvvm coroutines retrofit', run: () => api().scrollToSelector && api().scrollToSelector('#scene-build') },
+      { id: 'room-03', group: 'Rooms', title: '03 — Break (Legally) — Magritte Room', hint: 'CST4552, Porcelain Fracture Grid & Hotspots', keywords: 'break pentest magritte fracture cst4552 chair lock', run: () => api().scrollToSelector && api().scrollToSelector('#scene-break') },
+      { id: 'room-04', group: 'Rooms', title: '04 — Darkroom (Hex Carver & File Hasher)', hint: 'SHA-256, Entropy, Avalanche Matrix', keywords: 'investigate darkroom hex carver hasher entropy sha256', run: () => api().scrollToSelector && api().scrollToSelector('#scene-investigate') },
+      { id: 'room-05', group: 'Rooms', title: '05 — Red vs. Blue Kill-Chain Workbench', hint: 'MITRE ATT&CK Topology & Breach Drill', keywords: 'killchain red blue mitre breach drill soc', run: () => api().scrollToSelector && api().scrollToSelector('#scene-killchain') },
+      { id: 'room-06', group: 'Rooms', title: '06 — Selected Works (3 Live Exhibits)', hint: 'Auto Forensics, OSINT Insight, pcaplens', keywords: 'projects work exhibits aff osint pcaplens', run: () => api().scrollToSelector && api().scrollToSelector('#scene-work') },
+      { id: 'room-07', group: 'Rooms', title: '07 — Live GitHub Dispatch', hint: '@GameMaster007 Repos, Search & Telegraph Tape', keywords: 'github repos code commits dispatch', run: () => api().scrollToSelector && api().scrollToSelector('#scene-github') },
+      { id: 'room-08a', group: 'Rooms', title: '08 — The Ledger (Capabilities & Middlesex)', hint: '38 Interactive Skills & Education', keywords: 'ledger skills toolkit middlesex bsc msc education', run: () => api().scrollToSelector && api().scrollToSelector('#scene-log') },
+      { id: 'room-08b', group: 'Rooms', title: '08 — London Midnight Sign-Off & Contact', hint: 'Moon, Constellations, Visit Receipt & Email', keywords: 'end contact email phone linkedin moon sky receipt', run: () => api().scrollToSelector && api().scrollToSelector('#scene-end') },
+
+      // Case Studies
+      { id: 'cs-aff', group: 'Case Studies', title: 'Case Study: Auto Forensics Framework', hint: 'Problem, Threat Model & SVG Pipeline', keywords: 'case study architecture auto forensics ollama aff', run: () => api().openCaseStudy && api().openCaseStudy('aff') },
+      { id: 'cs-osint', group: 'Case Studies', title: 'Case Study: OSINT Insight Framework', hint: 'Self-Hosted Multi-API Recon Architecture', keywords: 'case study architecture osint recon dns whois', run: () => api().openCaseStudy && api().openCaseStudy('osint') },
+      { id: 'cs-pcap', group: 'Case Studies', title: 'Case Study: pcaplens', hint: 'PCAP Flow Triage & Custody Digest', keywords: 'case study architecture pcaplens wireshark network', run: () => api().openCaseStudy && api().openCaseStudy('pcap') },
+
+      // Labs & Modals
+      { id: 'lab-dossier', group: 'Labs & Modals', title: 'Open Recruiter Executive Dossier', hint: 'Role-Fit Lenses, Interview Q&A, vCard & PDF', keywords: 'recruiter dossier cv resume hire role dfir android pentest', run: () => openRecruiterDossierForLens() },
+      { id: 'lab-hasher', group: 'Labs & Modals', title: 'Launch File Hasher & Entropy Lab', hint: 'Triple-Hash, Byte Search, Strings & Avalanche', keywords: 'file hasher entropy crc32 sha1 avalanche', run: () => { if (api().selectDarkroomTab) api().selectDarkroomTab('hasher'); if (api().scrollToSelector) api().scrollToSelector('#scene-investigate'); } },
+      { id: 'lab-drill', group: 'Labs & Modals', title: 'Run Kill-Chain Live Breach Drill', hint: '4-Wave Real-Time SOC Containment Drill', keywords: 'breach drill killchain wave timer game', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-killchain'); setTimeout(() => document.getElementById('kc-drill-btn')?.click(), 450); } },
+      { id: 'lab-shell', group: 'Labs & Modals', title: 'Open Interactive Forensic Shell (>_)', hint: 'nmap, ctf, jwt, cidr, base64, github, avalanche', keywords: 'shell terminal console cmd k cli', run: () => api().openShell && api().openShell() },
+      { id: 'lab-read', group: 'Labs & Modals', title: 'Toggle Watch Diorama ↔ Read .md Mode', hint: 'Plain-text BENJAMIN.md with search & Paper mode', keywords: 'read md markdown plain text watch mode', run: () => api().setViewMode && api().setViewMode(api().getMode && api().getMode() === 'watch' ? 'read' : 'watch') },
+      { id: 'lab-index', group: 'Labs & Modals', title: 'Open Ochre Gallery Index', hint: '12 Tilted Specimen Cards & Utility Controls', keywords: 'index gallery cards menu navigation', run: () => api().openIndex && api().openIndex() },
+      { id: 'lab-keys', group: 'Labs & Modals', title: 'Open Keyboard Shortcuts Cheat-Sheet', hint: 'All keyboard bindings & 1-click Try actions', keywords: 'shortcuts keys help hotkeys ?', run: () => api().openShortcuts && api().openShortcuts() },
+      { id: 'lab-clearance', group: 'Labs & Modals', title: 'Open Field Clearance & SHA-256 Certificate', hint: '5 Investigation Clues, Secrets & SVG Export', keywords: 'clearance certificate clues ctf badge svg', run: () => openClearanceModal() },
+
+      // Delight & Studio Actions
+      { id: 'act-lamp', group: 'Studio Actions', title: 'Toggle Studio Floor Lamp Dimmer', hint: 'Cycle Off → Warm Studio → Dramatic Spotlight', keywords: 'lamp light dimmer spotlight hero', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-prop-lamp')?.click(), 380); } },
+      { id: 'act-plane', group: 'Studio Actions', title: 'Launch Origami Paper Airplane', hint: 'Fly paper plane across the Klein Cobalt Hero sky', keywords: 'airplane plane origami fly hero toy', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-paper-plane')?.click(), 380); } },
+      { id: 'act-chase', group: 'Studio Actions', title: 'Trigger Tom & Jerry Chase', hint: 'Red Team vs. Blue Team spring chase on travertine', keywords: 'tom jerry cat mouse chase toy', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-prop-figure')?.click(), 380); } },
+      { id: 'act-tour', group: 'Studio Actions', title: 'Start / Pause Cinema Auto-Tour', hint: 'Cruise smoothly through all 9 architectural rooms', keywords: 'tour autoplay cinema cruise movie p', run: () => document.getElementById('auto-tour-btn')?.click() },
+      { id: 'act-lighting', group: 'Studio Actions', title: 'Cycle Gallery Lighting Atmosphere', hint: 'Daylight Studio → Golden Hour → High-Contrast', keywords: 'lighting golden hour contrast theme atmosphere l', run: () => api().cycleLighting && api().cycleLighting() },
+      { id: 'act-email', group: 'Studio Actions', title: 'Copy Email (513benchri@gmail.com)', hint: '1-click clipboard copy', keywords: 'copy email contact mailto', run: () => copyVal('513benchri@gmail.com', 'Email') },
+      { id: 'act-vcard', group: 'Studio Actions', title: 'Download Contact vCard (.vcf)', hint: 'Save Benjamin_Christy.vcf to contacts', keywords: 'vcard vcf contact download phone', run: () => downloadBlobFile('Benjamin_Christy.vcf', buildVCardContent(), 'text/vcard;charset=utf-8') },
+      { id: 'act-md', group: 'Studio Actions', title: 'Download BENJAMIN.md', hint: 'Save plain-text Markdown dossier file', keywords: 'download markdown md cv file', run: () => api().downloadMarkdown && api().downloadMarkdown() },
+    ];
+
+    root.innerHTML = `
+      <div id="spotlight-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Spotlight Quick-Jump Navigator" class="fixed inset-0 z-[88] hidden bg-ink/70 backdrop-blur-sm p-4 sm:p-6 flex items-start justify-center pt-[10vh]">
+        <div class="w-full max-w-xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[76vh]">
+          <div class="px-5 py-3.5 bg-cream border-b border-ink/15 flex items-center gap-3 shrink-0">
+            <span class="font-mono text-xs text-signal font-semibold shrink-0">⌘</span>
+            <label for="spotlight-input" class="sr-only">Search rooms, labs, case studies, or studio actions</label>
+            <input id="spotlight-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to room, lab, case study, or studio action..." class="w-full bg-transparent focus:outline-none font-mono text-xs sm:text-sm text-ink placeholder-ink/45" />
+            <span id="spotlight-count" class="font-mono text-[10px] text-ink/45 shrink-0">${actions.length}</span>
+            <button type="button" id="spotlight-close-btn" aria-label="Close Spotlight Navigator" class="font-mono text-[10px] uppercase tracking-wider text-ink/55 hover:text-ink border-b border-ink/30 shrink-0">esc</button>
+          </div>
+          <div id="spotlight-results" role="listbox" class="overflow-y-auto divide-y divide-ink/10 py-1"></div>
+          <div class="px-5 py-2.5 bg-cream border-t border-ink/15 flex items-center justify-between font-mono text-[10px] text-ink/50 shrink-0">
+            <span>↑↓ navigate · enter run · esc close</span>
+            <span>SPOTLIGHT // BENJAMIN.md</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    spotlightModalEl = document.getElementById('spotlight-modal');
+    const inputEl = document.getElementById('spotlight-input');
+    const listEl = document.getElementById('spotlight-results');
+    const countEl = document.getElementById('spotlight-count');
+    let filteredActions = actions.slice();
+    let selectedIdx = 0;
+
+    function closeSpotlight() {
+      if (!spotlightModalEl) return;
+      closeAnimatedModal(spotlightModalEl);
+    }
+
+    function executeAction(action) {
+      if (!action) return;
+      closeSpotlight();
+      playSfx('G5');
+      setTimeout(() => {
+        try { action.run(); } catch (_) {}
+      }, 90);
+    }
+
+    function renderResults() {
+      if (!listEl) return;
+      const q = (inputEl && inputEl.value) || '';
+      filteredActions = actions
+        .map((a) => ({
+          action: a,
+          score: fuzzyScore(q, `${a.title} ${a.hint} ${a.group} ${a.keywords}`),
+        }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.action);
+
+      if (selectedIdx >= filteredActions.length) selectedIdx = 0;
+      if (countEl) countEl.textContent = String(filteredActions.length);
+
+      if (!filteredActions.length) {
+        listEl.innerHTML = `<div class="px-5 py-8 font-mono text-xs text-ink/50 text-center">No matching rooms or actions for &ldquo;${esc(q)}&rdquo;.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredActions.map((item, idx) => {
+        const active = idx === selectedIdx;
+        return `
+          <button type="button" role="option" aria-selected="${active ? 'true' : 'false'}" data-sp-idx="${idx}" class="sp-row w-full text-left px-5 py-3 flex items-baseline justify-between gap-4 transition-colors ${active ? 'bg-ink text-paper' : 'hover:bg-cream text-ink'}">
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2.5">
+                <span class="sp-group font-mono text-[9px] uppercase tracking-[0.18em] ${active ? 'text-phosphor' : 'text-signal'} shrink-0">${esc(item.group)}</span>
+                <span class="font-display font-medium text-sm truncate">${esc(item.title)}</span>
+              </div>
+              <p class="sp-hint font-mono text-[10px] ${active ? 'text-paper/65' : 'text-ink/50'} truncate mt-0.5">${esc(item.hint)}</p>
+            </div>
+            <span class="sp-enter font-mono text-[10px] ${active ? 'text-blush' : 'text-ink/35'} shrink-0">↵</span>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.sp-row').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          const idx = Number(btn.getAttribute('data-sp-idx'));
+          if (!Number.isNaN(idx) && idx !== selectedIdx) {
+            selectedIdx = idx;
+            updateActiveHighlight();
+          }
+        });
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-sp-idx'));
+          executeAction(filteredActions[idx]);
+        });
+      });
+    }
+
+    function updateActiveHighlight() {
+      if (!listEl) return;
+      listEl.querySelectorAll('.sp-row').forEach((btn, idx) => {
+        const active = idx === selectedIdx;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-paper', active);
+        btn.classList.toggle('text-ink', !active);
+        btn.classList.toggle('hover:bg-cream', !active);
+
+        const grp = btn.querySelector('.sp-group');
+        if (grp) {
+          grp.classList.toggle('text-phosphor', active);
+          grp.classList.toggle('text-signal', !active);
+        }
+        const hint = btn.querySelector('.sp-hint');
+        if (hint) {
+          hint.classList.toggle('text-paper/65', active);
+          hint.classList.toggle('text-ink/50', !active);
+        }
+        const ent = btn.querySelector('.sp-enter');
+        if (ent) {
+          ent.classList.toggle('text-blush', active);
+          ent.classList.toggle('text-ink/35', !active);
+        }
+        if (active) btn.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function openSpotlightModal() {
+      if (!spotlightModalEl) return;
+      closeIndexIfOpen();
+      if (inputEl) inputEl.value = '';
+      selectedIdx = 0;
+      renderResults();
+      openAnimatedModal(spotlightModalEl);
+      playSfx('E5');
+      setTimeout(() => inputEl && inputEl.focus(), 40);
+    }
+
+    inputEl?.addEventListener('input', () => {
+      selectedIdx = 0;
+      renderResults();
+    });
+
+    inputEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filteredActions.length) {
+          selectedIdx = (selectedIdx + 1) % filteredActions.length;
+          renderResults();
+          listEl?.querySelector(`.sp-row[data-sp-idx="${selectedIdx}"]`)?.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filteredActions.length) {
+          selectedIdx = (selectedIdx - 1 + filteredActions.length) % filteredActions.length;
+          renderResults();
+          listEl?.querySelector(`.sp-row[data-sp-idx="${selectedIdx}"]`)?.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        executeAction(filteredActions[selectedIdx]);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSpotlight();
+      }
+    });
+
+    document.getElementById('spotlight-close-btn')?.addEventListener('click', closeSpotlight);
+    spotlightModalEl.addEventListener('click', (e) => {
+      if (e.target === spotlightModalEl) closeSpotlight();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && spotlightModalEl && !spotlightModalEl.classList.contains('hidden')) {
+        closeSpotlight();
+      }
+    });
+
+    window.addEventListener('benjamin:open-spotlight', openSpotlightModal);
+  }
+
+  /* ==================== FEATURE 9: STUDIO TOYS DISCOVERY HUD (#toys-hud-slot) ==================== */
+  const STUDIO_TOYS_TOTAL = 10;
+
+  function initStudioToysHud() {
+    const slot = document.getElementById('toys-hud-slot');
+    if (!slot) return;
+
+    function getToyState() {
+      const list = typeof api().getToys === 'function' ? api().getToys() : [];
+      const labels = (api()._toyLabels && typeof api()._toyLabels === 'object') ? api()._toyLabels : {};
+      return { list: Array.isArray(list) ? list : [], labels };
+    }
+
+    function renderToysPill(justFound) {
+      const { list } = getToyState();
+      const count = list.length;
+      const shown = Math.min(STUDIO_TOYS_TOTAL, count);
+      const dotCls = shown >= STUDIO_TOYS_TOTAL
+        ? 'bg-signal'
+        : shown >= 4
+          ? 'bg-cobalt'
+          : shown >= 1
+            ? 'bg-ink'
+            : 'bg-ink/35';
+
+      slot.innerHTML = `
+        <button type="button" id="toys-hud-btn" title="Hidden interactive studio props discovered across BENJAMIN.md" class="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink underline-offset-4 hover:underline transition-opacity">
+          <span class="w-2 h-2 rounded-full ${dotCls} shrink-0"></span>
+          <span>Studio Toys: ${shown}/${STUDIO_TOYS_TOTAL}</span>
+        </button>
+      `;
+
+      const btn = slot.querySelector('#toys-hud-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const st = getToyState();
+          playSfx('E5');
+          if (st.list.length === 0) {
+            toast(`Studio Toys: 0/${STUDIO_TOYS_TOTAL} — click the Hero wall frames, clock, paper plane, lamp, Room 01 stamp, or Room 03 chair!`);
+          } else {
+            const names = st.list.slice(0, 4).map((id) => st.labels[id] || id).join(', ');
+            const more = st.list.length > 4 ? ` +${st.list.length - 4} more` : '';
+            toast(`Studio Toys: ${Math.min(STUDIO_TOYS_TOTAL, st.list.length)}/${STUDIO_TOYS_TOTAL} discovered (${names}${more})`);
+          }
+        });
+        if (justFound) {
+          btn.classList.add('text-signal');
+          setTimeout(() => btn.classList.remove('text-signal'), 900);
+        }
+      }
+    }
+
+    renderToysPill(false);
+    window.addEventListener('benjamin:toy', (e) => {
+      const isNew = Boolean(e && e.detail && e.detail.isNew);
+      renderToysPill(isNew);
+    });
+  }
+
   /* ==================== BOOTSTRAP ==================== */
   function initAll() {
     if (initialized) return;
@@ -3118,9 +3471,11 @@
     initRecruiterDossier();
     initCaseStudyModal();
     initShortcutsModal();
+    initSpotlightNavigator();
     initVisitReceiptStamper();
     initSkillProofCrossLinker();
     initFieldClearance();
+    initStudioToysHud();
   }
 
   if (window.BENJAMIN && window.BENJAMIN.isReady) {

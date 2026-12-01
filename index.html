@@ -378,10 +378,17 @@
           <button id="motion-toggle-btn" type="button" aria-pressed="false" class="underline-offset-4 hover:underline font-medium">
             Motion: on
           </button>
+          <button id="lighting-toggle-btn" type="button" class="underline-offset-4 hover:underline font-medium">
+            Light: studio
+          </button>
+          <button id="spotlight-open-btn" type="button" class="underline-offset-4 hover:underline font-medium">
+            Search (G)
+          </button>
           <button id="shortcuts-open-btn" type="button" class="underline-offset-4 hover:underline font-medium">
             Keys (?)
           </button>
           <span id="clearance-hud-slot" class="inline-flex items-center"></span>
+          <span id="toys-hud-slot" class="inline-flex items-center"></span>
         </div>
         <button type="button" onclick="downloadMarkdown()" class="px-4 py-1.5 rounded-full bg-ink text-paper hover:bg-signal transition-colors font-mono text-xs">
           Download BENJAMIN.md ↓
@@ -884,6 +891,11 @@
           <img src="assets/art/hero-tom-jerry.png" alt="Tom and Jerry chasing across the forensic stage — Red Team vs. Blue Team" width="1154" height="472" loading="eager" decoding="async" />
         </button>
 
+        <!-- Phase 9: Invisible Mouse-Hole Arch Peek Trigger (Positioned Cleanly Over Jerry's Wooden Arch) -->
+        <button id="hero-mousehole-trigger" type="button" data-cursor="PEEK!" aria-label="Knock on Jerry's mouse-hole" class="hero-mousehole-trigger hidden md:block">
+          <span class="mousehole-eyes" aria-hidden="true"><span></span><span></span></span>
+        </button>
+
         <button id="hero-prop-lamp" type="button" aria-pressed="false" data-cursor="LAMP" data-parallax="0.22" aria-label="Toggle studio vermilion floor lamp spotlight" class="hero-prop hero-prop-lamp">
           <span class="hero-prop-shadow" aria-hidden="true"></span>
           <img src="assets/art/hero-lamp.png" alt="Mid-century glossy vermilion arched floor lamp" width="407" height="1100" loading="eager" decoding="async" />
@@ -916,7 +928,9 @@
 
     <!-- ==================== ROOM 01: "## what this file is" (ARCHIVAL PAPER — PINNED MANIFESTO + BRASS CIPHER) ==================== -->
     <section id="scene-about" data-hud="light" data-crumb="what this file is" data-chapter-num="01" class="scene-section relative min-h-screen bg-paper text-ink px-5 sm:px-10 py-28 sm:py-36 flex items-center">
-      <div class="max-w-[1200px] mx-auto w-full space-y-16 sm:space-y-24">
+      <!-- Phase 9: Archival Rubber Stamp Overlay Layer -->
+      <div id="about-stamp-layer" aria-hidden="true" class="about-stamp-layer pointer-events-none absolute inset-0 overflow-hidden z-20"></div>
+      <div class="relative z-10 max-w-[1200px] mx-auto w-full space-y-16 sm:space-y-24">
         <div class="flex items-center justify-between gap-4 border-b border-ink/15 pb-4">
           <span class="font-typewriter text-sm sm:text-base text-ink/75">## what this file is</span>
           <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/45">01 // PROFILE</span>
@@ -958,28 +972,36 @@
             <p id="gear-cipher-readout" class="font-mono text-[10px] tracking-[0.14em] uppercase text-ink/55 mt-2 min-h-[1.2em] text-left lg:text-center"></p>
           </div>
 
-          <dl class="lg:col-span-4 divide-y divide-ink/12 font-mono text-xs border-y border-ink/12">
-            <div class="py-3 flex justify-between gap-4">
-              <dt class="text-ink/50">location</dt>
-              <dd class="text-ink font-medium text-right">Northolt, Greater London</dd>
+          <div class="lg:col-span-4 space-y-4">
+            <dl class="divide-y divide-ink/12 font-mono text-xs border-y border-ink/12">
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink/50">location</dt>
+                <dd class="text-ink font-medium text-right">Northolt, Greater London</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink/50">right_to_work</dt>
+                <dd class="text-ink font-medium text-right">Full UK</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink/50">start</dt>
+                <dd class="text-cobalt font-medium text-right">Immediately</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink/50">english</dt>
+                <dd class="text-ink font-medium text-right">Fluent</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-4">
+                <dt class="text-ink/50">references</dt>
+                <dd class="text-ink font-medium text-right">On request</dd>
+              </div>
+            </dl>
+            <div class="flex items-center justify-between gap-3">
+              <button id="about-stamp-btn" type="button" data-cursor="STAMP" class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-ink/25 hover:border-signal hover:text-signal font-mono text-[11px] uppercase tracking-[0.16em] text-ink/75 transition-colors">
+                Stamp Dossier ✓
+              </button>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/40">ARCHIVE SEAL</span>
             </div>
-            <div class="py-3 flex justify-between gap-4">
-              <dt class="text-ink/50">right_to_work</dt>
-              <dd class="text-ink font-medium text-right">Full UK</dd>
-            </div>
-            <div class="py-3 flex justify-between gap-4">
-              <dt class="text-ink/50">start</dt>
-              <dd class="text-cobalt font-medium text-right">Immediately</dd>
-            </div>
-            <div class="py-3 flex justify-between gap-4">
-              <dt class="text-ink/50">english</dt>
-              <dd class="text-ink font-medium text-right">Fluent</dd>
-            </div>
-            <div class="py-3 flex justify-between gap-4">
-              <dt class="text-ink/50">references</dt>
-              <dd class="text-ink font-medium text-right">On request</dd>
-            </div>
-          </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -1044,13 +1066,36 @@
         </div>
       </div>
 
-      <!-- Quiet Blueprint Floor Spec Strip -->
-      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pb-10 pt-4 text-paper">
-        <div class="border-t border-paper/20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Quiet Blueprint Floor Spec Strip + Phase 9 Mini Android MVVM Simulator -->
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pb-8 pt-4 text-paper">
+        <div class="border-t border-paper/20 pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p id="build-layer-readout" class="font-typewriter text-xs sm:text-sm text-paper/90 max-w-3xl leading-relaxed">
             &gt; Layer 01 // Presentation — Android SDK, XML layouts, Activity &amp; Fragment lifecycle management engineered for smooth, resilient state handling.
           </p>
           <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50 shrink-0">SELECT SLAB TO INSPECT</span>
+        </div>
+
+        <div id="build-mvvm-sim" class="mt-3 pt-3 border-t border-paper/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3 font-mono text-[11px]">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <span class="mvvm-node inline-flex items-center gap-1.5 px-2.5 py-1 border border-paper/25 text-paper/80 transition-colors" data-mvvm-node="ui">
+              <span class="w-1.5 h-1.5 rounded-full bg-paper/45"></span>UI / XML
+            </span>
+            <span class="text-paper/35" aria-hidden="true">→</span>
+            <span class="mvvm-node inline-flex items-center gap-1.5 px-2.5 py-1 border border-paper/25 text-paper/80 transition-colors" data-mvvm-node="vm">
+              <span class="w-1.5 h-1.5 rounded-full bg-paper/45"></span>ViewModel / Coroutines
+            </span>
+            <span class="text-paper/35" aria-hidden="true">→</span>
+            <span class="mvvm-node inline-flex items-center gap-1.5 px-2.5 py-1 border border-paper/25 text-paper/80 transition-colors" data-mvvm-node="net">
+              <span class="w-1.5 h-1.5 rounded-full bg-paper/45"></span>Retrofit / JSON
+            </span>
+            <button id="build-sim-run-btn" type="button" class="ml-1 px-3 py-1 border border-paper/40 bg-paper/10 hover:bg-blush hover:text-ink hover:border-blush text-paper transition-colors shrink-0">
+              Simulate Request →
+            </button>
+          </div>
+          <div id="build-sim-output" aria-live="polite" class="text-[10px] leading-snug text-paper/75 lg:text-right lg:max-w-md min-h-[2.2em]">
+            <span class="block">MVVM // idle — tap "Simulate Request →" to trace coroutine dispatch</span>
+            <span class="block text-paper/45">Dispatchers.IO → Retrofit2 → StateFlow&lt;UiState&gt;</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1060,11 +1105,13 @@
       <!-- Full-Bleed Magritte Theatrical Gallery Photograph (Sage Plaster · Emerald Padlock Figure · Klein Cobalt Arch · Terracotta Tiles) -->
       <img src="assets/art/room-03-break.jpg" alt="" aria-hidden="true" width="1600" height="900" loading="lazy" decoding="async" class="break-room-backdrop absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
       <div class="break-room-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="magritte-sunbeam" aria-hidden="true"></div>
 
       <!-- Invisible Desktop Interactive Hotspots Over Magritte Artwork -->
       <button id="magritte-hotspot-lock" type="button" data-cursor="CIPHER" aria-label="Inspect emerald cryptographic padlock" class="magritte-hotspot hidden md:block absolute z-20" style="left: 47.5%; top: 40%; width: 5.5%; height: 9%;"></button>
       <button id="magritte-hotspot-satchel" type="button" data-cursor="CASE FILE" aria-label="Inspect forensic satchel" class="magritte-hotspot hidden md:block absolute z-20" style="left: 53.5%; top: 79%; width: 9%; height: 15%;"></button>
       <button id="magritte-hotspot-arch" type="button" data-cursor="DARKROOM →" aria-label="Step through archway to Darkroom Investigate lab" class="magritte-hotspot hidden md:block absolute z-20" style="left: 70%; top: 10%; width: 18%; height: 70%;"></button>
+      <button id="magritte-hotspot-chair" type="button" data-cursor="SEAT" aria-label="Inspect empty wooden chair" class="magritte-hotspot hidden md:block absolute z-20" style="left: 26%; top: 58%; width: 13%; height: 34%;"></button>
 
       <!-- Spacious Upper-Left Sage Wall Copy + Compact Left Porcelain Probe Grid (Center Figure & Cobalt Arch 100% Unobstructed!) -->
       <div class="relative z-10 max-w-[1360px] mx-auto w-full px-5 sm:px-10 pt-24 sm:pt-28 pb-6 flex-1 flex flex-col justify-between gap-8 pointer-events-none">
@@ -1331,7 +1378,21 @@
           <div class="lg:col-span-7 bg-obsidian text-paper border border-ink/20 p-6 sm:p-8 font-mono text-xs space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper/15 pb-3">
               <span class="text-paper/50 uppercase tracking-[0.18em] text-[10px]">OLLAMA TRIAGE MANIFEST</span>
-              <span id="aff-status-pill" class="text-phosphor font-medium text-[11px]">CITATION VERIFIED ✓</span>
+              <div class="flex items-center gap-3">
+                <button id="aff-replay-btn" type="button" class="px-2.5 py-1 border border-paper/25 hover:border-phosphor hover:text-phosphor text-paper/80 text-[10px] uppercase tracking-wider transition-colors">
+                  Replay Pipeline ▶
+                </button>
+                <span id="aff-status-pill" class="text-phosphor font-medium text-[11px]">CITATION VERIFIED ✓</span>
+              </div>
+            </div>
+
+            <!-- Phase 9: 5-Step Hairline Pipeline Bar -->
+            <div id="aff-pipeline-bar" class="grid grid-cols-5 gap-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider" aria-label="Auto Forensics triage pipeline stages">
+              <span data-pipe-step="1" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">01 Ingest</span>
+              <span data-pipe-step="2" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">02 Fence</span>
+              <span data-pipe-step="3" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">03 Ollama</span>
+              <span data-pipe-step="4" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">04 SHA-256</span>
+              <span data-pipe-step="5" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">05 Seal</span>
             </div>
 
             <div class="p-4 border border-dashed border-paper/20 bg-paper/[0.02]">
@@ -1381,15 +1442,18 @@
               Read Architecture Notes →
             </button>
 
-            <form id="osint-run-form" class="flex gap-2">
+            <form id="osint-run-form" class="flex flex-wrap sm:flex-nowrap gap-2">
               <input id="osint-domain-input" type="text" value="target-lab.local" class="w-full px-3.5 py-2.5 bg-paper border border-ink/20 focus:border-cobalt focus:outline-none font-mono text-xs text-ink" />
               <button type="submit" class="px-5 py-2.5 bg-ink text-paper font-mono text-xs hover:bg-cobalt transition-colors shrink-0">
                 Run Recon
               </button>
+              <button id="osint-export-btn" type="button" class="px-3.5 py-2.5 border border-ink/25 bg-paper hover:border-ink text-ink font-mono text-xs transition-colors shrink-0">
+                Export JSON ↓
+              </button>
             </form>
 
             <div id="osint-console" class="p-4 bg-obsidian text-paper border border-ink/20 font-mono text-[11px] space-y-1.5 h-36 overflow-y-auto">
-              <p class="text-paper/45">&gt; Self-hosted collector idle. Press "Run Recon" to simulate multi-API gathering.</p>
+              <p class="text-paper/45">&gt; Self-hosted collector idle. Press "Run Recon" or click any module node.</p>
             </div>
           </div>
 
@@ -1406,22 +1470,22 @@
                 <text text-anchor="middle" y="-5" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">SELF-HOSTED</text>
                 <text id="os-center-txt" text-anchor="middle" y="11" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="9">target-lab.local</text>
               </g>
-              <g id="os-n-1" transform="translate(105,62)" class="opacity-45 transition-opacity duration-500">
+              <g id="os-n-1" role="button" tabindex="0" data-osint-mod="dns" aria-label="Inspect DNS reconnaissance module" transform="translate(105,62)" class="osint-mod-node cursor-pointer opacity-45 transition-opacity duration-500">
                 <rect x="-80" y="-24" width="160" height="48" fill="#121113" stroke="rgba(244,239,232,0.22)" />
                 <text text-anchor="middle" y="-4" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="10">MOD // DNS</text>
                 <text id="os-v-1" text-anchor="middle" y="12" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9">STANDBY</text>
               </g>
-              <g id="os-n-2" transform="translate(435,62)" class="opacity-45 transition-opacity duration-500">
+              <g id="os-n-2" role="button" tabindex="0" data-osint-mod="whois" aria-label="Inspect WHOIS reconnaissance module" transform="translate(435,62)" class="osint-mod-node cursor-pointer opacity-45 transition-opacity duration-500">
                 <rect x="-80" y="-24" width="160" height="48" fill="#121113" stroke="rgba(244,239,232,0.22)" />
                 <text text-anchor="middle" y="-4" fill="#F3C4D0" font-family="JetBrains Mono, monospace" font-size="10">MOD // WHOIS</text>
                 <text id="os-v-2" text-anchor="middle" y="12" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9">STANDBY</text>
               </g>
-              <g id="os-n-3" transform="translate(105,238)" class="opacity-45 transition-opacity duration-500">
+              <g id="os-n-3" role="button" tabindex="0" data-osint-mod="tls" aria-label="Inspect TLS Certificate Transparency module" transform="translate(105,238)" class="osint-mod-node cursor-pointer opacity-45 transition-opacity duration-500">
                 <rect x="-80" y="-24" width="160" height="48" fill="#121113" stroke="rgba(244,239,232,0.22)" />
                 <text text-anchor="middle" y="-4" fill="#F3C4D0" font-family="JetBrains Mono, monospace" font-size="10">MOD // TLS CT</text>
                 <text id="os-v-3" text-anchor="middle" y="12" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9">STANDBY</text>
               </g>
-              <g id="os-n-4" transform="translate(435,238)" class="opacity-45 transition-opacity duration-500">
+              <g id="os-n-4" role="button" tabindex="0" data-osint-mod="headers" aria-label="Inspect HTTP security headers module" transform="translate(435,238)" class="osint-mod-node cursor-pointer opacity-45 transition-opacity duration-500">
                 <rect x="-80" y="-24" width="160" height="48" fill="#121113" stroke="rgba(244,239,232,0.22)" />
                 <text text-anchor="middle" y="-4" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="10">MOD // HEADERS</text>
                 <text id="os-v-4" text-anchor="middle" y="12" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="9">STANDBY</text>
@@ -1459,6 +1523,16 @@
                 <span class="col-span-2">Proto</span>
                 <span class="col-span-4">Triage Note</span>
               </div>
+              <!-- Phase 9: Live Wireshark-Style Protocol Filter Bar -->
+              <div id="pcap-filter-bar" role="toolbar" aria-label="Filter packet capture by protocol" class="px-4 py-2 border-b border-paper/10 bg-[#121113] flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider">
+                <span class="text-paper/35 mr-1">filter:</span>
+                <button type="button" data-pcap-filter="ALL" aria-pressed="true" class="pcap-filter-btn px-2 py-0.5 border border-phosphor text-phosphor bg-phosphor/10 transition-colors">ALL</button>
+                <button type="button" data-pcap-filter="FLAG" aria-pressed="false" class="pcap-filter-btn px-2 py-0.5 border border-paper/15 text-paper/65 hover:border-signal hover:text-signal transition-colors">FLAG</button>
+                <button type="button" data-pcap-filter="DNS" aria-pressed="false" class="pcap-filter-btn px-2 py-0.5 border border-paper/15 text-paper/65 hover:border-paper/50 hover:text-paper transition-colors">DNS</button>
+                <button type="button" data-pcap-filter="TCP" aria-pressed="false" class="pcap-filter-btn px-2 py-0.5 border border-paper/15 text-paper/65 hover:border-paper/50 hover:text-paper transition-colors">TCP</button>
+                <button type="button" data-pcap-filter="TLS1.3" aria-pressed="false" class="pcap-filter-btn px-2 py-0.5 border border-paper/15 text-paper/65 hover:border-paper/50 hover:text-paper transition-colors">TLS1.3</button>
+                <button type="button" data-pcap-filter="SSH" aria-pressed="false" class="pcap-filter-btn px-2 py-0.5 border border-paper/15 text-paper/65 hover:border-paper/50 hover:text-paper transition-colors">SSH</button>
+              </div>
               <canvas id="pcap-wave-canvas" class="w-full h-11 block border-b border-paper/10 bg-[#121113]" aria-hidden="true"></canvas>
               <div id="pcap-stream" class="divide-y divide-paper/10 h-60 overflow-y-auto font-mono text-[11px]"></div>
             </div>
@@ -1491,6 +1565,8 @@
         </div>
         <div id="mount-github" class="w-full"></div>
       </div>
+      <!-- Phase 9: Perforated Telegraph Commit Tape Ribbon -->
+      <div id="github-telegraph-tape" class="github-telegraph-tape" aria-hidden="true"></div>
     </section>
 
     <!-- ==================== ROOM 07B: RULED ARCHIVAL LEDGER (CAPABILITIES + EDUCATION & EXPERIENCE) ==================== -->
@@ -1599,44 +1675,80 @@
           </div>
 
           <div class="divide-y divide-ink/15">
-            <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-              <div class="md:col-span-4 space-y-1">
-                <span class="font-serif italic text-3xl text-signal">Now</span>
-                <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">Middlesex University · Postgraduate</p>
+            <details class="log-entry-expand py-8 group">
+              <summary class="list-none cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+                <div class="md:col-span-4 space-y-1">
+                  <span class="font-serif italic text-3xl text-signal">Now</span>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">Middlesex University · Postgraduate</p>
+                </div>
+                <div class="md:col-span-8 space-y-2">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-signal transition-colors">Master's (in progress)</h4>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45 shrink-0 group-open:hidden">+ syllabus</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-signal shrink-0 hidden group-open:inline">− close</span>
+                  </div>
+                  <p class="text-base font-light text-ink/80 leading-relaxed">
+                    Includes <span class="font-mono text-xs px-1.5 py-0.5 bg-ink text-paper">CST4552 Penetration Testing</span> alongside advanced offensive security, digital forensics, and systems practice.
+                  </p>
+                </div>
+              </summary>
+              <div class="md:grid md:grid-cols-12 mt-4">
+                <div class="md:col-start-5 md:col-span-8 border-l-2 border-signal/60 pl-4 py-1 space-y-1.5 font-mono text-xs text-ink/75">
+                  <p><strong class="text-ink">CST4552 Penetration Testing:</strong> Engagement scoping, reconnaissance, controlled exploitation with Metasploit, and remediation reporting.</p>
+                  <p><strong class="text-ink">Applied DFIR Focus:</strong> Reproducible manifest-backed triage, evidence fencing against LLM prompt injection, and SHA-256 chain-of-custody verification.</p>
+                </div>
               </div>
-              <div class="md:col-span-8 space-y-2">
-                <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight">Master's (in progress)</h4>
-                <p class="text-base font-light text-ink/80 leading-relaxed">
-                  Includes <span class="font-mono text-xs px-1.5 py-0.5 bg-ink text-paper">CST4552 Penetration Testing</span> alongside advanced offensive security, digital forensics, and systems practice.
-                </p>
-              </div>
-            </div>
+            </details>
 
-            <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-              <div class="md:col-span-4 space-y-1">
-                <span class="font-serif italic text-3xl text-cobalt">2022 – Now</span>
-                <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">Remote · Distributed Agile</p>
+            <details class="log-entry-expand py-8 group">
+              <summary class="list-none cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+                <div class="md:col-span-4 space-y-1">
+                  <span class="font-serif italic text-3xl text-cobalt">2022 – Now</span>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">Remote · Distributed Agile</p>
+                </div>
+                <div class="md:col-span-8 space-y-2">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-cobalt transition-colors">Open Source Contributor</h4>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45 shrink-0 group-open:hidden">+ highlights</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt shrink-0 hidden group-open:inline">− close</span>
+                  </div>
+                  <p class="text-base font-light text-ink/80 leading-relaxed">
+                    Bug fixes and features shipped through Git workflows and code review, alongside distributed contributors working Agile.
+                  </p>
+                </div>
+              </summary>
+              <div class="md:grid md:grid-cols-12 mt-4">
+                <div class="md:col-start-5 md:col-span-8 border-l-2 border-cobalt/60 pl-4 py-1 space-y-1.5 font-mono text-xs text-ink/75">
+                  <p><strong class="text-ink">Distributed Agile Git Code Review:</strong> Feature branches, peer pull-request reviews, issue triage, and reproducible Docker / Python tooling.</p>
+                  <p><strong class="text-ink">Lead Security Projects:</strong> Maintainer of Auto Forensics Framework, OSINT Insight Framework, and pcaplens on GitHub (GameMaster007).</p>
+                </div>
               </div>
-              <div class="md:col-span-8 space-y-2">
-                <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight">Open Source Contributor</h4>
-                <p class="text-base font-light text-ink/80 leading-relaxed">
-                  Bug fixes and features shipped through Git workflows and code review, alongside distributed contributors working Agile.
-                </p>
-              </div>
-            </div>
+            </details>
 
-            <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-              <div class="md:col-span-4 space-y-1">
-                <span class="font-serif italic text-3xl text-ink">2021 – 2025</span>
-                <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">Middlesex University · BSc (Hons)</p>
+            <details class="log-entry-expand py-8 group">
+              <summary class="list-none cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+                <div class="md:col-span-4 space-y-1">
+                  <span class="font-serif italic text-3xl text-ink">2021 – 2025</span>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">Middlesex University · BSc (Hons)</p>
+                </div>
+                <div class="md:col-span-8 space-y-2">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-cobalt transition-colors">BSc (Hons) Cybersecurity &amp; Digital Forensics</h4>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45 shrink-0 group-open:hidden">+ modules</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt shrink-0 hidden group-open:inline">− close</span>
+                  </div>
+                  <p class="text-base font-light text-ink/80 leading-relaxed">
+                    File system investigations, artefact recovery, evidence handling, GDPR, Red/Blue team exercises, and C++.
+                  </p>
+                </div>
+              </summary>
+              <div class="md:grid md:grid-cols-12 mt-4">
+                <div class="md:col-start-5 md:col-span-8 border-l-2 border-ink/40 pl-4 py-1 space-y-1.5 font-mono text-xs text-ink/75">
+                  <p><strong class="text-ink">File System Investigations &amp; Artefact Recovery:</strong> Hands-on disk imaging, magic-byte carving, and forensic suites (Autopsy, EnCase, Wireshark).</p>
+                  <p><strong class="text-ink">Governance &amp; Systems:</strong> Evidence handling, GDPR, ISO/IEC 27001 / 27000 / 27014, Red/Blue adversarial exercises, and C++ systems fundamentals.</p>
+                </div>
               </div>
-              <div class="md:col-span-8 space-y-2">
-                <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight">BSc (Hons) Cybersecurity &amp; Digital Forensics</h4>
-                <p class="text-base font-light text-ink/80 leading-relaxed">
-                  File system investigations, artefact recovery, evidence handling, GDPR, Red/Blue team exercises, and C++.
-                </p>
-              </div>
-            </div>
+            </details>
           </div>
         </div>
       </div>
@@ -1753,6 +1865,7 @@
         <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] text-paper/45">
           <span id="london-clock" class="font-mono text-[10px] tracking-[0.16em] uppercase text-paper/55">LONDON --:--:--</span>
           <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-paper/40">click sky for shooting stars ✦</span>
+          <button id="clear-constellation-btn" type="button" class="hidden font-mono text-[10px] tracking-[0.14em] uppercase text-blush hover:text-paper transition-colors">clear drawn stars ×</button>
           <button type="button" onclick="window.BENJAMIN.scrollToSelector('#scene-hero')" class="hover:text-paper transition-colors">↑ back to top</button>
           <button type="button" onclick="setViewMode('read')" class="hover:text-paper transition-colors">read raw .md</button>
           <span>BUILD / BREAK / INVESTIGATE</span>
@@ -1800,6 +1913,7 @@
   <div id="ctf-modal-root"></div>
   <div id="case-study-modal-root"></div>
   <div id="shortcuts-modal-root"></div>
+  <div id="spotlight-modal-root"></div>
 
   <!-- ==================== CORE ENGINE & window.BENJAMIN API ==================== -->
   <script>
@@ -2285,6 +2399,11 @@ BUILD / BREAK / INVESTIGATE`;
     const _shellCommands = new Map();
     const _clues = new Set();
     const _clueLabels = {};
+    const _toys = new Set();
+    const _toyLabels = {};
+    const LIGHTING_MODES = ['studio', 'golden', 'contrast'];
+    const LIGHTING_LABELS = { studio: 'Daylight Studio', golden: 'Golden Hour', contrast: 'High-Contrast' };
+    let _lightingMode = 'studio';
     const _scrambleTimers = new WeakMap();
     let _shellCtrl = {
       open: () => {},
@@ -2304,6 +2423,9 @@ BUILD / BREAK / INVESTIGATE`;
         const payload = {
           clues: Array.from(_clues),
           clueLabels: { ..._clueLabels },
+          toys: Array.from(_toys),
+          toyLabels: { ..._toyLabels },
+          lighting: _lightingMode,
           reducedMotion: document.body.classList.contains('reduced-motion-user'),
           lampLit: Boolean(hero && hero.classList.contains('lamp-lit')),
         };
@@ -2312,6 +2434,61 @@ BUILD / BREAK / INVESTIGATE`;
       } catch (_) {
         return false;
       }
+    }
+
+    function setLighting(mode, opts = {}) {
+      const next = LIGHTING_MODES.includes(mode) ? mode : 'studio';
+      _lightingMode = next;
+      document.body.setAttribute('data-lighting', next);
+      const btn = document.getElementById('lighting-toggle-btn');
+      if (btn) btn.textContent = `Light: ${next}`;
+      if (!opts.skipSave) saveState();
+      window.dispatchEvent(new CustomEvent('benjamin:lighting', {
+        detail: { mode: next, label: LIGHTING_LABELS[next] },
+      }));
+      if (!opts.silent) {
+        SFX.play(next === 'golden' ? 'E5' : next === 'contrast' ? 'G5' : 'C5');
+        showToast(`Gallery lighting — ${LIGHTING_LABELS[next]}`);
+      }
+      return next;
+    }
+
+    function cycleLighting() {
+      const idx = LIGHTING_MODES.indexOf(_lightingMode);
+      const next = LIGHTING_MODES[(idx + 1) % LIGHTING_MODES.length];
+      return setLighting(next);
+    }
+
+    function getLighting() {
+      return _lightingMode;
+    }
+
+    function reportToy(id, label) {
+      if (!id) return false;
+      const key = String(id).trim();
+      const isNew = !_toys.has(key);
+      _toys.add(key);
+      if (label) _toyLabels[key] = String(label);
+      saveState();
+      window.dispatchEvent(new CustomEvent('benjamin:toy', {
+        detail: {
+          id: key,
+          label: _toyLabels[key] || key,
+          isNew,
+          count: _toys.size,
+          all: Array.from(_toys),
+        },
+      }));
+      return isNew;
+    }
+
+    function getToys() {
+      return Array.from(_toys);
+    }
+
+    function openSpotlight() {
+      if (indexOpen) closeIndex();
+      window.dispatchEvent(new CustomEvent('benjamin:open-spotlight'));
     }
 
     function setReducedMotion(enabled, opts = {}) {
@@ -2334,7 +2511,10 @@ BUILD / BREAK / INVESTIGATE`;
     function restoreState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
+        if (!raw) {
+          document.body.setAttribute('data-lighting', _lightingMode);
+          return;
+        }
         const data = JSON.parse(raw);
         if (!data || typeof data !== 'object') return;
         if (Array.isArray(data.clues)) {
@@ -2348,6 +2528,22 @@ BUILD / BREAK / INVESTIGATE`;
             }
           });
         }
+        if (Array.isArray(data.toys)) {
+          data.toys.forEach((id) => {
+            if (typeof id === 'string' && id.trim()) {
+              const key = id.trim();
+              _toys.add(key);
+              if (data.toyLabels && typeof data.toyLabels[key] === 'string') {
+                _toyLabels[key] = data.toyLabels[key];
+              }
+            }
+          });
+        }
+        if (typeof data.lighting === 'string' && LIGHTING_MODES.includes(data.lighting)) {
+          setLighting(data.lighting, { silent: true, skipSave: true });
+        } else {
+          document.body.setAttribute('data-lighting', _lightingMode);
+        }
         if (data.reducedMotion === true) {
           setReducedMotion(true, { silent: true, skipSave: true });
         }
@@ -2358,7 +2554,7 @@ BUILD / BREAK / INVESTIGATE`;
           lampBtn?.setAttribute('aria-pressed', 'true');
         }
       } catch (_) {
-        // Ignore blocked or corrupted storage gracefully
+        document.body.setAttribute('data-lighting', _lightingMode);
       }
     }
 
@@ -2505,6 +2701,14 @@ BUILD / BREAK / INVESTIGATE`;
       openShortcuts: () => {
         window.dispatchEvent(new CustomEvent('benjamin:open-shortcuts'));
       },
+      openSpotlight,
+      _toys,
+      _toyLabels,
+      reportToy,
+      getToys,
+      setLighting,
+      cycleLighting,
+      getLighting,
       addSkillChipHooks: (fn) => {
         if (typeof fn === 'function') _skillChipCallbacks.push(fn);
       },
@@ -2838,6 +3042,36 @@ BUILD / BREAK / INVESTIGATE`;
         window.BENJAMIN.openShortcuts();
       });
 
+      document.getElementById('spotlight-open-btn')?.addEventListener('click', () => {
+        window.BENJAMIN.openSpotlight();
+      });
+
+      document.getElementById('lighting-toggle-btn')?.addEventListener('click', () => {
+        window.BENJAMIN.cycleLighting();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') {
+          e.preventDefault();
+          window.BENJAMIN.openSpotlight();
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+        const shellModal = document.getElementById('shell-modal');
+        if (shellModal && !shellModal.classList.contains('hidden')) return;
+        const modalRoots = ['recruiter-modal-root', 'ctf-modal-root', 'case-study-modal-root', 'shortcuts-modal-root', 'spotlight-modal-root'];
+        if (modalRoots.some((id) => {
+          const r = document.getElementById(id);
+          return r && r.firstElementChild && !r.firstElementChild.classList.contains('hidden');
+        })) return;
+        if (e.key === 'g' || e.key === 'G') {
+          e.preventDefault();
+          window.BENJAMIN.openSpotlight();
+        }
+      });
+
       document.querySelectorAll('.case-study-trigger[data-case-study]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-case-study');
@@ -3157,13 +3391,13 @@ BUILD / BREAK / INVESTIGATE`;
         });
       });
 
-      // --- EXHIBIT 03: PCAPLENS LIVE PACKET STREAM ---
+      // --- EXHIBIT 03: PCAPLENS LIVE PACKET STREAM + PROTOCOL FILTERING ---
       const pcapFeed = document.getElementById('pcap-stream');
       const pcapOut = document.getElementById('pcap-out');
       const pcapTotal = document.getElementById('pcap-total');
       const pcapFlags = document.getElementById('pcap-flags');
       const pcapBadge = document.getElementById('pcap-badge');
-      let pcapLive = true, fId = 2040, pCount = 0, fCount = 0;
+      let pcapLive = true, fId = 2040, pCount = 0, fCount = 0, pcapFilter = 'ALL';
       const pBuffer = [];
 
       const samples = [
@@ -3174,29 +3408,60 @@ BUILD / BREAK / INVESTIGATE`;
         { flow: '10.0.2.19 → 10.0.2.1', proto: 'ARP', note: 'Who has 10.0.2.1?', alert: false }
       ];
 
-      function addPacket() {
-        if (!pcapLive || !pcapFeed) return;
-        const s = samples[Math.floor(Math.random() * samples.length)];
-        fId++; pCount++; if (s.alert) fCount++;
-        const rec = { frame: fId, ...s, ts: new Date().toISOString() };
-        pBuffer.unshift(rec);
-        if (pBuffer.length > 20) pBuffer.pop();
+      function matchesPcapFilter(rec) {
+        if (pcapFilter === 'ALL') return true;
+        if (pcapFilter === 'FLAG') return Boolean(rec.alert);
+        return rec.proto === pcapFilter;
+      }
 
+      function createPcapRow(rec) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `w-full text-left grid grid-cols-12 px-4 py-2 hover:bg-paper/10 transition-colors ${s.alert ? 'bg-signal/15 text-paper' : 'text-paper/75'}`;
+        btn.dataset.proto = rec.proto;
+        btn.dataset.alert = rec.alert ? '1' : '0';
+        btn.className = `w-full text-left grid grid-cols-12 px-4 py-2 hover:bg-paper/10 transition-colors ${rec.alert ? 'bg-signal/15 text-paper' : 'text-paper/75'}`;
         btn.innerHTML = `
           <span class="col-span-2 text-paper/45">#${rec.frame}</span>
           <span class="col-span-4 truncate pr-2">${rec.flow}</span>
-          <span class="col-span-2 font-medium ${s.alert ? 'text-signal' : ''}">${rec.proto}</span>
+          <span class="col-span-2 font-medium ${rec.alert ? 'text-signal' : ''}">${rec.proto}</span>
           <span class="col-span-4 truncate">${rec.note}</span>
         `;
         btn.addEventListener('click', () => {
           pcapOut.textContent = JSON.stringify(rec, null, 2);
           SFX.play('G5');
         });
-        pcapFeed.prepend(btn);
-        while (pcapFeed.children.length > 14) pcapFeed.removeChild(pcapFeed.lastChild);
+        return btn;
+      }
+
+      function renderFilteredPcapStream() {
+        if (!pcapFeed) return;
+        pcapFeed.innerHTML = '';
+        const visible = pBuffer.filter(matchesPcapFilter).slice(0, 14);
+        if (!visible.length) {
+          const empty = document.createElement('div');
+          empty.className = 'px-4 py-6 text-center text-paper/40';
+          empty.textContent = `No buffered frames match filter "${pcapFilter}" yet...`;
+          pcapFeed.appendChild(empty);
+          return;
+        }
+        visible.forEach((rec) => pcapFeed.appendChild(createPcapRow(rec)));
+      }
+
+      function addPacket() {
+        if (!pcapLive || !pcapFeed) return;
+        const s = samples[Math.floor(Math.random() * samples.length)];
+        fId++; pCount++; if (s.alert) fCount++;
+        const rec = { frame: fId, ...s, ts: new Date().toISOString() };
+        pBuffer.unshift(rec);
+        if (pBuffer.length > 40) pBuffer.pop();
+
+        if (matchesPcapFilter(rec)) {
+          if (pcapFeed.firstElementChild && pcapFeed.firstElementChild.tagName !== 'BUTTON') {
+            pcapFeed.innerHTML = '';
+          }
+          pcapFeed.prepend(createPcapRow(rec));
+          while (pcapFeed.children.length > 14) pcapFeed.removeChild(pcapFeed.lastChild);
+        }
         if (pcapTotal) pcapTotal.textContent = pCount;
         if (pcapFlags) pcapFlags.textContent = fCount;
         window.dispatchEvent(new CustomEvent('benjamin:packet', {
@@ -3204,8 +3469,23 @@ BUILD / BREAK / INVESTIGATE`;
         }));
       }
 
+      document.getElementById('pcap-filter-bar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pcap-filter-btn[data-pcap-filter]');
+        if (!btn) return;
+        pcapFilter = btn.getAttribute('data-pcap-filter') || 'ALL';
+        document.querySelectorAll('.pcap-filter-btn').forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? `pcap-filter-btn px-2 py-0.5 border ${pcapFilter === 'FLAG' ? 'border-signal text-signal bg-signal/15' : 'border-phosphor text-phosphor bg-phosphor/10'} transition-colors`
+            : 'pcap-filter-btn px-2 py-0.5 border border-paper/15 text-paper/65 hover:border-paper/50 hover:text-paper transition-colors';
+        });
+        renderFilteredPcapStream();
+        SFX.play('E5');
+      });
+
       setInterval(addPacket, 1400);
-      for (let i = 0; i < 5; i++) addPacket();
+      for (let i = 0; i < 6; i++) addPacket();
 
       document.getElementById('pcap-pause-btn')?.addEventListener('click', (e) => {
         pcapLive = !pcapLive;

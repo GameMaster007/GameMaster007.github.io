@@ -33,6 +33,14 @@
     return finePointerMQ ? finePointerMQ.matches : true;
   }
 
+  function reportStudioToy(id, label) {
+    try {
+      if (typeof API.reportToy === 'function') {
+        API.reportToy(id, label);
+      }
+    } catch (_err) {}
+  }
+
   // Room-Specific Musical Soundscape Scales (strictly opt-in via SFX.isOn())
   const ROOM_SCALES = {
     hero: ['C5', 'D5', 'E5', 'G5', 'A5', 'C6'],
@@ -193,6 +201,13 @@
         if (s.el.id === 'hero-prop-lamp' && lampBeamWrap) {
           lampBeamWrap.style.setProperty('--lamp-px', `${s.cx.toFixed(2)}px`);
           lampBeamWrap.style.setProperty('--lamp-py', `${s.cy.toFixed(2)}px`);
+        }
+        if (s.el.id === 'hero-prop-figure') {
+          const mh = document.getElementById('hero-mousehole-trigger');
+          if (mh) {
+            mh.style.setProperty('--px', `${s.cx.toFixed(2)}px`);
+            mh.style.setProperty('--py', `${s.cy.toFixed(2)}px`);
+          }
         }
       }
 
@@ -893,6 +908,7 @@
                 : 'Studio lamp: DRAMATIC SPOTLIGHT (2/2) ✦';
           API.showToast(msg);
         }
+        reportStudioToy('lamp', 'Cycled Studio Floor Lamp');
       }
       updateReactiveFavicon();
     }
@@ -1023,6 +1039,7 @@
               : 'Oak frame straightened on its brass nail'
           );
         }
+        reportStudioToy('frame', 'Swung Oak Gallery Frame');
       });
     }
 
@@ -1134,6 +1151,7 @@
           const readoutStr = clockReadout ? clockReadout.textContent : 'London Time';
           API.showToast(`Studio Wall Clock — ${readoutStr}`);
         }
+        reportStudioToy('clock', 'Checked London Studio Wall Clock');
       });
     }
 
@@ -1159,6 +1177,7 @@
         if (API.SFX && typeof API.SFX.play === 'function') {
           API.SFX.play(['G5', 'B5', 'D6']);
         }
+        reportStudioToy('books', 'Hopped Swiss Cheese on Book Stack');
         window.dispatchEvent(new CustomEvent('benjamin:chase', { detail: { source: 'cheese' } }));
       });
     }
@@ -1193,6 +1212,7 @@
         if (typeof API.showToast === 'function') {
           API.showToast('Calder brass & ceramic mobile nudged ✦');
         }
+        reportStudioToy('mobile', 'Spun Calder Kinetic Mobile');
       });
     }
 
@@ -1228,6 +1248,7 @@
         if (typeof API.showToast === 'function') {
           API.showToast(shelfNotes[shelfIdx % shelfNotes.length]);
         }
+        reportStudioToy('shelf', 'Inspected Floating Oak Shelf');
         shelfIdx += 1;
       });
     }
@@ -1311,6 +1332,7 @@
         if (typeof API.showToast === 'function') {
           API.showToast('Analog VU Meter — Peak impulse calibrated ✓');
         }
+        reportStudioToy('meter', 'Pegged Analog VU Velocity Meter');
       });
     }
 
@@ -1322,6 +1344,7 @@
         if (planeFlying) return;
         planeFlying = true;
         planeBtn.classList.add('is-flying');
+        reportStudioToy('plane', 'Launched Origami Paper Airplane');
 
         if (API.SFX && typeof API.SFX.play === 'function') {
           ['C5', 'G5', 'C6'].forEach((n, i) => setTimeout(() => API.SFX.play(n), i * 80));
@@ -1390,6 +1413,126 @@
           });
       });
     }
+
+    // 8. Phase 9: Pixel-Locked Jerry Mouse-Hole Peek Trigger (#hero-mousehole-trigger)
+    // Measured exact dark arch interior on hero-tom-jerry.png (1154x472):
+    //   uLeft = 0.0555, uWidth = 0.097, vTop = 0.6525, vHeight = 0.303
+    const mhBtn = document.getElementById('hero-mousehole-trigger');
+    const figBtn = document.getElementById('hero-prop-figure');
+    const stagePropsEl = document.getElementById('hero-stage-props');
+
+    function syncMouseholeGeometry() {
+      if (!mhBtn || !figBtn || !stagePropsEl) return;
+      const stageRect = stagePropsEl.getBoundingClientRect();
+      const figRect = figBtn.getBoundingClientRect();
+      if (!stageRect.width || !figRect.width || !figRect.height) return;
+
+      const curPx = parseFloat(figBtn.style.getPropertyValue('--px') || '0') || 0;
+      const curPy = parseFloat(figBtn.style.getPropertyValue('--py') || '0') || 0;
+      const baseLeft = figRect.left - stageRect.left - curPx;
+      const baseTop = figRect.top - stageRect.top - curPy;
+
+      mhBtn.style.left = `${(baseLeft + figRect.width * 0.0555).toFixed(1)}px`;
+      mhBtn.style.top = `${(baseTop + figRect.height * 0.6525).toFixed(1)}px`;
+      mhBtn.style.width = `${Math.max(36, figRect.width * 0.097).toFixed(1)}px`;
+      mhBtn.style.height = `${Math.max(40, figRect.height * 0.303).toFixed(1)}px`;
+    }
+
+    if (mhBtn && figBtn) {
+      syncMouseholeGeometry();
+      const figImg = figBtn.querySelector('img');
+      if (figImg && !figImg.complete) figImg.addEventListener('load', syncMouseholeGeometry);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(syncMouseholeGeometry).observe(figBtn);
+      }
+      window.addEventListener('resize', syncMouseholeGeometry, { passive: true });
+      window.addEventListener('load', syncMouseholeGeometry);
+
+      let peekTimer = null;
+      mhBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mhBtn.classList.remove('is-peeking');
+        void mhBtn.offsetWidth;
+        mhBtn.classList.add('is-peeking');
+        if (peekTimer) clearTimeout(peekTimer);
+        peekTimer = setTimeout(() => {
+          mhBtn.classList.remove('is-peeking');
+          peekTimer = null;
+        }, 2200);
+
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          API.SFX.play('A5');
+          setTimeout(() => API.SFX.play('E6'), 90);
+        }
+        if (typeof API.showToast === 'function') {
+          API.showToast("Jerry's vault — 0x04A2 secured");
+        }
+        reportStudioToy('mousehole', "Knocked on Jerry's Mouse-Hole");
+      });
+    }
+  }
+
+  /* ============================================================================
+   * 1C. ROOM 01: ARCHIVAL INK RUBBER STAMP (#about-stamp-btn + #about-stamp-layer)
+   * ============================================================================ */
+
+  function initAboutRubberStamp() {
+    const btn = document.getElementById('about-stamp-btn');
+    const layer = document.getElementById('about-stamp-layer');
+    if (!btn || !layer) return;
+
+    const stampSlots = [
+      { right: '6%', top: '16%' },
+      { right: '20%', top: '66%' },
+      { right: '8%', top: '72%' },
+      { right: '26%', top: '18%' },
+      { right: '14%', top: '44%' },
+    ];
+    let stampIdx = 0;
+
+    btn.addEventListener('click', () => {
+      const slot = stampSlots[stampIdx % stampSlots.length];
+      stampIdx += 1;
+
+      const angle = (-14 + Math.random() * 24).toFixed(1);
+      const now = new Date();
+      let timeStr = now.toISOString().slice(11, 19);
+      try {
+        timeStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/London',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        }).format(now);
+      } catch (_err) {}
+
+      const stamp = document.createElement('div');
+      stamp.className = 'archival-ink-stamp';
+      stamp.style.right = slot.right;
+      stamp.style.top = slot.top;
+      stamp.style.setProperty('--stamp-rot', `${angle}deg`);
+      stamp.innerHTML = `<strong>EXAMINED · SHA-256 · LONDON</strong><span>VERIFIED ${timeStr} GMT</span>`;
+      layer.appendChild(stamp);
+
+      // Keep cleanly capped at 5 visible stamps
+      const stamps = Array.from(layer.querySelectorAll('.archival-ink-stamp'));
+      while (stamps.length > 5) {
+        const oldest = stamps.shift();
+        if (oldest) {
+          oldest.style.opacity = '0';
+          setTimeout(() => oldest.remove(), 460);
+        }
+      }
+
+      if (API.SFX && typeof API.SFX.play === 'function') {
+        API.SFX.play(['C3', 'G3']);
+      }
+      if (typeof API.showToast === 'function') {
+        API.showToast('Archival dossier stamped — EXAMINED · SHA-256 · LONDON ✓');
+      }
+      reportStudioToy('stamp', 'Stamped Archival Dossier');
+    });
   }
 
   /* ============================================================================
@@ -1636,6 +1779,23 @@
       }
     });
 
+    // Hotspot 4: Empty Wooden Gallery Chair (#magritte-hotspot-chair)
+    const chairBtn = document.getElementById('magritte-hotspot-chair');
+    chairBtn?.addEventListener('click', () => {
+      if (API.SFX && typeof API.SFX.play === 'function') {
+        API.SFX.play('D3');
+        setTimeout(() => API.SFX.play('A3'), 95);
+      }
+      const readout = document.getElementById('fracture-readout');
+      if (readout) {
+        readout.textContent = '> [SEAT] Seat reserved for the next adversary — CST4552.';
+      }
+      if (typeof API.showToast === 'function') {
+        API.showToast('Seat reserved for the next adversary — CST4552.');
+      }
+      reportStudioToy('chair', 'Inspected Magritte Gallery Chair');
+    });
+
     // Neighboring Porcelain Tile Spring-Recoil Ripple + Crack SVG & Pitched Ceramic Clacks (#21)
     const CRACK_PATHS = [
       'M12 6 L44 38 L36 62 L72 94 M44 38 L78 24',
@@ -1863,24 +2023,117 @@
       }
     };
 
+    // Interactive Midnight Sky Constellation Sketcher (#scene-end + #clear-constellation-btn)
+    const clearConstBtn = document.getElementById('clear-constellation-btn');
+    const customStrokes = [];
+    let activeStroke = null;
+    let isDrawingConstellation = false;
+    let suppressNextSkyClick = false;
+    let dissolveStartAt = 0;
+
+    function isInteractiveSkyTarget(target) {
+      return Boolean(
+        target &&
+          target.closest &&
+          target.closest('a, button, input, textarea, form, label, #outro-moon-img, details, summary, #mount-evidence-stamp')
+      );
+    }
+
+    function syncClearConstellationBtn() {
+      if (!clearConstBtn) return;
+      const hasSegment = customStrokes.some((st) => st.length >= 2);
+      clearConstBtn.classList.toggle('hidden', !hasSegment || dissolveStartAt > 0);
+    }
+
+    clearConstBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!customStrokes.length) return;
+      dissolveStartAt = performance.now();
+      clearConstBtn.classList.add('hidden');
+      if (API.SFX && typeof API.SFX.play === 'function') {
+        API.SFX.play(['B5', 'G5']);
+      }
+      if (typeof API.showToast === 'function') {
+        API.showToast('Drawn constellations dissolved into the night sky ✦');
+      }
+      if (!rafId && visible) rafId = requestAnimationFrame(drawFrame);
+    });
+
+    section.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (isInteractiveSkyTarget(e.target)) return;
+      const rect = section.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (dissolveStartAt > 0) {
+        customStrokes.length = 0;
+        dissolveStartAt = 0;
+      }
+      isDrawingConstellation = true;
+      activeStroke = [{ x, y, size: 5.5 + Math.random() * 2.5, phase: Math.random() * Math.PI * 2 }];
+      customStrokes.push(activeStroke);
+    });
+
     section.addEventListener(
       'pointermove',
       (e) => {
-        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
         const rect = section.getBoundingClientRect();
-        skyMouseX = e.clientX - rect.left;
-        skyMouseY = e.clientY - rect.top;
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        if (!e.pointerType || e.pointerType === 'mouse' || e.pointerType === 'pen') {
+          skyMouseX = px;
+          skyMouseY = py;
+        }
+        if (isDrawingConstellation && activeStroke && activeStroke.length) {
+          const prev = activeStroke[activeStroke.length - 1];
+          const dist = Math.hypot(px - prev.x, py - prev.y);
+          if (dist >= 36) {
+            activeStroke.push({
+              x: px,
+              y: py,
+              size: 4.8 + Math.random() * 3.2,
+              phase: Math.random() * Math.PI * 2,
+            });
+            suppressNextSkyClick = true;
+            syncClearConstellationBtn();
+            playRoomNote('midnight', activeStroke.length);
+            if (!rafId && visible) rafId = requestAnimationFrame(drawFrame);
+          }
+        }
       },
       { passive: true }
     );
 
+    function finishConstellationStroke() {
+      if (!isDrawingConstellation) return;
+      isDrawingConstellation = false;
+      if (activeStroke && activeStroke.length < 2) {
+        const idx = customStrokes.indexOf(activeStroke);
+        if (idx >= 0) customStrokes.splice(idx, 1);
+      } else if (activeStroke && activeStroke.length >= 2) {
+        syncClearConstellationBtn();
+        setTimeout(() => {
+          suppressNextSkyClick = false;
+        }, 120);
+      }
+      activeStroke = null;
+    }
+
+    window.addEventListener('pointerup', finishConstellationStroke);
+    window.addEventListener('pointercancel', finishConstellationStroke);
+
     section.addEventListener('pointerleave', () => {
       skyMouseX = -999;
       skyMouseY = -999;
+      finishConstellationStroke();
     });
 
     section.addEventListener('click', (e) => {
-      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, form, label, #outro-moon-img')) {
+      if (suppressNextSkyClick) {
+        suppressNextSkyClick = false;
+        return;
+      }
+      if (isInteractiveSkyTarget(e.target)) {
         return;
       }
       const rect = section.getBoundingClientRect();
@@ -1896,7 +2149,7 @@
 
     // Double-Click Midnight Sky -> 5-Star Radial Starburst (#22)
     section.addEventListener('dblclick', (e) => {
-      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, form, label, #outro-moon-img')) {
+      if (isInteractiveSkyTarget(e.target)) {
         return;
       }
       const rect = section.getBoundingClientRect();
@@ -1928,6 +2181,7 @@
         if (typeof API.showToast === 'function') {
           API.showToast(`Lunar Phase: ${MOON_PHASES[moonPhase]}`);
         }
+        reportStudioToy('moon', 'Interacted with Midnight Moon');
       }
 
       function triggerMoonShower(e) {
@@ -1947,6 +2201,7 @@
         if (typeof API.showToast === 'function') {
           API.showToast('London Midnight — golden meteor shower launched ✦');
         }
+        reportStudioToy('moon', 'Interacted with Midnight Moon');
       }
 
       moonBtn.addEventListener('click', triggerMoonShower);
@@ -2023,6 +2278,39 @@
           : 0.36 + 0.62 * (0.5 + 0.5 * Math.sin(t * gs.speed + gs.phase));
         const r = gs.size * (0.85 + 0.2 * pulse);
         drawFourPointStar(ctx, gs.x * width, gs.y * height, r, pulse, gs.color);
+      }
+
+      // User-drawn Midnight Sky Constellations (smooth dissolve on Clear)
+      if (customStrokes.length) {
+        let strokeFade = 1;
+        if (dissolveStartAt > 0) {
+          strokeFade = Math.max(0, 1 - (now - dissolveStartAt) / 420);
+          if (strokeFade <= 0.01) {
+            customStrokes.length = 0;
+            dissolveStartAt = 0;
+          }
+        }
+        if (strokeFade > 0.01) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(246, 222, 154, ${(0.44 * strokeFade).toFixed(3)})`;
+          ctx.lineWidth = 1.05;
+          for (let s = 0; s < customStrokes.length; s++) {
+            const pts = customStrokes[s];
+            if (pts.length < 2) continue;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let j = 1; j < pts.length; j++) {
+              ctx.lineTo(pts[j].x, pts[j].y);
+            }
+            ctx.stroke();
+            for (let j = 0; j < pts.length; j++) {
+              const p = pts[j];
+              const tw = reduced ? 0.92 : 0.7 + 0.28 * Math.sin(t * 2.4 + p.phase);
+              drawFourPointStar(ctx, p.x, p.y, p.size, tw * strokeFade, '255, 244, 206');
+            }
+          }
+          ctx.restore();
+        }
       }
 
       // Ambient shooting star + user-clicked meteors
@@ -2924,7 +3212,7 @@
         });
       }
 
-      const ledgerRows = document.querySelectorAll('#scene-log .divide-y > div');
+      const ledgerRows = document.querySelectorAll('#scene-log .divide-y > details, #scene-log .divide-y > div');
       if (ledgerRows.length) {
         gsap.from(ledgerRows, {
           y: 22,
@@ -3583,6 +3871,7 @@
     if (hasVisibleModalChild('ctf-modal-root')) return true;
     if (hasVisibleModalChild('case-study-modal-root')) return true;
     if (hasVisibleModalChild('shortcuts-modal-root')) return true;
+    if (hasVisibleModalChild('spotlight-modal-root')) return true;
     return false;
   }
 
@@ -3761,6 +4050,14 @@
         return;
       }
 
+      if (lower === 'l') {
+        e.preventDefault();
+        if (typeof API.cycleLighting === 'function') {
+          API.cycleLighting();
+        }
+        return;
+      }
+
       if (lower === 'm') {
         e.preventDefault();
         if (typeof API.setViewMode === 'function') {
@@ -3919,6 +4216,7 @@
     registerShellCommands();
     initHeroLivingStage();
     initHeroGalleryProps();
+    initAboutRubberStamp();
     initMechanicalCipherDial();
     initMagritteBreakRoom();
     initOutroMidnightSky();
