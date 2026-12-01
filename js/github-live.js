@@ -100,19 +100,100 @@
     return '0'.repeat(64);
   }
 
-  function animateModalCardIn(modalEl) {
-    if (!modalEl || prefersReducedMotion()) return;
+  const _modalAnimState = new WeakMap();
+
+  function openAnimatedModal(modalEl) {
+    if (!modalEl) return;
+    const prev = _modalAnimState.get(modalEl) || { gen: 0, timer: null };
+    if (prev.timer) clearTimeout(prev.timer);
+    const gen = prev.gen + 1;
+    _modalAnimState.set(modalEl, { gen, timer: null });
+
     const card = modalEl.firstElementChild;
-    if (!card) return;
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(12px) scale(0.985)';
-    card.style.transition = 'opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 320ms cubic-bezier(0.16, 1, 0.3, 1)';
+    modalEl.classList.remove('hidden');
+
+    if (prefersReducedMotion()) {
+      modalEl.style.opacity = '1';
+      if (card) {
+        card.style.opacity = '1';
+        card.style.transform = 'none';
+      }
+      return;
+    }
+
+    modalEl.style.transition = 'opacity 260ms cubic-bezier(0.16, 1, 0.3, 1)';
+    modalEl.style.opacity = '0';
+    if (card) {
+      card.style.transition = 'opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1)';
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(18px) scale(0.972)';
+    }
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        card.style.opacity = '1';
-        card.style.transform = 'translateY(0) scale(1)';
+        const cur = _modalAnimState.get(modalEl);
+        if (!cur || cur.gen !== gen) return;
+        modalEl.style.opacity = '1';
+        if (card) {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0) scale(1)';
+        }
       });
     });
+  }
+
+  function closeAnimatedModal(modalEl) {
+    if (!modalEl || modalEl.classList.contains('hidden')) return;
+    const prev = _modalAnimState.get(modalEl) || { gen: 0, timer: null };
+    if (prev.timer) clearTimeout(prev.timer);
+    const gen = prev.gen + 1;
+
+    const card = modalEl.firstElementChild;
+    if (prefersReducedMotion()) {
+      _modalAnimState.set(modalEl, { gen, timer: null });
+      modalEl.classList.add('hidden');
+      return;
+    }
+
+    modalEl.style.transition = 'opacity 190ms ease-out';
+    modalEl.style.opacity = '0';
+    if (card) {
+      card.style.transition = 'opacity 180ms ease-out, transform 210ms cubic-bezier(0.4, 0, 1, 1)';
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(10px) scale(0.985)';
+    }
+
+    const timer = setTimeout(() => {
+      const cur = _modalAnimState.get(modalEl);
+      if (!cur || cur.gen !== gen) return;
+      modalEl.classList.add('hidden');
+      modalEl.style.opacity = '';
+      if (card) {
+        card.style.opacity = '';
+        card.style.transform = '';
+      }
+    }, 210);
+    _modalAnimState.set(modalEl, { gen, timer });
+  }
+
+  function positionSlidingIndicator(container, activeBtn, indicatorEl, animate) {
+    if (!container || !activeBtn || !indicatorEl) return;
+    const x = activeBtn.offsetLeft;
+    const y = activeBtn.offsetTop + activeBtn.offsetHeight - 2;
+    const w = activeBtn.offsetWidth;
+    if (!animate || prefersReducedMotion()) {
+      indicatorEl.style.transition = 'none';
+      indicatorEl.style.width = `${w}px`;
+      indicatorEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      indicatorEl.style.opacity = w > 0 ? '1' : '0';
+      // Force layout commit so subsequent glides animate smoothly
+      void indicatorEl.offsetWidth;
+      indicatorEl.style.transition = '';
+    } else {
+      indicatorEl.style.transition = 'transform 380ms cubic-bezier(0.16, 1, 0.3, 1), width 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease';
+      indicatorEl.style.width = `${w}px`;
+      indicatorEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      indicatorEl.style.opacity = w > 0 ? '1' : '0';
+    }
   }
 
   /* ==================== RELATIVE TIME HELPER ==================== */
@@ -509,54 +590,16 @@
       .sort((a, b) => b.count - a.count || a.lang.localeCompare(b.lang));
   }
 
-  function renderGitHubRadar(opts) {
-    const mount = document.getElementById('mount-github');
-    if (!mount) return;
-    const animateRows = Boolean(opts && opts.animateRows);
-    const decodeSync = Boolean(opts && opts.decodeSync);
+  function buildLedgerRowsHtml(filtered) {
+    if (!filtered.length) {
+      return '<div class="py-10 font-mono text-xs text-paper/60 text-center">No repositories match this language filter.</div>';
+    }
+    const reduced = prefersReducedMotion();
+    const gridTransition = reduced
+      ? 'none'
+      : 'grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 280ms cubic-bezier(0.16, 1, 0.3, 1)';
 
-    const sortedRepos = sortReposForDisplay(githubState.repos);
-    const langStats = computeLanguageStats(sortedRepos);
-    const activeLangs = langStats.filter((l) => l.lang !== 'Other').length || langStats.length;
-
-    const filtered = githubState.activeLang === 'All'
-      ? sortedRepos.slice(0, 8)
-      : sortedRepos.filter((r) => r.language === githubState.activeLang);
-
-    const isLive = githubState.source === 'live';
-    const syncLabel = isLive
-      ? 'LIVE SYNC'
-      : githubState.source === 'cached'
-        ? 'CACHED (10M)'
-        : 'SNAPSHOT';
-    const syncDotColor = isLive ? 'bg-phosphor' : 'bg-blush';
-
-    const langRibbonHtml = langStats.map((l) => {
-      const width = Math.max(4, l.pct);
-      const dimmed = githubState.activeLang !== 'All' && githubState.activeLang !== l.lang;
-      const opacity = dimmed ? '0.24' : '1';
-      return `<button type="button" data-gh-lang="${esc(l.lang)}" title="Filter by ${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)};opacity:${opacity}" class="gh-ribbon-seg h-full cursor-pointer transition-all duration-300 hover:opacity-100 focus:outline-none"></button>`;
-    }).join('');
-
-    const filterLinksHtml = [
-      { lang: 'All', count: sortedRepos.length, color: null },
-      ...langStats,
-    ].map((item) => {
-      const active = githubState.activeLang === item.lang;
-      const cls = active
-        ? 'gh-lang-btn inline-flex items-center gap-1.5 pb-1.5 border-b-2 border-signal text-paper font-mono text-xs transition-colors'
-        : 'gh-lang-btn inline-flex items-center gap-1.5 pb-1.5 border-b-2 border-transparent text-paper/55 hover:text-paper font-mono text-xs transition-colors';
-      const dot = item.color
-        ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(item.color)}"></span>`
-        : '';
-      return `<button type="button" data-gh-lang="${esc(item.lang)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls}">
-        ${dot}
-        <span>${esc(item.lang)}</span>
-        <span class="font-serif italic text-sm opacity-75">${item.count}</span>
-      </button>`;
-    }).join('');
-
-    const ledgerRowsHtml = filtered.map((repo, idx) => {
+    return filtered.map((repo, idx) => {
       const num = String(idx + 1).padStart(2, '0');
       const dotColor = LANG_COLORS[repo.language] || LANG_COLORS.Other;
       const isExpanded = githubState.expandedRepo === repo.name;
@@ -571,37 +614,9 @@
       const topicTagsHtml = repo.topics && repo.topics.length
         ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5">${repo.topics.map((t) => `<span class="px-2 py-0.5 border border-paper/20 text-[10px] text-paper/75">#${esc(t)}</span>`).join('')}</div>`
         : '';
-      const drawerHtml = isExpanded ? `
-        <div class="gh-repo-drawer px-2 sm:pl-11 pb-6 pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center font-mono text-[11px] bg-paper/[0.04] border-t border-paper/12">
-          <div class="lg:col-span-7 space-y-2 min-w-0">
-            <p class="font-display font-light text-sm text-paper/85 leading-relaxed">${esc(repo.description)}</p>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-paper/55">
-              <span>${esc(repo.stackNote)}</span>
-              <span>· branch: ${esc(repo.branch)}</span>
-              ${latestEv ? `<span class="text-phosphor">· latest: ${esc(latestEv.badge)} ${esc(latestEv.when)}</span>` : ''}
-            </div>
-            ${topicTagsHtml}
-            <div class="flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
-              <span class="text-signal shrink-0">$</span>
-              <code class="truncate select-all">${esc(repo.cloneCmd)}</code>
-            </div>
-          </div>
-          <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3 text-[11px]">
-            <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink transition-colors font-medium">
-              Copy Clone
-            </button>
-            <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor transition-colors">
-              Shell &gt;_
-            </button>
-            <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush transition-colors">
-              Open on GitHub ↗
-            </a>
-          </div>
-        </div>
-      ` : '';
 
       return `
-        <div class="gh-ledger-item ${isExpanded ? 'bg-paper/[0.03]' : ''}" data-gh-row="${esc(repo.name)}">
+        <div class="gh-ledger-item ${isExpanded ? 'bg-paper/[0.03]' : ''} transition-colors duration-300" data-gh-row="${esc(repo.name)}">
           <div data-gh-row-toggle="${esc(repo.name)}" class="gh-row-toggle cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline py-6 px-2 -mx-2 hover:bg-paper/[0.045] transition-colors">
             <!-- Index & Repo Identity -->
             <div class="md:col-span-4 flex items-baseline gap-4 min-w-0">
@@ -639,10 +654,243 @@
               </div>
             </div>
           </div>
-          ${drawerHtml}
+          <!-- Butter-smooth CSS Grid 0fr -> 1fr Expandable Specimen Drawer -->
+          <div class="gh-drawer-grid" data-drawer-repo="${esc(repo.name)}" data-open="${isExpanded ? 'true' : 'false'}" aria-hidden="${isExpanded ? 'false' : 'true'}" style="display:grid;grid-template-rows:${isExpanded ? '1fr' : '0fr'};opacity:${isExpanded ? '1' : '0'};transition:${gridTransition};">
+            <div style="overflow:hidden;min-height:0;">
+              <div class="gh-repo-drawer px-2 sm:pl-11 pb-6 pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center font-mono text-[11px] bg-paper/[0.04] border-t border-paper/12">
+                <div class="lg:col-span-7 space-y-2 min-w-0">
+                  <p class="font-display font-light text-sm text-paper/85 leading-relaxed">${esc(repo.description)}</p>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-paper/55">
+                    <span>${esc(repo.stackNote)}</span>
+                    <span>· branch: ${esc(repo.branch)}</span>
+                    ${latestEv ? `<span class="text-phosphor">· latest: ${esc(latestEv.badge)} ${esc(latestEv.when)}</span>` : ''}
+                  </div>
+                  ${topicTagsHtml}
+                  <div class="flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
+                    <span class="text-signal shrink-0">$</span>
+                    <code class="truncate select-all">${esc(repo.cloneCmd)}</code>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3 text-[11px]">
+                  <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink transition-colors font-medium">
+                    Copy Clone
+                  </button>
+                  <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor transition-colors">
+                    Shell &gt;_
+                  </button>
+                  <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush transition-colors">
+                    Open on GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       `;
     }).join('');
+  }
+
+  function wireGitHubLedgerInteractions(mount) {
+    if (!mount) return;
+    const listEl = mount.querySelector('#gh-ledger-list');
+    if (!listEl) return;
+
+    const toggleRepoDrawer = (repoName) => {
+      if (!repoName) return;
+      const nextExpanded = githubState.expandedRepo === repoName ? null : repoName;
+      githubState.expandedRepo = nextExpanded;
+      playSfx(nextExpanded ? 'G5' : 'D5');
+
+      listEl.querySelectorAll('.gh-ledger-item').forEach((item) => {
+        const name = item.getAttribute('data-gh-row');
+        const open = name === nextExpanded;
+        item.classList.toggle('bg-paper/[0.03]', open);
+
+        const btn = item.querySelector('.gh-inspect-btn');
+        if (btn) {
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.textContent = open ? 'close −' : 'inspect +';
+        }
+
+        const grid = item.querySelector('.gh-drawer-grid');
+        if (grid) {
+          grid.setAttribute('data-open', open ? 'true' : 'false');
+          grid.setAttribute('aria-hidden', open ? 'false' : 'true');
+          grid.style.gridTemplateRows = open ? '1fr' : '0fr';
+          grid.style.opacity = open ? '1' : '0';
+        }
+      });
+
+      if (typeof api().refreshScroll === 'function') {
+        setTimeout(() => api().refreshScroll(), 400);
+      }
+    };
+
+    listEl.querySelectorAll('.gh-inspect-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleRepoDrawer(btn.getAttribute('data-gh-inspect'));
+      });
+    });
+
+    listEl.querySelectorAll('.gh-row-toggle').forEach((row) => {
+      row.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('a, button')) return;
+        toggleRepoDrawer(row.getAttribute('data-gh-row-toggle'));
+      });
+    });
+
+    listEl.querySelectorAll('.gh-copy-clone').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cmd = btn.getAttribute('data-gh-copy') || '';
+        const name = btn.getAttribute('data-gh-repo') || 'repo';
+        copyVal(cmd, `${name} clone command`);
+      });
+    });
+
+    listEl.querySelectorAll('.gh-run-shell').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const name = btn.getAttribute('data-gh-shell') || '';
+        if (typeof api().openShell === 'function') api().openShell();
+        setTimeout(() => {
+          if (typeof api().runShellCommand === 'function') {
+            api().runShellCommand(`github ${name}`);
+          }
+        }, 80);
+      });
+    });
+  }
+
+  function syncGitHubFilterIndicator(mount, animate) {
+    if (!mount) return;
+    const bar = mount.querySelector('#gh-filter-bar');
+    const ind = mount.querySelector('#gh-filter-indicator');
+    if (!bar || !ind) return;
+    const activeBtn = bar.querySelector(`.gh-lang-btn[aria-pressed="true"]`) || bar.querySelector('.gh-lang-btn');
+    if (activeBtn) {
+      positionSlidingIndicator(bar, activeBtn, ind, animate);
+    }
+  }
+
+  function applyGitHubLanguageFilter(mount, nextLang) {
+    if (!mount || githubState.activeLang === nextLang) return;
+    githubState.activeLang = nextLang;
+    githubState.expandedRepo = null;
+    playSfx('E5');
+
+    // Update filter buttons in place so sliding underline glides smoothly
+    const bar = mount.querySelector('#gh-filter-bar');
+    if (bar) {
+      bar.querySelectorAll('.gh-lang-btn').forEach((btn) => {
+        const active = (btn.getAttribute('data-gh-lang') || 'All') === nextLang;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('text-paper', active);
+        btn.classList.toggle('text-paper/55', !active);
+      });
+      syncGitHubFilterIndicator(mount, true);
+    }
+
+    // Update language ribbon opacity smoothly
+    mount.querySelectorAll('.gh-ribbon-seg').forEach((seg) => {
+      const lang = seg.getAttribute('data-gh-lang') || '';
+      const dimmed = nextLang !== 'All' && nextLang !== lang;
+      seg.style.opacity = dimmed ? '0.24' : '1';
+    });
+
+    // Re-render only ledger rows with crisp staggered cascade
+    const listEl = mount.querySelector('#gh-ledger-list');
+    if (!listEl) {
+      renderGitHubRadar({ animateRows: true });
+      return;
+    }
+    const sortedRepos = sortReposForDisplay(githubState.repos);
+    const filtered = nextLang === 'All'
+      ? sortedRepos.slice(0, 8)
+      : sortedRepos.filter((r) => r.language === nextLang);
+    listEl.innerHTML = buildLedgerRowsHtml(filtered);
+    wireGitHubLedgerInteractions(mount);
+
+    if (!prefersReducedMotion()) {
+      const items = listEl.querySelectorAll('.gh-ledger-item');
+      items.forEach((item, idx) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(10px)';
+        item.style.transition = `opacity 340ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 38}ms, transform 380ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 38}ms`;
+      });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          items.forEach((item) => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          });
+        });
+      });
+      setTimeout(() => {
+        items.forEach((item) => {
+          item.style.opacity = '';
+          item.style.transform = '';
+          item.style.transition = '';
+        });
+      }, 450 + items.length * 40);
+    }
+
+    if (typeof api().refreshScroll === 'function') {
+      api().refreshScroll();
+    }
+  }
+
+  let ghResizeListenerBound = false;
+
+  function renderGitHubRadar(opts) {
+    const mount = document.getElementById('mount-github');
+    if (!mount) return;
+    const animateRows = Boolean(opts && opts.animateRows);
+    const decodeSync = Boolean(opts && opts.decodeSync);
+
+    const sortedRepos = sortReposForDisplay(githubState.repos);
+    const langStats = computeLanguageStats(sortedRepos);
+    const activeLangs = langStats.filter((l) => l.lang !== 'Other').length || langStats.length;
+
+    const filtered = githubState.activeLang === 'All'
+      ? sortedRepos.slice(0, 8)
+      : sortedRepos.filter((r) => r.language === githubState.activeLang);
+
+    const isLive = githubState.source === 'live';
+    const syncLabel = isLive
+      ? 'LIVE SYNC'
+      : githubState.source === 'cached'
+        ? 'CACHED (10M)'
+        : 'SNAPSHOT';
+    const syncDotColor = isLive ? 'bg-phosphor' : 'bg-blush';
+
+    const langRibbonHtml = langStats.map((l) => {
+      const width = Math.max(4, l.pct);
+      const dimmed = githubState.activeLang !== 'All' && githubState.activeLang !== l.lang;
+      const opacity = dimmed ? '0.24' : '1';
+      return `<button type="button" data-gh-lang="${esc(l.lang)}" title="Filter by ${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)};opacity:${opacity}" class="gh-ribbon-seg h-full cursor-pointer transition-all duration-300 hover:opacity-100 focus:outline-none"></button>`;
+    }).join('');
+
+    const filterLinksHtml = [
+      { lang: 'All', count: sortedRepos.length, color: null },
+      ...langStats,
+    ].map((item) => {
+      const active = githubState.activeLang === item.lang;
+      const cls = active
+        ? 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper font-mono text-xs transition-colors'
+        : 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper/55 hover:text-paper font-mono text-xs transition-colors';
+      const dot = item.color
+        ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(item.color)}"></span>`
+        : '';
+      return `<button type="button" data-gh-lang="${esc(item.lang)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls}">
+        ${dot}
+        <span>${esc(item.lang)}</span>
+        <span class="font-serif italic text-sm opacity-75">${item.count}</span>
+      </button>`;
+    }).join('');
+
+    const ledgerRowsHtml = buildLedgerRowsHtml(filtered);
 
     const pulseRowsHtml = githubState.events.slice(0, 6).map((ev) => `
       <a href="${esc(ev.repoUrl)}" target="_blank" rel="noopener noreferrer" data-pulse-repo="${esc(ev.repo)}" class="gh-pulse-item group flex items-baseline justify-between gap-4 py-3 border-b border-paper/12 hover:border-paper/35 transition-colors">
@@ -693,14 +941,15 @@
           </div>
         </div>
 
-        <!-- Interactive Razor-Sharp Language Ribbon + Inline Hairline Filters -->
+        <!-- Interactive Razor-Sharp Language Ribbon + Sliding-Underline Filter Bar -->
         <div class="space-y-4">
           <div class="w-full h-[4px] bg-paper/15 overflow-hidden flex gap-0.5" role="group" aria-label="Proportional repository language breakdown">
             ${langRibbonHtml}
           </div>
           <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div id="gh-filter-bar" class="relative flex flex-wrap items-center gap-x-6 gap-y-2">
               ${filterLinksHtml}
+              <span id="gh-filter-indicator" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-[2px] bg-signal" style="opacity:0;width:0;transform:translate3d(0,0,0);"></span>
             </div>
             <a href="https://github.com/${esc(GITHUB_USER)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-mono text-xs text-paper/85 hover:text-blush border-b border-paper/35 hover:border-blush pb-0.5 transition-colors">
               @${esc(GITHUB_USER)} ↗
@@ -709,8 +958,8 @@
         </div>
 
         <!-- Hairline Repository Ledger Rows -->
-        <div class="divide-y divide-paper/15 border-y border-paper/20">
-          ${ledgerRowsHtml || '<div class="py-10 font-mono text-xs text-paper/60 text-center">No repositories match this language filter.</div>'}
+        <div id="gh-ledger-list" class="divide-y divide-paper/15 border-y border-paper/20">
+          ${ledgerRowsHtml}
         </div>
 
         <!-- Compact Commit Pulse Ticker -->
@@ -731,7 +980,19 @@
       </div>
     `;
 
-    // Stagger-reveal ledger rows on filter change
+    // Position sliding vermilion underline immediately & after fonts finish loading
+    requestAnimationFrame(() => syncGitHubFilterIndicator(mount, false));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => syncGitHubFilterIndicator(mount, false)).catch(() => {});
+    }
+    if (!ghResizeListenerBound) {
+      ghResizeListenerBound = true;
+      window.addEventListener('resize', () => {
+        const m = document.getElementById('mount-github');
+        if (m) syncGitHubFilterIndicator(m, false);
+      }, { passive: true });
+    }
+
     if (animateRows && !prefersReducedMotion()) {
       const items = mount.querySelectorAll('.gh-ledger-item');
       items.forEach((item, idx) => {
@@ -752,74 +1013,17 @@
       if (syncEl) scrambleEl(syncEl, syncLabel, 340);
     }
 
-    // Wire language filter buttons AND interactive ribbon segments
+    // Wire language filter buttons AND interactive ribbon segments (in-place smooth glide!)
     mount.querySelectorAll('.gh-lang-btn, .gh-ribbon-seg').forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.getAttribute('data-gh-lang') || 'All';
         const nextLang = btn.classList.contains('gh-ribbon-seg') && githubState.activeLang === lang ? 'All' : lang;
-        if (githubState.activeLang === nextLang) return;
-        githubState.activeLang = nextLang;
-        githubState.expandedRepo = null;
-        playSfx('E5');
-        renderGitHubRadar({ animateRows: true });
+        applyGitHubLanguageFilter(mount, nextLang);
       });
     });
 
-    // Wire inline repo quick-inspect drawers (click anywhere on row OR inspect button, without breaking direct links)
-    const toggleRepoDrawer = (repoName) => {
-      if (!repoName) return;
-      githubState.expandedRepo = githubState.expandedRepo === repoName ? null : repoName;
-      playSfx(githubState.expandedRepo ? 'G5' : 'D5');
-      renderGitHubRadar();
-      if (githubState.expandedRepo && !prefersReducedMotion()) {
-        const drawer = mount.querySelector('.gh-repo-drawer');
-        if (drawer) {
-          drawer.style.opacity = '0';
-          drawer.style.transform = 'translateY(-6px)';
-          drawer.style.transition = 'opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1)';
-          requestAnimationFrame(() => {
-            drawer.style.opacity = '1';
-            drawer.style.transform = 'translateY(0)';
-          });
-        }
-      }
-    };
-
-    mount.querySelectorAll('.gh-inspect-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleRepoDrawer(btn.getAttribute('data-gh-inspect'));
-      });
-    });
-
-    mount.querySelectorAll('.gh-row-toggle').forEach((row) => {
-      row.addEventListener('click', (e) => {
-        if (e.target && e.target.closest && e.target.closest('a, button')) return;
-        toggleRepoDrawer(row.getAttribute('data-gh-row-toggle'));
-      });
-    });
-
+    wireGitHubLedgerInteractions(mount);
     observeGitHubCounters(mount, sortedRepos.length, activeLangs);
-
-    mount.querySelectorAll('.gh-copy-clone').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cmd = btn.getAttribute('data-gh-copy') || '';
-        const name = btn.getAttribute('data-gh-repo') || 'repo';
-        copyVal(cmd, `${name} clone command`);
-      });
-    });
-
-    mount.querySelectorAll('.gh-run-shell').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const name = btn.getAttribute('data-gh-shell') || '';
-        if (typeof api().openShell === 'function') api().openShell();
-        setTimeout(() => {
-          if (typeof api().runShellCommand === 'function') {
-            api().runShellCommand(`github ${name}`);
-          }
-        }, 80);
-      });
-    });
 
     // Hovering a commit pulse item subtly highlights matching repo row in the ledger
     mount.querySelectorAll('.gh-pulse-item').forEach((el) => {
@@ -1062,20 +1266,73 @@
     return lines.join('\n');
   }
 
+  function syncDossierLensIndicator(animate) {
+    if (!dossierModalEl) return;
+    const bar = dossierModalEl.querySelector('#dossier-lens-bar');
+    const ind = dossierModalEl.querySelector('#dossier-lens-indicator');
+    if (!bar || !ind) return;
+    const activeBtn = bar.querySelector(`.dossier-lens-btn[aria-pressed="true"]`) || bar.querySelector('.dossier-lens-btn');
+    if (activeBtn) {
+      positionSlidingIndicator(bar, activeBtn, ind, animate);
+    }
+  }
+
   function renderDossierModalContent(animateSwitch) {
     if (!dossierModalEl) return;
     const lens = ROLE_LENSES[activeLensKey] || ROLE_LENSES.dfir;
+    const body = dossierModalEl.querySelector('#dossier-modal-body');
+    if (!body) return;
 
-    const tabsHtml = Object.values(ROLE_LENSES).map((item) => {
-      const active = item.id === lens.id;
-      const cls = active
-        ? 'dossier-lens-btn text-left pb-3 -mb-[1px] border-b-2 border-signal text-ink font-mono text-xs transition-colors'
-        : 'dossier-lens-btn text-left pb-3 -mb-[1px] border-b-2 border-transparent text-ink/50 hover:text-ink font-mono text-xs transition-colors';
-      return `<button type="button" data-lens="${esc(item.id)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls}">
-        <span class="font-serif italic text-base mr-1 ${active ? 'text-signal' : 'text-ink/40'}">${esc(item.num)}</span>
-        <span>${esc(item.label)}</span>
-      </button>`;
-    }).join('');
+    // Mount the persistent sliding-indicator lens bar once so the hairline glides cleanly
+    if (!body.querySelector('#dossier-lens-bar')) {
+      const tabsHtml = Object.values(ROLE_LENSES).map((item) => {
+        const active = item.id === lens.id;
+        const cls = active
+          ? 'dossier-lens-btn text-left pb-3 text-ink font-mono text-xs transition-colors'
+          : 'dossier-lens-btn text-left pb-3 text-ink/50 hover:text-ink font-mono text-xs transition-colors';
+        return `<button type="button" data-lens="${esc(item.id)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls}">
+          <span class="dossier-lens-num font-serif italic text-base mr-1 ${active ? 'text-signal' : 'text-ink/40'}">${esc(item.num)}</span>
+          <span>${esc(item.label)}</span>
+        </button>`;
+      }).join('');
+
+      body.innerHTML = `
+        <!-- Hairline Role-Fit Lens Switcher with Sliding Indicator -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">
+            <span>Select Role-Fit Lens (← / →)</span>
+            <span class="text-cobalt">Adapts summary, evidence &amp; toolkit</span>
+          </div>
+          <div id="dossier-lens-bar" class="relative flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-ink/15">
+            ${tabsHtml}
+            <span id="dossier-lens-indicator" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-[2px] bg-signal" style="opacity:0;width:0;transform:translate3d(0,0,0);"></span>
+          </div>
+        </div>
+        <div id="dossier-lens-content" class="space-y-6"></div>
+      `;
+
+      body.querySelectorAll('.dossier-lens-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-lens');
+          if (!next || next === activeLensKey || !ROLE_LENSES[next]) return;
+          activeLensKey = next;
+          playSfx('F5');
+          renderDossierModalContent(true);
+        });
+      });
+    } else {
+      body.querySelectorAll('.dossier-lens-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lens') === lens.id;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('text-ink/50', !active);
+        const numSpan = btn.querySelector('.dossier-lens-num');
+        if (numSpan) {
+          numSpan.classList.toggle('text-signal', active);
+          numSpan.classList.toggle('text-ink/40', !active);
+        }
+      });
+    }
 
     const highlightsHtml = lens.highlights.map((h, i) => `
       <div class="dossier-fade-item py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
@@ -1094,20 +1351,9 @@
       `${i > 0 ? '<span class="text-ink/25">·</span>' : ''}<button type="button" data-tool-copy="${esc(t)}" title="Copy ${esc(t)}" class="dossier-tool-chip font-mono text-xs text-ink hover:text-signal transition-colors">${esc(t)}</button>`
     )).join(' ');
 
-    const body = dossierModalEl.querySelector('#dossier-modal-body');
-    if (!body) return;
-    body.innerHTML = `
-      <!-- Hairline Role-Fit Lens Switcher -->
-      <div class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">
-          <span>Select Role-Fit Lens (← / →)</span>
-          <span class="text-cobalt">Adapts summary, evidence &amp; toolkit</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-ink/15">
-          ${tabsHtml}
-        </div>
-      </div>
-
+    const contentWrap = body.querySelector('#dossier-lens-content');
+    if (!contentWrap) return;
+    contentWrap.innerHTML = `
       <!-- Tailored Executive Pitch -->
       <div class="dossier-fade-item pl-5 border-l-2 border-signal space-y-1.5">
         <span id="dossier-lens-tag" class="block font-typewriter text-xs text-signal uppercase tracking-wider">Executive Summary // ${esc(lens.label)}</span>
@@ -1151,34 +1397,28 @@
       </div>
     `;
 
+    syncDossierLensIndicator(Boolean(animateSwitch));
+
     if (animateSwitch && !prefersReducedMotion()) {
-      const items = body.querySelectorAll('.dossier-fade-item');
+      const items = contentWrap.querySelectorAll('.dossier-fade-item');
       items.forEach((el, idx) => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(6px)';
         el.style.transition = `opacity 240ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 35}ms, transform 280ms cubic-bezier(0.16, 1, 0.3, 1) ${idx * 35}ms`;
       });
       requestAnimationFrame(() => {
-        items.forEach((el) => {
-          el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
+        requestAnimationFrame(() => {
+          items.forEach((el) => {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+          });
         });
       });
-      const tagEl = body.querySelector('#dossier-lens-tag');
+      const tagEl = contentWrap.querySelector('#dossier-lens-tag');
       if (tagEl) scrambleEl(tagEl, `Executive Summary // ${lens.label}`, 240);
     }
 
-    body.querySelectorAll('.dossier-lens-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = btn.getAttribute('data-lens');
-        if (!next || next === activeLensKey || !ROLE_LENSES[next]) return;
-        activeLensKey = next;
-        playSfx('F5');
-        renderDossierModalContent(true);
-      });
-    });
-
-    body.querySelectorAll('.dossier-tool-chip').forEach((btn) => {
+    contentWrap.querySelectorAll('.dossier-tool-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-tool-copy') || '';
         if (val) copyVal(val, val);
@@ -1238,8 +1478,8 @@
       if (!dossierModalEl) return;
       closeIndexIfOpen();
       renderDossierModalContent(false);
-      dossierModalEl.classList.remove('hidden');
-      animateModalCardIn(dossierModalEl);
+      openAnimatedModal(dossierModalEl);
+      requestAnimationFrame(() => syncDossierLensIndicator(false));
       playSfx(['D5', 'A5']);
       const closeBtn = document.getElementById('dossier-close-btn');
       if (closeBtn) setTimeout(() => closeBtn.focus(), 30);
@@ -1247,7 +1487,7 @@
 
     function closeDossier() {
       if (!dossierModalEl) return;
-      dossierModalEl.classList.add('hidden');
+      closeAnimatedModal(dossierModalEl);
     }
 
     const triggerBtn = document.getElementById('dossier-open-btn');
@@ -1296,7 +1536,7 @@
         } catch (_) {
           toast('Use browser Print (Ctrl/Cmd + P) to save PDF CV');
         }
-      }, 120);
+      }, 240);
     });
 
     document.getElementById('dossier-copy-email-btn')?.addEventListener('click', () => {
@@ -1683,8 +1923,7 @@
     if (!clearanceModalEl) return;
     closeIndexIfOpen();
     syncExistingClues();
-    clearanceModalEl.classList.remove('hidden');
-    animateModalCardIn(clearanceModalEl);
+    openAnimatedModal(clearanceModalEl);
     playSfx(['E5', 'B5']);
     renderClearanceModalBody(true);
     const closeBtn = document.getElementById('clearance-close-btn');
@@ -1693,7 +1932,7 @@
 
   function closeClearanceModal() {
     if (!clearanceModalEl) return;
-    clearanceModalEl.classList.add('hidden');
+    closeAnimatedModal(clearanceModalEl);
   }
 
   function registerClearanceShellCommand() {

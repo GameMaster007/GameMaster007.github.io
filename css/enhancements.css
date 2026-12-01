@@ -374,6 +374,23 @@ body.at-end #scroll-cue {
  * Modeled directly on human-md.ai's grounded architectural gallery composition
  * ============================================================================ */
 
+/* Warm Editorial Mode-Switch Shutter (240ms crossfade on watch <-> read .md) */
+#watch-view,
+#read-view {
+  transition: opacity 0.24s var(--ease-expo), transform 0.26s var(--ease-expo);
+}
+
+body.mode-transitioning #watch-view,
+body.mode-transitioning #read-view {
+  opacity: 0.42;
+  transform: translateY(5px);
+}
+
+/* Silky custom cursor press squish */
+#custom-cursor.is-pressed #cursor-pill {
+  transform: scale(0.86) !important;
+}
+
 .hero-room {
   min-height: 100svh;
 }
@@ -620,10 +637,18 @@ body.at-end #scroll-cue {
 
 .hero-prop-table img {
   filter: drop-shadow(10px 12px 22px rgba(10, 22, 68, 0.24));
+  transform-origin: 50% 88%;
+  animation: fernBreeze 6.8s ease-in-out infinite;
+}
+
+@keyframes fernBreeze {
+  0%, 100% { transform: rotate(-0.55deg); }
+  50% { transform: rotate(0.65deg); }
 }
 
 .hero-prop-table:hover img {
-  transform: translateY(-3px);
+  animation-play-state: paused;
+  transform: translateY(-3px) rotate(0deg);
 }
 
 .hero-prop-figure,
@@ -641,6 +666,17 @@ body.at-end #scroll-cue {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 12px 20px rgba(10, 22, 68, 0.26));
+  animation: tomJerryIdle 4.8s ease-in-out infinite;
+}
+
+@keyframes tomJerryIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.hero-prop-tom-jerry:hover img,
+.hero-prop-tom-jerry.is-hopping img {
+  animation-play-state: paused;
 }
 
 .hero-prop-tom-jerry:hover img {
@@ -768,6 +804,9 @@ body.at-end #scroll-cue {
   .hero-title-stage {
     padding-top: 5.5rem !important;
   }
+  #hero-signal-dot {
+    margin-inline: 0.48rem !important;
+  }
   .hero-lamp-beam::before {
     top: 38%;
     right: 12%;
@@ -806,22 +845,24 @@ body.at-end #scroll-cue {
  * ============================================================================ */
 
 .index-overlay {
-  clip-path: circle(0px at calc(100% - 64px) 44px);
+  clip-path: circle(0px at var(--idx-origin-x, calc(100% - 64px)) var(--idx-origin-y, 44px));
   transition:
-    clip-path 0.74s var(--ease-expo),
+    clip-path 0.76s var(--ease-expo),
     opacity 0.36s ease;
   will-change: clip-path, opacity;
 }
 
 .index-overlay.is-open,
 .index-overlay[data-open="true"] {
-  clip-path: circle(165vmax at calc(100% - 64px) 44px);
+  clip-path: circle(165vmax at var(--idx-origin-x, calc(100% - 64px)) var(--idx-origin-y, 44px));
   opacity: 1 !important;
   pointer-events: auto !important;
 }
 
 .idx-card {
   --card-rot: -1.6deg;
+  --card-rx: 0deg;
+  --card-ry: 0deg;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -832,12 +873,12 @@ body.at-end #scroll-cue {
   color: var(--ink);
   border: 1px solid rgba(28, 26, 27, 0.14);
   box-shadow: 0 18px 34px -18px rgba(28, 26, 27, 0.44);
-  transform: translate3d(0, 26px, 0) rotate(var(--card-rot));
+  transform: translate3d(0, 34px, 0) scale(0.92) rotate(calc(var(--card-rot) * 2.1));
   opacity: 0;
   transition:
-    transform 0.58s var(--ease-expo),
-    opacity 0.45s ease,
-    box-shadow 0.4s var(--ease-expo),
+    transform 0.64s cubic-bezier(0.22, 1.12, 0.36, 1),
+    opacity 0.44s ease,
+    box-shadow 0.42s var(--ease-expo),
     border-color 0.3s ease;
 }
 
@@ -890,8 +931,8 @@ body.at-end #scroll-cue {
 .index-overlay.is-open .idx-card:hover,
 .index-overlay.is-open .idx-card:focus-visible {
   transition-delay: 0s;
-  transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.03);
-  box-shadow: 0 28px 48px -18px rgba(28, 26, 27, 0.56);
+  transform: perspective(760px) translate3d(0, -11px, 0) rotate(0deg) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg)) scale(1.035);
+  box-shadow: 0 32px 54px -18px rgba(28, 26, 27, 0.58);
   border-color: rgba(28, 26, 27, 0.38);
   z-index: 4;
 }
@@ -926,11 +967,31 @@ body.at-end #scroll-cue {
  * 7. ROOMS 01–08: STUDIO SPECIMEN PLATES, MAGRITTE SCRIM, SLABS & LEDGER
  * ============================================================================ */
 
-/* Room 01: Word-by-word scroll-illuminated manifesto & brass cipher plate */
+/* Room 01: Word-by-word scroll-illuminated manifesto, calligraphic underlines & brass cipher plate */
 #manifesto-scrub .scrub-word {
   display: inline-block;
   opacity: 0.26;
   will-change: opacity;
+}
+
+.editorial-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.03em;
+  height: 2px;
+  background: var(--signal);
+  border-radius: 2px;
+  transform-origin: left center;
+  transform: scaleX(var(--ul-draw, 0));
+  pointer-events: none;
+  opacity: 0.88;
 }
 
 .about-gear-img {
@@ -985,11 +1046,18 @@ body.at-end #scroll-cue {
 }
 
 .studio-plate {
-  transition: transform 0.5s var(--ease-expo), box-shadow 0.5s var(--ease-expo), border-color 0.35s ease;
+  transition: transform 0.45s var(--ease-expo), box-shadow 0.45s var(--ease-expo), border-color 0.35s ease;
+  transform-style: preserve-3d;
 }
 
 .studio-plate:hover {
   transform: translateY(-3px);
+}
+
+.studio-plate[data-plate-tilting="true"] {
+  transform: perspective(860px) rotateX(var(--plate-rx, 0deg)) rotateY(var(--plate-ry, 0deg)) translateY(-3px);
+  box-shadow: 0 22px 38px -18px rgba(28, 26, 27, 0.42);
+  transition: box-shadow 0.35s var(--ease-expo), border-color 0.35s ease;
 }
 
 #scene-about::before {
@@ -1084,9 +1152,9 @@ body.at-end #scroll-cue {
   border-color: var(--signal);
 }
 
-/* Room 03: Full-Bleed Magritte Break Room Backdrop Parallax & Scrim */
+/* Room 03: Full-Bleed Magritte Break Room Backdrop Ken Burns + Pointer Parallax */
 .break-room-backdrop {
-  transform: scale(1.05) translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0);
+  transform: scale(var(--kb-scale, 1.05)) translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0);
   will-change: transform;
   transition: transform 0.25s ease-out;
 }
@@ -1199,6 +1267,58 @@ body.at-end #scroll-cue {
   z-index: 2;
 }
 
+/* Room 06 & Room 04: Sliding Active-Tab Hairline + Editorial Folio/Darkroom Stage Enter */
+.sliding-tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--signal);
+  pointer-events: none;
+  will-change: transform, width;
+  transition: transform 0.48s var(--ease-expo), width 0.48s var(--ease-expo), opacity 0.25s ease;
+}
+
+@keyframes editorialStageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.folio-enter,
+.darkroom-enter {
+  animation: editorialStageEnter 0.46s var(--ease-expo) forwards;
+}
+
+/* Room 07B: Hover ink-underline glide on ruled ledger rows */
+#scene-log .divide-y > div {
+  position: relative;
+  transition: background-color 0.35s ease;
+}
+
+#scene-log .divide-y > div::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.52s var(--ease-expo);
+  pointer-events: none;
+}
+
+#scene-log .divide-y > div:hover::after {
+  transform: scaleX(1);
+}
+
 /* ============================================================================
  * 8. ROOM 08: LONDON MIDNIGHT OUTRO — PHOTOREALISTIC MOON & IMPASTO OIL CLOUDS
  * Modeled directly on human-md.ai/11_scroll_99pct.png
@@ -1243,6 +1363,7 @@ body.at-end #scroll-cue {
   left: -6%;
   width: clamp(200px, 26vw, 390px);
   opacity: 0.56;
+  animation: cloudFloatA 14s ease-in-out infinite;
 }
 
 .outro-cloud-2 {
@@ -1250,7 +1371,8 @@ body.at-end #scroll-cue {
   right: -5%;
   width: clamp(220px, 28vw, 420px);
   opacity: 0.5;
-  transform: scaleX(-1);
+  scale: -1 1;
+  animation: cloudFloatB 17s ease-in-out infinite;
 }
 
 .outro-cloud-3 {
@@ -1258,6 +1380,17 @@ body.at-end #scroll-cue {
   left: 56%;
   width: clamp(180px, 22vw, 320px);
   opacity: 0.42;
+  animation: cloudFloatA 19s ease-in-out infinite reverse;
+}
+
+@keyframes cloudFloatA {
+  0%, 100% { translate: 0px 0px; }
+  50% { translate: 10px -6px; }
+}
+
+@keyframes cloudFloatB {
+  0%, 100% { translate: 0px 0px; }
+  50% { translate: -12px 7px; }
 }
 
 /* Centerpiece Poetic Quote Over Thick-Impasto Blush-Pink Oil Cloud */
@@ -1285,9 +1418,15 @@ body.at-end #scroll-cue {
   height: 152%;
   max-width: none;
   transform: translate(-50%, -48%);
+  animation: heroCloudDrift 11s ease-in-out infinite;
   object-fit: fill;
   z-index: 1;
   filter: drop-shadow(0 24px 40px rgba(8, 10, 24, 0.45));
+}
+
+@keyframes heroCloudDrift {
+  0%, 100% { translate: -5px 0px; }
+  50% { translate: 5px 0px; }
 }
 
 .outro-cloud-quote {
@@ -1643,6 +1782,10 @@ body.xray-mode #xray-telemetry-hud {
 
   .ledger-margin-draw {
     transform: scaleY(1) !important;
+  }
+
+  .editorial-underline::after {
+    transform: scaleX(1) !important;
   }
 }
 

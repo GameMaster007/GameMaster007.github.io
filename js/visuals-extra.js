@@ -472,7 +472,7 @@
       }
     });
 
-    // Expose scroll hook so scroll-linked rotation combines seamlessly with user spin
+    // Expose scroll hook so continuous 360° scroll-linked rotation combines seamlessly with user spin
     window.addEventListener(
       'scroll',
       () => {
@@ -483,7 +483,7 @@
         const vh = window.innerHeight || 900;
         if (rect.bottom > 0 && rect.top < vh) {
           const prog = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
-          scrollAngle = prog * 48;
+          scrollAngle = prog * 360;
           gearImg.style.setProperty('--gear-deg', `${(scrollAngle + userAngle).toFixed(1)}deg`);
         }
       },
@@ -945,6 +945,119 @@
       }
 
       requestAnimationFrame(loop);
+
+      // Tactile press-squish feedback on custom cursor
+      window.addEventListener('pointerdown', () => cursorWrap.classList.add('is-pressed'), { passive: true });
+      window.addEventListener('pointerup', () => cursorWrap.classList.remove('is-pressed'), { passive: true });
+      window.addEventListener('blur', () => cursorWrap.classList.remove('is-pressed'));
+    }
+
+    // Tactile 3D tilt on Ochre Index .idx-card & gallery .studio-plate cards
+    if (!prefersReducedMotion()) {
+      document.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+          const target = e.target && e.target.closest ? e.target : null;
+
+          const card = target ? target.closest('.idx-card') : null;
+          if (card) {
+            const rect = card.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              const nx = (e.clientX - rect.left) / rect.width - 0.5;
+              const ny = (e.clientY - rect.top) / rect.height - 0.5;
+              card.style.setProperty('--card-rx', `${(-ny * 10).toFixed(2)}deg`);
+              card.style.setProperty('--card-ry', `${(nx * 12).toFixed(2)}deg`);
+            }
+          }
+
+          const plate = target ? target.closest('.studio-plate:not(#about-gear-plate)') : null;
+          if (plate) {
+            const rect = plate.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              const nx = (e.clientX - rect.left) / rect.width - 0.5;
+              const ny = (e.clientY - rect.top) / rect.height - 0.5;
+              plate.setAttribute('data-plate-tilting', 'true');
+              plate.style.setProperty('--plate-rx', `${(-ny * 10).toFixed(2)}deg`);
+              plate.style.setProperty('--plate-ry', `${(nx * 10).toFixed(2)}deg`);
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        'pointerout',
+        (e) => {
+          const target = e.target && e.target.closest ? e.target : null;
+          const card = target ? target.closest('.idx-card') : null;
+          if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+            card.style.setProperty('--card-rx', '0deg');
+            card.style.setProperty('--card-ry', '0deg');
+          }
+          const plate = target ? target.closest('.studio-plate:not(#about-gear-plate)') : null;
+          if (plate && (!e.relatedTarget || !plate.contains(e.relatedTarget))) {
+            plate.removeAttribute('data-plate-tilting');
+            plate.style.removeProperty('--plate-rx');
+            plate.style.removeProperty('--plate-ry');
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Dynamic circular clip-path origin anchored directly to the blush `index =` pill
+    function syncIndexOrigin() {
+      const overlay = document.getElementById('index-overlay');
+      const btn = document.getElementById('index-open-btn');
+      if (!overlay || !btn) return;
+      const rect = btn.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        overlay.style.setProperty('--idx-origin-x', `${Math.round(rect.left + rect.width / 2)}px`);
+        overlay.style.setProperty('--idx-origin-y', `${Math.round(rect.top + rect.height / 2)}px`);
+      }
+    }
+    syncIndexOrigin();
+    window.addEventListener('resize', syncIndexOrigin, { passive: true });
+    window.addEventListener('benjamin:index', syncIndexOrigin);
+
+    // Room 06 OSINT animated data pulse rings traveling along SVG connector lines
+    const osintForm = document.getElementById('osint-run-form');
+    if (osintForm && !prefersReducedMotion()) {
+      osintForm.addEventListener('submit', () => {
+        const svg = document.querySelector('#exhibit-osint svg');
+        if (!svg) return;
+        const endpoints = [
+          [105, 62, '#C8F560'],
+          [435, 62, '#F3C4D0'],
+          [105, 238, '#F3C4D0'],
+          [435, 238, '#C8F560'],
+        ];
+        endpoints.forEach(([tx, ty, color], idx) => {
+          setTimeout(() => {
+            const ns = 'http://www.w3.org/2000/svg';
+            const dot = document.createElementNS(ns, 'circle');
+            dot.setAttribute('r', '4.2');
+            dot.setAttribute('fill', color);
+            dot.setAttribute('cx', '270');
+            dot.setAttribute('cy', '150');
+            svg.appendChild(dot);
+
+            const start = performance.now();
+            const dur = 520;
+            function step(now) {
+              const p = Math.min(1, (now - start) / dur);
+              const ease = 1 - Math.pow(1 - p, 3);
+              dot.setAttribute('cx', (270 + (tx - 270) * ease).toFixed(1));
+              dot.setAttribute('cy', (150 + (ty - 150) * ease).toFixed(1));
+              dot.setAttribute('opacity', (1 - p * 0.7).toFixed(2));
+              if (p < 1) requestAnimationFrame(step);
+              else dot.remove();
+            }
+            requestAnimationFrame(step);
+          }, idx * 240);
+        });
+      });
     }
 
     // Minimalist tactile click ripple across interactive watch rooms
@@ -967,6 +1080,8 @@
    * ============================================================================ */
 
   function initScrollAndChoreography() {
+    let lenisVel = 0;
+
     if (typeof Lenis !== 'undefined' && !prefersReducedMotion()) {
       try {
         const lenis = new Lenis({
@@ -976,9 +1091,13 @@
         });
         if (typeof API.setLenis === 'function') API.setLenis(lenis);
 
+        lenis.on('scroll', (e) => {
+          lenisVel = Math.min(0.55, Math.abs((e && e.velocity) || 0) * 0.018);
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
+        });
+
         if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
           gsap.registerPlugin(ScrollTrigger);
-          lenis.on('scroll', ScrollTrigger.update);
           gsap.ticker.add((time) => lenis.raf(time * 1000));
           gsap.ticker.lagSmoothing(0);
         } else {
@@ -1023,7 +1142,8 @@
 
       const delta = Math.abs(sy - lastDotScrollY);
       lastDotScrollY = sy;
-      dotVel = Math.min(0.45, Math.max(dotVel * 0.85, delta * 0.008));
+      dotVel = Math.min(0.5, Math.max(lenisVel, dotVel * 0.84, delta * 0.008));
+      lenisVel *= 0.85;
 
       if (mode === 'read') {
         document.body.setAttribute('data-hud', 'dark');
@@ -1088,58 +1208,144 @@
     window.addEventListener('benjamin:index', updateAdaptiveHud);
     updateAdaptiveHud();
 
-    // GSAP Choreography (always immediateRender: false on scroll reveals so nothing gets stuck!)
+    // GSAP Choreography (always immediateRender: false on scroll reveals so ZERO elements stick at opacity 0!)
     if (typeof gsap === 'undefined' || prefersReducedMotion()) {
       document.querySelectorAll('#manifesto-scrub .scrub-word').forEach((w) => {
         w.style.opacity = '1';
+      });
+      document.querySelectorAll('.editorial-underline').forEach((el) => {
+        el.style.setProperty('--ul-draw', '1');
       });
       const marginRule = document.querySelector('.ledger-margin-draw');
       if (marginRule) marginRule.style.transform = 'scaleY(1)';
       return;
     }
 
-    gsap.from('.hero-letter, .hero-dot, .hero-md', {
-      y: 28,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.035,
-      ease: 'expo.out',
-      clearProps: 'opacity,transform',
-    });
-
-    gsap.from('.hero-manifesto-line', {
-      y: 16,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.08,
-      delay: 0.25,
-      ease: 'expo.out',
-      clearProps: 'opacity,transform',
-    });
-
-    gsap.from('#hero-stage-props .hero-prop img', {
-      y: 22,
-      opacity: 0,
-      duration: 0.95,
-      stagger: 0.1,
-      delay: 0.15,
-      ease: 'expo.out',
-      clearProps: 'opacity,transform',
-    });
+    // 1. Choreographed Hero Entrance (~1.0s crisp editorial sequence)
+    const heroIntro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    heroIntro
+      .from('.hero-letter, .hero-dot, .hero-md', {
+        y: 30,
+        opacity: 0,
+        duration: 0.78,
+        stagger: 0.032,
+        clearProps: 'opacity,transform',
+      }, 0)
+      .from('.hero-floor-plane', {
+        y: 16,
+        duration: 0.8,
+        clearProps: 'transform',
+      }, 0.06)
+      .from('#hero-prop-table img', {
+        x: -22,
+        rotation: -1.6,
+        opacity: 0,
+        duration: 0.85,
+        clearProps: 'opacity,transform',
+      }, 0.14)
+      .from('#hero-prop-figure img', {
+        x: -36,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'back.out(1.35)',
+        clearProps: 'opacity,transform',
+      }, 0.2)
+      .from('#hero-prop-lamp img', {
+        x: 20,
+        opacity: 0,
+        duration: 0.85,
+        clearProps: 'opacity,transform',
+      }, 0.18)
+      .from('.hero-manifesto-line', {
+        y: 14,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.07,
+        clearProps: 'opacity,transform',
+      }, 0.28);
 
     if (typeof ScrollTrigger !== 'undefined') {
-      // Room 01: Word-by-word scroll-illuminated manifesto (pinned on desktop)
+      // 2. Continuous Multi-Plane Scroll-Scrubbed Hero Theatre Flats
+      const heroRoom = document.getElementById('scene-hero');
+      if (heroRoom) {
+        const heroScroll = {
+          trigger: heroRoom,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.7,
+        };
+
+        gsap.to('.hero-wordmark', {
+          yPercent: -22,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: heroScroll,
+        });
+
+        const letters = heroRoom.querySelectorAll('.hero-letter');
+        letters.forEach((lt, idx) => {
+          gsap.to(lt, {
+            x: (idx - 3.5) * 4.5,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: heroScroll,
+          });
+        });
+
+        gsap.to('#hero-prop-figure img', {
+          x: -26,
+          y: -14,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: heroScroll,
+        });
+
+        gsap.to('#hero-prop-table img', {
+          y: -36,
+          rotation: -1.8,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: heroScroll,
+        });
+
+        gsap.to('#hero-prop-lamp img', {
+          y: -48,
+          x: 14,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: heroScroll,
+        });
+      }
+
+      // 3. Editorial Clip-Path Headline Reveals Across Rooms (always immediateRender: false!)
+      document.querySelectorAll('.scene-section h2').forEach((heading) => {
+        if (heading.closest('#scene-hero') || heading.closest('#scene-about')) return;
+        gsap.from(heading, {
+          y: 26,
+          clipPath: 'inset(0 0 100% 0)',
+          opacity: 0,
+          duration: 0.85,
+          ease: 'expo.out',
+          immediateRender: false,
+          clearProps: 'opacity,transform,clipPath',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 92%',
+            once: true,
+          },
+        });
+      });
+
+      // 4. Room 01: Word-by-word scroll-illuminated manifesto + calligraphic editorial underlines
       const words = document.querySelectorAll('#manifesto-scrub .scrub-word');
+      const underlines = document.querySelectorAll('#manifesto-scrub .editorial-underline');
       const aboutRoom = document.getElementById('scene-about');
 
       if (words.length && aboutRoom) {
         const mm = gsap.matchMedia();
 
         mm.add('(min-width: 1024px)', () => {
-          gsap.to(words, {
-            opacity: 1,
-            stagger: 0.08,
-            ease: 'none',
+          const tl = gsap.timeline({
             scrollTrigger: {
               trigger: aboutRoom,
               start: 'top top',
@@ -1150,13 +1356,14 @@
               invalidateOnRefresh: true,
             },
           });
+          tl.to(words, { opacity: 1, stagger: 0.08, ease: 'none' }, 0);
+          if (underlines.length) {
+            tl.to(underlines, { '--ul-draw': 1, stagger: 0.16, duration: 0.35, ease: 'power2.out' }, 0.38);
+          }
         });
 
         mm.add('(max-width: 1023px)', () => {
-          gsap.to(words, {
-            opacity: 1,
-            stagger: 0.08,
-            ease: 'none',
+          const tl = gsap.timeline({
             scrollTrigger: {
               trigger: '#manifesto-scrub',
               start: 'top 82%',
@@ -1164,14 +1371,19 @@
               scrub: 0.35,
             },
           });
+          tl.to(words, { opacity: 1, stagger: 0.08, ease: 'none' }, 0);
+          if (underlines.length) {
+            tl.to(underlines, { '--ul-draw': 1, stagger: 0.15, duration: 0.35, ease: 'power2.out' }, 0.3);
+          }
         });
       }
 
-      // Room 02: Scroll-choreographed 3D Isometric Slabs explosion entrance
+      // 5. Room 02: Scroll-scrubbed 3D Floating Slab Choreography + staggered entrance
+      const buildRoom = document.getElementById('scene-build');
       const buildSlabs = document.querySelectorAll('#iso-slab-stack .iso-slab');
       if (buildSlabs.length) {
         gsap.from(buildSlabs, {
-          y: 32,
+          y: 30,
           opacity: 0,
           duration: 0.8,
           stagger: 0.12,
@@ -1180,13 +1392,55 @@
           clearProps: 'opacity,transform',
           scrollTrigger: {
             trigger: '#iso-slab-stack',
-            start: 'top 84%',
+            start: 'top 88%',
             once: true,
           },
         });
+
+        if (buildRoom) {
+          buildSlabs.forEach((slab, idx) => {
+            const shift = (idx - 1) * 14;
+            gsap.fromTo(
+              slab,
+              { y: shift },
+              {
+                y: -shift,
+                ease: 'none',
+                immediateRender: false,
+                scrollTrigger: {
+                  trigger: buildRoom,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.75,
+                },
+              }
+            );
+          });
+        }
       }
 
-      // Room 07B: Scroll-drawn crimson vertical margin rule on Ruled Archival Ledger
+      // 6. Room 03: Cinematic Scroll-Scrubbed Ken Burns Dolly-In on Magritte Backdrop (safe 1.04 -> 1.10)
+      const breakRoom = document.getElementById('scene-break');
+      const breakBg = breakRoom ? breakRoom.querySelector('.break-room-backdrop') : null;
+      if (breakRoom && breakBg) {
+        gsap.fromTo(
+          breakBg,
+          { '--kb-scale': 1.04 },
+          {
+            '--kb-scale': 1.1,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: breakRoom,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.85,
+            },
+          }
+        );
+      }
+
+      // 7. Room 07B: Scroll-drawn crimson vertical margin rule + staggered archival ledger rows
       const ledgerRule = document.querySelector('.ledger-margin-draw');
       const ledgerRoom = document.getElementById('scene-log');
       if (ledgerRule && ledgerRoom) {
@@ -1202,21 +1456,58 @@
         });
       }
 
-      // Room 08: Scroll-driven gentle Moon Rise & Blush-Pink Impasto Cloud Drift
+      const ledgerRows = document.querySelectorAll('#scene-log .divide-y > div');
+      if (ledgerRows.length) {
+        gsap.from(ledgerRows, {
+          y: 22,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'expo.out',
+          immediateRender: false,
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '#scene-log .divide-y',
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      }
+
+      // 8. Room 08: Masked Quote Reveal, Scroll-Scrubbed Lunar Rise & Multi-Speed Cloud Parting
       const outroRoom = document.getElementById('scene-end');
+      const quoteStage = document.getElementById('outro-quote-stage');
+      if (quoteStage) {
+        gsap.from(quoteStage.querySelectorAll('p'), {
+          y: 20,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'expo.out',
+          immediateRender: false,
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: quoteStage,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      }
+
       const moonImg = document.getElementById('outro-moon-img');
       if (outroRoom && moonImg) {
         gsap.fromTo(
           moonImg,
-          { y: 34 },
+          { y: 42 },
           {
-            y: -16,
+            y: -20,
             ease: 'none',
+            immediateRender: false,
             scrollTrigger: {
               trigger: outroRoom,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.8,
+              scrub: 0.85,
             },
           }
         );
@@ -1227,13 +1518,14 @@
         clouds.forEach((cloud) => {
           const speed = parseFloat(cloud.getAttribute('data-cloud-speed') || '0.1');
           gsap.to(cloud, {
-            x: speed * 360,
+            x: speed * 380,
             ease: 'none',
+            immediateRender: false,
             scrollTrigger: {
               trigger: outroRoom,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.8,
+              scrub: 0.85,
             },
           });
         });

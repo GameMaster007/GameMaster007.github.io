@@ -438,7 +438,7 @@
 
         <!-- Pinned Word-by-Word Scroll-Illuminated Manifesto (Bricolage 300 + Instrument Serif Italic) -->
         <p id="manifesto-scrub" class="font-display font-light text-[clamp(2.1rem,4.7vw,5.4rem)] leading-[1.09] tracking-[-0.03em] text-ink max-w-5xl">
-          <span class="scrub-word">A</span> <span class="scrub-word">working</span> <span class="scrub-word">dossier</span> <span class="scrub-word">where</span> <span class="scrub-word">software</span> <span class="scrub-word">meets</span> <span class="scrub-word">security</span> <span class="scrub-word">—</span> <span class="scrub-word">built</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-cobalt">hold up,</span> <span class="scrub-word">tested</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-signal">break,</span> <span class="scrub-word">and</span> <span class="scrub-word">proven</span> <span class="scrub-word">with</span> <span class="scrub-word font-serif italic text-cobalt">hashes.</span>
+          <span class="scrub-word">A</span> <span class="scrub-word">working</span> <span class="scrub-word">dossier</span> <span class="scrub-word">where</span> <span class="scrub-word">software</span> <span class="scrub-word">meets</span> <span class="scrub-word">security</span> <span class="scrub-word">—</span> <span class="scrub-word">built</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-cobalt"><span class="editorial-underline">hold up</span>,</span> <span class="scrub-word">tested</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-signal"><span class="editorial-underline">break</span>,</span> <span class="scrub-word">and</span> <span class="scrub-word">proven</span> <span class="scrub-word">with</span> <span class="scrub-word font-serif italic text-cobalt"><span class="editorial-underline">hashes</span>.</span>
         </p>
 
         <!-- Hairline Editorial Bio + Brass Cipher Specimen Plate + Unboxed YAML Colophon -->
@@ -765,9 +765,9 @@
           </div>
         </div>
 
-        <!-- Clean Hairline Editorial Tabs -->
-        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-ink/15">
-          <button type="button" data-exhibit="aff" class="exhibit-tab is-active text-left py-4 pr-6 border-b-2 border-signal text-ink transition-colors">
+        <!-- Clean Hairline Editorial Tabs + Sliding Hairline Indicator -->
+        <div id="exhibit-tabs-bar" class="relative grid grid-cols-1 md:grid-cols-3 border-b border-ink/15">
+          <button type="button" data-exhibit="aff" class="exhibit-tab is-active text-left py-4 pr-6 border-b-2 border-signal md:border-transparent text-ink transition-colors">
             <span class="font-serif italic text-xl text-signal mr-2">01</span>
             <span class="font-display font-medium text-lg">Auto Forensics Framework</span>
             <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink/50 mt-1">Python · Ollama · DFIR</span>
@@ -784,6 +784,7 @@
             <span class="font-display font-medium text-lg">pcaplens</span>
             <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45 mt-1">PCAP · Network Forensics</span>
           </button>
+          <span id="exhibit-tab-indicator" class="sliding-tab-indicator hidden md:block" aria-hidden="true"></span>
         </div>
 
         <!-- ========== EXHIBIT 01: AUTO FORENSICS FRAMEWORK ========== -->
@@ -1389,12 +1390,24 @@ BUILD / BREAK / INVESTIGATE`;
       }).join('');
     }
 
+    let _modeTransTimer = null;
     function setViewMode(mode) {
-      currentMode = mode === 'read' ? 'read' : 'watch';
+      const next = mode === 'read' ? 'read' : 'watch';
+      const changed = next !== currentMode;
+      currentMode = next;
       const watchEl = document.getElementById('watch-view');
       const readEl = document.getElementById('read-view');
       const modeBtn = document.getElementById('mode-toggle-btn');
       const cue = document.getElementById('scroll-cue');
+
+      if (changed) {
+        if (_modeTransTimer) clearTimeout(_modeTransTimer);
+        document.body.classList.add('mode-transitioning');
+        _modeTransTimer = setTimeout(() => {
+          document.body.classList.remove('mode-transitioning');
+          _modeTransTimer = null;
+        }, 220);
+      }
 
       if (currentMode === 'read') {
         watchEl?.classList.add('hidden');
@@ -1659,8 +1672,16 @@ BUILD / BREAK / INVESTIGATE`;
         btn.classList.toggle('border-transparent', !active);
         btn.classList.toggle('text-paper/50', !active);
       });
-      document.getElementById('darkroom-panel-carver')?.classList.toggle('hidden', key !== 'carver');
-      document.getElementById('darkroom-panel-hasher')?.classList.toggle('hidden', key !== 'hasher');
+      const carverPanel = document.getElementById('darkroom-panel-carver');
+      const hasherPanel = document.getElementById('darkroom-panel-hasher');
+      carverPanel?.classList.toggle('hidden', key !== 'carver');
+      hasherPanel?.classList.toggle('hidden', key !== 'hasher');
+      const activePanel = key === 'hasher' ? hasherPanel : carverPanel;
+      if (activePanel) {
+        activePanel.classList.remove('darkroom-enter');
+        void activePanel.offsetWidth;
+        activePanel.classList.add('darkroom-enter');
+      }
       if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
       SFX.play('F5');
     }
@@ -2175,10 +2196,12 @@ BUILD / BREAK / INVESTIGATE`;
 
       document.getElementById('reset-fracture-btn')?.addEventListener('click', () => {
         tiles.forEach((t, i) => {
-          t.style.transform = '';
           t.dataset.broken = '0';
-          t.classList.remove('bg-signal', 'text-paper', 'border-ink');
-          t.classList.add(i === 4 ? 'bg-cream/95' : 'bg-paper/95', 'text-ink');
+          setTimeout(() => {
+            t.style.transform = '';
+            t.classList.remove('bg-signal', 'text-paper', 'border-ink');
+            t.classList.add(i === 4 ? 'bg-cream/95' : 'bg-paper/95', 'text-ink');
+          }, i * 30);
         });
         updateFractureCounter();
         if (fracReadout) fracReadout.textContent = '> Surface re-hardened. Symmetry restored.';
@@ -2195,9 +2218,26 @@ BUILD / BREAK / INVESTIGATE`;
         });
       });
 
-      // --- ROOM 06: SELECTED WORKS FOLIO TABS ---
+      // --- ROOM 06: SELECTED WORKS FOLIO TABS + SLIDING HAIRLINE INDICATOR ---
       const exTabs = document.querySelectorAll('.exhibit-tab');
       const exStages = document.querySelectorAll('.exhibit-stage');
+      const exIndicator = document.getElementById('exhibit-tab-indicator');
+
+      function positionExhibitIndicator(activeTab) {
+        if (!exIndicator || !activeTab) return;
+        const bar = activeTab.parentElement;
+        if (!bar) return;
+        exIndicator.style.width = `${activeTab.offsetWidth}px`;
+        exIndicator.style.transform = `translate3d(${activeTab.offsetLeft}px, 0, 0)`;
+      }
+
+      const initialTab = document.querySelector('.exhibit-tab.is-active');
+      if (initialTab) requestAnimationFrame(() => positionExhibitIndicator(initialTab));
+      window.addEventListener('resize', () => {
+        const cur = document.querySelector('.exhibit-tab.is-active');
+        if (cur) positionExhibitIndicator(cur);
+      });
+
       exTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const key = tab.getAttribute('data-exhibit');
@@ -2209,7 +2249,16 @@ BUILD / BREAK / INVESTIGATE`;
             t.classList.toggle('border-transparent', !active);
             t.classList.toggle('text-ink/50', !active);
           });
-          exStages.forEach((s) => s.classList.toggle('hidden', s.id !== `exhibit-${key}`));
+          positionExhibitIndicator(tab);
+          exStages.forEach((s) => {
+            const show = s.id === `exhibit-${key}`;
+            s.classList.toggle('hidden', !show);
+            if (show) {
+              s.classList.remove('folio-enter');
+              void s.offsetWidth;
+              s.classList.add('folio-enter');
+            }
+          });
           if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
           SFX.play('F5');
         });

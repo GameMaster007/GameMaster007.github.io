@@ -136,12 +136,82 @@
     };
   }
 
-  function renderDiffHexHtml(origHex, newHex) {
+  function injectLabsMotionStyles() {
+    if (document.getElementById('labs-motion-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'labs-motion-styles';
+    style.textContent = `
+      @keyframes labsHexRowIn {
+        0% { opacity: 0; transform: translateY(7px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes labsAlertIn {
+        0% { opacity: 0; transform: translateY(-4px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes labsFlipPop {
+        0% { opacity: 0.4; transform: translateY(-2.5px) scale(1.2); }
+        65% { opacity: 1; transform: translateY(0.5px) scale(0.96); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes kcNodeContainPop {
+        0% { transform: scale(1); }
+        38% { transform: scale(1.075); }
+        72% { transform: scale(0.985); }
+        100% { transform: scale(1); }
+      }
+      .labs-hex-row-enter {
+        animation: labsHexRowIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .labs-alert-enter {
+        animation: labsAlertIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .labs-diff-char {
+        display: inline-block;
+        animation: labsFlipPop 320ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+      }
+      .kc-node-inner {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .kc-node-pop {
+        animation: kcNodeContainPop 440ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+      }
+      #fh-entropy-bar {
+        transition: width 640ms cubic-bezier(0.16, 1, 0.3, 1), background-color 360ms ease;
+      }
+      #kc-tab-indicator {
+        transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), width 380ms cubic-bezier(0.16, 1, 0.3, 1), background-color 320ms ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .labs-hex-row-enter,
+        .labs-alert-enter,
+        .labs-diff-char,
+        .kc-node-pop {
+          animation: none !important;
+        }
+        #fh-entropy-bar,
+        #kc-tab-indicator {
+          transition: none !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function renderDiffHexHtml(origHex, newHex, animatePop) {
     let out = '';
+    let popOrder = 0;
     for (let i = 0; i < newHex.length; i++) {
       const ch = esc(newHex[i]);
       if (origHex[i] !== newHex[i]) {
-        out += `<span class="text-signal font-semibold">${ch}</span>`;
+        if (animatePop) {
+          const delayMs = Math.min(360, popOrder * 7);
+          popOrder++;
+          out += `<span class="labs-diff-char text-signal font-semibold" style="animation-delay:${delayMs}ms">${ch}</span>`;
+        } else {
+          out += `<span class="text-signal font-semibold">${ch}</span>`;
+        }
       } else {
         out += `<span class="text-phosphor/65">${ch}</span>`;
       }
@@ -625,7 +695,7 @@
       `;
     }
 
-    function renderHexDump(bytes, magicLen, isMismatch, flippedIdx) {
+    function renderHexDump(bytes, magicLen, isMismatch, flippedIdx, animateRows) {
       const slice = bytes.subarray(0, Math.min(64, bytes.length));
       if (slice.length === 0) {
         hexDumpEl.innerHTML = '<p class="text-paper/45 py-4 text-center">Empty file (0 bytes)</p>';
@@ -633,6 +703,7 @@
       }
 
       let rowsHtml = '';
+      let rowNum = 0;
       for (let row = 0; row < slice.length; row += 16) {
         const offset = row.toString(16).padStart(4, '0').toUpperCase();
         let hexCells = '';
@@ -664,8 +735,11 @@
             asciiCells += `<span class="inline-block w-[0.65rem] text-center text-paper/15"> </span>`;
           }
         }
+        const rowAnim = animateRows ? ` labs-hex-row-enter` : '';
+        const rowDelay = animateRows ? ` style="animation-delay:${rowNum * 38}ms"` : '';
+        rowNum++;
         rowsHtml += `
-          <div class="grid grid-cols-[3.6rem_1fr_auto] items-center gap-3 py-1 border-b border-paper/[0.06] last:border-b-0">
+          <div class="grid grid-cols-[3.6rem_1fr_auto] items-center gap-3 py-1 border-b border-paper/[0.06] last:border-b-0${rowAnim}"${rowDelay}>
             <span class="text-paper/40 text-[10px]">0x${offset}</span>
             <div class="grid gap-0.5" style="grid-template-columns: repeat(16, minmax(0, 1fr));">${hexCells}</div>
             <div class="pl-2.5 border-l border-paper/15 tracking-tight whitespace-nowrap">${asciiCells}</div>
@@ -744,10 +818,13 @@
         avalancheBtn.className = 'text-[10px] uppercase tracking-[0.16em] text-phosphor hover:text-paper border-b border-phosphor pb-0.5 transition-colors';
       }
 
-      shaEl.innerHTML = renderDiffHexHtml(baseFileState.digest, mutatedDigest);
+      shaEl.innerHTML = renderDiffHexHtml(baseFileState.digest, mutatedDigest, true);
       if (avalancheReadout) {
         const offsetHex = `0x${flipIdx.toString(16).padStart(4, '0').toUpperCase()}`;
         avalancheReadout.classList.remove('hidden');
+        avalancheReadout.classList.remove('labs-alert-enter');
+        void avalancheReadout.offsetWidth;
+        avalancheReadout.classList.add('labs-alert-enter');
         avalancheReadout.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-signal font-medium">1 BIT FLIPPED (${offsetHex}) → ${diff.pct}% HASH CHANGED</span>
@@ -757,7 +834,7 @@
         `;
       }
 
-      renderHexDump(mutated, baseFileState.magicLen, baseFileState.isMismatch, flipIdx);
+      renderHexDump(mutated, baseFileState.magicLen, baseFileState.isMismatch, flipIdx, false);
       playSfx(['D4', 'A4', 'E5']);
       toast(`Avalanche Test: 1 bit flipped → ${diff.pct}% of SHA-256 changed!`);
       reportClue('hasher', 'Analyzed File Entropy & Magic Bytes');
@@ -855,7 +932,13 @@
         `;
       }
 
-      renderHexDump(bytes, magic.magicLen, isMismatch, -1);
+      if (options.userInitiated) {
+        alertBanner.classList.remove('labs-alert-enter');
+        void alertBanner.offsetWidth;
+        alertBanner.classList.add('labs-alert-enter');
+      }
+
+      renderHexDump(bytes, magic.magicLen, isMismatch, -1, Boolean(options.userInitiated));
 
       sampleBtns.forEach((b) => {
         const key = b.getAttribute('data-fh-sample');
@@ -1185,10 +1268,10 @@
           </div>
         </div>
 
-        <!-- 4 Hairline MITRE Scenario Tabs -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-paper/15">
+        <!-- 4 Hairline MITRE Scenario Tabs with Sliding Active-Indicator Hairline -->
+        <div id="kc-scenario-tabs" class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-paper/15">
           ${SCENARIOS.map((s, idx) => `
-            <button type="button" data-kc-scenario="${esc(s.id)}" data-cursor="SELECT" class="kc-scenario-btn text-left py-4 pr-5 border-b-2 transition-colors ${idx === 0 ? 'border-signal text-paper' : 'border-transparent text-paper/50 hover:text-paper'}">
+            <button type="button" data-kc-scenario="${esc(s.id)}" data-cursor="SELECT" class="kc-scenario-btn text-left py-4 pr-5 border-b-2 lg:border-b-0 transition-colors ${idx === 0 ? 'border-signal text-paper' : 'border-transparent text-paper/50 hover:text-paper'}">
               <div class="flex items-baseline justify-between gap-2">
                 <span>
                   <span class="font-serif italic text-xl mr-2 ${idx === 0 ? 'text-signal' : 'text-paper/40'}" data-kc-num="${esc(s.id)}">${esc(s.num)}</span>
@@ -1199,6 +1282,7 @@
               <p class="font-display font-medium text-base sm:text-lg mt-1.5 leading-tight">${esc(s.name)}</p>
             </button>
           `).join('')}
+          <span id="kc-tab-indicator" aria-hidden="true" class="pointer-events-none hidden lg:block absolute -bottom-[1px] left-0 h-[2px] bg-signal"></span>
         </div>
 
         <!-- Clean Mode & Launch Hairline Command Strip -->
@@ -1286,13 +1370,15 @@
               <g id="kc-nodes">
                 ${NODES.map((n) => `
                   <g id="kc-node-${n.id}" data-kc-node="${n.id}" transform="translate(${n.x}, ${n.y})" class="cursor-pointer">
-                    <rect id="kc-halo-${n.id}" x="-73" y="-51" width="146" height="102" rx="2" fill="none" stroke="transparent" stroke-width="1" />
-                    <rect id="kc-box-${n.id}" x="-69" y="-47" width="138" height="94" rx="2" fill="#181315" stroke="rgba(244,239,232,0.24)" stroke-width="1.25" />
-                    <circle id="kc-dot-${n.id}" cx="-53" cy="-29" r="3.5" fill="#5D9DC5" />
-                    <text id="kc-state-${n.id}" x="-43" y="-26" fill="#5D9DC5" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500">NOMINAL</text>
-                    <text text-anchor="middle" y="4" fill="#F4EFE8" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="600">${esc(n.label)}</text>
-                    <text text-anchor="middle" y="21" fill="rgba(244,239,232,0.52)" font-family="Cutive Mono, monospace" font-size="8.5">${esc(n.sub)}</text>
-                    <text text-anchor="middle" y="36" fill="rgba(244,239,232,0.34)" font-family="JetBrains Mono, monospace" font-size="8">${esc(n.ip)}</text>
+                    <g id="kc-inner-${n.id}" class="kc-node-inner">
+                      <rect id="kc-halo-${n.id}" x="-73" y="-51" width="146" height="102" rx="2" fill="none" stroke="transparent" stroke-width="1" />
+                      <rect id="kc-box-${n.id}" x="-69" y="-47" width="138" height="94" rx="2" fill="#181315" stroke="rgba(244,239,232,0.24)" stroke-width="1.25" />
+                      <circle id="kc-dot-${n.id}" cx="-53" cy="-29" r="3.5" fill="#5D9DC5" />
+                      <text id="kc-state-${n.id}" x="-43" y="-26" fill="#5D9DC5" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500">NOMINAL</text>
+                      <text text-anchor="middle" y="4" fill="#F4EFE8" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="600">${esc(n.label)}</text>
+                      <text text-anchor="middle" y="21" fill="rgba(244,239,232,0.52)" font-family="Cutive Mono, monospace" font-size="8.5">${esc(n.sub)}</text>
+                      <text text-anchor="middle" y="36" fill="rgba(244,239,232,0.34)" font-family="JetBrains Mono, monospace" font-size="8">${esc(n.ip)}</text>
+                    </g>
                   </g>
                 `).join('')}
               </g>
@@ -1370,6 +1456,22 @@
     const custodySealEl = mount.querySelector('#kc-custody-seal');
     const packetLayer = mount.querySelector('#kc-packet-layer');
     const ringLayer = mount.querySelector('#kc-ring-layer');
+    const tabsWrap = mount.querySelector('#kc-scenario-tabs');
+    const tabIndicator = mount.querySelector('#kc-tab-indicator');
+
+    function updateTabIndicator() {
+      if (!tabsWrap || !tabIndicator) return;
+      const activeBtn = tabsWrap.querySelector(`[data-kc-scenario="${activeScenarioId}"]`);
+      if (!activeBtn) return;
+      const wrapRect = tabsWrap.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      if (!wrapRect.width || !btnRect.width) return;
+      const left = btnRect.left - wrapRect.left;
+      const isContained = scenarioState[activeScenarioId] === 'contained';
+      tabIndicator.style.width = `${btnRect.width.toFixed(1)}px`;
+      tabIndicator.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
+      tabIndicator.style.backgroundColor = isContained ? '#C8F560' : '#FC4109';
+    }
 
     function appendLog(kind, tag, msg) {
       const row = document.createElement('div');
@@ -1417,7 +1519,8 @@
       });
     }
 
-    function styleNode(nodeId, state, statusLabel) {
+    function styleNode(nodeId, state, statusLabel, popAnimate) {
+      const inner = mount.querySelector(`#kc-inner-${nodeId}`);
       const box = mount.querySelector(`#kc-box-${nodeId}`);
       const halo = mount.querySelector(`#kc-halo-${nodeId}`);
       const dot = mount.querySelector(`#kc-dot-${nodeId}`);
@@ -1443,6 +1546,11 @@
         if (st) {
           st.setAttribute('fill', '#C8F560');
           st.textContent = statusLabel || 'CONTAINED ✓';
+        }
+        if (popAnimate && inner && !prefersReducedMotion()) {
+          inner.classList.remove('kc-node-pop');
+          void inner.getBoundingClientRect();
+          inner.classList.add('kc-node-pop');
         }
       }
     }
@@ -1500,16 +1608,20 @@
         if (p.progress < 1.08) {
           nextPackets.push(p);
           if (p.progress >= 0 && p.progress <= 1) {
-            const x = p.x1 + (p.x2 - p.x1) * p.progress;
-            const y = p.y1 + (p.y2 - p.y1) * p.progress;
+            const u = p.progress;
+            const eased = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+            const vel = Math.sin(u * Math.PI);
+            const x = p.x1 + (p.x2 - p.x1) * eased;
+            const y = p.y1 + (p.y2 - p.y1) * eased;
             const dir = p.x2 >= p.x1 ? 1 : -1;
-            const tailX = x - dir * (p.ambient ? 12 : 18);
-            const alpha = p.ambient ? 0.45 : 0.96;
-            const coreR = p.ambient ? 2.5 : 4.2;
-            packetMarkup += `<line x1="${tailX.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${p.color}" stroke-width="${p.ambient ? 1.2 : 2.2}" stroke-linecap="round" opacity="${(alpha * 0.65).toFixed(2)}" />`;
-            packetMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${coreR}" fill="${p.color}" opacity="${alpha}" />`;
+            const tailLen = (p.ambient ? 10 : 18) * (0.45 + vel * 0.75);
+            const tailX = x - dir * tailLen;
+            const alpha = (p.ambient ? 0.45 : 0.96) * (0.35 + vel * 0.65);
+            const coreR = (p.ambient ? 2.4 : 4.1) * (0.82 + vel * 0.28);
+            packetMarkup += `<line x1="${tailX.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${p.color}" stroke-width="${p.ambient ? 1.2 : 2.1}" stroke-linecap="round" opacity="${(alpha * 0.65).toFixed(2)}" />`;
+            packetMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${coreR.toFixed(1)}" fill="${p.color}" opacity="${alpha.toFixed(2)}" />`;
             if (!p.ambient) {
-              packetMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="${p.color}" opacity="0.22" />`;
+              packetMarkup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" fill="${p.color}" opacity="${(0.22 * vel).toFixed(2)}" />`;
             }
           }
         }
@@ -1586,10 +1698,12 @@
 
         if (btn) {
           btn.className = isActive
-            ? `kc-scenario-btn text-left py-4 pr-5 border-b-2 transition-colors ${sState === 'contained' ? 'border-phosphor text-paper' : 'border-signal text-paper'}`
-            : 'kc-scenario-btn text-left py-4 pr-5 border-b-2 border-transparent text-paper/50 hover:text-paper transition-colors';
+            ? `kc-scenario-btn text-left py-4 pr-5 border-b-2 lg:border-b-0 transition-colors ${sState === 'contained' ? 'border-phosphor text-paper' : 'border-signal text-paper'}`
+            : 'kc-scenario-btn text-left py-4 pr-5 border-b-2 lg:border-b-0 border-transparent text-paper/50 hover:text-paper transition-colors';
         }
       });
+
+      requestAnimationFrame(updateTabIndicator);
 
       DEFENSES.forEach((d) => {
         const btn = mount.querySelector(`[data-kc-defense="${d.id}"]`);
@@ -1746,7 +1860,7 @@
               ln.setAttribute('stroke-width', '2.5');
             }
           }
-          styleNode(nodeId, 'blue', sc.nodeStatusBlue[nodeId]);
+          styleNode(nodeId, 'blue', sc.nodeStatusBlue[nodeId], true);
           spawnNodePulse(nodeId, '#C8F560');
         }, idx * 160);
         pendingTimers.push(t);
@@ -2068,7 +2182,14 @@
       obs.observe(kcSection);
     }
 
+    window.addEventListener('resize', updateTabIndicator, { passive: true });
+    if ('ResizeObserver' in window && tabsWrap) {
+      const tabRo = new ResizeObserver(updateTabIndicator);
+      tabRo.observe(tabsWrap);
+    }
+
     updateContainmentUI();
+    requestAnimationFrame(updateTabIndicator);
   }
 
   /* ========================================================================= */
@@ -2350,6 +2471,7 @@
     if (initialized) return;
     initialized = true;
 
+    try { injectLabsMotionStyles(); } catch (err) { console.error('Labs motion styles error:', err); }
     try { registerShellPowerCommands(); } catch (err) { console.error('Shell commands init error:', err); }
     try { initFileHasherLab(); } catch (err) { console.error('File hasher init error:', err); }
     try { initKillChainWorkbench(); } catch (err) { console.error('Kill-chain init error:', err); }
