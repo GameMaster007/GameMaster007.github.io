@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BENJAMIN.md — Benjamin Christy</title>
   <meta name="description" content="BENJAMIN.md — A working engineering &amp; digital forensics dossier by Benjamin Christy. Builds apps. Breaks into them (legally). Investigates." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -398,19 +398,19 @@
   </div>
 
   <!-- ==================== INTERACTIVE FORENSIC SHELL MODAL (CMD+K / >_) ==================== -->
-  <div id="shell-modal" role="dialog" aria-modal="true" aria-label="Interactive Forensic Shell" class="fixed inset-0 z-[80] hidden bg-ink/80 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center">
-    <div class="w-full max-w-2xl bg-obsidian text-paper border border-paper/15 shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
-      <div class="px-5 py-3 bg-paper/[0.03] border-b border-paper/10 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2 h-2 rounded-full bg-signal"></span>
-          <span class="font-mono text-xs text-paper/70">benjamin@london:~/BENJAMIN.md</span>
+  <div id="shell-modal" role="dialog" aria-modal="true" aria-label="Interactive Forensic Shell" class="fixed inset-0 z-[80] hidden bg-ink/80 backdrop-blur-md p-2.5 sm:p-8 flex items-center justify-center">
+    <div class="w-full max-w-2xl bg-obsidian text-paper border border-paper/15 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
+      <div class="px-4 sm:px-5 py-3 bg-paper/[0.03] border-b border-paper/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-signal shrink-0"></span>
+          <span class="font-mono text-xs text-paper/70 truncate">benjamin@london:~/BENJAMIN.md</span>
         </div>
-        <button id="shell-close-btn" type="button" class="font-mono text-[11px] text-paper/60 hover:text-paper transition-colors">
+        <button id="shell-close-btn" type="button" class="font-mono text-[11px] text-paper/60 hover:text-paper transition-colors shrink-0 px-1.5 py-0.5">
           esc
         </button>
       </div>
 
-      <div id="shell-chips" class="px-5 py-2.5 border-b border-paper/10 flex flex-wrap items-center gap-x-3 gap-y-1.5 bg-paper/[0.015] font-mono text-[11px]">
+      <div id="shell-chips" class="px-4 sm:px-5 py-2.5 border-b border-paper/10 flex flex-wrap items-center gap-x-3 gap-y-1.5 bg-paper/[0.015] font-mono text-[11px]">
         <span class="text-paper/35 uppercase text-[10px]">run:</span>
         <button type="button" data-cmd="nmap benjamin" class="shell-chip text-paper/75 hover:text-phosphor transition-colors">nmap benjamin</button>
         <button type="button" data-cmd="whoami" class="shell-chip text-paper/75 hover:text-phosphor transition-colors">whoami</button>
@@ -422,13 +422,13 @@
         <button type="button" data-cmd="help" class="shell-chip text-paper/55 hover:text-paper transition-colors">help</button>
       </div>
 
-      <div id="shell-output" class="p-5 font-mono text-xs leading-relaxed space-y-2 overflow-y-auto h-72 sm:h-80 text-paper/90">
+      <div id="shell-output" class="p-4 sm:p-5 font-mono text-xs leading-relaxed space-y-2 overflow-y-auto flex-1 min-h-[12rem] max-h-80 text-paper/90">
         <p class="text-phosphor">BENJAMIN.md Interactive Recon Shell — Type "help" or select a command above.</p>
       </div>
 
-      <form id="shell-form" class="px-5 py-3 bg-paper/[0.03] border-t border-paper/10 flex items-center gap-2.5">
+      <form id="shell-form" class="px-4 sm:px-5 py-3 bg-paper/[0.03] border-t border-paper/10 flex items-center gap-2">
         <span class="font-mono text-xs text-signal font-medium shrink-0">guest@dfir:~$</span>
-        <input id="shell-input" type="text" autocomplete="off" spellcheck="false" placeholder="nmap benjamin | ctf | entropy <text> | hex <text> | github | help" class="w-full bg-transparent focus:outline-none font-mono text-xs text-paper placeholder-paper/30" />
+        <input id="shell-input" type="text" autocomplete="off" spellcheck="false" placeholder="nmap benjamin | ctf | help" class="w-full min-w-0 bg-transparent focus:outline-none font-mono text-xs text-paper placeholder-paper/30" />
         <button type="submit" class="font-mono text-[11px] uppercase tracking-wider text-paper/80 hover:text-phosphor transition-colors shrink-0">enter ↵</button>
       </form>
     </div>
@@ -437,7 +437,7 @@
   <!-- ========================================================================= -->
   <!-- VIEW A: WATCH MODE — NINE THEATRICAL STUDIO ROOMS                         -->
   <!-- ========================================================================= -->
-  <main id="watch-view" class="relative">
+  <main id="watch-view" class="relative overflow-x-clip">
 
     <!-- ==================== ROOM 00: THEATRICAL STUDIO HERO STAGE (KLEIN COBALT PLASTER / TRAVERTINE STONE) ==================== -->
     <section id="scene-hero" data-hud="dark" data-crumb="BENJAMIN.md" data-chapter-num="00" class="scene-section hero-room relative min-h-screen overflow-hidden flex flex-col justify-between bg-cobalt text-paper">
@@ -788,7 +788,7 @@
         </button>
 
         <!-- Phase 8: Vintage Clothbound Book Stack & Sculpted Swiss Cheese Wedge -->
-        <button id="hero-prop-books" type="button" data-cursor="CHEESE!" data-parallax="0.14" aria-label="Tap vintage clothbound book stack and Swiss cheese wedge to tease Tom and Jerry" class="hero-prop hero-prop-books hidden md:block">
+        <button id="hero-prop-books" type="button" data-cursor="CHEESE!" data-parallax="0.14" aria-label="Tap vintage clothbound book stack and Swiss cheese wedge to tease Tom and Jerry" class="hero-prop hero-prop-books hidden lg:block">
           <span class="hero-prop-shadow" aria-hidden="true"></span>
           <svg class="hero-books-svg" viewBox="0 0 150 130" aria-hidden="true">
             <defs>
@@ -1101,7 +1101,7 @@
     </section>
 
     <!-- ==================== ROOM 03: "### 2. break (legally)" (FULL-BLEED MAGRITTE THEATRICAL ROOM SET) ==================== -->
-    <section id="scene-break" data-hud="light" data-crumb="2. break (legally)" data-chapter-num="03" class="scene-section break-room relative min-h-screen bg-sage text-ink overflow-hidden flex flex-col justify-between">
+    <section id="scene-break" data-hud="light" data-crumb="2. break (legally)" data-chapter-num="03" class="scene-section break-room relative min-h-screen bg-sage text-ink overflow-hidden overflow-x-clip flex flex-col justify-between">
       <!-- Full-Bleed Magritte Theatrical Gallery Photograph (Sage Plaster · Emerald Padlock Figure · Klein Cobalt Arch · Terracotta Tiles) -->
       <img src="assets/art/room-03-break.jpg" alt="" aria-hidden="true" width="1600" height="900" loading="lazy" decoding="async" class="break-room-backdrop absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
       <div class="break-room-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
@@ -1127,7 +1127,7 @@
         </div>
 
         <!-- Compact Sleek 3x3 Porcelain Fracture Surface Drawer/Panel (Left Margin Only) -->
-        <div class="w-full max-w-[264px] space-y-2.5 pointer-events-auto">
+        <div class="w-full max-w-[232px] sm:max-w-[264px] mt-10 sm:mt-0 space-y-2.5 pointer-events-auto">
           <div class="flex items-center justify-between gap-2">
             <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70 bg-paper/75 backdrop-blur-sm inline-block px-2 py-0.5">
               PROBE SURFACE // 3×3 TILES
@@ -1387,7 +1387,7 @@
             </div>
 
             <!-- Phase 9: 5-Step Hairline Pipeline Bar -->
-            <div id="aff-pipeline-bar" class="grid grid-cols-5 gap-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider" aria-label="Auto Forensics triage pipeline stages">
+            <div id="aff-pipeline-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider" aria-label="Auto Forensics triage pipeline stages">
               <span data-pipe-step="1" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">01 Ingest</span>
               <span data-pipe-step="2" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">02 Fence</span>
               <span data-pipe-step="3" class="aff-pipe-step px-2 py-1 border border-paper/15 text-paper/55 text-center truncate transition-colors">03 Ollama</span>
@@ -1517,12 +1517,6 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-8 bg-obsidian text-paper border border-ink/20 overflow-hidden">
-              <div class="grid grid-cols-12 px-4 py-2.5 border-b border-paper/12 font-mono text-[10px] uppercase tracking-wider text-paper/45">
-                <span class="col-span-2">Frame</span>
-                <span class="col-span-4">Flow</span>
-                <span class="col-span-2">Proto</span>
-                <span class="col-span-4">Triage Note</span>
-              </div>
               <!-- Phase 9: Live Wireshark-Style Protocol Filter Bar -->
               <div id="pcap-filter-bar" role="toolbar" aria-label="Filter packet capture by protocol" class="px-4 py-2 border-b border-paper/10 bg-[#121113] flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider">
                 <span class="text-paper/35 mr-1">filter:</span>
@@ -1534,7 +1528,17 @@
                 <button type="button" data-pcap-filter="SSH" aria-pressed="false" class="pcap-filter-btn px-2 py-0.5 border border-paper/15 text-paper/65 hover:border-paper/50 hover:text-paper transition-colors">SSH</button>
               </div>
               <canvas id="pcap-wave-canvas" class="w-full h-11 block border-b border-paper/10 bg-[#121113]" aria-hidden="true"></canvas>
-              <div id="pcap-stream" class="divide-y divide-paper/10 h-60 overflow-y-auto font-mono text-[11px]"></div>
+              <div class="overflow-x-auto">
+                <div class="min-w-[440px]">
+                  <div class="grid grid-cols-12 px-4 py-2.5 border-b border-paper/12 font-mono text-[10px] uppercase tracking-wider text-paper/45">
+                    <span class="col-span-2">Frame</span>
+                    <span class="col-span-4">Flow</span>
+                    <span class="col-span-2">Proto</span>
+                    <span class="col-span-4">Triage Note</span>
+                  </div>
+                  <div id="pcap-stream" class="divide-y divide-paper/10 h-60 overflow-y-auto font-mono text-[11px]"></div>
+                </div>
+              </div>
             </div>
 
             <div class="lg:col-span-4 bg-obsidian text-paper border border-ink/20 p-5 font-mono text-xs flex flex-col justify-between gap-3">
@@ -1755,7 +1759,7 @@
     </section>
 
     <!-- ==================== ROOM 08: LONDON MIDNIGHT OUTRO — FULL MOON & IMPASTO PINK OIL CLOUDS ==================== -->
-    <section id="scene-end" data-hud="dark" data-crumb="— b." data-chapter-num="08" data-cursor="STAR ✦" class="scene-section outro-sky-room relative min-h-screen bg-midnight text-paper overflow-hidden flex flex-col justify-between px-5 sm:px-10 pt-32 pb-12">
+    <section id="scene-end" data-hud="dark" data-crumb="— b." data-chapter-num="08" data-cursor="STAR ✦" class="scene-section outro-sky-room relative min-h-screen bg-midnight text-paper overflow-hidden overflow-x-clip flex flex-col justify-between px-5 sm:px-10 pt-32 pb-12">
       <!-- Twinkling Golden 4-Point Hand-Drawn Stars Canvas (owned by visuals-dev; no vector crescent moon) -->
       <canvas id="outro-sky-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
@@ -1878,23 +1882,23 @@
   <!-- ========================================================================= -->
   <!-- VIEW B: READ .MD MODE (AUTHENTIC INTERACTIVE MARKDOWN FILE WINDOW)        -->
   <!-- ========================================================================= -->
-  <article id="read-view" class="hidden min-h-screen bg-obsidian text-paper pt-24 pb-24 px-5 sm:px-10 transition-colors duration-300">
-    <div id="read-window" class="max-w-[780px] mx-auto border border-paper/15 bg-[#121113] transition-colors duration-300">
-      <div class="min-h-11 px-4 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-3 border-b border-paper/12 font-mono text-[11px] no-print">
+  <article id="read-view" class="hidden min-h-screen overflow-x-clip bg-obsidian text-paper pt-24 pb-24 px-4 sm:px-10 transition-colors duration-300">
+    <div id="read-window" class="max-w-[780px] mx-auto border border-paper/15 bg-[#121113] overflow-hidden transition-colors duration-300">
+      <div class="min-h-11 px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-paper/12 font-mono text-[11px] no-print">
         <div class="flex items-center gap-2 text-paper/65 min-w-0">
           <span class="w-2 h-2 rounded-full bg-signal shrink-0"></span>
           <span class="text-paper font-medium truncate read-title-text">BENJAMIN.md</span>
           <span id="md-stats" class="hidden sm:inline text-paper/40">· UTF-8</span>
         </div>
-        <div class="flex flex-wrap items-center gap-3 sm:gap-3.5 shrink-0 text-paper/75">
-          <div class="inline-flex items-center gap-1.5 border-b border-paper/20 pb-0.5">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-3.5 w-full sm:w-auto min-w-0 text-paper/75">
+          <div class="inline-flex items-center gap-1.5 border-b border-paper/20 pb-0.5 w-full sm:w-auto min-w-0">
             <label for="md-search-input" class="sr-only">Search BENJAMIN.md</label>
-            <input id="md-search-input" type="search" placeholder="find..." autocomplete="off" class="w-24 sm:w-28 bg-transparent focus:outline-none text-[11px] placeholder-current opacity-85" />
-            <span id="md-search-count" class="text-[10px] opacity-60"></span>
+            <input id="md-search-input" type="search" placeholder="find..." autocomplete="off" class="w-full sm:w-32 min-w-0 bg-transparent focus:outline-none text-[11px] placeholder-current opacity-85" />
+            <span id="md-search-count" class="text-[10px] opacity-60 shrink-0"></span>
           </div>
           <span class="inline-flex items-center gap-1.5">
-            <button id="md-font-dec" type="button" title="Decrease font size" class="hover:opacity-100 opacity-75">A-</button>
-            <button id="md-font-inc" type="button" title="Increase font size" class="hover:opacity-100 opacity-75">A+</button>
+            <button id="md-font-dec" type="button" title="Decrease font size" class="hover:opacity-100 opacity-75 px-1">A-</button>
+            <button id="md-font-inc" type="button" title="Increase font size" class="hover:opacity-100 opacity-75 px-1">A+</button>
           </span>
           <button id="md-theme-toggle" type="button" aria-pressed="false" title="Toggle archival paper / obsidian dark reader" class="hover:text-signal transition-colors">paper</button>
           <button type="button" onclick="copyMarkdown()" class="hover:text-paper transition-colors">copy</button>
@@ -1904,7 +1908,7 @@
         </div>
       </div>
 
-      <div id="markdown-source" class="p-6 sm:p-10 font-typewriter leading-[1.85] text-paper/85 space-y-5 break-words" style="font-size: var(--md-font-size, 15px);"></div>
+      <div id="markdown-source" class="p-5 sm:p-10 font-typewriter leading-[1.85] text-paper/85 space-y-5 break-words" style="font-size: var(--md-font-size, 15px);"></div>
     </div>
   </article>
 

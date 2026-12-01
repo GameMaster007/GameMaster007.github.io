@@ -17,7 +17,7 @@
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
   const finePointerMQ = window.matchMedia
-    ? window.matchMedia('(pointer: fine)')
+    ? window.matchMedia('(hover: hover) and (pointer: fine)')
     : null;
 
   function prefersReducedMotion() {
@@ -1290,20 +1290,23 @@
     if (meterBtn && meterNeedle) {
       meterNeedle.setAttribute('transform', 'rotate(4.5 58 66)');
 
-      hero.addEventListener(
-        'pointermove',
-        (e) => {
-          if (!heroInView || prefersReducedMotion()) return;
-          if (lastPtrMX !== null && lastPtrMY !== null) {
-            const d = Math.hypot(e.clientX - lastPtrMX, e.clientY - lastPtrMY);
-            meterTarget = Math.min(1, Math.max(meterTarget, d / 44));
-            ensureMeterLoop();
-          }
-          lastPtrMX = e.clientX;
-          lastPtrMY = e.clientY;
-        },
-        { passive: true }
-      );
+      if (isFinePointer()) {
+        hero.addEventListener(
+          'pointermove',
+          (e) => {
+            if (!heroInView || prefersReducedMotion()) return;
+            if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+            if (lastPtrMX !== null && lastPtrMY !== null) {
+              const d = Math.hypot(e.clientX - lastPtrMX, e.clientY - lastPtrMY);
+              meterTarget = Math.min(1, Math.max(meterTarget, d / 44));
+              ensureMeterLoop();
+            }
+            lastPtrMX = e.clientX;
+            lastPtrMY = e.clientY;
+          },
+          { passive: true }
+        );
+      }
 
       window.addEventListener(
         'scroll',
@@ -2380,12 +2383,11 @@
    * ============================================================================ */
 
   function initCursorAndRipple() {
-    if (!isFinePointer()) return;
-
+    const finePtr = isFinePointer();
     const cursorWrap = document.getElementById('custom-cursor');
     const cursorPill = document.getElementById('cursor-pill');
 
-    if (cursorWrap && cursorPill) {
+    if (finePtr && cursorWrap && cursorPill) {
       let ptrX = window.innerWidth * 0.5;
       let ptrY = window.innerHeight * 0.5;
       let curX = -100;
@@ -2434,13 +2436,15 @@
       window.addEventListener('blur', () => cursorWrap.classList.remove('is-pressed'));
     }
 
-    // Tag Room 04 & Room 05 Darkroom benches for subtle pointer spotlight sheen (#18)
-    document
-      .querySelectorAll('#darkroom-panel-carver .grid > div, #mount-file-hasher, #mount-killchain')
-      .forEach((el) => el.classList.add('darkroom-bench-sheen'));
+    // Tag Room 04 & Room 05 Darkroom benches for subtle pointer spotlight sheen (#18) — desktop fine pointer only
+    if (finePtr) {
+      document
+        .querySelectorAll('#darkroom-panel-carver .grid > div, #mount-file-hasher, #mount-killchain')
+        .forEach((el) => el.classList.add('darkroom-bench-sheen'));
+    }
 
     // Tactile 3D tilt on Ochre Index .idx-card & gallery .studio-plate cards + Spotlight Sheen (#18)
-    if (!prefersReducedMotion()) {
+    if (finePtr && !prefersReducedMotion()) {
       document.addEventListener(
         'pointermove',
         (e) => {
@@ -2720,8 +2724,8 @@
       window.addEventListener('resize', resizePcapWave, { passive: true });
     }
 
-    // Minimalist tactile click ripple across interactive watch rooms
-    if (!prefersReducedMotion()) {
+    // Minimalist tactile click ripple across interactive watch rooms (fine pointer only)
+    if (finePtr && !prefersReducedMotion()) {
       document.addEventListener('pointerdown', (e) => {
         if (prefersReducedMotion()) return;
         if (e.button !== 0 || (e.pointerType && e.pointerType !== 'mouse')) return;

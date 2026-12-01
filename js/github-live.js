@@ -696,12 +696,12 @@
     }).join('');
 
     return `
-      <div id="gh-cadence-strip" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-y border-paper/12">
+      <div id="gh-cadence-strip" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 py-3.5 border-y border-paper/12">
         <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60 shrink-0">
           <span>28-Day Cadence</span>
           <span class="text-phosphor">· ${totalHits} signals</span>
         </div>
-        <div class="grid gap-[3px] flex-1 max-w-md" style="grid-template-columns:repeat(28,minmax(0,1fr));" role="img" aria-label="28-day GitHub activity cadence strip (${totalHits} activity signals)">
+        <div class="grid gap-[2px] sm:gap-[3px] w-full sm:flex-1 sm:max-w-md" style="grid-template-columns:repeat(28,minmax(0,1fr));" role="img" aria-label="28-day GitHub activity cadence strip (${totalHits} activity signals)">
           ${cells}
         </div>
       </div>
@@ -834,23 +834,23 @@
           <div class="gh-drawer-grid" data-drawer-repo="${esc(repo.name)}" data-open="${isExpanded ? 'true' : 'false'}" aria-hidden="${isExpanded ? 'false' : 'true'}" style="display:grid;grid-template-rows:${isExpanded ? '1fr' : '0fr'};opacity:${isExpanded ? '1' : '0'};transition:${gridTransition};">
             <div style="overflow:hidden;min-height:0;">
               <div class="gh-repo-drawer px-2 sm:pl-11 pb-6 pt-4 space-y-4 font-mono text-[11px] bg-paper/[0.04] border-t border-paper/12">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-3 border-b border-paper/10">
-                  <div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pb-3 border-b border-paper/10">
+                  <div class="min-w-0">
                     <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Primary Language</span>
                     <span class="inline-flex items-center gap-1.5 text-paper/90 mt-1">
                       <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(dotColor)}"></span>
-                      <span>${esc(repo.language)}</span>
+                      <span class="truncate">${esc(repo.language)}</span>
                     </span>
                   </div>
-                  <div>
+                  <div class="min-w-0">
                     <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Access / License</span>
-                    <span class="block text-paper/90 mt-1">${esc(repo.visibilityLabel)} · ${esc(repo.license)}</span>
+                    <span class="block text-paper/90 mt-1 break-words">${esc(repo.visibilityLabel)} · ${esc(repo.license)}</span>
                   </div>
-                  <div>
+                  <div class="min-w-0">
                     <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Branch / Footprint</span>
-                    <span class="block text-paper/90 mt-1">${esc(repo.branch)} · ${esc(repo.sizeLabel)}</span>
+                    <span class="block text-paper/90 mt-1 break-words">${esc(repo.branch)} · ${esc(repo.sizeLabel)}</span>
                   </div>
-                  <div>
+                  <div class="min-w-0">
                     <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Last Push</span>
                     <span class="block text-phosphor/95 mt-1">${esc(repo.pushedDate)}</span>
                   </div>
@@ -858,10 +858,10 @@
 
                 ${topicTagsHtml}
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                  <div class="lg:col-span-6 flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-center">
+                  <div class="lg:col-span-6 min-w-0 max-w-full flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
                     <span class="text-signal shrink-0">$</span>
-                    <code class="truncate select-all">${esc(repo.cloneCmd)}</code>
+                    <code class="whitespace-nowrap select-all">${esc(repo.cloneCmd)}</code>
                   </div>
                   <div class="lg:col-span-6 flex flex-wrap lg:justify-end items-center gap-2 text-[11px]">
                     <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors font-medium">
@@ -1083,8 +1083,8 @@
     ].map((item) => {
       const active = githubState.activeLang === item.lang;
       const cls = active
-        ? 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors'
-        : 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper/55 hover:text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors';
+        ? 'gh-lang-btn inline-flex items-center gap-1.5 py-1.5 sm:pt-0 sm:pb-2 text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors'
+        : 'gh-lang-btn inline-flex items-center gap-1.5 py-1.5 sm:pt-0 sm:pb-2 text-paper/55 hover:text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors';
       const dot = item.color
         ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(item.color)}"></span>`
         : '';
@@ -1102,8 +1102,8 @@
     ].map((s) => {
       const active = githubState.sortBy === s.key;
       const cls = active
-        ? 'gh-sort-btn text-paper border-b border-blush pb-0.5 font-medium transition-colors'
-        : 'gh-sort-btn text-paper/50 hover:text-paper pb-0.5 transition-colors';
+        ? 'gh-sort-btn py-1.5 sm:py-0 sm:pb-0.5 text-paper border-b border-blush font-medium transition-colors'
+        : 'gh-sort-btn py-1.5 sm:py-0 sm:pb-0.5 text-paper/50 hover:text-paper transition-colors';
       return `<button type="button" data-gh-sort="${esc(s.key)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls} focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush">${esc(s.label)}</button>`;
     }).join('');
 
@@ -1169,19 +1169,21 @@
             </div>
 
             <!-- Live Search + Sort Switcher + Profile Link -->
-            <div class="flex flex-wrap items-center gap-4 sm:gap-5 font-mono text-xs">
-              <div class="relative flex items-center">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-5 font-mono text-xs w-full lg:w-auto">
+              <div class="relative flex items-center w-full sm:w-48">
                 <label for="gh-search-input" class="sr-only">Search GitHub repositories</label>
-                <input id="gh-search-input" type="search" value="${esc(githubState.searchQuery)}" placeholder="Search repos..." class="w-40 sm:w-48 bg-transparent border-b border-paper/30 focus:border-blush focus:outline-none py-1 pr-5 text-xs text-paper placeholder-paper/40 transition-colors" />
-                <button type="button" id="gh-search-clear" aria-label="Clear repository search" class="${githubState.searchQuery ? '' : 'hidden '}absolute right-0 text-paper/55 hover:text-paper text-xs px-1">×</button>
+                <input id="gh-search-input" type="search" value="${esc(githubState.searchQuery)}" placeholder="Search repos..." class="w-full sm:w-48 bg-transparent border-b border-paper/30 focus:border-blush focus:outline-none py-1.5 pr-6 text-xs text-paper placeholder-paper/40 transition-colors" />
+                <button type="button" id="gh-search-clear" aria-label="Clear repository search" class="${githubState.searchQuery ? '' : 'hidden '}absolute right-0 text-paper/55 hover:text-paper text-xs px-1.5 py-1">×</button>
               </div>
-              <div class="flex items-center gap-2.5 text-[11px]" role="group" aria-label="Sort repositories">
-                <span class="text-paper/40 uppercase tracking-wider text-[10px]">Sort:</span>
-                ${sortBtnsHtml}
+              <div class="flex flex-wrap items-center justify-between sm:justify-start gap-4">
+                <div class="flex items-center gap-2.5 text-[11px]" role="group" aria-label="Sort repositories">
+                  <span class="text-paper/40 uppercase tracking-wider text-[10px]">Sort:</span>
+                  ${sortBtnsHtml}
+                </div>
+                <a href="https://github.com/${esc(GITHUB_USER)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="text-paper/85 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt border-b border-paper/35 hover:border-blush pb-0.5 transition-colors">
+                  @${esc(GITHUB_USER)} ↗
+                </a>
               </div>
-              <a href="https://github.com/${esc(GITHUB_USER)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="text-paper/85 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt border-b border-paper/35 hover:border-blush pb-0.5 transition-colors">
-                @${esc(GITHUB_USER)} ↗
-              </a>
             </div>
           </div>
         </div>
@@ -1838,12 +1840,12 @@
     if (!root) return;
 
     root.innerHTML = `
-      <div id="recruiter-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-        <div class="w-full max-w-3xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-          <div class="px-6 sm:px-8 py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-4 shrink-0">
+      <div id="recruiter-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-2.5 sm:p-6 flex items-center justify-center">
+        <div class="w-full max-w-3xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+          <div class="px-4 sm:px-8 py-3.5 sm:py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-3 shrink-0">
             <div class="min-w-0">
-              <p class="font-typewriter text-[11px] uppercase tracking-[0.2em] text-signal">EXECUTIVE FOLIO // BENJAMIN CHRISTY</p>
-              <h2 id="dossier-modal-title" class="font-display font-light text-2xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
+              <p class="font-typewriter text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-signal truncate">EXECUTIVE FOLIO // BENJAMIN CHRISTY</p>
+              <h2 id="dossier-modal-title" class="font-display font-light text-xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
                 Recruiter <em class="font-serif italic">Dossier.</em>
               </h2>
             </div>
@@ -1852,26 +1854,26 @@
             </button>
           </div>
 
-          <div id="dossier-modal-body" class="px-6 sm:px-8 py-6 overflow-y-auto space-y-6"></div>
+          <div id="dossier-modal-body" class="px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto space-y-5 sm:space-y-6"></div>
 
-          <div class="px-6 sm:px-8 py-4 bg-cream border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 shrink-0 font-mono text-xs">
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="dossier-copy-summary-btn" class="px-3.5 py-2 bg-ink text-paper hover:bg-signal transition-colors">
+          <div class="px-4 sm:px-8 py-3 sm:py-4 bg-cream border-t border-ink/15 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0 font-mono text-[11px] sm:text-xs">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+              <button type="button" id="dossier-copy-summary-btn" class="px-2.5 sm:px-3.5 py-2 bg-ink text-paper hover:bg-signal transition-colors text-center">
                 Copy Summary
               </button>
-              <button type="button" id="dossier-vcard-btn" class="px-3.5 py-2 border border-ink/30 text-ink hover:border-ink hover:bg-paper transition-colors">
-                Save vCard (.vcf) ↓
+              <button type="button" id="dossier-vcard-btn" class="px-2.5 sm:px-3.5 py-2 border border-ink/30 text-ink hover:border-ink hover:bg-paper transition-colors text-center">
+                vCard (.vcf) ↓
               </button>
-              <button type="button" id="dossier-download-md-btn" class="px-3.5 py-2 border border-ink/30 text-ink hover:border-ink hover:bg-paper transition-colors">
+              <button type="button" id="dossier-download-md-btn" class="px-2.5 sm:px-3.5 py-2 border border-ink/30 text-ink hover:border-ink hover:bg-paper transition-colors text-center">
                 BENJAMIN.md ↓
               </button>
-              <button type="button" id="dossier-print-pdf-btn" class="px-3.5 py-2 border border-ink/30 text-ink hover:border-ink hover:bg-paper transition-colors">
+              <button type="button" id="dossier-print-pdf-btn" class="px-2.5 sm:px-3.5 py-2 border border-ink/30 text-ink hover:border-ink hover:bg-paper transition-colors text-center">
                 Print / PDF
               </button>
             </div>
-            <div class="flex items-center gap-4 text-[11px] text-ink/70">
-              <button type="button" id="dossier-copy-email-btn" class="hover:text-signal underline-offset-4 hover:underline">513benchri@gmail.com</button>
-              <a href="${esc(LINKEDIN_URL)}" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt underline-offset-4 hover:underline">LinkedIn ↗</a>
+            <div class="flex items-center justify-between sm:justify-end gap-4 text-[11px] text-ink/70 pt-0.5 sm:pt-0">
+              <button type="button" id="dossier-copy-email-btn" class="hover:text-signal underline-offset-4 hover:underline truncate">513benchri@gmail.com</button>
+              <a href="${esc(LINKEDIN_URL)}" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt underline-offset-4 hover:underline shrink-0">LinkedIn ↗</a>
             </div>
           </div>
         </div>
@@ -2201,12 +2203,12 @@
     if (!root) return;
 
     root.innerHTML = `
-      <div id="case-study-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="case-study-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-        <div class="w-full max-w-3xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-          <div class="px-6 sm:px-8 py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-4 shrink-0">
+      <div id="case-study-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="case-study-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-2.5 sm:p-6 flex items-center justify-center">
+        <div class="w-full max-w-3xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+          <div class="px-4 sm:px-8 py-3.5 sm:py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-3 shrink-0">
             <div class="min-w-0">
-              <p class="font-typewriter text-[11px] uppercase tracking-[0.2em] text-signal">ARCHITECTURE NOTES // DEEP DIVE</p>
-              <h2 id="case-study-title" class="font-display font-light text-2xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
+              <p class="font-typewriter text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-signal truncate">ARCHITECTURE NOTES // DEEP DIVE</p>
+              <h2 id="case-study-title" class="font-display font-light text-xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
                 Engineering <em class="font-serif italic">Case Studies.</em>
               </h2>
             </div>
@@ -2214,8 +2216,8 @@
               close [esc]
             </button>
           </div>
-          <div id="case-study-body" class="px-6 sm:px-8 py-6 overflow-y-auto space-y-6"></div>
-          <div id="case-study-footer" class="px-6 sm:px-8 py-4 bg-cream border-t border-ink/15 flex flex-wrap items-center justify-between gap-3 shrink-0 font-mono text-xs"></div>
+          <div id="case-study-body" class="px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto space-y-5 sm:space-y-6"></div>
+          <div id="case-study-footer" class="px-4 sm:px-8 py-3 sm:py-4 bg-cream border-t border-ink/15 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0 font-mono text-xs"></div>
         </div>
       </div>
     `;
@@ -2298,12 +2300,12 @@
     `).join('');
 
     root.innerHTML = `
-      <div id="shortcuts-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-        <div class="w-full max-w-3xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
-          <div class="px-6 sm:px-8 py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-4 shrink-0">
+      <div id="shortcuts-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-2.5 sm:p-6 flex items-center justify-center">
+        <div class="w-full max-w-3xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+          <div class="px-4 sm:px-8 py-3.5 sm:py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-3 shrink-0">
             <div class="min-w-0">
-              <p class="font-typewriter text-[11px] uppercase tracking-[0.2em] text-signal">FIELD MANUAL // CONTROLS</p>
-              <h2 id="shortcuts-modal-title" class="font-display font-light text-2xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
+              <p class="font-typewriter text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-signal truncate">FIELD MANUAL // CONTROLS</p>
+              <h2 id="shortcuts-modal-title" class="font-display font-light text-xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
                 Keyboard <em class="font-serif italic">Shortcuts.</em>
               </h2>
             </div>
@@ -2311,7 +2313,7 @@
               close [esc]
             </button>
           </div>
-          <div class="px-6 sm:px-8 py-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             ${groupsHtml}
           </div>
         </div>
@@ -2377,10 +2379,10 @@
             <span class="block text-[10px] uppercase tracking-[0.2em] text-paper/50">Archival Visit Receipt // SHA-256 Proof of Inspection</span>
             <p class="font-display font-light text-sm text-paper/75">Stamp a signed cryptographic receipt of your visit to BENJAMIN.md.</p>
           </div>
-          <form id="evidence-stamp-form" class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+          <form id="evidence-stamp-form" class="flex flex-col sm:flex-row sm:flex-nowrap sm:items-center gap-3 w-full sm:w-auto">
             <label for="stamp-visitor-input" class="sr-only">Optional name or initials</label>
-            <input id="stamp-visitor-input" type="text" maxlength="48" placeholder="Your name / initials (optional)" class="w-52 bg-transparent border-b border-paper/30 focus:border-blush focus:outline-none py-1.5 text-xs text-paper placeholder-paper/40" />
-            <button type="submit" id="stamp-generate-btn" class="px-4 py-1.5 border border-paper/35 text-paper hover:border-phosphor hover:text-phosphor transition-colors shrink-0">
+            <input id="stamp-visitor-input" type="text" maxlength="48" placeholder="Your name / initials (optional)" class="w-full sm:w-52 bg-transparent border-b border-paper/30 focus:border-blush focus:outline-none py-1.5 text-xs text-paper placeholder-paper/40" />
+            <button type="submit" id="stamp-generate-btn" class="px-4 py-2 sm:py-1.5 border border-paper/35 text-paper hover:border-phosphor hover:text-phosphor transition-colors shrink-0">
               Stamp Visit Receipt
             </button>
           </form>
@@ -3073,12 +3075,12 @@
     const modalRoot = document.getElementById('ctf-modal-root');
     if (modalRoot) {
       modalRoot.innerHTML = `
-        <div id="clearance-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="clearance-modal-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-          <div class="w-full max-w-2xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-            <div class="px-6 sm:px-8 py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-4 shrink-0">
+        <div id="clearance-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="clearance-modal-title" class="fixed inset-0 z-[85] hidden bg-ink/75 backdrop-blur-sm p-2.5 sm:p-6 flex items-center justify-center">
+          <div class="w-full max-w-2xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+            <div class="px-4 sm:px-8 py-3.5 sm:py-5 bg-cream border-b border-ink/15 flex items-baseline justify-between gap-3 shrink-0">
               <div class="min-w-0">
-                <p class="font-typewriter text-[11px] uppercase tracking-[0.2em] text-signal">FIELD INVESTIGATION CLEARANCE</p>
-                <h2 id="clearance-modal-title" class="font-display font-light text-2xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
+                <p class="font-typewriter text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-signal truncate">FIELD INVESTIGATION CLEARANCE</p>
+                <h2 id="clearance-modal-title" class="font-display font-light text-xl sm:text-3xl text-ink tracking-tight mt-0.5 truncate">
                   Milestones &amp; <em class="font-serif italic">Certificate.</em>
                 </h2>
               </div>
@@ -3086,7 +3088,7 @@
                 close [esc]
               </button>
             </div>
-            <div id="clearance-modal-body" class="px-6 sm:px-8 py-6 overflow-y-auto space-y-6"></div>
+            <div id="clearance-modal-body" class="px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto space-y-5 sm:space-y-6"></div>
           </div>
         </div>
       `;
@@ -3227,17 +3229,17 @@
     ];
 
     root.innerHTML = `
-      <div id="spotlight-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Spotlight Quick-Jump Navigator" class="fixed inset-0 z-[88] hidden bg-ink/70 backdrop-blur-sm p-4 sm:p-6 flex items-start justify-center pt-[10vh]">
-        <div class="w-full max-w-xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[76vh]">
-          <div class="px-5 py-3.5 bg-cream border-b border-ink/15 flex items-center gap-3 shrink-0">
+      <div id="spotlight-modal" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Spotlight Quick-Jump Navigator" class="fixed inset-0 z-[88] hidden bg-ink/70 backdrop-blur-sm p-2.5 sm:p-6 flex items-start justify-center pt-5 sm:pt-[10vh]">
+        <div class="w-full max-w-xl bg-paper text-ink border border-ink/25 shadow-2xl overflow-hidden flex flex-col max-h-[86dvh] sm:max-h-[76dvh]">
+          <div class="px-4 sm:px-5 py-3.5 bg-cream border-b border-ink/15 flex items-center gap-3 shrink-0">
             <span class="font-mono text-xs text-signal font-semibold shrink-0">⌘</span>
             <label for="spotlight-input" class="sr-only">Search rooms, labs, case studies, or studio actions</label>
-            <input id="spotlight-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to room, lab, case study, or studio action..." class="w-full bg-transparent focus:outline-none font-mono text-xs sm:text-sm text-ink placeholder-ink/45" />
+            <input id="spotlight-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to room, lab, case study, or studio action..." class="w-full min-w-0 bg-transparent focus:outline-none font-mono text-xs sm:text-sm text-ink placeholder-ink/45" />
             <span id="spotlight-count" class="font-mono text-[10px] text-ink/45 shrink-0">${actions.length}</span>
             <button type="button" id="spotlight-close-btn" aria-label="Close Spotlight Navigator" class="font-mono text-[10px] uppercase tracking-wider text-ink/55 hover:text-ink border-b border-ink/30 shrink-0">esc</button>
           </div>
           <div id="spotlight-results" role="listbox" class="overflow-y-auto divide-y divide-ink/10 py-1"></div>
-          <div class="px-5 py-2.5 bg-cream border-t border-ink/15 flex items-center justify-between font-mono text-[10px] text-ink/50 shrink-0">
+          <div class="px-4 sm:px-5 py-2.5 bg-cream border-t border-ink/15 flex items-center justify-between font-mono text-[10px] text-ink/50 shrink-0">
             <span>↑↓ navigate · enter run · esc close</span>
             <span>SPOTLIGHT // BENJAMIN.md</span>
           </div>

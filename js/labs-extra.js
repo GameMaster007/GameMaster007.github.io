@@ -819,18 +819,24 @@
                 <div id="fh-avalanche-readout" class="hidden pt-2 border-t border-paper/10 space-y-1 text-[10px]"></div>
               </div>
               <!-- SHA-1 & CRC32 Triple-Hash Sub-Rows -->
-              <div class="py-2.5 flex items-baseline justify-between gap-3">
-                <dt class="text-[10px] uppercase tracking-[0.18em] text-paper/45 shrink-0">SHA-1</dt>
-                <dd class="flex items-baseline gap-2.5 min-w-0 justify-end">
-                  <span id="fh-sha1" class="text-paper/80 text-[10px] break-all text-right select-all">—</span>
-                  <button type="button" id="fh-copy-sha1" class="text-[9px] uppercase tracking-[0.16em] text-paper/50 hover:text-phosphor border-b border-paper/20 shrink-0 transition-colors">copy</button>
+              <div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-3">
+                <div class="flex items-center justify-between gap-2 shrink-0">
+                  <dt class="text-[10px] uppercase tracking-[0.18em] text-paper/45">SHA-1</dt>
+                  <button type="button" id="fh-copy-sha1-mob" class="sm:hidden text-[9px] uppercase tracking-[0.16em] text-paper/55 hover:text-phosphor border-b border-paper/20 py-0.5 transition-colors">copy</button>
+                </div>
+                <dd class="flex items-baseline gap-2.5 min-w-0 sm:justify-end">
+                  <span id="fh-sha1" class="text-paper/80 text-[10px] sm:text-[10px] break-all text-left sm:text-right leading-relaxed select-all">—</span>
+                  <button type="button" id="fh-copy-sha1" class="hidden sm:inline-block text-[9px] uppercase tracking-[0.16em] text-paper/50 hover:text-phosphor border-b border-paper/20 shrink-0 transition-colors">copy</button>
                 </dd>
               </div>
-              <div class="py-2.5 flex items-baseline justify-between gap-3">
-                <dt class="text-[10px] uppercase tracking-[0.18em] text-paper/45 shrink-0">CRC32 (IEEE)</dt>
-                <dd class="flex items-baseline gap-2.5 justify-end">
-                  <span id="fh-crc32" class="text-mineral text-[11px] font-medium tracking-wider select-all">—</span>
-                  <button type="button" id="fh-copy-crc32" class="text-[9px] uppercase tracking-[0.16em] text-paper/50 hover:text-phosphor border-b border-paper/20 shrink-0 transition-colors">copy</button>
+              <div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-3">
+                <div class="flex items-center justify-between gap-2 shrink-0">
+                  <dt class="text-[10px] uppercase tracking-[0.18em] text-paper/45">CRC32 (IEEE)</dt>
+                  <button type="button" id="fh-copy-crc32-mob" class="sm:hidden text-[9px] uppercase tracking-[0.16em] text-paper/55 hover:text-phosphor border-b border-paper/20 py-0.5 transition-colors">copy</button>
+                </div>
+                <dd class="flex items-baseline gap-2.5 sm:justify-end">
+                  <span id="fh-crc32" class="text-mineral text-[11px] font-medium tracking-wider break-all text-left sm:text-right select-all">—</span>
+                  <button type="button" id="fh-copy-crc32" class="hidden sm:inline-block text-[9px] uppercase tracking-[0.16em] text-paper/50 hover:text-phosphor border-b border-paper/20 shrink-0 py-0.5 transition-colors">copy</button>
                 </dd>
               </div>
             </dl>
@@ -865,30 +871,31 @@
           </div>
 
           <!-- Right: Interactive 64-Byte Hex Light-Table & Strings Extractor -->
-          <div class="lg:col-span-6 border border-paper/15 bg-[#121113] p-5 font-mono text-xs space-y-3">
+          <div class="lg:col-span-6 border border-paper/15 bg-[#121113] p-4 sm:p-5 font-mono text-xs space-y-3 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper/10 pb-2.5 text-[10px] uppercase tracking-[0.18em]">
               <div class="flex items-center gap-4" role="tablist" aria-label="Inspector View">
-                <button type="button" id="fh-view-hex" role="tab" aria-selected="true" class="pb-1 border-b border-signal text-paper transition-colors">
+                <button type="button" id="fh-view-hex" role="tab" aria-selected="true" class="min-h-[36px] inline-flex items-center pb-1 border-b border-signal text-paper transition-colors">
                   Hex Dump (64B)
                 </button>
-                <button type="button" id="fh-view-strings" role="tab" aria-selected="false" class="pb-1 border-b border-transparent text-paper/45 hover:text-paper transition-colors">
+                <button type="button" id="fh-view-strings" role="tab" aria-selected="false" class="min-h-[36px] inline-flex items-center pb-1 border-b border-transparent text-paper/45 hover:text-paper transition-colors">
                   Strings (<span id="fh-strings-count">0</span>)
                 </button>
               </div>
-              <span class="text-paper/45 text-[9px]">HOVER INSPECT · CLICK BYTE TO TAMPER</span>
+              <span class="hidden sm:inline text-paper/45 text-[9px]">HOVER INSPECT · CLICK BYTE TO TAMPER</span>
+              <span class="sm:hidden text-ochre/85 text-[9px] tracking-[0.14em]">swipe hex →</span>
             </div>
 
             <!-- Live Hex / ASCII Pattern Search -->
             <div class="flex items-center gap-2 border-b border-paper/10 pb-2">
               <span class="text-[10px] text-paper/40 shrink-0">/</span>
-              <input id="fh-byte-search" type="text" autocomplete="off" spellcheck="false" placeholder="Search hex (4D 5A) or ASCII (MZ, RANSOM)..." class="w-full bg-transparent focus:outline-none text-[11px] text-paper placeholder-paper/30" />
+              <input id="fh-byte-search" type="text" autocomplete="off" spellcheck="false" placeholder="Search hex (4D 5A) or ASCII (MZ, RANSOM)..." class="w-full min-w-0 bg-transparent focus:outline-none text-[11px] text-paper placeholder-paper/30" />
               <span id="fh-byte-search-count" class="text-[10px] text-ochre shrink-0"></span>
             </div>
 
             <!-- Panel A: 64-Byte Hex + ASCII Light-Table -->
             <div id="fh-hex-panel" class="space-y-3">
-              <div class="overflow-x-auto">
-                <div id="fh-hexdump" class="min-w-[490px] space-y-1 text-[11px]"></div>
+              <div class="overflow-x-auto pb-1" style="-webkit-overflow-scrolling: touch;">
+                <div id="fh-hexdump" class="min-w-[580px] space-y-1 text-[11px]"></div>
               </div>
               <div id="fh-byte-inspector" class="pt-3 border-t border-paper/10 text-[11px] text-paper/70 flex flex-wrap items-center justify-between gap-2">
                 <span>&gt; Hover any byte to inspect · Click any hex cell to flip 1 bit live.</span>
@@ -940,7 +947,9 @@
     const stringsListEl = mount.querySelector('#fh-strings-list');
     const copyShaBtn = mount.querySelector('#fh-copy-sha');
     const copySha1Btn = mount.querySelector('#fh-copy-sha1');
+    const copySha1MobBtn = mount.querySelector('#fh-copy-sha1-mob');
     const copyCrc32Btn = mount.querySelector('#fh-copy-crc32');
+    const copyCrc32MobBtn = mount.querySelector('#fh-copy-crc32-mob');
     const downloadBtn = mount.querySelector('#fh-download-json');
 
     function renderBitMatrix(digestHex, origDigestHex) {
@@ -1091,11 +1100,11 @@
         viewHexBtn.setAttribute('aria-selected', inspectorTab === 'hex' ? 'true' : 'false');
         viewStringsBtn.setAttribute('aria-selected', inspectorTab === 'strings' ? 'true' : 'false');
         viewHexBtn.className = inspectorTab === 'hex'
-          ? 'pb-1 border-b border-signal text-paper transition-colors'
-          : 'pb-1 border-b border-transparent text-paper/45 hover:text-paper transition-colors';
+          ? 'min-h-[36px] inline-flex items-center pb-1 border-b border-signal text-paper transition-colors'
+          : 'min-h-[36px] inline-flex items-center pb-1 border-b border-transparent text-paper/45 hover:text-paper transition-colors';
         viewStringsBtn.className = inspectorTab === 'strings'
-          ? 'pb-1 border-b border-signal text-paper transition-colors'
-          : 'pb-1 border-b border-transparent text-paper/45 hover:text-paper transition-colors';
+          ? 'min-h-[36px] inline-flex items-center pb-1 border-b border-signal text-paper transition-colors'
+          : 'min-h-[36px] inline-flex items-center pb-1 border-b border-transparent text-paper/45 hover:text-paper transition-colors';
       }
       if (hexPanel) hexPanel.classList.toggle('hidden', inspectorTab !== 'hex');
       if (stringsPanel) stringsPanel.classList.toggle('hidden', inspectorTab !== 'strings');
@@ -1626,18 +1635,20 @@
       if (!lastReport) return;
       copyStr(shaEl.textContent || lastReport.artifact.sha256, 'SHA-256 digest');
     });
-    if (copySha1Btn) {
-      copySha1Btn.addEventListener('click', () => {
+    [copySha1Btn, copySha1MobBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.addEventListener('click', () => {
         if (!lastReport) return;
         copyStr((sha1El && sha1El.textContent) || lastReport.artifact.sha1, 'SHA-1 digest');
       });
-    }
-    if (copyCrc32Btn) {
-      copyCrc32Btn.addEventListener('click', () => {
+    });
+    [copyCrc32Btn, copyCrc32MobBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.addEventListener('click', () => {
         if (!lastReport) return;
         copyStr((crc32El && crc32El.textContent) || lastReport.artifact.crc32, 'CRC32 checksum');
       });
-    }
+    });
 
     downloadBtn.addEventListener('click', () => {
       if (!lastReport) return;
@@ -1929,7 +1940,7 @@
         <!-- 4 Hairline MITRE Scenario Tabs with Sliding Active-Indicator Hairline -->
         <div id="kc-scenario-tabs" class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-paper/15">
           ${SCENARIOS.map((s, idx) => `
-            <button type="button" data-kc-scenario="${esc(s.id)}" data-cursor="SELECT" class="kc-scenario-btn text-left py-4 pr-5 border-b-2 lg:border-b-0 transition-colors ${idx === 0 ? 'border-signal text-paper' : 'border-transparent text-paper/50 hover:text-paper'}">
+            <button type="button" data-kc-scenario="${esc(s.id)}" data-cursor="SELECT" class="kc-scenario-btn min-h-[44px] text-left py-3.5 sm:py-4 pr-3 sm:pr-5 border-b-2 lg:border-b-0 transition-colors ${idx === 0 ? 'border-signal text-paper' : 'border-transparent text-paper/50 hover:text-paper'}">
               <div class="flex items-baseline justify-between gap-2">
                 <span>
                   <span class="font-serif italic text-xl mr-2 ${idx === 0 ? 'text-signal' : 'text-paper/40'}" data-kc-num="${esc(s.id)}">${esc(s.num)}</span>
@@ -1945,30 +1956,30 @@
 
         <!-- Clean Mode & Launch Hairline Command Strip -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
-          <div class="flex flex-wrap items-center gap-6 font-mono text-xs">
-            <button type="button" id="kc-mode-red" data-kc-mode="red" class="pb-1.5 border-b-2 border-signal text-paper font-medium tracking-wide transition-colors">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs">
+            <button type="button" id="kc-mode-red" data-kc-mode="red" class="min-h-[40px] inline-flex items-center pb-1 border-b-2 border-signal text-paper font-medium tracking-wide transition-colors">
               RED TEAM · Launch Attack
             </button>
-            <button type="button" id="kc-mode-blue" data-kc-mode="blue" class="pb-1.5 border-b-2 border-transparent text-paper/55 hover:text-phosphor tracking-wide transition-colors">
+            <button type="button" id="kc-mode-blue" data-kc-mode="blue" class="min-h-[40px] inline-flex items-center pb-1 border-b-2 border-transparent text-paper/55 hover:text-phosphor tracking-wide transition-colors">
               BLUE TEAM · Deploy Countermeasure
             </button>
           </div>
-          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-            <span id="kc-active-scenario-pill" class="font-typewriter text-xs text-paper/65">Active: <strong class="font-mono text-signal">SSH Brute-Force (T1110)</strong></span>
-            <div class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] border-r border-paper/15 pr-3" role="group" aria-label="Drill Difficulty">
-              <button type="button" id="kc-diff-standard" data-kc-diff="standard" aria-pressed="true" class="border-b border-phosphor text-phosphor pb-0.5 transition-colors">Standard</button>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-4">
+            <span id="kc-active-scenario-pill" class="w-full sm:w-auto font-typewriter text-xs text-paper/65">Active: <strong class="font-mono text-signal">SSH Brute-Force (T1110)</strong></span>
+            <div class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] sm:border-r sm:border-paper/15 sm:pr-3" role="group" aria-label="Drill Difficulty">
+              <button type="button" id="kc-diff-standard" data-kc-diff="standard" aria-pressed="true" class="min-h-[40px] inline-flex items-center border-b border-phosphor text-phosphor transition-colors">Standard</button>
               <span class="text-paper/25">/</span>
-              <button type="button" id="kc-diff-rapid" data-kc-diff="rapid" aria-pressed="false" class="border-b border-transparent text-paper/45 hover:text-paper pb-0.5 transition-colors">Rapid</button>
+              <button type="button" id="kc-diff-rapid" data-kc-diff="rapid" aria-pressed="false" class="min-h-[40px] inline-flex items-center border-b border-transparent text-paper/45 hover:text-paper transition-colors">Rapid</button>
             </div>
-            <button type="button" id="kc-drill-btn" data-kc-action="drill" data-cursor="DRILL" class="px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors">
+            <button type="button" id="kc-drill-btn" data-kc-action="drill" data-cursor="DRILL" class="min-h-[40px] px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.14em] font-medium transition-colors">
               ▶ Run Live Breach Drill
             </button>
-            <button type="button" id="kc-launch-btn" data-kc-action="launch" data-cursor="LAUNCH" class="px-4 py-2 bg-signal text-paper hover:bg-paper hover:text-ink font-mono text-[11px] uppercase tracking-[0.18em] font-medium transition-colors">
+            <button type="button" id="kc-launch-btn" data-kc-action="launch" data-cursor="LAUNCH" class="min-h-[40px] px-4 py-2 bg-signal text-paper hover:bg-paper hover:text-ink font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors">
               ▶ Launch Attack
             </button>
           </div>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 -mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">
+        <div class="flex flex-wrap items-center justify-between gap-2 -mt-4 sm:-mt-6 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/45">
           <span id="kc-personal-best">PERSONAL BEST: — (COMPLETE A 4-WAVE DRILL TO RECORD)</span>
           <span id="kc-diff-summary">STANDARD · 12.0S / WAVE</span>
         </div>
@@ -1991,18 +2002,19 @@
         </div>
 
         <!-- Frameless Full-Bleed Signal Topology Table -->
-        <div class="border-y border-paper/15 bg-[#120E10] py-6 px-4 sm:px-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
-            <span>SIGNAL TOPOLOGY // CLICK ANY NODE TO INSPECT</span>
-            <div class="flex items-center gap-4">
+        <div class="border-y border-paper/15 bg-[#120E10] py-5 sm:py-6 px-4 sm:px-6 space-y-4 sm:space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">
+            <span>SIGNAL TOPOLOGY // TAP NODE TO INSPECT</span>
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+              <span class="sm:hidden text-ochre/85 tracking-[0.14em]">swipe topology →</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-mineral"></span>Nominal</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-signal"></span>Compromised</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-phosphor"></span>Contained</span>
             </div>
           </div>
 
-          <div class="w-full overflow-x-auto">
-            <svg id="kc-topology-svg" viewBox="0 0 940 226" class="w-full min-w-[640px] h-auto select-none">
+          <div class="w-full overflow-x-auto pb-1" style="-webkit-overflow-scrolling: touch;">
+            <svg id="kc-topology-svg" viewBox="0 0 940 226" class="w-full min-w-[560px] h-auto select-none">
               <defs>
                 <filter id="kc-glow-red" x="-30%" y="-30%" width="160%" height="160%">
                   <feGaussianBlur stdDeviation="3" result="blur" />
@@ -2150,11 +2162,11 @@
         diffStandardBtn.setAttribute('aria-pressed', isStd ? 'true' : 'false');
         diffRapidBtn.setAttribute('aria-pressed', isStd ? 'false' : 'true');
         diffStandardBtn.className = isStd
-          ? 'border-b border-phosphor text-phosphor pb-0.5 transition-colors'
-          : 'border-b border-transparent text-paper/45 hover:text-paper pb-0.5 transition-colors';
+          ? 'min-h-[40px] inline-flex items-center border-b border-phosphor text-phosphor transition-colors'
+          : 'min-h-[40px] inline-flex items-center border-b border-transparent text-paper/45 hover:text-paper transition-colors';
         diffRapidBtn.className = !isStd
-          ? 'border-b border-signal text-signal pb-0.5 transition-colors'
-          : 'border-b border-transparent text-paper/45 hover:text-paper pb-0.5 transition-colors';
+          ? 'min-h-[40px] inline-flex items-center border-b border-signal text-signal transition-colors'
+          : 'min-h-[40px] inline-flex items-center border-b border-transparent text-paper/45 hover:text-paper transition-colors';
       }
       if (diffSummaryEl) {
         diffSummaryEl.textContent = `${cfg.label.toUpperCase()} · ${(cfg.limitMs / 1000).toFixed(1)}S / WAVE`;
@@ -2495,8 +2507,8 @@
 
         if (btn) {
           btn.className = isActive
-            ? `kc-scenario-btn text-left py-4 pr-5 border-b-2 lg:border-b-0 transition-colors ${sState === 'contained' ? 'border-phosphor text-paper' : 'border-signal text-paper'}`
-            : 'kc-scenario-btn text-left py-4 pr-5 border-b-2 lg:border-b-0 border-transparent text-paper/50 hover:text-paper transition-colors';
+            ? `kc-scenario-btn min-h-[44px] text-left py-3.5 sm:py-4 pr-3 sm:pr-5 border-b-2 lg:border-b-0 transition-colors ${sState === 'contained' ? 'border-phosphor text-paper' : 'border-signal text-paper'}`
+            : 'kc-scenario-btn min-h-[44px] text-left py-3.5 sm:py-4 pr-3 sm:pr-5 border-b-2 lg:border-b-0 border-transparent text-paper/50 hover:text-paper transition-colors';
         }
       });
 
@@ -2553,11 +2565,11 @@
     function setMode(mode) {
       currentMode = mode === 'blue' ? 'blue' : 'red';
       if (currentMode === 'red') {
-        modeRedBtn.className = 'pb-1.5 border-b-2 border-signal text-paper font-medium tracking-wide transition-colors';
-        modeBlueBtn.className = 'pb-1.5 border-b-2 border-transparent text-paper/55 hover:text-phosphor tracking-wide transition-colors';
+        modeRedBtn.className = 'min-h-[40px] inline-flex items-center pb-1 border-b-2 border-signal text-paper font-medium tracking-wide transition-colors';
+        modeBlueBtn.className = 'min-h-[40px] inline-flex items-center pb-1 border-b-2 border-transparent text-paper/55 hover:text-phosphor tracking-wide transition-colors';
       } else {
-        modeRedBtn.className = 'pb-1.5 border-b-2 border-transparent text-paper/55 hover:text-signal tracking-wide transition-colors';
-        modeBlueBtn.className = 'pb-1.5 border-b-2 border-phosphor text-phosphor font-medium tracking-wide transition-colors';
+        modeRedBtn.className = 'min-h-[40px] inline-flex items-center pb-1 border-b-2 border-transparent text-paper/55 hover:text-signal tracking-wide transition-colors';
+        modeBlueBtn.className = 'min-h-[40px] inline-flex items-center pb-1 border-b-2 border-phosphor text-phosphor font-medium tracking-wide transition-colors';
       }
       updateContainmentUI();
     }
@@ -2728,7 +2740,7 @@
       drill.waveIdx = -1;
       if (drillBtn) {
         drillBtn.textContent = '▶ Run Live Breach Drill';
-        drillBtn.className = 'px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors';
+        drillBtn.className = 'min-h-[40px] px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.14em] font-medium transition-colors';
       }
       if (hideHud && drillHud) {
         drillHud.classList.add('hidden');
@@ -2740,7 +2752,7 @@
       drill.active = false;
       if (drillBtn) {
         drillBtn.textContent = '▶ Run Live Breach Drill';
-        drillBtn.className = 'px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors';
+        drillBtn.className = 'min-h-[40px] px-3.5 py-2 border border-phosphor/70 text-phosphor hover:bg-phosphor hover:text-ink font-mono text-[11px] uppercase tracking-[0.14em] font-medium transition-colors';
       }
 
       const cfg = DRILL_DIFFICULTIES[drillDifficulty] || DRILL_DIFFICULTIES.standard;
@@ -2887,7 +2899,7 @@
       drill.results = [];
       if (drillBtn) {
         drillBtn.textContent = '■ Stop Breach Drill';
-        drillBtn.className = 'px-3.5 py-2 border border-signal text-signal hover:bg-signal hover:text-paper font-mono text-[11px] uppercase tracking-[0.16em] font-medium transition-colors';
+        drillBtn.className = 'min-h-[40px] px-3.5 py-2 border border-signal text-signal hover:bg-signal hover:text-paper font-mono text-[11px] uppercase tracking-[0.14em] font-medium transition-colors';
       }
       startDrillWave(0);
     }
