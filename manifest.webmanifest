@@ -1,12 +1,12 @@
 {
-  "name": "BENJAMIN.md — Benjamin Christy",
-  "short_name": "BENJAMIN.md",
-  "description": "Engineering & digital forensics dossier by Benjamin Christy — Builds apps. Breaks into them (legally). Investigates.",
+  "name": "Benjamin Christy — London Archival Atelier",
+  "short_name": "benjamin.christy",
+  "description": "Cybersecurity, digital forensics & software engineering dossier by Benjamin Christy — Builds apps. Breaks into them (legally). Investigates.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0B41C2",
-  "theme_color": "#0B41C2",
+  "background_color": "#0E3A2F",
+  "theme_color": "#0E3A2F",
   "icons": [
     {
       "src": "favicon.svg",

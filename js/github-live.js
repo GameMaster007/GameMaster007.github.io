@@ -1,5 +1,5 @@
 /**
- * BENJAMIN.md — Phase 7 Studio Edition:
+ * benjamin.christy — London Archival Atelier Edition:
  * Live GitHub Dispatch (Search, Sort, 28-Day Cadence, 0fr->1fr Spec Drawer),
  * Archival Recruiter Executive Folio (FAQ Accordion, vCard .vcf, ?role= Deep-Link),
  * Deep-Dive SVG Architecture Case Studies, Keyboard Shortcuts Cheat-Sheet,
@@ -300,7 +300,7 @@
     },
     'gamemaster007.github.io': {
       featured: true,
-      description: 'BENJAMIN.md — Sculptural cybersecurity, digital forensics & software engineering dossier with living dioramas, live DFIR labs, and Kill-Chain simulator.',
+      description: 'benjamin.christy — London Archival Atelier cybersecurity, digital forensics & software engineering dossier with living dioramas, live DFIR labs, and Kill-Chain simulator.',
       language: 'HTML/JS',
       tag: 'PORTFOLIO // LIVE',
       tags: ['HTML/JS', 'GSAP', 'Lenis', 'Web Crypto', 'GitHub Pages'],
@@ -414,7 +414,7 @@
       type: 'PushEvent',
       repo: { name: 'GameMaster007/GameMaster007.github.io' },
       created_at: '2026-11-10T12:14:47Z',
-      payload: { ref: 'refs/heads/main', commits: [{ message: 'Upgrade BENJAMIN.md studio dossier & live instruments' }] },
+      payload: { ref: 'refs/heads/main', commits: [{ message: 'Upgrade benjamin.christy London Archival Atelier dossier & live instruments' }] },
     },
     {
       type: 'PushEvent',
@@ -426,13 +426,13 @@
 
   const LANG_COLORS = {
     Python: '#C8F560',
-    'HTML/JS': '#F3C4D0',
+    'HTML/JS': '#E5A93C',
     JavaScript: '#E6C26E',
     TypeScript: '#A8D4FF',
-    Lean: '#FC4109',
+    Lean: '#C83226',
     Kotlin: '#D8B4FE',
     Java: '#FDBA74',
-    'C++': '#F9A8D4',
+    'C++': '#DDD3C2',
     Shell: '#A8B872',
     Other: '#D5C8B7',
   };
@@ -516,7 +516,7 @@
       }
     } else if (type === 'PullRequestEvent') {
       badge = 'PR';
-      badgeCls = 'text-blush border-blush/45';
+      badgeCls = 'text-brass border-brass/45';
       const prTitle = payload.pull_request && payload.pull_request.title ? payload.pull_request.title : 'pull request';
       summary = `${payload.action || 'updated'} PR: ${prTitle}`;
     } else if (type === 'ForkEvent') {
@@ -533,7 +533,7 @@
       summary = `${payload.action || 'updated'} issue in ${shortRepo}`;
     } else if (type === 'WatchEvent') {
       badge = 'STAR';
-      badgeCls = 'text-blush border-blush/40';
+      badgeCls = 'text-brass border-brass/40';
       summary = `Starred ${fullRepo}`;
     } else if (type === 'ReleaseEvent') {
       badge = 'RELEASE';
@@ -690,7 +690,7 @@
       const label = `${formatArchivalDate(dayDate.toISOString())}: ${c} event${c === 1 ? '' : 's'}`;
       let cls = 'bg-paper/12';
       if (c >= 3) cls = 'bg-phosphor';
-      else if (c === 2) cls = 'bg-blush/85';
+      else if (c === 2) cls = 'bg-brass/85';
       else if (c === 1) cls = 'bg-paper/45';
       return `<span title="${esc(label)}" class="block h-3.5 w-full ${cls} transition-colors"></span>`;
     }).join('');
@@ -798,9 +798,9 @@
         <div class="gh-ledger-item ${isExpanded ? 'bg-paper/[0.03]' : ''} transition-colors duration-300" data-gh-row="${esc(repo.name)}">
           <div data-gh-row-toggle="${esc(repo.name)}" class="gh-row-toggle cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline py-6 px-2 -mx-2 hover:bg-paper/[0.055] hover:-translate-y-[1px] transition-all duration-300 ease-out">
             <div class="md:col-span-4 flex items-baseline gap-4 min-w-0">
-              <span class="font-serif italic text-2xl ${repo.featured ? 'text-blush' : 'text-paper/40'} shrink-0 w-7">${num}</span>
+              <span class="font-serif italic text-2xl ${repo.featured ? 'text-brass' : 'text-paper/40'} shrink-0 w-7">${num}</span>
               <div class="min-w-0">
-                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-display font-medium text-xl sm:text-2xl tracking-tight text-paper hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors block truncate">
+                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-display font-medium text-xl sm:text-2xl tracking-tight text-paper hover:text-brass focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors block truncate">
                   ${esc(repo.name)}
                 </a>
                 <span class="block font-mono text-[10px] uppercase tracking-[0.2em] ${repo.featured ? 'text-phosphor/90' : 'text-paper/45'} mt-0.5">
@@ -823,10 +823,10 @@
               </div>
               <div class="flex items-center gap-3 text-paper/55">
                 <span>updated ${esc(formatRelativeTime(repo.updatedAt))}</span>
-                <button type="button" data-gh-inspect="${esc(repo.name)}" aria-expanded="${isExpanded ? 'true' : 'false'}" class="gh-inspect-btn text-paper/75 hover:text-phosphor focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors underline-offset-4 hover:underline">
+                <button type="button" data-gh-inspect="${esc(repo.name)}" aria-expanded="${isExpanded ? 'true' : 'false'}" class="gh-inspect-btn text-paper/75 hover:text-phosphor focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors underline-offset-4 hover:underline">
                   ${isExpanded ? 'close −' : 'inspect +'}
                 </button>
-                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(repo.name)} on GitHub" data-cursor="GITHUB" class="text-paper/75 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-transform hover:translate-x-0.5 hover:-translate-y-0.5">↗</a>
+                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(repo.name)} on GitHub" data-cursor="GITHUB" class="text-paper/75 hover:text-brass focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-transform hover:translate-x-0.5 hover:-translate-y-0.5">↗</a>
               </div>
             </div>
           </div>
@@ -864,16 +864,16 @@
                     <code class="whitespace-nowrap select-all">${esc(repo.cloneCmd)}</code>
                   </div>
                   <div class="lg:col-span-6 flex flex-wrap lg:justify-end items-center gap-2 text-[11px]">
-                    <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors font-medium">
+                    <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-indigo hover:bg-brass hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors font-medium">
                       Copy Clone
                     </button>
-                    <button type="button" data-gh-badge-name="${esc(repo.name)}" data-gh-badge-lang="${esc(repo.language)}" data-gh-badge-url="${esc(repo.url)}" class="gh-copy-badge px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
+                    <button type="button" data-gh-badge-name="${esc(repo.name)}" data-gh-badge-lang="${esc(repo.language)}" data-gh-badge-url="${esc(repo.url)}" class="gh-copy-badge px-3 py-1.5 border border-paper/30 text-paper hover:border-brass hover:text-brass focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors">
                       Copy MD Badge
                     </button>
-                    <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
+                    <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors">
                       Shell &gt;_
                     </button>
-                    <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
+                    <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-brass hover:text-brass focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors">
                       GitHub ↗
                     </a>
                   </div>
@@ -953,7 +953,7 @@
         const url = btn.getAttribute('data-gh-badge-url') || `https://github.com/${GITHUB_USER}/${name}`;
         const encName = encodeURIComponent(name.replace(/-/g, '--'));
         const encLang = encodeURIComponent(lang.replace(/-/g, '--'));
-        const mdBadge = `[![${name} — ${lang}](https://img.shields.io/badge/${encName}-${encLang}-0B41C2?style=flat-square)](${url})`;
+        const mdBadge = `[![${name} — ${lang}](https://img.shields.io/badge/${encName}-${encLang}-0E3A2F?style=flat-square)](${url})`;
         copyVal(mdBadge, `${name} Markdown badge`);
       });
     });
@@ -1068,13 +1068,13 @@
       : githubState.source === 'cached'
         ? 'CACHED (10M)'
         : 'SNAPSHOT';
-    const syncDotColor = isLive ? 'bg-phosphor' : 'bg-blush';
+    const syncDotColor = isLive ? 'bg-phosphor' : 'bg-brass';
 
     const langRibbonHtml = langStats.map((l) => {
       const width = Math.max(4, l.pct);
       const dimmed = githubState.activeLang !== 'All' && githubState.activeLang !== l.lang;
       const opacity = dimmed ? '0.24' : '1';
-      return `<button type="button" data-gh-lang="${esc(l.lang)}" title="Filter by ${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)};opacity:${opacity}" class="gh-ribbon-seg h-full cursor-pointer transition-all duration-300 hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush"></button>`;
+      return `<button type="button" data-gh-lang="${esc(l.lang)}" title="Filter by ${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)};opacity:${opacity}" class="gh-ribbon-seg h-full cursor-pointer transition-all duration-300 hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass"></button>`;
     }).join('');
 
     const filterLinksHtml = [
@@ -1083,8 +1083,8 @@
     ].map((item) => {
       const active = githubState.activeLang === item.lang;
       const cls = active
-        ? 'gh-lang-btn inline-flex items-center gap-1.5 py-1.5 sm:pt-0 sm:pb-2 text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors'
-        : 'gh-lang-btn inline-flex items-center gap-1.5 py-1.5 sm:pt-0 sm:pb-2 text-paper/55 hover:text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors';
+        ? 'gh-lang-btn inline-flex items-center gap-1.5 py-1.5 sm:pt-0 sm:pb-2 text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors'
+        : 'gh-lang-btn inline-flex items-center gap-1.5 py-1.5 sm:pt-0 sm:pb-2 text-paper/55 hover:text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo transition-colors';
       const dot = item.color
         ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(item.color)}"></span>`
         : '';
@@ -1102,18 +1102,18 @@
     ].map((s) => {
       const active = githubState.sortBy === s.key;
       const cls = active
-        ? 'gh-sort-btn py-1.5 sm:py-0 sm:pb-0.5 text-paper border-b border-blush font-medium transition-colors'
+        ? 'gh-sort-btn py-1.5 sm:py-0 sm:pb-0.5 text-paper border-b border-brass font-medium transition-colors'
         : 'gh-sort-btn py-1.5 sm:py-0 sm:pb-0.5 text-paper/50 hover:text-paper transition-colors';
-      return `<button type="button" data-gh-sort="${esc(s.key)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls} focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush">${esc(s.label)}</button>`;
+      return `<button type="button" data-gh-sort="${esc(s.key)}" aria-pressed="${active ? 'true' : 'false'}" class="${cls} focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass">${esc(s.label)}</button>`;
     }).join('');
 
     const ledgerRowsHtml = buildLedgerRowsHtml(filtered);
 
     const pulseRowsHtml = githubState.events.slice(0, 6).map((ev) => `
-      <a href="${esc(ev.repoUrl)}" target="_blank" rel="noopener noreferrer" data-pulse-repo="${esc(ev.repo)}" class="gh-pulse-item group flex items-baseline justify-between gap-4 py-3 border-b border-paper/12 hover:border-paper/35 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush transition-colors">
+      <a href="${esc(ev.repoUrl)}" target="_blank" rel="noopener noreferrer" data-pulse-repo="${esc(ev.repo)}" class="gh-pulse-item group flex items-baseline justify-between gap-4 py-3 border-b border-paper/12 hover:border-paper/35 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass transition-colors">
         <div class="flex items-baseline gap-3 min-w-0">
           <span class="px-1.5 py-0.5 border font-mono text-[9px] uppercase tracking-wider shrink-0 ${ev.badgeCls}">${esc(ev.badge)}</span>
-          <span class="font-mono text-xs text-paper group-hover:text-blush transition-colors shrink-0">${esc(ev.repo)}</span>
+          <span class="font-mono text-xs text-paper group-hover:text-brass transition-colors shrink-0">${esc(ev.repo)}</span>
           <span class="font-mono text-[11px] text-paper/65 truncate">${esc(ev.summary)}</span>
         </div>
         <span class="font-mono text-[10px] text-paper/45 shrink-0">${esc(ev.when)}</span>
@@ -1150,7 +1150,7 @@
                 <span id="gh-sync-label">${esc(syncLabel)}</span>
                 ${buildActivitySparklineHtml(githubState.events)}
               </span>
-              <button type="button" id="gh-refresh-btn" class="block mt-1 text-[10px] text-paper/55 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt underline-offset-4 hover:underline transition-colors">
+              <button type="button" id="gh-refresh-btn" class="block mt-1 text-[10px] text-paper/55 hover:text-brass focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo underline-offset-4 hover:underline transition-colors">
                 ${githubState.loading ? 'syncing...' : 'sync live ↻'}
               </button>
             </div>
@@ -1172,7 +1172,7 @@
             <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-5 font-mono text-xs w-full lg:w-auto">
               <div class="relative flex items-center w-full sm:w-48">
                 <label for="gh-search-input" class="sr-only">Search GitHub repositories</label>
-                <input id="gh-search-input" type="search" value="${esc(githubState.searchQuery)}" placeholder="Search repos..." class="w-full sm:w-48 bg-transparent border-b border-paper/30 focus:border-blush focus:outline-none py-1.5 pr-6 text-xs text-paper placeholder-paper/40 transition-colors" />
+                <input id="gh-search-input" type="search" value="${esc(githubState.searchQuery)}" placeholder="Search repos..." class="w-full sm:w-48 bg-transparent border-b border-paper/30 focus:border-brass focus:outline-none py-1.5 pr-6 text-xs text-paper placeholder-paper/40 transition-colors" />
                 <button type="button" id="gh-search-clear" aria-label="Clear repository search" class="${githubState.searchQuery ? '' : 'hidden '}absolute right-0 text-paper/55 hover:text-paper text-xs px-1.5 py-1">×</button>
               </div>
               <div class="flex flex-wrap items-center justify-between sm:justify-start gap-4">
@@ -1180,7 +1180,7 @@
                   <span class="text-paper/40 uppercase tracking-wider text-[10px]">Sort:</span>
                   ${sortBtnsHtml}
                 </div>
-                <a href="https://github.com/${esc(GITHUB_USER)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="text-paper/85 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt border-b border-paper/35 hover:border-blush pb-0.5 transition-colors">
+                <a href="https://github.com/${esc(GITHUB_USER)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="text-paper/85 hover:text-brass focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-indigo border-b border-paper/35 hover:border-brass pb-0.5 transition-colors">
                   @${esc(GITHUB_USER)} ↗
                 </a>
               </div>
@@ -1284,7 +1284,7 @@
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
           b.classList.toggle('text-paper', active);
           b.classList.toggle('border-b', active);
-          b.classList.toggle('border-blush', active);
+          b.classList.toggle('border-brass', active);
           b.classList.toggle('font-medium', active);
           b.classList.toggle('text-paper/50', !active);
         });
@@ -1417,7 +1417,7 @@
       handler: async (args, ctx) => {
         const arg = String(args || '').trim();
         if (arg.toLowerCase() === 'refresh') {
-          ctx.printLine('<span class="text-blush">Fetching live GitHub API for @GameMaster007...</span>');
+          ctx.printLine('<span class="text-brass">Fetching live GitHub API for @GameMaster007...</span>');
           await fetchGitHubData(true);
         }
         const repos = sortReposForDisplay(githubState.repos, 'recent');
@@ -1428,7 +1428,7 @@
 
         const modeBadge = githubState.source === 'live'
           ? '<span class="text-phosphor">[LIVE SYNC]</span>'
-          : '<span class="text-blush">[CACHED SNAPSHOT]</span>';
+          : '<span class="text-brass">[CACHED SNAPSHOT]</span>';
 
         ctx.printLine(`${modeBadge} <span class="text-paper font-medium">github.com/${esc(GITHUB_USER)}</span> — showing ${list.length} of ${repos.length} public repos:`);
 
@@ -1440,7 +1440,7 @@
         list.forEach((r) => {
           const starsBit = r.stars > 0 ? ` · ★${r.stars}` : '';
           const line = `<span class="text-phosphor font-medium">${esc(r.name)}</span> `
-            + `<span class="text-blush">[${esc(r.language)}]</span> `
+            + `<span class="text-brass">[${esc(r.language)}]</span> `
             + `<span class="text-paper/45">updated ${esc(formatRelativeTime(r.updatedAt))}${starsBit}</span>`
             + `<br/><span class="text-paper/75 pl-2">↳ ${esc(r.description)}</span> `
             + `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="text-phosphor underline">↗</a>`;
@@ -1660,7 +1660,7 @@
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">
             <span>Select Role-Fit Lens (← / →)</span>
-            <button type="button" id="dossier-copy-link-btn" class="text-cobalt hover:text-signal underline-offset-4 hover:underline transition-colors">
+            <button type="button" id="dossier-copy-link-btn" class="text-emerald hover:text-signal underline-offset-4 hover:underline transition-colors">
               Copy Role Link (?role=${esc(lens.id)}) ↗
             </button>
           </div>
@@ -1765,7 +1765,7 @@
         </div>
         <div>
           <span class="block text-[9px] uppercase tracking-[0.18em] text-ink/45">Right to Work</span>
-          <span class="font-medium text-cobalt mt-0.5 block">Full UK Right to Work</span>
+          <span class="font-medium text-emerald mt-0.5 block">Full UK Right to Work</span>
         </div>
         <div>
           <span class="block text-[9px] uppercase tracking-[0.18em] text-ink/45">Availability</span>
@@ -1873,7 +1873,7 @@
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-4 text-[11px] text-ink/70 pt-0.5 sm:pt-0">
               <button type="button" id="dossier-copy-email-btn" class="hover:text-signal underline-offset-4 hover:underline truncate">513benchri@gmail.com</button>
-              <a href="${esc(LINKEDIN_URL)}" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt underline-offset-4 hover:underline shrink-0">LinkedIn ↗</a>
+              <a href="${esc(LINKEDIN_URL)}" target="_blank" rel="noopener noreferrer" class="hover:text-emerald underline-offset-4 hover:underline shrink-0">LinkedIn ↗</a>
             </div>
           </div>
         </div>
@@ -1979,30 +1979,30 @@
         <svg viewBox="0 0 680 180" class="w-full h-auto" role="img" aria-label="Auto Forensics Framework Architecture Flow">
           <defs>
             <marker id="cs-arr-aff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#F4EFE8" opacity="0.65" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#F5F0E6" opacity="0.65" />
             </marker>
           </defs>
-          <line x1="130" y1="88" x2="178" y2="88" stroke="#F4EFE8" stroke-opacity="0.45" stroke-width="1.2" marker-end="url(#cs-arr-aff)" />
-          <line x1="308" y1="88" x2="356" y2="88" stroke="#FC4109" stroke-width="1.4" marker-end="url(#cs-arr-aff)" />
+          <line x1="130" y1="88" x2="178" y2="88" stroke="#F5F0E6" stroke-opacity="0.45" stroke-width="1.2" marker-end="url(#cs-arr-aff)" />
+          <line x1="308" y1="88" x2="356" y2="88" stroke="#C83226" stroke-width="1.4" marker-end="url(#cs-arr-aff)" />
           <line x1="486" y1="88" x2="534" y2="88" stroke="#C8F560" stroke-width="1.4" marker-end="url(#cs-arr-aff)" />
-          <rect x="14" y="48" width="116" height="80" fill="#121113" stroke="rgba(244,239,232,0.28)" />
-          <text x="72" y="76" text-anchor="middle" fill="#F3C4D0" font-family="JetBrains Mono, monospace" font-size="9">01 INGEST</text>
-          <text x="72" y="96" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">Raw Artefacts</text>
-          <text x="72" y="114" text-anchor="middle" fill="#F4EFE8" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">SHA-256 + Offset</text>
+          <rect x="14" y="48" width="116" height="80" fill="#14191F" stroke="rgba(245,240,230,0.28)" />
+          <text x="72" y="76" text-anchor="middle" fill="#E5A93C" font-family="JetBrains Mono, monospace" font-size="9">01 INGEST</text>
+          <text x="72" y="96" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">Raw Artefacts</text>
+          <text x="72" y="114" text-anchor="middle" fill="#F5F0E6" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">SHA-256 + Offset</text>
 
-          <rect x="182" y="48" width="126" height="80" fill="#121113" stroke="#FC4109" stroke-dasharray="4 3" />
-          <text x="245" y="76" text-anchor="middle" fill="#FC4109" font-family="JetBrains Mono, monospace" font-size="9">02 FENCE</text>
-          <text x="245" y="96" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">Evidence Delimiter</text>
-          <text x="245" y="114" text-anchor="middle" fill="#F4EFE8" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">Blocks LLM01</text>
+          <rect x="182" y="48" width="126" height="80" fill="#14191F" stroke="#C83226" stroke-dasharray="4 3" />
+          <text x="245" y="76" text-anchor="middle" fill="#C83226" font-family="JetBrains Mono, monospace" font-size="9">02 FENCE</text>
+          <text x="245" y="96" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">Evidence Delimiter</text>
+          <text x="245" y="114" text-anchor="middle" fill="#F5F0E6" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">Blocks LLM01</text>
 
-          <rect x="360" y="48" width="126" height="80" fill="#121113" stroke="rgba(244,239,232,0.28)" />
-          <text x="423" y="76" text-anchor="middle" fill="#F3C4D0" font-family="JetBrains Mono, monospace" font-size="9">03 LOCAL LLM</text>
-          <text x="423" y="96" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">Ollama Drafter</text>
-          <text x="423" y="114" text-anchor="middle" fill="#F4EFE8" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">Air-Gapped Drafts</text>
+          <rect x="360" y="48" width="126" height="80" fill="#14191F" stroke="rgba(245,240,230,0.28)" />
+          <text x="423" y="76" text-anchor="middle" fill="#E5A93C" font-family="JetBrains Mono, monospace" font-size="9">03 LOCAL LLM</text>
+          <text x="423" y="96" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">Ollama Drafter</text>
+          <text x="423" y="114" text-anchor="middle" fill="#F5F0E6" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">Air-Gapped Drafts</text>
 
-          <rect x="538" y="48" width="128" height="80" fill="#121113" stroke="#C8F560" />
+          <rect x="538" y="48" width="128" height="80" fill="#14191F" stroke="#C8F560" />
           <text x="602" y="76" text-anchor="middle" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="9">04 VERIFY</text>
-          <text x="602" y="96" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">Citation Gate</text>
+          <text x="602" y="96" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">Citation Gate</text>
           <text x="602" y="114" text-anchor="middle" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="8">Replay Manifest ✓</text>
         </svg>
       `,
@@ -2027,26 +2027,26 @@
       ],
       diagramSvg: `
         <svg viewBox="0 0 680 180" class="w-full h-auto" role="img" aria-label="OSINT Insight Framework Architecture Flow">
-          <line x1="160" y1="90" x2="252" y2="90" stroke="#F4EFE8" stroke-opacity="0.4" stroke-width="1.2" />
+          <line x1="160" y1="90" x2="252" y2="90" stroke="#F5F0E6" stroke-opacity="0.4" stroke-width="1.2" />
           <line x1="398" y1="90" x2="490" y2="38" stroke="#C8F560" stroke-opacity="0.7" stroke-width="1.2" />
-          <line x1="398" y1="90" x2="490" y2="90" stroke="#F3C4D0" stroke-opacity="0.7" stroke-width="1.2" />
+          <line x1="398" y1="90" x2="490" y2="90" stroke="#E5A93C" stroke-opacity="0.75" stroke-width="1.2" />
           <line x1="398" y1="90" x2="490" y2="142" stroke="#C8F560" stroke-opacity="0.7" stroke-width="1.2" />
 
-          <rect x="18" y="54" width="142" height="72" fill="#121113" stroke="rgba(244,239,232,0.28)" />
-          <text x="89" y="82" text-anchor="middle" fill="#F3C4D0" font-family="JetBrains Mono, monospace" font-size="9">ANALYST INPUT</text>
-          <text x="89" y="102" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">Target Scope</text>
+          <rect x="18" y="54" width="142" height="72" fill="#14191F" stroke="rgba(245,240,230,0.28)" />
+          <text x="89" y="82" text-anchor="middle" fill="#E5A93C" font-family="JetBrains Mono, monospace" font-size="9">ANALYST INPUT</text>
+          <text x="89" y="102" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">Target Scope</text>
 
-          <rect x="252" y="44" width="146" height="92" fill="#0B41C2" stroke="#F4EFE8" stroke-width="1.2" />
-          <text x="325" y="76" text-anchor="middle" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="9">SELF-HOSTED CORE</text>
-          <text x="325" y="96" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="12">Modular Orchestrator</text>
-          <text x="325" y="116" text-anchor="middle" fill="#F4EFE8" opacity="0.7" font-family="JetBrains Mono, monospace" font-size="8">Zero SaaS Telemetry</text>
+          <rect x="252" y="44" width="146" height="92" fill="#0E3A2F" stroke="#F5F0E6" stroke-width="1.2" />
+          <text x="325" y="76" text-anchor="middle" fill="#E5A93C" font-family="JetBrains Mono, monospace" font-size="9">SELF-HOSTED CORE</text>
+          <text x="325" y="96" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="12">Modular Orchestrator</text>
+          <text x="325" y="116" text-anchor="middle" fill="#F5F0E6" opacity="0.7" font-family="JetBrains Mono, monospace" font-size="8">Zero SaaS Telemetry</text>
 
-          <rect x="490" y="18" width="172" height="40" fill="#121113" stroke="#C8F560" />
-          <text x="576" y="42" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="9">DNS · WHOIS · ASN</text>
-          <rect x="490" y="70" width="172" height="40" fill="#121113" stroke="#F3C4D0" />
-          <text x="576" y="94" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="9">TLS CT · Subdomains</text>
-          <rect x="490" y="122" width="172" height="40" fill="#121113" stroke="#C8F560" />
-          <text x="576" y="146" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="9">Headers · Unified JSON</text>
+          <rect x="490" y="18" width="172" height="40" fill="#14191F" stroke="#C8F560" />
+          <text x="576" y="42" text-anchor="middle" fill="#F5F0E6" font-family="JetBrains Mono, monospace" font-size="9">DNS · WHOIS · ASN</text>
+          <rect x="490" y="70" width="172" height="40" fill="#14191F" stroke="#E5A93C" />
+          <text x="576" y="94" text-anchor="middle" fill="#F5F0E6" font-family="JetBrains Mono, monospace" font-size="9">TLS CT · Subdomains</text>
+          <rect x="490" y="122" width="172" height="40" fill="#14191F" stroke="#C8F560" />
+          <text x="576" y="146" text-anchor="middle" fill="#F5F0E6" font-family="JetBrains Mono, monospace" font-size="9">Headers · Unified JSON</text>
         </svg>
       `,
     },
@@ -2070,28 +2070,28 @@
       ],
       diagramSvg: `
         <svg viewBox="0 0 680 180" class="w-full h-auto" role="img" aria-label="pcaplens Architecture Flow">
-          <line x1="148" y1="90" x2="210" y2="90" stroke="#F4EFE8" stroke-opacity="0.45" stroke-width="1.2" />
-          <line x1="370" y1="90" x2="432" y2="90" stroke="#FC4109" stroke-width="1.4" />
+          <line x1="148" y1="90" x2="210" y2="90" stroke="#F5F0E6" stroke-opacity="0.45" stroke-width="1.2" />
+          <line x1="370" y1="90" x2="432" y2="90" stroke="#C83226" stroke-width="1.4" />
           <line x1="552" y1="90" x2="588" y2="90" stroke="#C8F560" stroke-width="1.4" />
 
-          <rect x="16" y="50" width="132" height="80" fill="#121113" stroke="rgba(244,239,232,0.28)" />
-          <text x="82" y="78" text-anchor="middle" fill="#F3C4D0" font-family="JetBrains Mono, monospace" font-size="9">01 CAPTURE</text>
-          <text x="82" y="98" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">.pcap / .pcapng</text>
-          <text x="82" y="114" text-anchor="middle" fill="#F4EFE8" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">D4 C3 B2 A1</text>
+          <rect x="16" y="50" width="132" height="80" fill="#14191F" stroke="rgba(245,240,230,0.28)" />
+          <text x="82" y="78" text-anchor="middle" fill="#E5A93C" font-family="JetBrains Mono, monospace" font-size="9">01 CAPTURE</text>
+          <text x="82" y="98" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">.pcap / .pcapng</text>
+          <text x="82" y="114" text-anchor="middle" fill="#F5F0E6" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">D4 C3 B2 A1</text>
 
-          <rect x="210" y="50" width="160" height="80" fill="#121113" stroke="#FC4109" />
-          <text x="290" y="78" text-anchor="middle" fill="#FC4109" font-family="JetBrains Mono, monospace" font-size="9">02 HEURISTICS</text>
-          <text x="290" y="98" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">Flow &amp; Beacon Triage</text>
-          <text x="290" y="114" text-anchor="middle" fill="#F4EFE8" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">DNS · TLS · SSH · TCP</text>
+          <rect x="210" y="50" width="160" height="80" fill="#14191F" stroke="#C83226" />
+          <text x="290" y="78" text-anchor="middle" fill="#C83226" font-family="JetBrains Mono, monospace" font-size="9">02 HEURISTICS</text>
+          <text x="290" y="98" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">Flow &amp; Beacon Triage</text>
+          <text x="290" y="114" text-anchor="middle" fill="#F5F0E6" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="8">DNS · TLS · SSH · TCP</text>
 
-          <rect x="432" y="50" width="120" height="80" fill="#121113" stroke="#C8F560" />
+          <rect x="432" y="50" width="120" height="80" fill="#14191F" stroke="#C8F560" />
           <text x="492" y="78" text-anchor="middle" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="9">03 SEAL</text>
-          <text x="492" y="98" text-anchor="middle" fill="#F4EFE8" font-family="Bricolage Grotesque, sans-serif" font-size="11">Custody Digest</text>
+          <text x="492" y="98" text-anchor="middle" fill="#F5F0E6" font-family="Bricolage Grotesque, sans-serif" font-size="11">Custody Digest</text>
           <text x="492" y="114" text-anchor="middle" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="8">SHA-256 Report</text>
 
-          <circle cx="626" cy="90" r="34" fill="#121113" stroke="#C8F560" stroke-dasharray="3 3" />
+          <circle cx="626" cy="90" r="34" fill="#14191F" stroke="#C8F560" stroke-dasharray="3 3" />
           <text x="626" y="88" text-anchor="middle" fill="#C8F560" font-family="JetBrains Mono, monospace" font-size="9">AUDIT</text>
-          <text x="626" y="102" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="8">READY ✓</text>
+          <text x="626" y="102" text-anchor="middle" fill="#F5F0E6" font-family="JetBrains Mono, monospace" font-size="8">READY ✓</text>
         </svg>
       `,
     },
@@ -2118,7 +2118,7 @@
 
     const tradeoffHtml = cs.tradeoffs.map((t) => `
       <div class="p-3.5 border border-ink/15 bg-cream/60 space-y-1">
-        <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt font-medium">${esc(t.label)}</span>
+        <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-emerald font-medium">${esc(t.label)}</span>
         <p class="text-xs font-light text-ink/80 leading-relaxed">${esc(t.note)}</p>
       </div>
     `).join('');
@@ -2131,7 +2131,7 @@
       </div>
 
       <div class="space-y-1">
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-cobalt">${esc(cs.subtitle)}</span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald">${esc(cs.subtitle)}</span>
         <h3 class="font-display font-medium text-2xl sm:text-3xl text-ink tracking-tight">${esc(cs.title)}</h3>
       </div>
 
@@ -2172,7 +2172,7 @@
             View on GitHub ↗
           </a>
         </div>
-        <button type="button" id="cs-jump-exhibit-btn" class="text-cobalt hover:text-signal underline-offset-4 hover:underline transition-colors">
+        <button type="button" id="cs-jump-exhibit-btn" class="text-emerald hover:text-signal underline-offset-4 hover:underline transition-colors">
           Launch Live Exhibit →
         </button>
       `;
@@ -2257,8 +2257,8 @@
         title: 'Navigation',
         items: [
           { key: '0 – 8', desc: 'Jump directly to Rooms 00–08', tryId: null },
-          { key: 'I', desc: 'Open / close Ochre Gallery Index', tryId: 'index' },
-          { key: 'M', desc: 'Switch Watch Diorama ↔ Read .md', tryId: 'mode' },
+          { key: 'I', desc: 'Open / close Architectural Charcoal Index', tryId: 'index' },
+          { key: 'M', desc: 'Switch Tour Diorama ↔ Plain .md', tryId: 'mode' },
           { key: 'P', desc: 'Start / pause Cinema Auto-Tour', tryId: 'tour' },
         ],
       },
@@ -2274,10 +2274,10 @@
       {
         title: 'Living Atmosphere & Secrets',
         items: [
-          { key: 'Click / Drag', desc: 'Tom & Jerry spring chase & dash', tryId: 'chase' },
-          { key: 'Floor Lamp', desc: '3-state studio dimmer (Off/Warm/Dramatic)', tryId: 'lamp' },
-          { key: 'Full Moon', desc: 'Click for meteor shower · Shift+Click phases', tryId: 'moon' },
-          { key: '↑↑↓↓←→←→BA', desc: 'Konami Code studio celebration & secret stamp', tryId: null },
+          { key: 'Fox & Vault', desc: 'Inspect sculpted fox & field mouse oak vault', tryId: 'chase' },
+          { key: 'Fresnel Lamp', desc: '3-state studio spotlight (Off/Warm/Dramatic)', tryId: 'lamp' },
+          { key: 'Astrolabe', desc: 'Click Greenwich brass sphere for star shower', tryId: 'astrolabe' },
+          { key: '↑↑↓↓←→←→BA', desc: 'Konami Code atelier celebration & secret stamp', tryId: null },
         ],
       },
     ];
@@ -2292,7 +2292,7 @@
                 <kbd class="px-2 py-0.5 bg-cream border border-ink/25 font-mono text-[11px] font-medium text-ink shrink-0">${esc(it.key)}</kbd>
                 <span class="text-xs font-light text-ink/80 truncate">${esc(it.desc)}</span>
               </div>
-              ${it.tryId ? `<button type="button" data-sc-try="${esc(it.tryId)}" class="sc-try-btn font-mono text-[10px] uppercase tracking-wider text-cobalt hover:text-signal border-b border-cobalt/35 hover:border-signal pb-0.5 shrink-0 transition-colors">Try</button>` : ''}
+              ${it.tryId ? `<button type="button" data-sc-try="${esc(it.tryId)}" class="sc-try-btn font-mono text-[10px] uppercase tracking-wider text-emerald hover:text-signal border-b border-emerald/35 hover:border-signal pb-0.5 shrink-0 transition-colors">Try</button>` : ''}
             </div>
           `).join('')}
         </div>
@@ -2351,9 +2351,9 @@
           } else if (act === 'lamp') {
             if (typeof api().scrollToSelector === 'function') api().scrollToSelector('#scene-hero');
             setTimeout(() => document.getElementById('hero-prop-lamp')?.click(), 380);
-          } else if (act === 'moon') {
+          } else if (act === 'astrolabe') {
             if (typeof api().scrollToSelector === 'function') api().scrollToSelector('#scene-end');
-            setTimeout(() => document.getElementById('outro-moon-img')?.click(), 420);
+            setTimeout(() => document.getElementById('outro-astrolabe-wrap')?.click(), 420);
           }
         }, 160);
       });
@@ -2377,11 +2377,11 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-1">
             <span class="block text-[10px] uppercase tracking-[0.2em] text-paper/50">Archival Visit Receipt // SHA-256 Proof of Inspection</span>
-            <p class="font-display font-light text-sm text-paper/75">Stamp a signed cryptographic receipt of your visit to BENJAMIN.md.</p>
+            <p class="font-display font-light text-sm text-paper/75">Stamp a signed cryptographic receipt of your visit to benjamin.christy.</p>
           </div>
           <form id="evidence-stamp-form" class="flex flex-col sm:flex-row sm:flex-nowrap sm:items-center gap-3 w-full sm:w-auto">
             <label for="stamp-visitor-input" class="sr-only">Optional name or initials</label>
-            <input id="stamp-visitor-input" type="text" maxlength="48" placeholder="Your name / initials (optional)" class="w-full sm:w-52 bg-transparent border-b border-paper/30 focus:border-blush focus:outline-none py-1.5 text-xs text-paper placeholder-paper/40" />
+            <input id="stamp-visitor-input" type="text" maxlength="48" placeholder="Your name / initials (optional)" class="w-full sm:w-52 bg-transparent border-b border-paper/30 focus:border-brass focus:outline-none py-1.5 text-xs text-paper placeholder-paper/40" />
             <button type="submit" id="stamp-generate-btn" class="px-4 py-2 sm:py-1.5 border border-paper/35 text-paper hover:border-phosphor hover:text-phosphor transition-colors shrink-0">
               Stamp Visit Receipt
             </button>
@@ -2406,13 +2406,13 @@
       const elapsedSec = Math.max(1, Math.round((Date.now() - startTs) / 1000));
       const totalClues = unlockedClues.size + (bonusDialUnlocked ? 1 : 0) + (bonusKonamiUnlocked ? 1 : 0);
 
-      const payload = `BENJAMIN.md|VISIT_RECEIPT|${visitor}|${issuedUtc}|${londonNow}|clues=${totalClues}|dur=${elapsedSec}s`;
+      const payload = `benjamin.christy|VISIT_RECEIPT|${visitor}|${issuedUtc}|${londonNow}|clues=${totalClues}|dur=${elapsedSec}s`;
       const digest = await computeSha256(payload);
       const receiptId = `RCP-${digest.slice(0, 4).toUpperCase()}-${digest.slice(4, 8).toUpperCase()}`;
 
       const plainReceipt = [
         '==================================================',
-        '  BENJAMIN.md — ARCHIVAL VISIT RECEIPT (SHA-256)',
+        '  benjamin.christy — LONDON ATELIER VISIT RECEIPT',
         '==================================================',
         `Receipt ID   : ${receiptId}`,
         `Inspector    : ${visitor}`,
@@ -2433,12 +2433,12 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px]">
           <div><span class="block text-[9px] uppercase text-paper/45">Inspector</span><span class="text-paper">${esc(visitor)}</span></div>
-          <div><span class="block text-[9px] uppercase text-paper/45">Clues Verified</span><span class="text-blush">${unlockedClues.size}/5${bonusDialUnlocked || bonusKonamiUnlocked ? ' + ★' : ''}</span></div>
+          <div><span class="block text-[9px] uppercase text-paper/45">Clues Verified</span><span class="text-brass">${unlockedClues.size}/5${bonusDialUnlocked || bonusKonamiUnlocked ? ' + ★' : ''}</span></div>
           <div><span class="block text-[9px] uppercase text-paper/45">Session Duration</span><span class="text-paper">${elapsedSec}s</span></div>
         </div>
         <div class="space-y-1">
           <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">SHA-256 Verification Digest</span>
-          <p id="stamp-digest-el" class="text-[11px] text-phosphor break-all select-all p-2.5 bg-[#121113] border border-paper/10">${esc(digest)}</p>
+          <p id="stamp-digest-el" class="text-[11px] text-phosphor break-all select-all p-2.5 bg-midnight/90 border border-paper/10">${esc(digest)}</p>
         </div>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button type="button" id="stamp-copy-btn" class="px-3.5 py-1.5 bg-phosphor text-ink font-medium hover:bg-paper transition-colors">Copy Receipt</button>
@@ -2465,7 +2465,7 @@
     Java: { label: 'Room 02 Build & Native Android', proof: 'Production Android SDK & JVM fundamentals built for resilient mobile lifecycles.', target: '#scene-build' },
     Python: { label: 'Auto Forensics & pcaplens', proof: 'Powers Auto Forensics (Ollama + SHA-256 citation verification), OSINT Insight, and pcaplens.', target: '#scene-work', exhibit: 'aff' },
     'C++': { label: 'Middlesex BSc (Hons) Systems', proof: 'Low-level systems & memory fundamentals applied during BSc Cybersecurity & Digital Forensics.', target: '#scene-log' },
-    JavaScript: { label: 'BENJAMIN.md Live Instruments', proof: 'Client-side Web Crypto SHA-256, Entropy Inspector, Kill-Chain Workbench, and GitHub Dispatch.', target: '#scene-github' },
+    JavaScript: { label: 'benjamin.christy Live Instruments', proof: 'Client-side Web Crypto SHA-256, Entropy Inspector, Kill-Chain Workbench, and GitHub Dispatch.', target: '#scene-github' },
     PHP: { label: 'Web Application Engineering & Audit', proof: 'Server-side web application development and security review fundamentals.', target: '#scene-build' },
     SQL: { label: 'Structured Evidence & Persistence', proof: 'Relational schema design, log querying, and Android local storage architecture.', target: '#scene-build' },
     'Android SDK': { label: 'Room 02 Isometric Build Stack', proof: 'Layer 01 presentation engineering across Activities, Fragments, and native SDK APIs.', target: '#scene-build' },
@@ -2519,7 +2519,7 @@
           <div class="space-y-0.5 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2 py-0.5 bg-ink text-paper text-[10px] uppercase tracking-wider">${esc(skill)}</span>
-              <span class="text-cobalt font-medium">${esc(entry.label)}</span>
+              <span class="text-emerald font-medium">${esc(entry.label)}</span>
             </div>
             <p class="font-display font-light text-sm text-ink/85">${esc(entry.proof)}</p>
           </div>
@@ -2593,8 +2593,8 @@
       id: 'fracture',
       title: 'Stress-Tested & Re-Hardened Surface',
       section: '#scene-break',
-      actionLabel: 'Open Break Room →',
-      hint: 'Fracture tiles in the Room 03 ceramic grid to reveal breach telemetry, then click "restore symmetry ↺".',
+      actionLabel: 'Open Kintsugi Vault →',
+      hint: 'Fracture slabs in the Room 03 Portland limestone kintsugi wall to reveal breach telemetry, then click "restore symmetry ↺".',
     },
     {
       id: 'shell',
@@ -2642,7 +2642,7 @@
 
   function getClearanceTier(count) {
     if (count >= 5) return { name: 'LEAD INVESTIGATOR', badgeCls: 'bg-phosphor text-ink', unlocked: true };
-    if (count >= 3) return { name: 'ANALYST', badgeCls: 'bg-blush text-ink', unlocked: true };
+    if (count >= 3) return { name: 'ANALYST', badgeCls: 'bg-brass text-ink', unlocked: true };
     return { name: 'RECON TRAINEE', badgeCls: 'bg-ink/10 text-ink/70', unlocked: false };
   }
 
@@ -2664,7 +2664,7 @@
 
     const issuedAt = new Date().toISOString();
     const bonusTag = `${bonusDialUnlocked ? '+DIAL' : ''}${bonusKonamiUnlocked ? '+KONAMI' : ''}`;
-    const payload = `BENJAMIN.md|FIELD_CLEARANCE|${tierInfo.name}|${count}/5${bonusTag}|${sorted}|${issuedAt}`;
+    const payload = `benjamin.christy|FIELD_CLEARANCE|${tierInfo.name}|${count}/5${bonusTag}|${sorted}|${issuedAt}`;
     const digest = await computeSha256(payload);
     certState.tier = tierInfo.name;
     certState.clueKey = key;
@@ -2679,41 +2679,41 @@
     const utcStr = `${certState.issuedAt.replace('T', ' ').slice(0, 19)} UTC`;
     return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
-  <rect width="960" height="540" fill="#1B191B" />
-  <rect x="24" y="24" width="912" height="492" fill="none" stroke="#F4EFE8" stroke-opacity="0.22" stroke-width="1.5" />
-  <rect x="34" y="34" width="892" height="472" fill="none" stroke="#F4EFE8" stroke-opacity="0.1" stroke-width="1" />
+  <rect width="960" height="540" fill="#0E3A2F" />
+  <rect x="24" y="24" width="912" height="492" fill="none" stroke="#F5F0E6" stroke-opacity="0.24" stroke-width="1.5" />
+  <rect x="34" y="34" width="892" height="472" fill="none" stroke="#E5A93C" stroke-opacity="0.22" stroke-width="1" />
 
-  <text x="64" y="92" fill="#C8F560" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="3">BENJAMIN.md // SHA-256 SIGNED CREDENTIAL</text>
-  <text x="64" y="152" fill="#F4EFE8" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46">Field Clearance Certificate</text>
+  <text x="64" y="92" fill="#E5A93C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="3">BENJAMIN.CHRISTY // LONDON ARCHIVAL ATELIER // SHA-256</text>
+  <text x="64" y="152" fill="#F5F0E6" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46">Field Clearance Certificate</text>
 
-  <line x1="64" y1="184" x2="730" y2="184" stroke="#F4EFE8" stroke-opacity="0.2" stroke-width="1" />
+  <line x1="64" y1="184" x2="730" y2="184" stroke="#F5F0E6" stroke-opacity="0.22" stroke-width="1" />
 
-  <text x="64" y="226" fill="#F4EFE8" fill-opacity="0.5" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">CLEARANCE TIER</text>
+  <text x="64" y="226" fill="#F5F0E6" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">CLEARANCE TIER</text>
   <text x="64" y="256" fill="#C8F560" font-family="ui-monospace, monospace" font-size="22" font-weight="700">${escXml(certState.tier)}</text>
 
-  <text x="340" y="226" fill="#F4EFE8" fill-opacity="0.5" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">CERTIFICATE ID</text>
-  <text x="340" y="256" fill="#F3C4D0" font-family="ui-monospace, monospace" font-size="20">${escXml(certState.certId)}</text>
+  <text x="340" y="226" fill="#F5F0E6" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">CERTIFICATE ID</text>
+  <text x="340" y="256" fill="#E5A93C" font-family="ui-monospace, monospace" font-size="20">${escXml(certState.certId)}</text>
 
-  <text x="580" y="226" fill="#F4EFE8" fill-opacity="0.5" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ISSUED</text>
-  <text x="580" y="256" fill="#F4EFE8" font-family="ui-monospace, monospace" font-size="16">${escXml(utcStr)}</text>
+  <text x="580" y="226" fill="#F5F0E6" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">ISSUED</text>
+  <text x="580" y="256" fill="#F5F0E6" font-family="ui-monospace, monospace" font-size="16">${escXml(utcStr)}</text>
 
-  <text x="64" y="314" fill="#F4EFE8" fill-opacity="0.5" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">VERIFIED MILESTONES</text>
-  <text x="64" y="340" fill="#F4EFE8" font-family="ui-monospace, monospace" font-size="15">${escXml(cluesStr)}</text>
+  <text x="64" y="314" fill="#F5F0E6" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2">VERIFIED MILESTONES</text>
+  <text x="64" y="340" fill="#F5F0E6" font-family="ui-monospace, monospace" font-size="15">${escXml(cluesStr)}</text>
 
-  <rect x="64" y="376" width="832" height="68" fill="#121113" stroke="#C8F560" stroke-opacity="0.4" />
-  <text x="82" y="398" fill="#F4EFE8" fill-opacity="0.5" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">SHA-256 VERIFICATION DIGEST</text>
+  <rect x="64" y="376" width="832" height="68" fill="#14191F" stroke="#E5A93C" stroke-opacity="0.45" />
+  <text x="82" y="398" fill="#F5F0E6" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2">SHA-256 VERIFICATION DIGEST</text>
   <text x="82" y="426" fill="#C8F560" font-family="ui-monospace, monospace" font-size="14">${escXml(certState.hash)}</text>
 
-  <text x="64" y="482" fill="#F4EFE8" fill-opacity="0.55" font-family="ui-monospace, monospace" font-size="11">BENJAMIN CHRISTY · NORTHOLT, LONDON · https://gamemaster007.github.io/</text>
+  <text x="64" y="482" fill="#F5F0E6" fill-opacity="0.6" font-family="ui-monospace, monospace" font-size="11">BENJAMIN CHRISTY · NORTHOLT, LONDON · https://gamemaster007.github.io/</text>
 
-  <!-- Signal Vermilion Wax Seal -->
+  <!-- Lacquer Crimson Archival Wax Seal -->
   <g transform="translate(830, 128) rotate(-9)">
-    <circle cx="0" cy="0" r="64" fill="#FC4109" />
-    <circle cx="0" cy="0" r="55" fill="none" stroke="#F4EFE8" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.88" />
-    <circle cx="0" cy="0" r="44" fill="none" stroke="#F4EFE8" stroke-width="1" opacity="0.72" />
-    <text x="0" y="-12" text-anchor="middle" fill="#F4EFE8" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="2">SEALED</text>
-    <text x="0" y="8" text-anchor="middle" fill="#F4EFE8" font-family="Georgia, serif" font-style="italic" font-size="20">SHA-256</text>
-    <text x="0" y="25" text-anchor="middle" fill="#F4EFE8" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.5">BENJAMIN.md</text>
+    <circle cx="0" cy="0" r="64" fill="#C83226" />
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#F5F0E6" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.88" />
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#F5F0E6" stroke-width="1" opacity="0.72" />
+    <text x="0" y="-12" text-anchor="middle" fill="#F5F0E6" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="2">SEALED</text>
+    <text x="0" y="8" text-anchor="middle" fill="#F5F0E6" font-family="Georgia, serif" font-style="italic" font-size="20">SHA-256</text>
+    <text x="0" y="25" text-anchor="middle" fill="#F5F0E6" font-family="ui-monospace, monospace" font-size="8.5" letter-spacing="1.4">LONDON ATELIER</text>
   </g>
 </svg>`;
   }
@@ -2729,13 +2729,13 @@
     const dotCls = count >= 5 || bCount > 0
       ? 'bg-signal'
       : count >= 3
-        ? 'bg-cobalt'
+        ? 'bg-phosphor'
         : count >= 1
-          ? 'bg-ink'
-          : 'bg-ink/35';
+          ? 'bg-brass'
+          : 'bg-paper/45';
 
     slot.innerHTML = `
-      <button type="button" id="clearance-hud-btn" title="Open Field Investigation Clearance Tracker" class="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink underline-offset-4 hover:underline transition-opacity">
+      <button type="button" id="clearance-hud-btn" title="Open Field Investigation Clearance Tracker" class="inline-flex items-center gap-2 font-mono text-xs font-medium text-paper hover:text-brass underline-offset-4 hover:underline transition-colors">
         <span class="w-2 h-2 rounded-full ${dotCls} shrink-0"></span>
         <span>Field Clues: ${count}/${total}${bonusSuffix}</span>
       </button>
@@ -2745,8 +2745,8 @@
     if (btn) {
       btn.addEventListener('click', openClearanceModal);
       if (justUnlocked) {
-        btn.classList.add('text-cobalt');
-        setTimeout(() => btn.classList.remove('text-cobalt'), 900);
+        btn.classList.add('text-brass');
+        setTimeout(() => btn.classList.remove('text-brass'), 900);
       }
     }
   }
@@ -2769,14 +2769,14 @@
     const milestonesHtml = MILESTONES.map((m, idx) => {
       const done = unlockedClues.has(m.id);
       const statusEl = done
-        ? '<span class="font-mono text-[10px] uppercase tracking-[0.18em] text-cobalt font-medium shrink-0">Verified ✓</span>'
+        ? '<span class="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald font-medium shrink-0">Verified ✓</span>'
         : `<button type="button" data-clue-jump="${esc(m.id)}" class="clearance-jump-btn font-mono text-[11px] text-ink hover:text-signal border-b border-ink/35 hover:border-signal pb-0.5 transition-colors shrink-0">${esc(m.actionLabel)}</button>`;
 
       return `
         <div class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
           <div class="space-y-1 min-w-0">
             <div class="flex items-baseline gap-3">
-              <span class="font-serif italic text-xl ${done ? 'text-cobalt' : 'text-signal'}">0${idx + 1}</span>
+              <span class="font-serif italic text-xl ${done ? 'text-emerald' : 'text-signal'}">0${idx + 1}</span>
               <h4 class="font-display font-medium text-base ${done ? 'text-ink' : 'text-ink/85'}">${esc(m.title)}</h4>
             </div>
             <p class="font-mono text-[11px] text-ink/60 leading-relaxed pl-7">
@@ -2791,22 +2791,22 @@
     let certSectionHtml = '';
     if (tierInfo.unlocked && certState.hash) {
       certSectionHtml = `
-        <div class="relative bg-obsidian text-paper border border-ink/25 p-6 space-y-5 overflow-hidden">
+        <div class="relative bg-emerald text-paper border border-ink/25 p-6 space-y-5 overflow-hidden">
           <div id="clearance-wax-seal" aria-hidden="true" class="pointer-events-none select-none absolute -top-2 right-4 sm:right-6 w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
-            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_6px_14px_rgba(252,65,9,0.45)]">
-              <circle cx="50" cy="50" r="44" fill="#FC4109" />
-              <circle cx="50" cy="50" r="38" fill="none" stroke="#F4EFE8" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.85" />
-              <circle cx="50" cy="50" r="30" fill="none" stroke="#F4EFE8" stroke-width="1" opacity="0.7" />
-              <text x="50" y="42" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" letter-spacing="1.4">SEALED</text>
-              <text x="50" y="55" text-anchor="middle" fill="#F4EFE8" font-family="Instrument Serif, serif" font-style="italic" font-size="14">SHA-256</text>
-              <text x="50" y="66" text-anchor="middle" fill="#F4EFE8" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2">BENJAMIN.md</text>
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_6px_14px_rgba(200,50,38,0.45)]">
+              <circle cx="50" cy="50" r="44" fill="#C83226" />
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#F5F0E6" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.85" />
+              <circle cx="50" cy="50" r="30" fill="none" stroke="#F5F0E6" stroke-width="1" opacity="0.7" />
+              <text x="50" y="42" text-anchor="middle" fill="#F5F0E6" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" letter-spacing="1.4">SEALED</text>
+              <text x="50" y="55" text-anchor="middle" fill="#F5F0E6" font-family="Instrument Serif, serif" font-style="italic" font-size="14">SHA-256</text>
+              <text x="50" y="66" text-anchor="middle" fill="#F5F0E6" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.2">ATELIER</text>
             </svg>
           </div>
 
           <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-paper/15 pb-4 pr-20 sm:pr-24">
             <div>
-              <span class="block font-typewriter text-[11px] uppercase tracking-[0.18em] text-phosphor">SHA-256 Signed Credential</span>
-              <h3 class="font-serif italic text-2xl sm:text-3xl text-paper mt-0.5">BENJAMIN.md Field Clearance Certificate</h3>
+              <span class="block font-typewriter text-[11px] uppercase tracking-[0.18em] text-brass">SHA-256 Signed Credential</span>
+              <h3 class="font-serif italic text-2xl sm:text-3xl text-paper mt-0.5">London Atelier Field Clearance Certificate</h3>
             </div>
             <span class="px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider ${tierInfo.badgeCls}">
               ${esc(tierInfo.name)}
@@ -2816,7 +2816,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b border-paper/12 pb-4 font-mono text-[11px]">
             <div>
               <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Certificate ID</span>
-              <span id="clearance-cert-id" class="text-blush mt-1 block">${esc(certState.certId)}</span>
+              <span id="clearance-cert-id" class="text-brass mt-1 block">${esc(certState.certId)}</span>
             </div>
             <div>
               <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Milestones Verified</span>
@@ -2833,7 +2833,7 @@
               <span class="text-paper/45 uppercase tracking-[0.18em]">SHA-256 Verification Hash</span>
               <span class="text-phosphor">INTEGRITY SEALED ✓</span>
             </div>
-            <p id="clearance-cert-hash" class="font-mono text-[11px] text-phosphor break-all select-all p-3 bg-[#121113] border border-paper/10">${esc(certState.hash)}</p>
+            <p id="clearance-cert-hash" class="font-mono text-[11px] text-phosphor break-all select-all p-3 bg-obsidian border border-paper/15">${esc(certState.hash)}</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs pt-1">
@@ -2871,7 +2871,7 @@
             <span class="font-display font-medium text-sm text-ink"><span class="font-serif italic text-signal mr-1.5">★</span>Brass Cipher Dial</span>
             ${bonusDialUnlocked
               ? '<span class="px-2 py-0.5 bg-signal text-paper font-mono text-[9px] uppercase">SEALED ★</span>'
-              : '<button type="button" id="clearance-jump-dial" class="font-mono text-[10px] text-cobalt hover:text-signal underline-offset-4 hover:underline">Room 01 →</button>'}
+              : '<button type="button" id="clearance-jump-dial" class="font-mono text-[10px] text-emerald hover:text-signal underline-offset-4 hover:underline">Room 01 →</button>'}
           </div>
           <p class="font-mono text-[10px] text-ink/60 leading-relaxed">
             ${bonusDialUnlocked ? '360° mechanical brass dial alignment unlocked & stamped.' : 'Spin Room 01 brass dial a full 360° to crack the hidden hash.'}
@@ -3001,7 +3001,7 @@
       if (bonusDialUnlocked) clueList.push('dial (secret)');
       if (bonusKonamiUnlocked) clueList.push('konami (secret)');
       const certText = [
-        '=== BENJAMIN.md FIELD CLEARANCE CERTIFICATE ===',
+        '=== benjamin.christy — FIELD CLEARANCE CERTIFICATE ===',
         `Certificate ID : ${certState.certId}`,
         `Clearance Tier : ${certState.tier}`,
         `Milestones     : ${unlockedClues.size}/5${bCount > 0 ? ` + ${bCount} ★ Secret` : ''} (${clueList.join(', ')})`,
@@ -3054,13 +3054,13 @@
         const count = unlockedClues.size;
         const bCount = bonusCount();
         const tier = getClearanceTier(count);
-        ctx.printLine(`<span class="text-phosphor">[FIELD CLEARANCE]</span> <span class="text-paper font-medium">${count}/${MILESTONES.length} clues verified${bCount > 0 ? ` (+${bCount} ★ secret)` : ''}</span> · Tier: <span class="text-blush">${esc(tier.name)}</span>`);
+        ctx.printLine(`<span class="text-phosphor">[FIELD CLEARANCE]</span> <span class="text-paper font-medium">${count}/${MILESTONES.length} clues verified${bCount > 0 ? ` (+${bCount} ★ secret)` : ''}</span> · Tier: <span class="text-brass">${esc(tier.name)}</span>`);
         MILESTONES.forEach((m) => {
           const ok = unlockedClues.has(m.id);
           ctx.printLine(`${ok ? '<span class="text-phosphor">[✓]</span>' : '<span class="text-paper/35">[ ]</span>'} <span class="${ok ? 'text-paper' : 'text-paper/55'}">${esc(m.title)}</span>`);
         });
-        ctx.printLine(`${bonusDialUnlocked ? '<span class="text-signal">[★]</span>' : '<span class="text-paper/35">[·]</span>'} <span class="${bonusDialUnlocked ? 'text-blush' : 'text-paper/45'}">Bonus Secret: Mechanical Brass Cipher Dial (Room 01)</span>`);
-        ctx.printLine(`${bonusKonamiUnlocked ? '<span class="text-signal">[★]</span>' : '<span class="text-paper/35">[·]</span>'} <span class="${bonusKonamiUnlocked ? 'text-blush' : 'text-paper/45'}">Bonus Secret: Konami Code Celebration</span>`);
+        ctx.printLine(`${bonusDialUnlocked ? '<span class="text-signal">[★]</span>' : '<span class="text-paper/35">[·]</span>'} <span class="${bonusDialUnlocked ? 'text-brass' : 'text-paper/45'}">Bonus Secret: Mechanical Brass Cipher Dial (Room 01)</span>`);
+        ctx.printLine(`${bonusKonamiUnlocked ? '<span class="text-signal">[★]</span>' : '<span class="text-paper/35">[·]</span>'} <span class="${bonusKonamiUnlocked ? 'text-brass' : 'text-paper/45'}">Bonus Secret: Konami Code Celebration</span>`);
         if (tier.unlocked) {
           await ensureCertificateHash();
           ctx.printLine(`<span class="text-phosphor">Cert ${esc(certState.certId)} SHA-256:</span> <span class="text-paper/85 break-all">${esc(certState.hash)}</span>`);
@@ -3190,17 +3190,18 @@
     if (!root) return;
 
     const actions = [
-      // All 9 Rooms (00..08 + Ledger)
-      { id: 'room-00', group: 'Rooms', title: '00 — Hero Stage (BENJAMIN.md)', hint: 'Tom & Jerry, Lamp, Gallery Wall', keywords: 'hero top home start tom jerry lamp clock', run: () => api().scrollToSelector && api().scrollToSelector('#scene-hero') },
-      { id: 'room-01', group: 'Rooms', title: '01 — What This File Is (Manifesto)', hint: 'Brass Cipher Dial & Rubber Stamp', keywords: 'about manifesto bio gear dial stamp', run: () => api().scrollToSelector && api().scrollToSelector('#scene-about') },
-      { id: 'room-02', group: 'Rooms', title: '02 — Build (Kotlin / Android / MVVM)', hint: 'Isometric Slabs & MVVM Simulator', keywords: 'build android kotlin java mvvm coroutines retrofit', run: () => api().scrollToSelector && api().scrollToSelector('#scene-build') },
-      { id: 'room-03', group: 'Rooms', title: '03 — Break (Legally) — Magritte Room', hint: 'CST4552, Porcelain Fracture Grid & Hotspots', keywords: 'break pentest magritte fracture cst4552 chair lock', run: () => api().scrollToSelector && api().scrollToSelector('#scene-break') },
-      { id: 'room-04', group: 'Rooms', title: '04 — Darkroom (Hex Carver & File Hasher)', hint: 'SHA-256, Entropy, Avalanche Matrix', keywords: 'investigate darkroom hex carver hasher entropy sha256', run: () => api().scrollToSelector && api().scrollToSelector('#scene-investigate') },
-      { id: 'room-05', group: 'Rooms', title: '05 — Red vs. Blue Kill-Chain Workbench', hint: 'MITRE ATT&CK Topology & Breach Drill', keywords: 'killchain red blue mitre breach drill soc', run: () => api().scrollToSelector && api().scrollToSelector('#scene-killchain') },
-      { id: 'room-06', group: 'Rooms', title: '06 — Selected Works (3 Live Exhibits)', hint: 'Auto Forensics, OSINT Insight, pcaplens', keywords: 'projects work exhibits aff osint pcaplens', run: () => api().scrollToSelector && api().scrollToSelector('#scene-work') },
-      { id: 'room-07', group: 'Rooms', title: '07 — Live GitHub Dispatch', hint: '@GameMaster007 Repos, Search & Telegraph Tape', keywords: 'github repos code commits dispatch', run: () => api().scrollToSelector && api().scrollToSelector('#scene-github') },
-      { id: 'room-08a', group: 'Rooms', title: '08 — The Ledger (Capabilities & Middlesex)', hint: '38 Interactive Skills & Education', keywords: 'ledger skills toolkit middlesex bsc msc education', run: () => api().scrollToSelector && api().scrollToSelector('#scene-log') },
-      { id: 'room-08b', group: 'Rooms', title: '08 — London Midnight Sign-Off & Contact', hint: 'Moon, Constellations, Visit Receipt & Email', keywords: 'end contact email phone linkedin moon sky receipt', run: () => api().scrollToSelector && api().scrollToSelector('#scene-end') },
+      // All 11 Architectural Atelier Rooms (00..08 + 01B Specimens + Ledger & Observatory)
+      { id: 'room-00', group: 'Rooms', title: '00 — The Atelier (Hero Stage)', hint: 'Fox & Vault, Fresnel Lamp, Gallery Wall', keywords: 'hero top home start atelier fox vault lamp clock emerald', run: () => api().scrollToSelector && api().scrollToSelector('#scene-hero') },
+      { id: 'room-01', group: 'Rooms', title: '01 — Field Dossier (Manifesto)', hint: 'Brass Cipher Dial & Archival Stamp', keywords: 'about dossier manifesto bio gear dial stamp', run: () => api().scrollToSelector && api().scrollToSelector('#scene-about') },
+      { id: 'room-01b', group: 'Rooms', title: '01B — Atelier Specimens (Horizontal Pan)', hint: 'Terracotta Rust Workbench Pan & Curated Props', keywords: 'pan specimens terracotta horizontal gallery workbench', run: () => api().scrollToSelector && api().scrollToSelector('#scene-pan') },
+      { id: 'room-02', group: 'Rooms', title: '02 — The Workbench (Build · Kotlin / MVVM)', hint: 'Isometric Slabs & MVVM Simulator', keywords: 'build workbench android kotlin java mvvm coroutines retrofit', run: () => api().scrollToSelector && api().scrollToSelector('#scene-build') },
+      { id: 'room-03', group: 'Rooms', title: '03 — Break (Legally) — Kintsugi Vault', hint: 'CST4552, Portland Limestone Fracture Grid & Hotspots', keywords: 'break pentest kintsugi vault limestone fracture cst4552 lock', run: () => api().scrollToSelector && api().scrollToSelector('#scene-break') },
+      { id: 'room-04', group: 'Rooms', title: '04 — Darkroom Forensics (Hex Carver & Hasher)', hint: 'SHA-256, Entropy, Avalanche Matrix', keywords: 'investigate darkroom hex carver hasher entropy sha256', run: () => api().scrollToSelector && api().scrollToSelector('#scene-investigate') },
+      { id: 'room-05', group: 'Rooms', title: '05 — Kill-Chain Lab (Red vs. Blue)', hint: 'MITRE ATT&CK Topology & Breach Drill', keywords: 'killchain red blue mitre breach drill soc', run: () => api().scrollToSelector && api().scrollToSelector('#scene-killchain') },
+      { id: 'room-06', group: 'Rooms', title: '06 — Selected Exhibits (3 Live Works)', hint: 'Auto Forensics, OSINT Insight, pcaplens', keywords: 'projects work exhibits aff osint pcaplens', run: () => api().scrollToSelector && api().scrollToSelector('#scene-work') },
+      { id: 'room-07', group: 'Rooms', title: '07 — GitHub Dispatch (Prussian Indigo)', hint: '@GameMaster007 Repos, Search & Telegraph Tape', keywords: 'github repos code commits dispatch indigo', run: () => api().scrollToSelector && api().scrollToSelector('#scene-github') },
+      { id: 'room-08a', group: 'Rooms', title: '08 — Archival Ledger (Skills & Middlesex)', hint: '38 Interactive Skills & Education', keywords: 'ledger skills toolkit middlesex bsc msc education', run: () => api().scrollToSelector && api().scrollToSelector('#scene-log') },
+      { id: 'room-08b', group: 'Rooms', title: '— benjamin. (Thames Midnight Observatory)', hint: 'Greenwich Brass Astrolabe, Visit Receipt & Contact', keywords: 'end contact email phone linkedin astrolabe observatory sky receipt', run: () => api().scrollToSelector && api().scrollToSelector('#scene-end') },
 
       // Case Studies
       { id: 'cs-aff', group: 'Case Studies', title: 'Case Study: Auto Forensics Framework', hint: 'Problem, Threat Model & SVG Pipeline', keywords: 'case study architecture auto forensics ollama aff', run: () => api().openCaseStudy && api().openCaseStudy('aff') },
@@ -3212,16 +3213,17 @@
       { id: 'lab-hasher', group: 'Labs & Modals', title: 'Launch File Hasher & Entropy Lab', hint: 'Triple-Hash, Byte Search, Strings & Avalanche', keywords: 'file hasher entropy crc32 sha1 avalanche', run: () => { if (api().selectDarkroomTab) api().selectDarkroomTab('hasher'); if (api().scrollToSelector) api().scrollToSelector('#scene-investigate'); } },
       { id: 'lab-drill', group: 'Labs & Modals', title: 'Run Kill-Chain Live Breach Drill', hint: '4-Wave Real-Time SOC Containment Drill', keywords: 'breach drill killchain wave timer game', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-killchain'); setTimeout(() => document.getElementById('kc-drill-btn')?.click(), 450); } },
       { id: 'lab-shell', group: 'Labs & Modals', title: 'Open Interactive Forensic Shell (>_)', hint: 'nmap, ctf, jwt, cidr, base64, github, avalanche', keywords: 'shell terminal console cmd k cli', run: () => api().openShell && api().openShell() },
-      { id: 'lab-read', group: 'Labs & Modals', title: 'Toggle Watch Diorama ↔ Read .md Mode', hint: 'Plain-text BENJAMIN.md with search & Paper mode', keywords: 'read md markdown plain text watch mode', run: () => api().setViewMode && api().setViewMode(api().getMode && api().getMode() === 'watch' ? 'read' : 'watch') },
-      { id: 'lab-index', group: 'Labs & Modals', title: 'Open Ochre Gallery Index', hint: '12 Tilted Specimen Cards & Utility Controls', keywords: 'index gallery cards menu navigation', run: () => api().openIndex && api().openIndex() },
+      { id: 'lab-read', group: 'Labs & Modals', title: 'Toggle Tour Diorama ↔ Plain .md Mode', hint: 'Plain-text BENJAMIN.md with search & Paper mode', keywords: 'read md markdown plain text tour mode', run: () => api().setViewMode && api().setViewMode(api().getMode && api().getMode() === 'watch' ? 'read' : 'watch') },
+      { id: 'lab-index', group: 'Labs & Modals', title: 'Open Architectural Charcoal Index', hint: '12 Curated Specimen Cards & Utility Controls', keywords: 'index gallery charcoal cards menu navigation', run: () => api().openIndex && api().openIndex() },
       { id: 'lab-keys', group: 'Labs & Modals', title: 'Open Keyboard Shortcuts Cheat-Sheet', hint: 'All keyboard bindings & 1-click Try actions', keywords: 'shortcuts keys help hotkeys ?', run: () => api().openShortcuts && api().openShortcuts() },
       { id: 'lab-clearance', group: 'Labs & Modals', title: 'Open Field Clearance & SHA-256 Certificate', hint: '5 Investigation Clues, Secrets & SVG Export', keywords: 'clearance certificate clues ctf badge svg', run: () => openClearanceModal() },
 
       // Delight & Studio Actions
-      { id: 'act-lamp', group: 'Studio Actions', title: 'Toggle Studio Floor Lamp Dimmer', hint: 'Cycle Off → Warm Studio → Dramatic Spotlight', keywords: 'lamp light dimmer spotlight hero', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-prop-lamp')?.click(), 380); } },
-      { id: 'act-plane', group: 'Studio Actions', title: 'Launch Origami Paper Airplane', hint: 'Fly paper plane across the Klein Cobalt Hero sky', keywords: 'airplane plane origami fly hero toy', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-paper-plane')?.click(), 380); } },
-      { id: 'act-chase', group: 'Studio Actions', title: 'Trigger Tom & Jerry Chase', hint: 'Red Team vs. Blue Team spring chase on travertine', keywords: 'tom jerry cat mouse chase toy', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-prop-figure')?.click(), 380); } },
-      { id: 'act-tour', group: 'Studio Actions', title: 'Start / Pause Cinema Auto-Tour', hint: 'Cruise smoothly through all 9 architectural rooms', keywords: 'tour autoplay cinema cruise movie p', run: () => document.getElementById('auto-tour-btn')?.click() },
+      { id: 'act-lamp', group: 'Studio Actions', title: 'Toggle Fresnel Studio Spotlight', hint: 'Cycle Off → Warm Studio → Dramatic Spotlight', keywords: 'lamp fresnel light dimmer spotlight hero', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-prop-lamp')?.click(), 380); } },
+      { id: 'act-plane', group: 'Studio Actions', title: 'Launch Origami Paper Airplane', hint: 'Fly paper plane across the British Racing Emerald sky', keywords: 'airplane plane origami fly hero toy', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-paper-plane')?.click(), 380); } },
+      { id: 'act-chase', group: 'Studio Actions', title: 'Inspect Fox & Vault Diorama', hint: 'Trigger the sculpted red fox & field mouse oak vault', keywords: 'fox mouse vault diorama oak door toy', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-hero'); setTimeout(() => document.getElementById('hero-prop-figure')?.click(), 380); } },
+      { id: 'act-astrolabe', group: 'Studio Actions', title: 'Inspect Greenwich Brass Astrolabe', hint: 'Jump to Thames Midnight Observatory & launch star shower', keywords: 'astrolabe brass greenwich stars observatory sky toy', run: () => { if (api().scrollToSelector) api().scrollToSelector('#scene-end'); setTimeout(() => document.getElementById('outro-astrolabe-wrap')?.click(), 420); } },
+      { id: 'act-tour', group: 'Studio Actions', title: 'Start / Pause Cinema Auto-Tour', hint: 'Cruise smoothly through all archival atelier rooms', keywords: 'tour autoplay cinema cruise movie p', run: () => document.getElementById('auto-tour-btn')?.click() },
       { id: 'act-lighting', group: 'Studio Actions', title: 'Cycle Gallery Lighting Atmosphere', hint: 'Daylight Studio → Golden Hour → High-Contrast', keywords: 'lighting golden hour contrast theme atmosphere l', run: () => api().cycleLighting && api().cycleLighting() },
       { id: 'act-email', group: 'Studio Actions', title: 'Copy Email (513benchri@gmail.com)', hint: '1-click clipboard copy', keywords: 'copy email contact mailto', run: () => copyVal('513benchri@gmail.com', 'Email') },
       { id: 'act-vcard', group: 'Studio Actions', title: 'Download Contact vCard (.vcf)', hint: 'Save Benjamin_Christy.vcf to contacts', keywords: 'vcard vcf contact download phone', run: () => downloadBlobFile('Benjamin_Christy.vcf', buildVCardContent(), 'text/vcard;charset=utf-8') },
@@ -3241,7 +3243,7 @@
           <div id="spotlight-results" role="listbox" class="overflow-y-auto divide-y divide-ink/10 py-1"></div>
           <div class="px-4 sm:px-5 py-2.5 bg-cream border-t border-ink/15 flex items-center justify-between font-mono text-[10px] text-ink/50 shrink-0">
             <span>↑↓ navigate · enter run · esc close</span>
-            <span>SPOTLIGHT // BENJAMIN.md</span>
+            <span>SPOTLIGHT // benjamin.christy</span>
           </div>
         </div>
       </div>
@@ -3299,7 +3301,7 @@
               </div>
               <p class="sp-hint font-mono text-[10px] ${active ? 'text-paper/65' : 'text-ink/50'} truncate mt-0.5">${esc(item.hint)}</p>
             </div>
-            <span class="sp-enter font-mono text-[10px] ${active ? 'text-blush' : 'text-ink/35'} shrink-0">↵</span>
+            <span class="sp-enter font-mono text-[10px] ${active ? 'text-brass' : 'text-ink/35'} shrink-0">↵</span>
           </button>
         `;
       }).join('');
@@ -3341,7 +3343,7 @@
         }
         const ent = btn.querySelector('.sp-enter');
         if (ent) {
-          ent.classList.toggle('text-blush', active);
+          ent.classList.toggle('text-brass', active);
           ent.classList.toggle('text-ink/35', !active);
         }
         if (active) btn.scrollIntoView({ block: 'nearest' });
@@ -3421,13 +3423,13 @@
       const dotCls = shown >= STUDIO_TOYS_TOTAL
         ? 'bg-signal'
         : shown >= 4
-          ? 'bg-cobalt'
+          ? 'bg-phosphor'
           : shown >= 1
-            ? 'bg-ink'
-            : 'bg-ink/35';
+            ? 'bg-brass'
+            : 'bg-paper/45';
 
       slot.innerHTML = `
-        <button type="button" id="toys-hud-btn" title="Hidden interactive studio props discovered across BENJAMIN.md" class="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink underline-offset-4 hover:underline transition-opacity">
+        <button type="button" id="toys-hud-btn" title="Hidden interactive atelier props discovered across benjamin.christy" class="inline-flex items-center gap-2 font-mono text-xs font-medium text-paper hover:text-brass underline-offset-4 hover:underline transition-colors">
           <span class="w-2 h-2 rounded-full ${dotCls} shrink-0"></span>
           <span>Studio Toys: ${shown}/${STUDIO_TOYS_TOTAL}</span>
         </button>
@@ -3439,7 +3441,7 @@
           const st = getToyState();
           playSfx('E5');
           if (st.list.length === 0) {
-            toast(`Studio Toys: 0/${STUDIO_TOYS_TOTAL} — click the Hero wall frames, clock, paper plane, lamp, Room 01 stamp, or Room 03 chair!`);
+            toast(`Studio Toys: 0/${STUDIO_TOYS_TOTAL} — click the Atelier wall frames, brass clock, paper plane, Fresnel lamp, Room 01 stamp, or Room 03 vault props!`);
           } else {
             const names = st.list.slice(0, 4).map((id) => st.labels[id] || id).join(', ');
             const more = st.list.length > 4 ? ` +${st.list.length - 4} more` : '';
@@ -3447,8 +3449,8 @@
           }
         });
         if (justFound) {
-          btn.classList.add('text-signal');
-          setTimeout(() => btn.classList.remove('text-signal'), 900);
+          btn.classList.add('text-brass');
+          setTimeout(() => btn.classList.remove('text-brass'), 900);
         }
       }
     }

@@ -1,8 +1,8 @@
 /**
- * BENJAMIN.md — Phase 4 Living Diorama Motion, Physics, Micro-Animations & Easter Eggs
- * Hero Kinetic Wordmark, Tom & Jerry Chase Physics, Lamp Dust Motes, Brass Loupe Ring,
- * Mechanical Cipher Dial, Magritte Hotspots, Porcelain Recoil, Scroll-Drawn Ledger,
- * Interactive Constellation Midnight Sky, Forensic X-Ray HUD & Shell Commands
+ * BENJAMIN CHRISTY — Phase 12 London Archival Atelier Living Diorama Motion & Physics
+ * Hero Kinetic Wordmark, Fox & Vault Physics, Fresnel Spotlight Dust Motes, Brass Loupe,
+ * Mechanical Cipher Dial, Kintsugi Vault Hotspots, Porcelain Recoil, Scroll-Drawn Ledger,
+ * Thames Midnight Observatory Astrolabe & Constellations, Forensic X-Ray HUD & Shell Commands
  * Owned exclusively by @visuals-dev
  */
 (function () {
@@ -84,13 +84,13 @@
         return;
       }
 
-      const dotColor = hasAllClues ? '#C8F560' : '#FFCF6E';
-      const ringColor = hasAllClues ? '#F6DE9A' : '#FC4109';
+      const dotColor = hasAllClues ? '#C8F560' : '#E5A93C';
+      const ringColor = hasAllClues ? '#E5A93C' : '#C83226';
       const svg =
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
-        `<rect width="64" height="64" rx="10" fill="#0B41C2"/>` +
-        `<rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="${ringColor}" stroke-width="2" opacity="0.72"/>` +
-        `<text x="15" y="45" font-family="system-ui,sans-serif" font-weight="800" font-size="36" fill="#F4EFE8">B</text>` +
+        `<rect width="64" height="64" rx="10" fill="#0E3A2F"/>` +
+        `<rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="${ringColor}" stroke-width="2" opacity="0.78"/>` +
+        `<text x="15" y="45" font-family="system-ui,sans-serif" font-weight="800" font-size="36" fill="#F5F0E6">B</text>` +
         `<circle cx="48" cy="43" r="6" fill="${dotColor}"/>` +
         `</svg>`;
       link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(svg)}`);
@@ -98,8 +98,8 @@
   }
 
   /* ============================================================================
-   * 1. ROOM 00: HERO LIVING STAGE
-   * Elastic Wordmark, Stage Parallax, Tom & Jerry Chase, Lamp Dust Motes & Loupe
+   * 1. ROOM 00: LONDON ARCHIVAL ATELIER HERO STAGE
+   * Elastic Wordmark, Stage Parallax, Fox & Vault Physics, Fresnel Dust & Loupe
    * ============================================================================ */
 
   function initHeroLivingStage() {
@@ -265,16 +265,16 @@
       }
     });
 
-    // 1C. Interactive Tom & Jerry Chase Physics (benjamin:chase event)
+    // 1C. Interactive Fox & Vault Perimeter Physics (benjamin:chase event)
     const chaseQuips = [
-      'Cat & Mouse — Red Team breaks in, Blue Team investigates.',
-      'Zero-Day Chase — Jerry grabbed the root key; Tom is hashing the footprints.',
-      'Forensic Trail — Every dash leaves a SHA-256 artefact on the travertine.',
-      'Field Hint — Open Cmd/Ctrl+K and run "ctf" or "avalanche" to test the labs.',
+      'Fox & Vault — Red Team probes the latch, Blue Team hashes the trail.',
+      'Perimeter Audit — Field mouse holds the brass key; fox inspects every seam.',
+      'Forensic Trail — Every step leaves a SHA-256 artefact on the Portland limestone.',
+      'Atelier Hint — Open Cmd/Ctrl+K and run "ctf" or "avalanche" to test the labs.',
     ];
     let chaseIdx = 0;
 
-    function triggerTomJerryChase() {
+    function triggerFoxVaultSprint() {
       const tjBtn = document.getElementById('hero-prop-figure');
       const tjImg = tjBtn ? tjBtn.querySelector('img') : null;
       if (!tjBtn) return;
@@ -289,7 +289,7 @@
 
       if (prefersReducedMotion()) return;
 
-      // Spawn subtle travertine dust puffs behind Jerry's feet & Tom's paws
+      // Spawn subtle limestone dust puffs behind the field mouse & fox diorama
       const puffPositions = ['33%', '38%', '64%', '74%', '88%'];
       puffPositions.forEach((leftPos, idx) => {
         const puff = document.createElement('span');
@@ -344,9 +344,9 @@
       }
     }
 
-    window.addEventListener('benjamin:chase', triggerTomJerryChase);
+    window.addEventListener('benjamin:chase', triggerFoxVaultSprint);
 
-    // 1C-2. Draggably Springy Tom & Jerry (±88px rubber-band drag + elastic snap back)
+    // 1C-2. Draggably Springy Fox & Vault Diorama (±88px rubber-band drag + elastic snap back)
     const tjDragBtn = document.getElementById('hero-prop-figure');
     const tjDragImg = tjDragBtn ? tjDragBtn.querySelector('img') : null;
     if (tjDragBtn && tjDragImg && !prefersReducedMotion()) {
@@ -436,7 +436,7 @@
       );
     }
 
-    // 1C-3. Tom & Jerry Double-Click "Mouse-Hole Dash" (#13)
+    // 1C-3. Fox & Vault Double-Click "Vault Perimeter Dash" (#13)
     const tjDashBtn = document.getElementById('hero-prop-figure');
     const tjDashImg = tjDashBtn ? tjDashBtn.querySelector('img') : null;
     if (tjDashBtn && tjDashImg) {
@@ -453,7 +453,7 @@
           });
         }
         if (typeof API.showToast === 'function') {
-          API.showToast('Mouse-Hole Dash! Jerry slipped past the perimeter ✦');
+          API.showToast('Vault Perimeter Dash! Field mouse slipped past the oak arch ✦');
         }
 
         if (prefersReducedMotion()) {
@@ -577,10 +577,10 @@
       tablePropBtn.addEventListener('click', () => triggerTableFernAndGlint(true));
     }
 
-    // 1D. Pixel-Locked SVG Volumetric Lamp Beam + Golden Dust Motes (#hero-lamp-beam & #hero-dust-canvas)
-    // Exact normalized (u, v) shade opening measured on hero-lamp.png (407x1100):
-    //   Upper-left ivory rim:  (0.025, 0.165)
-    //   Lower-right ivory rim: (0.395, 0.233)
+    // 1D. Pixel-Locked SVG Volumetric Fresnel Spotlight Beam + Golden Dust Motes (#hero-lamp-beam & #hero-dust-canvas)
+    // Exact normalized (u, v) Fresnel lens aperture rim measured on hero-lamp.png (317x1099):
+    //   Upper-left aperture rim:  (0.0694, 0.1219)
+    //   Lower-right aperture rim: (0.4290, 0.2066)
     const beamGeom = {
       ready: false,
       p1x: 0, p1y: 0,
@@ -717,19 +717,19 @@
       const lampW = propRect.width;
       const lampH = propRect.height;
 
-      // Exact shade mouth rim corners (strictly inside the orange conical hood!)
-      const p1x = lampLeft + 0.025 * lampW;
-      const p1y = lampTop + 0.165 * lampH;
-      const p2x = lampLeft + 0.395 * lampW;
-      const p2y = lampTop + 0.233 * lampH;
+      // Exact Fresnel lens aperture rim corners measured on hero-lamp.png (317x1099)
+      const p1x = lampLeft + 0.0694 * lampW;
+      const p1y = lampTop + 0.1219 * lampH;
+      const p2x = lampLeft + 0.4290 * lampW;
+      const p2y = lampTop + 0.2066 * lampH;
 
       const midX = (p1x + p2x) * 0.5;
       const midY = (p1y + p2y) * 0.5;
 
-      // Optical rays projecting down-left cleanly along the shade's natural axis
+      // Optical rays projecting down-left along the Fresnel lens normal (~129deg)
       const floorY = heroRect.height * 0.94;
-      const angleL = (138 * Math.PI) / 180;
-      const angleR = (104 * Math.PI) / 180;
+      const angleL = (144 * Math.PI) / 180;
+      const angleR = (110 * Math.PI) / 180;
 
       const tL = Math.max(80, (floorY - p1y) / Math.sin(angleL));
       const tR = Math.max(80, (floorY - p2y) / Math.sin(angleR));
@@ -876,7 +876,7 @@
         lampPropEl.setAttribute('aria-pressed', isLit ? 'true' : 'false');
         lampPropEl.setAttribute(
           'data-cursor',
-          lampState === 0 ? 'LAMP' : lampState === 1 ? 'BRIGHTER' : 'LAMP OFF'
+          lampState === 0 ? 'FRESNEL' : lampState === 1 ? 'BRIGHTER' : 'LAMP OFF'
         );
       }
 
@@ -902,13 +902,13 @@
         if (typeof API.showToast === 'function') {
           const msg =
             lampState === 0
-              ? 'Studio lamp OFF'
+              ? 'Fresnel laboratory spotlight OFF'
               : lampState === 1
-                ? 'Studio lamp: WARM STUDIO (1/2) — click again for dramatic'
-                : 'Studio lamp: DRAMATIC SPOTLIGHT (2/2) ✦';
+                ? 'Fresnel spotlight: WARM STUDIO (1/2) — click again for dramatic'
+                : 'Fresnel spotlight: DRAMATIC BEAM (2/2) ✦';
           API.showToast(msg);
         }
-        reportStudioToy('lamp', 'Cycled Studio Floor Lamp');
+        reportStudioToy('lamp', 'Cycled Fresnel Laboratory Spotlight');
       }
       updateReactiveFavicon();
     }
@@ -1177,8 +1177,8 @@
         if (API.SFX && typeof API.SFX.play === 'function') {
           API.SFX.play(['G5', 'B5', 'D6']);
         }
-        reportStudioToy('books', 'Hopped Swiss Cheese on Book Stack');
-        window.dispatchEvent(new CustomEvent('benjamin:chase', { detail: { source: 'cheese' } }));
+        reportStudioToy('books', 'Tapped Brass Seal Weight on Forensic Volumes');
+        window.dispatchEvent(new CustomEvent('benjamin:chase', { detail: { source: 'volumes' } }));
       });
     }
 
@@ -1220,8 +1220,8 @@
     const shelfBtn = document.getElementById('hero-prop-shelf');
     if (shelfBtn) {
       const shelfNotes = [
-        'Studio Shelf — Archival Ribbon Box, Brass Padlock & Terracotta Succulent.',
-        'Shelf Specimen — Brass Padlock echoes Room 03 Magritte cipher.',
+        'Atelier Shelf — Archival Ribbon Box, Brass Padlock & Terracotta Succulent.',
+        'Shelf Specimen — Solid-Brass Padlock echoes Room 03 Kintsugi Vault.',
         'Shelf Specimen — All 3 miniatures crafted in zero-network vector SVG.',
       ];
       let shelfIdx = 0;
@@ -1353,7 +1353,7 @@
           ['C5', 'G5', 'C6'].forEach((n, i) => setTimeout(() => API.SFX.play(n), i * 80));
         }
         if (typeof API.showToast === 'function') {
-          API.showToast('Origami plane launched across the Klein Cobalt sky ✈');
+          API.showToast('Origami plane launched across the British Racing Emerald wall ✈');
         }
 
         if (prefersReducedMotion() || typeof gsap === 'undefined') {
@@ -1417,9 +1417,9 @@
       });
     }
 
-    // 8. Phase 9: Pixel-Locked Jerry Mouse-Hole Peek Trigger (#hero-mousehole-trigger)
-    // Measured exact dark arch interior on hero-tom-jerry.png (1154x472):
-    //   uLeft = 0.0555, uWidth = 0.097, vTop = 0.6525, vHeight = 0.303
+    // 8. Phase 12: Pixel-Locked Arched Oak Vault Door Trigger (#hero-mousehole-trigger)
+    // Measured exact dark-oak arched vault door bbox on hero-fox-vault.png (891x517):
+    //   uLeft = 0.0101, uWidth = 0.2480, vTop = 0.2824, vHeight = 0.6944
     const mhBtn = document.getElementById('hero-mousehole-trigger');
     const figBtn = document.getElementById('hero-prop-figure');
     const stagePropsEl = document.getElementById('hero-stage-props');
@@ -1435,10 +1435,10 @@
       const baseLeft = figRect.left - stageRect.left - curPx;
       const baseTop = figRect.top - stageRect.top - curPy;
 
-      mhBtn.style.left = `${(baseLeft + figRect.width * 0.0555).toFixed(1)}px`;
-      mhBtn.style.top = `${(baseTop + figRect.height * 0.6525).toFixed(1)}px`;
-      mhBtn.style.width = `${Math.max(36, figRect.width * 0.097).toFixed(1)}px`;
-      mhBtn.style.height = `${Math.max(40, figRect.height * 0.303).toFixed(1)}px`;
+      mhBtn.style.left = `${(baseLeft + figRect.width * 0.0101).toFixed(1)}px`;
+      mhBtn.style.top = `${(baseTop + figRect.height * 0.2824).toFixed(1)}px`;
+      mhBtn.style.width = `${Math.max(40, figRect.width * 0.248).toFixed(1)}px`;
+      mhBtn.style.height = `${Math.max(52, figRect.height * 0.6944).toFixed(1)}px`;
     }
 
     if (mhBtn && figBtn) {
@@ -1468,9 +1468,9 @@
           setTimeout(() => API.SFX.play('E6'), 90);
         }
         if (typeof API.showToast === 'function') {
-          API.showToast("Jerry's vault — 0x04A2 secured");
+          API.showToast('Oak Vault Door — Key 0x04A2 · Red Team vs. Blue Team perimeter sealed');
         }
-        reportStudioToy('mousehole', "Knocked on Jerry's Mouse-Hole");
+        reportStudioToy('vault', 'Inspected Arched Oak Vault Door');
       });
     }
   }
@@ -1747,56 +1747,60 @@
       });
 
       const readout = document.getElementById('fracture-readout');
-      const msg = '> [CIPHER] CST4552 Emerald Padlock: AES-256-GCM verified — probe assumptions before trusting locks.';
+      const msg = '> [ACCESS] Suspended Brass Padlock: Zero-trust authentication boundary verified — test every assumption.';
       if (readout) {
         if (typeof API.scrambleDecode === 'function') API.scrambleDecode(readout, msg, 420);
         else readout.textContent = msg;
       }
       if (typeof API.showToast === 'function') {
-        API.showToast('Emerald Padlock // CST4552 cipher verified ✓');
+        API.showToast('Suspended Brass Padlock // Zero-trust boundary verified ✓');
       }
     });
 
-    // Hotspot 2: Forensic Leather Satchel
+    // Hotspot 2: Golden Kintsugi Porcelain Cube
     const satchelBtn = document.getElementById('magritte-hotspot-satchel');
     satchelBtn?.addEventListener('click', () => {
       if (API.SFX && typeof API.SFX.play === 'function') API.SFX.play(['D5', 'A5']);
+      satchelBtn.classList.add('is-pulsing');
+      setTimeout(() => satchelBtn.classList.remove('is-pulsing'), 650);
       const readout = document.getElementById('fracture-readout');
       if (readout) {
-        readout.textContent = '> [CASE #03-SAT] Autopsy disk image sealed · Chain-of-custody ledger verified.';
+        readout.textContent = '> [KINTSUGI] Porcelain Cube: Fault-injected artefact repaired stronger at every golden seam.';
       }
       if (typeof API.showToast === 'function') {
-        API.showToast('Case #03-SAT: Autopsy image sealed · Chain-of-custody verified');
+        API.showToast('Kintsugi Porcelain Cube // Fault repaired & documented ✓');
       }
     });
 
-    // Hotspot 3: Klein Cobalt Arched Doorway -> Darkroom Investigate Lab
+    // Hotspot 3: Sunlit Limestone Gallery Portal -> Darkroom Investigate Lab
     const archBtn = document.getElementById('magritte-hotspot-arch');
     archBtn?.addEventListener('click', () => {
       if (API.SFX && typeof API.SFX.play === 'function') API.SFX.play(['G5', 'B5', 'D6']);
       if (typeof API.showToast === 'function') {
-        API.showToast('Stepping through archway → Darkroom Investigate Lab');
+        API.showToast('Stepping through limestone portal → Darkroom Investigate Lab');
       }
       if (typeof API.scrollToSelector === 'function') {
         API.scrollToSelector('#scene-investigate');
       }
     });
 
-    // Hotspot 4: Empty Wooden Gallery Chair (#magritte-hotspot-chair)
+    // Hotspot 4: Stepped Travertine Plinth (#magritte-hotspot-chair)
     const chairBtn = document.getElementById('magritte-hotspot-chair');
     chairBtn?.addEventListener('click', () => {
       if (API.SFX && typeof API.SFX.play === 'function') {
         API.SFX.play('D3');
         setTimeout(() => API.SFX.play('A3'), 95);
       }
+      chairBtn.classList.add('is-pulsing');
+      setTimeout(() => chairBtn.classList.remove('is-pulsing'), 650);
       const readout = document.getElementById('fracture-readout');
       if (readout) {
-        readout.textContent = '> [SEAT] Seat reserved for the next adversary — CST4552.';
+        readout.textContent = '> [PLINTH] Stepped Travertine Plinth: Hardened baseline & SHA-256 chain-of-custody foundation.';
       }
       if (typeof API.showToast === 'function') {
-        API.showToast('Seat reserved for the next adversary — CST4552.');
+        API.showToast('Stepped Travertine Plinth // Hardened baseline verified — CST4552');
       }
-      reportStudioToy('chair', 'Inspected Magritte Gallery Chair');
+      reportStudioToy('plinth', 'Inspected Kintsugi Travertine Plinth');
     });
 
     // Neighboring Porcelain Tile Spring-Recoil Ripple + Crack SVG & Pitched Ceramic Clacks (#21)
@@ -2038,7 +2042,7 @@
       return Boolean(
         target &&
           target.closest &&
-          target.closest('a, button, input, textarea, form, label, #outro-moon-img, details, summary, #mount-evidence-stamp')
+          target.closest('a, button, input, textarea, form, label, #outro-astrolabe-wrap, details, summary, #mount-evidence-stamp')
       );
     }
 
@@ -2159,61 +2163,77 @@
       spawnStarburst(e.clientX - rect.left, e.clientY - rect.top);
     });
 
-    // Clickable Full Moon -> Meteor Shower + Shift/Right-Click Lunar Phase Switcher (#23)
-    const moonBtn = document.getElementById('outro-moon-img');
-    if (moonBtn) {
-      const MOON_PHASES = [
-        'Full Moon 🌕',
-        'Waxing Gibbous 🌔',
-        'Half Moon 🌓',
-        'Waxing Crescent 🌒',
-      ];
-      let moonPhase = 0;
-      moonBtn.setAttribute('data-moon-phase', '0');
+    // Clickable Greenwich Brass Armillary Sphere (#outro-astrolabe-wrap)
+    // Rotates +45deg impulse, emits brass meridian pulse ring, fires golden shooting stars & chime
+    const astrolabeWrap = document.getElementById('outro-astrolabe-wrap');
+    const astrolabeImg = document.getElementById('outro-astrolabe-img');
+    if (astrolabeWrap) {
+      let astrolabeDeg = 0;
 
-      function cycleMoonPhase(e) {
-        if (e) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-        moonPhase = (moonPhase + 1) % MOON_PHASES.length;
-        moonBtn.setAttribute('data-moon-phase', String(moonPhase));
-        moonBtn.classList.add('is-shimmering');
-        setTimeout(() => moonBtn.classList.remove('is-shimmering'), 650);
-        playRoomNote('midnight', moonPhase);
-        if (typeof API.showToast === 'function') {
-          API.showToast(`Lunar Phase: ${MOON_PHASES[moonPhase]}`);
-        }
-        reportStudioToy('moon', 'Interacted with Midnight Moon');
-      }
-
-      function triggerMoonShower(e) {
-        if (e && e.shiftKey) {
-          cycleMoonPhase(e);
-          return;
-        }
+      function triggerAstrolabePulse(e) {
         if (e) e.stopPropagation();
-        moonBtn.classList.add('is-shimmering');
-        setTimeout(() => moonBtn.classList.remove('is-shimmering'), 900);
-        if (typeof fireSkyMeteorShower === 'function') fireSkyMeteorShower(3);
+        astrolabeDeg += 45;
+
+        astrolabeWrap.classList.add('is-shimmering');
+        setTimeout(() => astrolabeWrap.classList.remove('is-shimmering'), 920);
+
+        if (!prefersReducedMotion()) {
+          if (astrolabeImg) {
+            if (typeof gsap !== 'undefined') {
+              gsap.to(astrolabeImg, {
+                rotation: astrolabeDeg,
+                duration: 0.95,
+                ease: 'power3.out',
+                overwrite: 'auto',
+              });
+            } else {
+              astrolabeImg.style.transform = `rotate(${astrolabeDeg}deg)`;
+            }
+          }
+
+          // Expanding brass meridian pulse ring
+          const ring = document.createElement('span');
+          ring.className = 'outro-meridian-pulse';
+          ring.setAttribute('aria-hidden', 'true');
+          astrolabeWrap.appendChild(ring);
+          setTimeout(() => ring.remove(), 950);
+
+          // Spawn 3 golden shooting stars radiating from the astrolabe's position on the sky canvas
+          resize();
+          const secRect = section.getBoundingClientRect();
+          const astRect = astrolabeWrap.getBoundingClientRect();
+          const ax = astRect.left - secRect.left + astRect.width * 0.5;
+          const ay = astRect.top - secRect.top + astRect.height * 0.5;
+          [0, 1, 2].forEach((i) => {
+            setTimeout(() => {
+              spawnMeteor(
+                ax + (Math.random() - 0.5) * 32,
+                ay + (Math.random() - 0.5) * 32,
+                true,
+                Math.PI * (0.7 + i * 0.08 + Math.random() * 0.05)
+              );
+            }, i * 165);
+          });
+        } else if (typeof fireSkyMeteorShower === 'function') {
+          fireSkyMeteorShower(2);
+        }
+
         if (API.SFX && typeof API.SFX.play === 'function') {
           ['G5', 'B5', 'D6', 'G6'].forEach((note, idx) => {
-            setTimeout(() => API.SFX.play(note), idx * 95);
+            setTimeout(() => API.SFX.play(note), idx * 90);
           });
         }
         if (typeof API.showToast === 'function') {
-          API.showToast('London Midnight — golden meteor shower launched ✦');
+          API.showToast(`Greenwich Armillary aligned (${astrolabeDeg % 360}°) — meridian shower launched ✦`);
         }
-        reportStudioToy('moon', 'Interacted with Midnight Moon');
+        reportStudioToy('astrolabe', 'Aligned Greenwich Brass Astrolabe');
       }
 
-      moonBtn.addEventListener('click', triggerMoonShower);
-      moonBtn.addEventListener('contextmenu', cycleMoonPhase);
-      moonBtn.addEventListener('keydown', (e) => {
+      astrolabeWrap.addEventListener('click', triggerAstrolabePulse);
+      astrolabeWrap.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          if (e.shiftKey) cycleMoonPhase(e);
-          else triggerMoonShower(e);
+          triggerAstrolabePulse(e);
         }
       });
     }
@@ -2542,8 +2562,8 @@
     const osintForm = document.getElementById('osint-run-form');
     const osintEndpoints = [
       [105, 62, '#C8F560'],
-      [435, 62, '#F3C4D0'],
-      [105, 238, '#F3C4D0'],
+      [435, 62, '#E5A93C'],
+      [105, 238, '#E5A93C'],
       [435, 238, '#C8F560'],
     ];
 
@@ -2688,7 +2708,7 @@
           const y1 = midY + sign1 * v1 * (h * 0.42);
           const isAlert = waveAlerts[idx1] === 1;
 
-          pCtx.strokeStyle = isAlert ? '#FC4109' : 'rgba(244, 239, 232, 0.58)';
+          pCtx.strokeStyle = isAlert ? '#C83226' : 'rgba(245, 240, 230, 0.58)';
           pCtx.lineWidth = isAlert ? 1.65 : 1.1;
           pCtx.beginPath();
           pCtx.moveTo((i - 1) * stepX, y0);
@@ -2835,7 +2855,7 @@
     const signalDot = document.getElementById('signal-dot');
     const readViewEl = document.getElementById('read-view');
     let currentSceneId = 'scene-hero';
-    let currentSceneCrumb = 'BENJAMIN.md';
+    let currentSceneCrumb = 'The Atelier';
     let lastDotScrollY = window.scrollY || 0;
     let dotVel = 0;
 
@@ -3064,9 +3084,9 @@
         const dotR = dot.getBoundingClientRect();
         const figR = fig.getBoundingClientRect();
         if (dotR.width > 0 && figR.width > 0) {
-          // Aim near Tom's red bow tie / magnifying glass region on hero-tom-jerry.png
-          const originX = figR.left + figR.width * 0.56;
-          const originY = figR.top + figR.height * 0.42;
+          // Aim near the Red Fox's glowing brass magnifying glass on hero-fox-vault.png
+          const originX = figR.left + figR.width * 0.58;
+          const originY = figR.top + figR.height * 0.44;
           startDx = Math.max(-240, Math.min(240, originX - (dotR.left + dotR.width * 0.5)));
           startDy = Math.max(70, Math.min(340, originY - (dotR.top + dotR.height * 0.5)));
         }
@@ -3532,13 +3552,13 @@
         });
       }
 
-      const moonImg = document.getElementById('outro-moon-img');
-      if (outroRoom && moonImg) {
+      const astrolabeWrap = document.getElementById('outro-astrolabe-wrap');
+      if (outroRoom && astrolabeWrap) {
         gsap.fromTo(
-          moonImg,
-          { y: 42 },
+          astrolabeWrap,
+          { y: 26 },
           {
-            y: -20,
+            y: -18,
             ease: 'none',
             immediateRender: false,
             scrollTrigger: {
@@ -3549,24 +3569,6 @@
             },
           }
         );
-      }
-
-      const clouds = document.querySelectorAll('.outro-cloud[data-cloud-speed]');
-      if (outroRoom && clouds.length) {
-        clouds.forEach((cloud) => {
-          const speed = parseFloat(cloud.getAttribute('data-cloud-speed') || '0.1');
-          gsap.to(cloud, {
-            x: speed * 380,
-            ease: 'none',
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: outroRoom,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.85,
-            },
-          });
-        });
       }
     }
   }
@@ -3624,18 +3626,18 @@
 
   function getActiveRoomLabel() {
     if (typeof API.getMode === 'function' && API.getMode() === 'read') {
-      return 'MD · read .md';
+      return 'MD · plain .md';
     }
     const scenes = document.querySelectorAll('.scene-section');
     const threshold = window.innerHeight * 0.35;
     for (let i = scenes.length - 1; i >= 0; i--) {
       if (scenes[i].getBoundingClientRect().top <= threshold) {
         const num = scenes[i].getAttribute('data-chapter-num') || '00';
-        const crumb = scenes[i].getAttribute('data-crumb') || 'BENJAMIN.md';
+        const crumb = scenes[i].getAttribute('data-crumb') || 'The Atelier';
         return `${num} · ${crumb}`;
       }
     }
-    return '00 · BENJAMIN.md';
+    return '00 · The Atelier';
   }
 
   function updateTelemetryOnce(now) {
@@ -3765,7 +3767,7 @@
       btn.setAttribute('aria-pressed', 'false');
     }
     if (topWatchBtn) {
-      topWatchBtn.textContent = 'watch';
+      topWatchBtn.textContent = 'tour';
       topWatchBtn.classList.remove('is-watching');
       topWatchBtn.setAttribute('aria-pressed', 'false');
     }
@@ -3786,7 +3788,7 @@
     const remaining = maxScroll - tourY;
 
     if (remaining <= 2) {
-      stopAutoTour({ toast: 'Cinema tour complete — London Midnight ✦' });
+      stopAutoTour({ toast: 'Atelier tour complete — Thames Midnight Observatory ✦' });
       if (typeof fireSkyMeteorShower === 'function') fireSkyMeteorShower(3);
       return;
     }
@@ -4035,7 +4037,7 @@
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const palette = ['#F6DE9A', '#FC4109', '#F4EFE8', '#E6B85C', '#0B41C2', '#F3C4D0'];
+      const palette = ['#E5A93C', '#C83226', '#F5F0E6', '#DDD3C2', '#0E3A2F', '#A63D2B'];
       const particles = [];
       for (let i = 0; i < 84; i++) {
         const fromLeft = i % 2 === 0;
@@ -4433,9 +4435,9 @@
         ctx.printLine(
           [
             '<span class="text-phosphor">Keyboard Navigation:</span>',
-            '<span class="text-blush">I</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Open / close Archival Gallery Index (Arrows navigate)',
-            '<span class="text-blush">M</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Watch / Read .md view',
-            '<span class="text-blush">P</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Cinema Auto-Tour (1× / 1.5×)',
+            '<span class="text-blush">I</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Open / close Charcoal Archival Index (Arrows navigate)',
+            '<span class="text-blush">M</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Atelier / Plain .md view',
+            '<span class="text-blush">P</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Atelier Auto-Tour (1× / 1.5×)',
             '<span class="text-blush">X</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Forensic X-Ray Inspector &amp; telemetry HUD',
             '<span class="text-blush">D</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Open Recruiter Executive Folio Dossier',
             '<span class="text-blush">J / K</span> &nbsp;&nbsp;— Step to next / previous room (0–9 jumps direct)',
@@ -4448,9 +4450,9 @@
 
     API.registerShellCommand('chase', {
       usage: 'chase',
-      description: 'Jump to Hero stage & launch Tom & Jerry Red/Blue chase',
+      description: 'Jump to Atelier stage & launch Fox & Vault Red/Blue sprint',
       handler(_args, ctx) {
-        ctx.printLine('<span class="text-phosphor">[STAGE]</span> Cueing Tom &amp; Jerry forensic chase...');
+        ctx.printLine('<span class="text-phosphor">[STAGE]</span> Cueing Fox &amp; Vault forensic sprint...');
         ctx.closeShell();
         if (typeof API.scrollToSelector === 'function') API.scrollToSelector('#scene-hero');
         setTimeout(() => {
@@ -4461,9 +4463,9 @@
 
     API.registerShellCommand('lamp', {
       usage: 'lamp',
-      description: 'Jump to Hero stage & cycle studio vermilion spotlight (OFF/WARM/DRAMATIC)',
+      description: 'Jump to Atelier stage & cycle Fresnel laboratory spotlight (OFF/WARM/DRAMATIC)',
       handler(_args, ctx) {
-        ctx.printLine('<span class="text-blush">[LIGHTING]</span> Cycling mid-century vermilion studio lamp dimmer...');
+        ctx.printLine('<span class="text-blush">[LIGHTING]</span> Cycling Fresnel laboratory spotlight dimmer...');
         ctx.closeShell();
         if (typeof API.scrollToSelector === 'function') API.scrollToSelector('#scene-hero');
         setTimeout(() => {
@@ -4474,19 +4476,19 @@
 
     API.registerShellCommand('tour', {
       usage: 'tour',
-      description: 'Toggle smooth Cinema Auto-Tour through all 9 architectural rooms',
+      description: 'Toggle smooth Atelier Auto-Tour through all 9 architectural rooms',
       handler(_args, ctx) {
         ctx.closeShell();
         setTimeout(() => toggleAutoTour(), 140);
-        ctx.printLine('<span class="text-phosphor">[TOUR]</span> Toggled Cinema Auto-Tour.');
+        ctx.printLine('<span class="text-phosphor">[TOUR]</span> Toggled Atelier Auto-Tour.');
       },
     });
 
     API.registerShellCommand('stars', {
       usage: 'stars',
-      description: 'Jump to London Midnight sky & fire a 5-star meteor shower',
+      description: 'Jump to Thames Midnight Observatory & fire a 5-star meteor shower',
       handler(_args, ctx) {
-        ctx.printLine('<span class="text-phosphor">[SKY]</span> Launching 5-star golden meteor shower over London Midnight...');
+        ctx.printLine('<span class="text-phosphor">[OBSERVATORY]</span> Launching 5-star golden meteor shower over Greenwich...');
         ctx.closeShell();
         if (typeof API.scrollToSelector === 'function') API.scrollToSelector('#scene-end');
         setTimeout(() => {

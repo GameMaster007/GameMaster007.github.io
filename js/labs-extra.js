@@ -1,18 +1,20 @@
 /**
  * js/labs-extra.js
- * Interactive Security & DFIR Instruments — BENJAMIN.md (Peak Studio Edition)
+ * Interactive Security & DFIR Instruments — benjamin.christy (London Archival Atelier)
  * Owned exclusively by @labs-dev.
  *
- * Aesthetic: Braun / Dieter Rams Darkroom Precision
+ * Aesthetic: British Design Museum × Bletchley Park / Braun Darkroom Precision
  *   - Hairline 1px rules (paper/15), zero bulky rounded-3xl glow boxes
  *   - 3-voice typography: Bricolage Light + Instrument Serif Italic + Cutive/JetBrains Mono
- *   - Restrained palette: #F4EFE8 paper, #FC4109 signal, #C8F560 phosphor (verified only),
- *     #C7963C ochre (entropy warn), #5D9DC5 mineral (nominal telemetry)
+ *   - Restrained Atelier palette: #F5F0E6 paper, #0E3A2F emerald, #C83226 signal,
+ *     #E5A93C brass (warnings & accents), #C8F560 phosphor (verified only),
+ *     #5E8A87 mineral (nominal telemetry), #14191F obsidian, #15284C indigo
  *
  * Modules:
  *  1. Darkroom File Hasher, Magic-Byte & Entropy Instrument (#mount-file-hasher)
  *  2. Frameless Red vs. Blue Signal Topology Table (#mount-killchain)
- *  3. Forensic Shell Power Commands (entropy, hex, ctf, killchain, hasher)
+ *  3. Forensic Shell Power Commands (entropy, hex, ctf, vault, fox, killchain, hasher, ...)
+ *  4. Room 02 Android MVVM Coroutine Simulator, Room 06 AFF Pipeline Replay & OSINT Modules
  */
 (function () {
   'use strict';
@@ -197,7 +199,7 @@
         transition: background-color 220ms ease, transform 220ms ease;
       }
       .fh-bit-flipped {
-        background-color: #FC4109 !important;
+        background-color: #C83226 !important;
         animation: labsBitRipple 420ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
       }
       .kc-node-inner {
@@ -429,8 +431,8 @@
         level: 'ELEVATED',
         label: 'MODERATE-HIGH ENTROPY (DENSE / COMPRESSED)',
         detail: 'Elevated randomness (6.00–7.19 bits/byte) typical of compiled machine code, archives, or multimedia.',
-        barClass: 'bg-ochre',
-        textClass: 'text-ochre',
+        barClass: 'bg-brass',
+        textClass: 'text-brass',
       };
     }
     if (h >= 3.2) {
@@ -604,7 +606,7 @@
     ];
     const pcapPayload = enc.encode(
       'GET /api/v1/forensics/manifest HTTP/1.1\r\n' +
-      'Host: benjamin.md\r\n' +
+      'Host: benjamin.christy\r\n' +
       'User-Agent: pcaplens-triage/1.4\r\n' +
       'X-Chain-Of-Custody: SHA256-VERIFIED\r\n' +
       'Accept: application/json\r\n\r\n' +
@@ -710,7 +712,7 @@
           <!-- Hairline Dropzone -->
           <div class="lg:col-span-5 flex flex-col">
             <input type="file" id="fh-file-input" class="hidden" />
-            <div id="fh-dropzone" role="button" tabindex="0" data-cursor="DROP FILE" aria-label="Drop any local file or click to browse for client-side forensic hashing" class="flex-1 border border-dashed border-paper/25 hover:border-signal bg-[#121113] hover:bg-paper/[0.025] transition-colors duration-200 p-6 flex flex-col justify-between gap-4 cursor-pointer min-h-[176px]">
+            <div id="fh-dropzone" role="button" tabindex="0" data-cursor="DROP FILE" aria-label="Drop any local file or click to browse for client-side forensic hashing" class="flex-1 border border-dashed border-paper/25 hover:border-signal bg-[#10151A] hover:bg-paper/[0.025] transition-colors duration-200 p-6 flex flex-col justify-between gap-4 cursor-pointer min-h-[176px]">
               <div class="flex items-baseline justify-between">
                 <span class="font-serif italic text-2xl text-signal">#256</span>
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">ZERO UPLOAD</span>
@@ -748,13 +750,13 @@
 
             <button type="button" data-fh-sample="packed" data-cursor="ANALYZE" class="fh-sample-btn group w-full text-left px-4 py-3 hover:bg-paper/[0.03] transition-colors flex items-center justify-between gap-4 border-l-2 border-transparent">
               <div class="flex items-baseline gap-4 min-w-0">
-                <span class="font-serif italic text-lg text-ochre shrink-0">03</span>
+                <span class="font-serif italic text-lg text-brass shrink-0">03</span>
                 <div class="min-w-0">
                   <p class="font-mono text-xs sm:text-sm text-paper font-medium truncate">packed_dropper.bin</p>
                   <p class="font-typewriter text-[11px] text-paper/50 truncate">Uniform ~7.95 bits/byte encrypted/packed stream</p>
                 </div>
               </div>
-              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-ochre shrink-0">HIGH ENTROPY</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-brass shrink-0">HIGH ENTROPY</span>
             </button>
 
             <button type="button" data-fh-sample="ransom" data-cursor="ANALYZE" class="fh-sample-btn group w-full text-left px-4 py-3 hover:bg-paper/[0.03] transition-colors flex items-center justify-between gap-4 border-l-2 border-transparent">
@@ -814,7 +816,7 @@
                     <span>256-BIT DIGEST MATRIX (32×8)</span>
                     <span id="fh-bit-legend">1 = IVORY · 0 = INK</span>
                   </div>
-                  <div id="fh-bit-matrix" role="img" aria-label="256-bit SHA-256 visual bit matrix" class="grid gap-[3px] p-2.5 border border-paper/10 bg-[#121113]" style="grid-template-columns: repeat(32, minmax(0, 1fr));"></div>
+                  <div id="fh-bit-matrix" role="img" aria-label="256-bit SHA-256 visual bit matrix" class="grid gap-[3px] p-2.5 border border-paper/10 bg-[#10151A]" style="grid-template-columns: repeat(32, minmax(0, 1fr));"></div>
                 </div>
                 <div id="fh-avalanche-readout" class="hidden pt-2 border-t border-paper/10 space-y-1 text-[10px]"></div>
               </div>
@@ -864,14 +866,14 @@
                   <span>16-BIN BYTE FREQUENCY HISTOGRAM (0x00–0xFF)</span>
                   <span id="fh-hist-note">FLAT = PACKED · SPIKY = TEXT</span>
                 </div>
-                <div id="fh-byte-histogram" role="img" aria-label="16-bin byte frequency histogram" class="h-11 grid items-end gap-1 px-2 py-1.5 border border-paper/10 bg-[#121113]" style="grid-template-columns: repeat(16, minmax(0, 1fr));"></div>
+                <div id="fh-byte-histogram" role="img" aria-label="16-bin byte frequency histogram" class="h-11 grid items-end gap-1 px-2 py-1.5 border border-paper/10 bg-[#10151A]" style="grid-template-columns: repeat(16, minmax(0, 1fr));"></div>
               </div>
               <p id="fh-entropy-verdict" class="font-typewriter text-xs text-paper/75 leading-relaxed">Select a specimen or drop a local file to measure byte entropy.</p>
             </div>
           </div>
 
           <!-- Right: Interactive 64-Byte Hex Light-Table & Strings Extractor -->
-          <div class="lg:col-span-6 border border-paper/15 bg-[#121113] p-4 sm:p-5 font-mono text-xs space-y-3 min-w-0">
+          <div class="lg:col-span-6 border border-paper/15 bg-[#10151A] p-4 sm:p-5 font-mono text-xs space-y-3 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper/10 pb-2.5 text-[10px] uppercase tracking-[0.18em]">
               <div class="flex items-center gap-4" role="tablist" aria-label="Inspector View">
                 <button type="button" id="fh-view-hex" role="tab" aria-selected="true" class="min-h-[36px] inline-flex items-center pb-1 border-b border-signal text-paper transition-colors">
@@ -882,14 +884,14 @@
                 </button>
               </div>
               <span class="hidden sm:inline text-paper/45 text-[9px]">HOVER INSPECT · CLICK BYTE TO TAMPER</span>
-              <span class="sm:hidden text-ochre/85 text-[9px] tracking-[0.14em]">swipe hex →</span>
+              <span class="sm:hidden text-brass/90 text-[9px] tracking-[0.14em]">swipe hex →</span>
             </div>
 
             <!-- Live Hex / ASCII Pattern Search -->
             <div class="flex items-center gap-2 border-b border-paper/10 pb-2">
               <span class="text-[10px] text-paper/40 shrink-0">/</span>
               <input id="fh-byte-search" type="text" autocomplete="off" spellcheck="false" placeholder="Search hex (4D 5A) or ASCII (MZ, RANSOM)..." class="w-full min-w-0 bg-transparent focus:outline-none text-[11px] text-paper placeholder-paper/30" />
-              <span id="fh-byte-search-count" class="text-[10px] text-ochre shrink-0"></span>
+              <span id="fh-byte-search-count" class="text-[10px] text-brass shrink-0"></span>
             </div>
 
             <!-- Panel A: 64-Byte Hex + ASCII Light-Table -->
@@ -977,7 +979,7 @@
             const delayMs = (row + col) * 11;
             html += `<span data-bit="${bit}" data-flipped="1" class="fh-bit-dot fh-bit-flipped" style="animation-delay:${delayMs}ms" title="Bit ${bitIdx}: ${origBit} → ${bit} (flipped)"></span>`;
           } else {
-            const bg = bit ? 'rgba(244,239,232,0.68)' : 'rgba(244,239,232,0.14)';
+            const bg = bit ? 'rgba(245,240,230,0.68)' : 'rgba(245,240,230,0.14)';
             html += `<span data-bit="${bit}" data-flipped="0" class="fh-bit-dot" style="background-color:${bg}" title="Bit ${bitIdx}: ${bit}"></span>`;
           }
         }
@@ -985,7 +987,7 @@
       bitMatrixEl.innerHTML = html;
       if (bitLegendEl) {
         bitLegendEl.innerHTML = isDiff
-          ? `<span class="text-signal">${flippedCount}/256 BITS FLIPPED (#FC4109)</span>`
+          ? `<span class="text-signal">${flippedCount}/256 BITS FLIPPED (#C83226)</span>`
           : '1 = IVORY · 0 = INK';
       }
     }
@@ -1129,7 +1131,7 @@
           ? (isMismatch ? '<span class="text-signal">MAGIC (MISMATCH)</span>' : '<span class="text-phosphor">MAGIC HEADER</span>')
           : '<span class="text-paper/40">PAYLOAD (CLICK TO EDIT)</span>';
       byteInspectorEl.innerHTML = `
-        <span><strong class="text-mineral">OFFSET ${offset}</strong> · <strong class="text-paper">HEX ${hex}</strong> · DEC ${byteVal} · BIN <span class="text-paper/80">${bin}</span> · ASCII <strong class="text-ochre">'${esc(chr)}'</strong></span>
+        <span><strong class="text-mineral">OFFSET ${offset}</strong> · <strong class="text-paper">HEX ${hex}</strong> · DEC ${byteVal} · BIN <span class="text-paper/80">${bin}</span> · ASCII <strong class="text-brass">'${esc(chr)}'</strong></span>
         ${role}
       `;
     }
@@ -1166,7 +1168,7 @@
             const magicCls = isTampered
               ? 'bg-signal text-paper border border-signal font-semibold'
               : isMatched
-                ? 'bg-ochre/35 text-paper ring-1 ring-ochre font-semibold'
+                ? 'bg-brass/35 text-paper ring-1 ring-brass font-semibold'
                 : isMagic
                   ? (isMismatch
                     ? 'bg-signal/25 text-paper border border-signal/80 font-medium'
@@ -1175,7 +1177,7 @@
             const asciiBaseCls = isTampered
               ? 'bg-signal text-paper font-semibold'
               : isMatched
-                ? 'bg-ochre/35 text-paper font-semibold'
+                ? 'bg-brass/35 text-paper font-semibold'
                 : isMagic
                   ? (isMismatch ? 'text-signal font-medium' : 'text-phosphor font-medium')
                   : 'text-paper/60';
@@ -1203,12 +1205,12 @@
       function highlightByte(idx) {
         if (idx === activeIdx || idx < 0 || idx >= slice.length) return;
         if (activeIdx >= 0) {
-          hexDumpEl.querySelector(`[data-bidx="${activeIdx}"]`)?.classList.remove('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
-          hexDumpEl.querySelector(`[data-aidx="${activeIdx}"]`)?.classList.remove('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
+          hexDumpEl.querySelector(`[data-bidx="${activeIdx}"]`)?.classList.remove('bg-emerald', 'text-paper', 'ring-1', 'ring-paper/70');
+          hexDumpEl.querySelector(`[data-aidx="${activeIdx}"]`)?.classList.remove('bg-emerald', 'text-paper', 'ring-1', 'ring-paper/70');
         }
         activeIdx = idx;
-        hexDumpEl.querySelector(`[data-bidx="${idx}"]`)?.classList.add('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
-        hexDumpEl.querySelector(`[data-aidx="${idx}"]`)?.classList.add('bg-cobalt', 'text-paper', 'ring-1', 'ring-paper/70');
+        hexDumpEl.querySelector(`[data-bidx="${idx}"]`)?.classList.add('bg-emerald', 'text-paper', 'ring-1', 'ring-paper/70');
+        hexDumpEl.querySelector(`[data-aidx="${idx}"]`)?.classList.add('bg-emerald', 'text-paper', 'ring-1', 'ring-paper/70');
         renderByteInfo(idx, slice[idx], magicLen, isMismatch, tamperedSet);
       }
 
@@ -1422,7 +1424,7 @@
         magicBadge.className = 'text-[10px] uppercase tracking-[0.14em] text-phosphor font-medium';
       } else {
         magicBadge.textContent = 'RAW / UNTYPED';
-        magicBadge.className = 'text-[10px] uppercase tracking-[0.14em] text-ochre font-medium';
+        magicBadge.className = 'text-[10px] uppercase tracking-[0.14em] text-brass font-medium';
       }
 
       if (cancelEntropyAnim) cancelEntropyAnim();
@@ -1466,16 +1468,16 @@
           <span class="shrink-0 text-[10px] uppercase tracking-[0.18em] text-signal">MITRE T1486</span>
         `;
       } else if (isHighEntropy) {
-        alertBanner.className = 'border-l-2 border-ochre bg-ochre/[0.1] px-5 py-3.5 font-mono text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        alertBanner.className = 'border-l-2 border-brass bg-brass/[0.1] px-5 py-3.5 font-mono text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3';
         alertBanner.innerHTML = `
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="text-[10px] uppercase tracking-[0.18em] text-ochre font-semibold">ENTROPY WARNING</span>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-brass font-semibold">ENTROPY WARNING</span>
               <strong class="text-paper">HIGH ENTROPY: LIKELY PACKED/ENCRYPTED</strong>
             </div>
             <p class="font-typewriter text-xs text-paper/80">Measured ${entropy.toFixed(2)} bits/byte (packer threshold 7.20). Inspect unpacked memory image in sandbox.</p>
           </div>
-          <span class="shrink-0 text-[10px] uppercase tracking-[0.18em] text-ochre">MITRE T1027</span>
+          <span class="shrink-0 text-[10px] uppercase tracking-[0.18em] text-brass">MITRE T1027</span>
         `;
       } else {
         alertBanner.className = 'border-l-2 border-phosphor bg-paper/[0.03] px-5 py-3 font-mono text-xs flex flex-wrap items-center justify-between gap-2';
@@ -1499,7 +1501,7 @@
         const active = options.sampleId && key === options.sampleId;
         b.classList.toggle('bg-paper/[0.05]', Boolean(active));
         b.classList.toggle('border-signal', Boolean(active && (key === 'spoofed' || key === 'ransom')));
-        b.classList.toggle('border-ochre', Boolean(active && key === 'packed'));
+        b.classList.toggle('border-brass', Boolean(active && key === 'packed'));
         b.classList.toggle('border-phosphor', Boolean(active && key === 'pcap'));
         b.classList.toggle('border-transparent', !active);
       });
@@ -1514,12 +1516,12 @@
       statusChip.className = (isMismatch || isRansom)
         ? 'text-signal uppercase tracking-[0.16em]'
         : isHighEntropy
-          ? 'text-ochre uppercase tracking-[0.16em]'
+          ? 'text-brass uppercase tracking-[0.16em]'
           : 'text-phosphor uppercase tracking-[0.16em]';
       downloadBtn.disabled = false;
 
       lastReport = {
-        schema: 'benjamin.md/custody-report/v1',
+        schema: 'benjamin.christy/custody-report/v1',
         analyzed_at_utc: new Date().toISOString(),
         privacy: 'Computed 100% client-side in browser; zero file bytes uploaded.',
         artifact: {
@@ -2006,7 +2008,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">
             <span>SIGNAL TOPOLOGY // TAP NODE TO INSPECT</span>
             <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-              <span class="sm:hidden text-ochre/85 tracking-[0.14em]">swipe topology →</span>
+              <span class="sm:hidden text-brass/90 tracking-[0.14em]">swipe topology →</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-mineral"></span>Nominal</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-signal"></span>Compromised</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-phosphor"></span>Contained</span>
@@ -2027,7 +2029,7 @@
               </defs>
 
               <!-- Hairline Signal Grid -->
-              <g stroke="rgba(244,239,232,0.05)" stroke-width="1">
+              <g stroke="rgba(245,240,230,0.05)" stroke-width="1">
                 <line x1="0" y1="54" x2="940" y2="54" />
                 <line x1="0" y1="118" x2="940" y2="118" />
                 <line x1="0" y1="182" x2="940" y2="182" />
@@ -2035,10 +2037,10 @@
 
               <!-- Network Links -->
               <g id="kc-links">
-                <line id="kc-link-internet-fw" x1="162" y1="118" x2="211" y2="118" stroke="rgba(244,239,232,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
-                <line id="kc-link-fw-api" x1="351" y1="118" x2="400" y2="118" stroke="rgba(244,239,232,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
-                <line id="kc-link-api-app" x1="540" y1="118" x2="589" y2="118" stroke="rgba(244,239,232,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
-                <line id="kc-link-app-vault" x1="729" y1="118" x2="778" y2="118" stroke="rgba(244,239,232,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
+                <line id="kc-link-internet-fw" x1="162" y1="118" x2="211" y2="118" stroke="rgba(245,240,230,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
+                <line id="kc-link-fw-api" x1="351" y1="118" x2="400" y2="118" stroke="rgba(245,240,230,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
+                <line id="kc-link-api-app" x1="540" y1="118" x2="589" y2="118" stroke="rgba(245,240,230,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
+                <line id="kc-link-app-vault" x1="729" y1="118" x2="778" y2="118" stroke="rgba(245,240,230,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
               </g>
 
               <!-- Animated Signal Packets, Link Shimmer & Radar Rings -->
@@ -2052,12 +2054,12 @@
                   <g id="kc-node-${n.id}" data-kc-node="${n.id}" transform="translate(${n.x}, ${n.y})" class="cursor-pointer">
                     <g id="kc-inner-${n.id}" class="kc-node-inner">
                       <rect id="kc-halo-${n.id}" x="-73" y="-51" width="146" height="102" rx="2" fill="none" stroke="transparent" stroke-width="1" />
-                      <rect id="kc-box-${n.id}" x="-69" y="-47" width="138" height="94" rx="2" fill="#181315" stroke="rgba(244,239,232,0.24)" stroke-width="1.25" />
-                      <circle id="kc-dot-${n.id}" cx="-53" cy="-29" r="3.5" fill="#5D9DC5" />
-                      <text id="kc-state-${n.id}" x="-43" y="-26" fill="#5D9DC5" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500">NOMINAL</text>
-                      <text text-anchor="middle" y="4" fill="#F4EFE8" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="600">${esc(n.label)}</text>
-                      <text text-anchor="middle" y="21" fill="rgba(244,239,232,0.52)" font-family="Cutive Mono, monospace" font-size="8.5">${esc(n.sub)}</text>
-                      <text text-anchor="middle" y="36" fill="rgba(244,239,232,0.34)" font-family="JetBrains Mono, monospace" font-size="8">${esc(n.ip)}</text>
+                      <rect id="kc-box-${n.id}" x="-69" y="-47" width="138" height="94" rx="2" fill="#171316" stroke="rgba(245,240,230,0.24)" stroke-width="1.25" />
+                      <circle id="kc-dot-${n.id}" cx="-53" cy="-29" r="3.5" fill="#5E8A87" />
+                      <text id="kc-state-${n.id}" x="-43" y="-26" fill="#5E8A87" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500">NOMINAL</text>
+                      <text text-anchor="middle" y="4" fill="#F5F0E6" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="13" font-weight="600">${esc(n.label)}</text>
+                      <text text-anchor="middle" y="21" fill="rgba(245,240,230,0.52)" font-family="Cutive Mono, monospace" font-size="8.5">${esc(n.sub)}</text>
+                      <text text-anchor="middle" y="36" fill="rgba(245,240,230,0.34)" font-family="JetBrains Mono, monospace" font-size="8">${esc(n.ip)}</text>
                     </g>
                   </g>
                 `).join('')}
@@ -2111,7 +2113,7 @@
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-paper/10 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">
               <span id="kc-custody-seal">CHAIN OF CUSTODY: STANDBY</span>
-              <span>BENJAMIN.md // DFIR</span>
+              <span>BENJAMIN.CHRISTY // DFIR</span>
             </div>
           </div>
         </div>
@@ -2277,7 +2279,7 @@
       const isContained = scenarioState[activeScenarioId] === 'contained';
       tabIndicator.style.width = `${btnRect.width.toFixed(1)}px`;
       tabIndicator.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
-      tabIndicator.style.backgroundColor = isContained ? '#C8F560' : '#FC4109';
+      tabIndicator.style.backgroundColor = isContained ? '#C8F560' : '#C83226';
     }
 
     function appendLog(kind, tag, msg) {
@@ -2289,7 +2291,7 @@
         : kind === 'blue'
           ? 'text-phosphor'
           : kind === 'warn'
-            ? 'text-ochre'
+            ? 'text-brass'
             : 'text-mineral';
       row.innerHTML = `<span class="text-paper/35">[${esc(ts)}]</span> <span class="${color} font-medium">[${esc(tag)}]</span> <span class="text-paper/85">${esc(msg)}</span>`;
       telemetryLog.appendChild(row);
@@ -2310,20 +2312,20 @@
         const dot = mount.querySelector(`#kc-dot-${n.id}`);
         const st = mount.querySelector(`#kc-state-${n.id}`);
         if (box) {
-          box.setAttribute('stroke', 'rgba(244,239,232,0.24)');
-          box.setAttribute('fill', '#181315');
+          box.setAttribute('stroke', 'rgba(245,240,230,0.24)');
+          box.setAttribute('fill', '#171316');
           box.removeAttribute('filter');
         }
         if (halo) halo.setAttribute('stroke', 'transparent');
-        if (dot) dot.setAttribute('fill', '#5D9DC5');
+        if (dot) dot.setAttribute('fill', '#5E8A87');
         if (st) {
-          st.setAttribute('fill', '#5D9DC5');
+          st.setAttribute('fill', '#5E8A87');
           st.textContent = 'NOMINAL';
         }
       });
 
       mount.querySelectorAll('#kc-links line').forEach((line) => {
-        line.setAttribute('stroke', 'rgba(244,239,232,0.22)');
+        line.setAttribute('stroke', 'rgba(245,240,230,0.22)');
         line.setAttribute('stroke-width', '1.5');
       });
     }
@@ -2337,18 +2339,18 @@
       if (!box) return;
 
       if (state === 'red') {
-        box.setAttribute('stroke', '#FC4109');
-        box.setAttribute('fill', '#241210');
+        box.setAttribute('stroke', '#C83226');
+        box.setAttribute('fill', '#241214');
         box.setAttribute('filter', 'url(#kc-glow-red)');
-        if (halo) halo.setAttribute('stroke', 'rgba(252,65,9,0.4)');
-        if (dot) dot.setAttribute('fill', '#FC4109');
+        if (halo) halo.setAttribute('stroke', 'rgba(200,50,38,0.42)');
+        if (dot) dot.setAttribute('fill', '#C83226');
         if (st) {
-          st.setAttribute('fill', '#FC4109');
+          st.setAttribute('fill', '#C83226');
           st.textContent = statusLabel || 'BREACHED';
         }
       } else if (state === 'blue') {
         box.setAttribute('stroke', '#C8F560');
-        box.setAttribute('fill', '#151A12');
+        box.setAttribute('fill', '#111C16');
         box.setAttribute('filter', 'url(#kc-glow-acid)');
         if (halo) halo.setAttribute('stroke', 'rgba(200,245,96,0.35)');
         if (dot) dot.setAttribute('fill', '#C8F560');
@@ -2379,7 +2381,7 @@
         r: 42,
         maxR: 92,
         opacity: 0.75,
-        color: color || '#5D9DC5',
+        color: color || '#5E8A87',
       });
       ensureAnimLoop();
     }
@@ -2583,7 +2585,7 @@
         for (let i = 0; i < sc.attackPath.length - 1; i++) {
           const ln = getLinkElement(sc.attackPath[i], sc.attackPath[i + 1]);
           if (ln) {
-            ln.setAttribute('stroke', '#FC4109');
+            ln.setAttribute('stroke', '#C83226');
             ln.setAttribute('stroke-width', '2.5');
           }
         }
@@ -2610,7 +2612,7 @@
 
       playSfx(['D4', 'A4']);
       appendLog('red', `RED // ${sc.mitre}`, `Launching ${sc.name} across ${sc.attackPath.map((id) => NODE_MAP[id].label).join(' → ')}.`);
-      spawnPacketBurst(sc.attackPath, '#FC4109');
+      spawnPacketBurst(sc.attackPath, '#C83226');
 
       sc.attackPath.forEach((nodeId, idx) => {
         const t = setTimeout(() => {
@@ -2618,12 +2620,12 @@
           if (idx > 0) {
             const ln = getLinkElement(sc.attackPath[idx - 1], nodeId);
             if (ln) {
-              ln.setAttribute('stroke', '#FC4109');
+              ln.setAttribute('stroke', '#C83226');
               ln.setAttribute('stroke-width', '2.5');
             }
           }
           styleNode(nodeId, 'red', sc.nodeStatusRed[nodeId]);
-          spawnNodePulse(nodeId, '#FC4109');
+          spawnNodePulse(nodeId, '#C83226');
           playSfx('D4');
         }, idx * 240);
         pendingTimers.push(t);
@@ -2784,7 +2786,7 @@
       if (drillClockEl) drillClockEl.textContent = `MTTC ${mttc.toLocaleString()} ms`;
       if (drillGradeEl) {
         drillGradeEl.textContent = `GRADE ${grade}`;
-        drillGradeEl.className = `font-serif italic text-2xl leading-none ${grade === 'S' ? 'text-phosphor' : grade === 'A' ? 'text-mineral' : 'text-ochre'}`;
+        drillGradeEl.className = `font-serif italic text-2xl leading-none ${grade === 'S' ? 'text-phosphor' : grade === 'A' ? 'text-mineral' : 'text-brass'}`;
         drillGradeEl.classList.remove('hidden');
       }
       if (drillTimerBarEl) {
@@ -2833,7 +2835,7 @@
       const waveLimitMs = cfg.limitMs;
       playSfx(['D4', 'A4']);
       appendLog('red', `DRILL // WAVE ${idx + 1}`, `${sc.name} (${sc.mitre}) launched [${cfg.label}]! Contain before ${(waveLimitMs / 1000).toFixed(1)}s vault breach.`);
-      spawnPacketBurst(sc.attackPath, '#FC4109');
+      spawnPacketBurst(sc.attackPath, '#C83226');
 
       // Stage node compromise progressively across the wave window
       const stepDelay = Math.floor((waveLimitMs * 0.72) / Math.max(1, sc.attackPath.length));
@@ -2843,12 +2845,12 @@
           if (stepIdx > 0) {
             const ln = getLinkElement(sc.attackPath[stepIdx - 1], nodeId);
             if (ln) {
-              ln.setAttribute('stroke', '#FC4109');
+              ln.setAttribute('stroke', '#C83226');
               ln.setAttribute('stroke-width', '2.5');
             }
           }
           styleNode(nodeId, 'red', sc.nodeStatusRed[nodeId]);
-          spawnNodePulse(nodeId, '#FC4109');
+          spawnNodePulse(nodeId, '#C83226');
           if (sc.redLogs[stepIdx]) {
             appendLog('red', sc.redLogs[stepIdx].tag, sc.redLogs[stepIdx].msg);
           }
@@ -2859,7 +2861,7 @@
 
       drill.sparkInterval = setInterval(() => {
         if (!drill.active || scenarioState[sc.id] !== 'attacking') return;
-        spawnPacketBurst(sc.attackPath, '#FC4109');
+        spawnPacketBurst(sc.attackPath, '#C83226');
       }, cfg.sparkMs);
 
       function tickDrillClock() {
@@ -2974,7 +2976,7 @@
             ? `CONTAINED (${sc.nodeStatusBlue[nId]})`
             : 'NOMINAL';
         renderNodeInspector(nId);
-        spawnNodePulse(nId, st === 'attacking' ? '#FC4109' : st === 'contained' ? '#C8F560' : '#5D9DC5');
+        spawnNodePulse(nId, st === 'attacking' ? '#C83226' : st === 'contained' ? '#C8F560' : '#5E8A87');
         appendLog('info', `NODE // ${node.label}`, `${node.sub} (${node.ip}) — Status: ${posture}.`);
         playSfx('A5');
       });
@@ -2986,7 +2988,7 @@
         const best = loadPersonalBest();
         const lines = [
           '====================================================================',
-          'BENJAMIN.md — KILL-CHAIN INCIDENT AFTER-ACTION REPORT (MITRE ATT&CK)',
+          'BENJAMIN.CHRISTY — KILL-CHAIN INCIDENT AFTER-ACTION REPORT (MITRE ATT&CK)',
           '====================================================================',
           `Generated (UTC)   : ${new Date().toISOString()}`,
           `Scenarios Neutral : ${containedCount} / ${SCENARIOS.length}`,
@@ -3047,7 +3049,7 @@
             if (!sceneVisible || drill.active || activePackets.length > 0) return;
             const sc = getScenario();
             const st = scenarioState[sc.id];
-            const color = st === 'contained' ? '#C8F560' : st === 'attacking' ? '#FC4109' : '#5D9DC5';
+            const color = st === 'contained' ? '#C8F560' : st === 'attacking' ? '#C83226' : '#5E8A87';
             spawnPacketBurst(['internet', 'fw', 'api', 'app', 'vault'], color, { ambient: true });
           }, 3200);
         } else if (!sceneVisible && ambientTimer) {
@@ -3071,11 +3073,24 @@
   }
 
   /* ========================================================================= */
-  /* LAB 3: FORENSIC SHELL POWER COMMANDS (entropy, hex, ctf, killchain)       */
+  /* LAB 3: FORENSIC SHELL POWER COMMANDS (entropy, hex, ctf, vault, fox, ...) */
   /* ========================================================================= */
   function registerShellPowerCommands() {
     const reg = api().registerShellCommand;
     if (typeof reg !== 'function') return;
+
+    // Progressively align Forensic Shell welcome banner & sha256 chip with London Archival Atelier
+    try {
+      const shellOut = document.getElementById('shell-output');
+      const welcomeP = shellOut && shellOut.querySelector('p');
+      if (welcomeP && /Interactive Recon Shell/i.test(welcomeP.textContent || '')) {
+        welcomeP.textContent = 'benjamin.christy — London Archival Atelier Recon Shell — Type "help", "vault", or select a command above.';
+      }
+      const shaChip = document.querySelector('#shell-chips button[data-cmd^="sha256 "]');
+      if (shaChip) {
+        shaChip.setAttribute('data-cmd', 'sha256 benjamin.christy');
+      }
+    } catch (_) {}
 
     // 1. entropy <text>
     reg('entropy', {
@@ -3085,7 +3100,7 @@
         const text = String(args || '').trim();
         if (!text) {
           ctx.printLine(
-            `<span class="text-ochre">Usage:</span> entropy &lt;text&gt; <span class="text-paper/45">(e.g. entropy aK9#mP2$vL8@qR4!)</span>`
+            `<span class="text-brass">Usage:</span> entropy &lt;text&gt; <span class="text-paper/45">(e.g. entropy aK9#mP2$vL8@qR4!)</span>`
           );
           return;
         }
@@ -3112,7 +3127,7 @@
         const text = String(args || '');
         if (!text.trim()) {
           ctx.printLine(
-            `<span class="text-ochre">Usage:</span> hex &lt;text&gt; <span class="text-paper/45">(e.g. hex BENJAMIN.md)</span>`
+            `<span class="text-brass">Usage:</span> hex &lt;text&gt; <span class="text-paper/45">(e.g. hex benjamin.christy)</span>`
           );
           return;
         }
@@ -3156,7 +3171,7 @@
         ctx.printLine(
           `<div class="p-3 border-l-2 border-signal bg-paper/[0.03] space-y-1">` +
           `<div class="text-signal font-medium">[FORENSIC MINI-CTF // STEP 1 OF 3 — DECODE BASE64 IOC]</div>` +
-          `<div>Recovered C2 beacon blob: <span class="text-ochre font-medium select-all">${CTF_IOC_B64}</span></div>` +
+          `<div>Recovered C2 beacon blob: <span class="text-brass font-medium select-all">${CTF_IOC_B64}</span></div>` +
           `<div class="text-paper/60">Decode the Base64 IOC and submit: <span class="text-phosphor">ctf &lt;decoded-domain&gt;</span> (or <span class="text-mineral">ctf hint</span>)</div>` +
           `</div>`
         );
@@ -3164,7 +3179,7 @@
         ctx.printLine(
           `<div class="p-3 border-l-2 border-signal bg-paper/[0.03] space-y-1">` +
           `<div class="text-signal font-medium">[FORENSIC MINI-CTF // STEP 2 OF 3 — MAGIC-BYTE IDENTIFICATION]</div>` +
-          `<div>Carved dropped binary header at offset 0x04B2: <span class="text-ochre font-medium">7F 45 4C 46</span></div>` +
+          `<div>Carved dropped binary header at offset 0x04B2: <span class="text-brass font-medium">7F 45 4C 46</span></div>` +
           `<div class="text-paper/60">Identify the executable format (3-letter acronym) and submit: <span class="text-phosphor">ctf &lt;format&gt;</span></div>` +
           `</div>`
         );
@@ -3178,7 +3193,7 @@
         );
       } else {
         ctx.printLine(
-          `<span class="text-phosphor font-medium">[CTF COMPLETE ✓]</span> Sealed <span class="text-ochre">${CTF_FLAG}</span>. Type <span class="text-mineral">ctf reset</span> to play again.`
+          `<span class="text-phosphor font-medium">[CTF COMPLETE ✓]</span> Sealed <span class="text-brass">${CTF_FLAG}</span>. Type <span class="text-mineral">ctf reset</span> to play again.`
         );
       }
     }
@@ -3206,11 +3221,11 @@
 
         if (lower === 'hint') {
           if (ctfStep === 1) {
-            ctx.printLine(`<span class="text-ochre">[HINT 1/3]</span> Base64 decode <span class="text-paper">${CTF_IOC_B64}</span> — e.g. <span class="text-phosphor">atob('${CTF_IOC_B64}')</span> → starts with <span class="text-paper">c2.game...</span>`);
+            ctx.printLine(`<span class="text-brass">[HINT 1/3]</span> Base64 decode <span class="text-paper">${CTF_IOC_B64}</span> — e.g. <span class="text-phosphor">atob('${CTF_IOC_B64}')</span> → starts with <span class="text-paper">c2.game...</span>`);
           } else if (ctfStep === 2) {
-            ctx.printLine(`<span class="text-ochre">[HINT 2/3]</span> <span class="text-paper">0x45 0x4C 0x46</span> in ASCII spells the 3-letter Linux executable format.`);
+            ctx.printLine(`<span class="text-brass">[HINT 2/3]</span> <span class="text-paper">0x45 0x4C 0x46</span> in ASCII spells the 3-letter Linux executable format.`);
           } else if (ctfStep === 3) {
-            ctx.printLine(`<span class="text-ochre">[HINT 3/3]</span> Run <span class="text-phosphor">ctf ${CTF_FLAG}</span> to lock the custody receipt.`);
+            ctx.printLine(`<span class="text-brass">[HINT 3/3]</span> Run <span class="text-phosphor">ctf ${CTF_FLAG}</span> to lock the custody receipt.`);
           } else {
             ctx.printLine(`<span class="text-phosphor">Already solved!</span> Run <span class="text-mineral">ctf reset</span> to replay.`);
           }
@@ -3225,7 +3240,7 @@
             playSfx(['E5', 'G5']);
             printCtfPrompt(ctx);
           } else {
-            ctx.printLine(`<span class="text-signal">✗ Incorrect IOC for Step 1:</span> "${esc(input)}". Decode <span class="text-ochre">${CTF_IOC_B64}</span> or type <span class="text-mineral">ctf hint</span>.`);
+            ctx.printLine(`<span class="text-signal">✗ Incorrect IOC for Step 1:</span> "${esc(input)}". Decode <span class="text-brass">${CTF_IOC_B64}</span> or type <span class="text-mineral">ctf hint</span>.`);
             playSfx('C4');
           }
           return;
@@ -3235,11 +3250,11 @@
           const validElf = ['elf', 'linux elf', 'elf binary', 'elf executable', 'executable and linkable format'];
           if (validElf.includes(lower)) {
             ctfStep = 3;
-            ctx.printLine(`<span class="text-phosphor font-medium">✓ STEP 2 CLEARED!</span> <span class="text-ochre">7F 45 4C 46</span> confirmed as Linux ELF executable header.`);
+            ctx.printLine(`<span class="text-phosphor font-medium">✓ STEP 2 CLEARED!</span> <span class="text-brass">7F 45 4C 46</span> confirmed as Linux ELF executable header.`);
             playSfx(['G5', 'B5']);
             printCtfPrompt(ctx);
           } else {
-            ctx.printLine(`<span class="text-signal">✗ Incorrect format for Step 2:</span> "${esc(input)}". Check ASCII of <span class="text-ochre">45 4C 46</span> or type <span class="text-mineral">ctf hint</span>.`);
+            ctx.printLine(`<span class="text-signal">✗ Incorrect format for Step 2:</span> "${esc(input)}". Check ASCII of <span class="text-brass">45 4C 46</span> or type <span class="text-mineral">ctf hint</span>.`);
             playSfx('C4');
           }
           return;
@@ -3311,7 +3326,7 @@
       description: 'Flip 1 bit & highlight SHA-256 avalanche diff',
       handler: async (args, ctx) => {
         const rawText = String(args || '').trim();
-        const text = rawText || 'BENJAMIN.md';
+        const text = rawText || 'benjamin.christy';
         const origBytes = new TextEncoder().encode(text);
         const flipBytes = new Uint8Array(origBytes);
         const idx = flipBytes.length - 1;
@@ -3329,12 +3344,12 @@
           `<div class="p-3 border-l-2 border-signal bg-paper/[0.03] space-y-1.5">` +
           `<div class="flex flex-wrap items-center justify-between gap-2">` +
           `<span class="text-signal font-medium">SHA-256 AVALANCHE TEST</span>` +
-          `<span class="text-ochre font-medium">1 BIT FLIPPED → ${diff.pct}% BITS CHANGED (${diff.bits}/256)</span>` +
+          `<span class="text-brass font-medium">1 BIT FLIPPED → ${diff.pct}% BITS CHANGED (${diff.bits}/256)</span>` +
           `</div>` +
           `<div class="text-paper/55 text-[11px]">Input: "${esc(text.slice(0, 48))}${text.length > 48 ? '…' : ''}" · Byte[${idx}] 0x${beforeHex} → 0x${afterHex} (LSB ^ 1)</div>` +
           `<div class="text-[11px] break-all"><span class="text-paper/45">ORIG:</span> <span class="text-phosphor">${esc(origHash)}</span></div>` +
           `<div class="text-[11px] break-all"><span class="text-signal">FLIP:</span> ${renderDiffHexHtml(origHash, flipHash)}</div>` +
-          `<div class="text-[10px] text-paper/45">${diff.chars}/64 hex characters altered (highlighted in <span class="text-signal">#FC4109</span>).${rawText ? '' : ' Tip: try avalanche &lt;any-text&gt;'}</div>` +
+          `<div class="text-[10px] text-paper/45">${diff.chars}/64 hex characters altered (highlighted in <span class="text-signal">#C83226</span>).${rawText ? '' : ' Tip: try avalanche &lt;any-text&gt;'}</div>` +
           `</div>`
         );
         playSfx(['D4', 'A4', 'E5']);
@@ -3365,8 +3380,8 @@
         const raw = String(args || '').trim();
         if (!raw) {
           ctx.printLine(
-            `<span class="text-ochre">Usage:</span> base64 enc &lt;text&gt; <span class="text-paper/40">|</span> base64 dec &lt;base64&gt; ` +
-            `<span class="text-paper/45">(e.g. base64 enc BENJAMIN.md)</span>`
+            `<span class="text-brass">Usage:</span> base64 enc &lt;text&gt; <span class="text-paper/40">|</span> base64 dec &lt;base64&gt; ` +
+            `<span class="text-paper/45">(e.g. base64 enc benjamin.christy)</span>`
           );
           return;
         }
@@ -3402,7 +3417,7 @@
     // 8. jwt [token] — client-side JWT inspector flagging insecure alg:none
     const DEMO_JWT_NONE =
       'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.' +
-      'eyJzdWIiOiJndWVzdEBkZmlyIiwicm9sZSI6ImFuYWx5c3QiLCJhdWQiOiJiZW5qYW1pbi5tZCIsImlhdCI6MTczNTY4OTYwMCwiZXhwIjoxNzk4NzYxNjAwfQ.';
+      'eyJzdWIiOiJndWVzdEBkZmlyIiwicm9sZSI6ImFuYWx5c3QiLCJhdWQiOiJiZW5qYW1pbi5jaHJpc3R5IiwiaWF0IjoxNzM1Njg5NjAwLCJleHAiOjE3OTg3NjE2MDB9.';
 
     reg('jwt', {
       usage: 'jwt [token]',
@@ -3438,7 +3453,7 @@
             `</div>` +
             (warnings.length ? `<div class="text-signal text-[11px] font-medium">${warnings.map((w) => `[!] ${esc(w)}`).join('<br/>')}</div>` : '') +
             `<div class="text-[10px] text-paper/45 uppercase">HEADER</div>` +
-            `<pre class="text-[11px] text-ochre whitespace-pre-wrap break-all">${esc(JSON.stringify(header, null, 2))}</pre>` +
+            `<pre class="text-[11px] text-brass whitespace-pre-wrap break-all">${esc(JSON.stringify(header, null, 2))}</pre>` +
             `<div class="text-[10px] text-paper/45 uppercase">PAYLOAD</div>` +
             `<pre class="text-[11px] text-phosphor whitespace-pre-wrap break-all">${esc(JSON.stringify(payload, null, 2))}</pre>` +
             `<div class="text-[10px] text-paper/45">Signature: ${hasSig ? `${parts[2].length} chars (not verified client-side)` : 'NONE'}${isDemo ? ' · Pass any token: jwt &lt;token&gt;' : ''}</div>` +
@@ -3490,7 +3505,7 @@
           noteCls = 'text-signal';
         } else if (sp & 4) {
           note = 'AUDIT: SUID bit set — binary executes with owner privileges; review carefully in pentests.';
-          noteCls = 'text-ochre';
+          noteCls = 'text-brass';
         } else if (raw === '600' || raw === '0600' || raw === '400') {
           note = 'HARDENED: Owner-only access — ideal for SSH private keys (~/.ssh/id_ed25519) & custody secrets.';
           noteCls = 'text-phosphor';
@@ -3564,7 +3579,7 @@
           `<div class="text-mineral font-medium">CIDR SUBNET // ${esc(input)}${raw ? '' : ' (EXAMPLE)'}</div>` +
           `<div>Network   : <span class="text-phosphor">${intToIpv4(netInt)}/${prefix}</span> · Netmask : <span class="text-paper">${intToIpv4(maskInt)}</span></div>` +
           `<div>Broadcast : <span class="text-paper">${intToIpv4(bcastInt)}</span> · Wildcard: <span class="text-paper/70">${intToIpv4(wildInt)}</span></div>` +
-          `<div>Host Range: <span class="text-ochre">${firstHost} – ${lastHost}</span> · Usable: <strong class="text-phosphor">${usable.toLocaleString()}</strong> (${totalAddrs.toLocaleString()} total)</div>` +
+          `<div>Host Range: <span class="text-brass">${firstHost} – ${lastHost}</span> · Usable: <strong class="text-phosphor">${usable.toLocaleString()}</strong> (${totalAddrs.toLocaleString()} total)</div>` +
           `</div>`
         );
         playSfx('G5');
@@ -3592,7 +3607,7 @@
       handler: (args, ctx) => {
         const pw = String(args || '');
         if (!pw) {
-          ctx.printLine(`<span class="text-ochre">Usage:</span> password &lt;text&gt; <span class="text-paper/45">(100% client-side — never leaves your browser)</span>`);
+          ctx.printLine(`<span class="text-brass">Usage:</span> password &lt;text&gt; <span class="text-paper/45">(100% client-side — never leaves your browser)</span>`);
           return;
         }
         const hasLower = /[a-z]/.test(pw);
@@ -3615,12 +3630,12 @@
         const rating = effBits >= 75
           ? { label: 'STRONG', cls: 'text-phosphor' }
           : effBits >= 50
-            ? { label: 'MODERATE', cls: 'text-ochre' }
+            ? { label: 'MODERATE', cls: 'text-brass' }
             : { label: 'WEAK', cls: 'text-signal' };
         const chk = (ok, name) => `<span class="${ok ? 'text-phosphor' : 'text-paper/35'}">[${ok ? '✓' : '✗'}] ${name}</span>`;
 
         ctx.printLine(
-          `<div class="p-3 border-l-2 ${effBits >= 75 ? 'border-phosphor' : effBits >= 50 ? 'border-ochre' : 'border-signal'} bg-paper/[0.03] space-y-1 text-[11px]">` +
+          `<div class="p-3 border-l-2 ${effBits >= 75 ? 'border-phosphor' : effBits >= 50 ? 'border-brass' : 'border-signal'} bg-paper/[0.03] space-y-1 text-[11px]">` +
           `<div class="flex flex-wrap items-center justify-between gap-2">` +
           `<span class="text-mineral font-medium">PASSWORD AUDIT (100% LOCAL · ZERO NETWORK)</span>` +
           `<strong class="${rating.cls}">${rating.label} · ${effBits.toFixed(1)} BITS</strong>` +
@@ -3634,32 +3649,32 @@
       },
     });
 
-    // 12. neofetch — minimalist BENJAMIN.md archival ASCII dossier
+    // 12. neofetch — minimalist London Archival Atelier ASCII dossier
     reg('neofetch', {
       usage: 'neofetch',
-      description: 'Archival BENJAMIN.md system & dossier summary',
+      description: 'London Archival Atelier system & dossier summary',
       handler: (_args, ctx) => {
         const cluesCount = typeof api().getClues === 'function' ? api().getClues().length : 0;
         const mode = typeof api().getMode === 'function' ? api().getMode() : 'watch';
         const art = [
-          '┌─────────┐',
-          '│  B .    │',
-          '│  md     │',
-          '└─────────┘',
+          '┌───────────┐',
+          '│  [ B . ]  │',
+          '│  ATELIER  │',
+          '└───────────┘',
         ];
         const info = [
-          `<span class="text-phosphor font-medium">benjamin@gamemaster007.github.io</span>`,
+          `<span class="text-phosphor font-medium">benjamin.christy@london-atelier</span>`,
           `<span class="text-paper/35">────────────────────────────────</span>`,
-          `<span class="text-signal">Role:</span>     Cybersecurity · DFIR · Software Eng`,
-          `<span class="text-signal">Location:</span> Northolt, Greater London (Full UK RTW)`,
-          `<span class="text-signal">Degree:</span>   MSc (CST4552) &amp; BSc (Hons), Middlesex Univ.`,
-          `<span class="text-signal">Build:</span>    Kotlin · Java · Android SDK · Python · Docker`,
-          `<span class="text-signal">DFIR:</span>     Autopsy · EnCase · Wireshark · Metasploit`,
-          `<span class="text-signal">Session:</span>  mode=${esc(mode)} · clues=${cluesCount} unlocked`,
+          `<span class="text-brass">Role:</span>     Cybersecurity · DFIR · Software Eng`,
+          `<span class="text-brass">Location:</span> Northolt, Greater London (Full UK RTW)`,
+          `<span class="text-brass">Degree:</span>   MSc (CST4552) &amp; BSc (Hons), Middlesex Univ.`,
+          `<span class="text-brass">Build:</span>    Kotlin · Java · Android SDK · Python · Docker`,
+          `<span class="text-brass">DFIR:</span>     Autopsy · EnCase · Wireshark · Metasploit`,
+          `<span class="text-brass">Session:</span>  mode=${esc(mode)} · clues=${cluesCount} unlocked`,
         ];
         ctx.printLine(
-          `<div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 p-3 border-l-2 border-signal bg-paper/[0.03] items-center">` +
-          `<pre class="text-signal font-medium leading-tight text-[11px]">${art.join('\n')}</pre>` +
+          `<div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 p-3 border-l-2 border-brass bg-paper/[0.03] items-center">` +
+          `<pre class="text-brass font-medium leading-tight text-[11px]">${art.join('\n')}</pre>` +
           `<div class="text-[11px] leading-relaxed">${info.join('<br/>')}</div>` +
           `</div>`
         );
@@ -3723,35 +3738,45 @@
     // 15. goto <room> — smooth jump to any architectural room
     const ROOM_ROUTES = {
       hero: '#scene-hero',
+      atelier: '#scene-hero',
       top: '#scene-hero',
       about: '#scene-about',
+      dossier: '#scene-about',
       manifesto: '#scene-about',
+      pan: '#scene-pan',
+      specimens: '#scene-pan',
       build: '#scene-build',
+      workbench: '#scene-build',
       break: '#scene-break',
+      kintsugi: '#scene-break',
       darkroom: '#scene-investigate',
       investigate: '#scene-investigate',
       hasher: '#scene-investigate',
       killchain: '#scene-killchain',
       work: '#scene-work',
       projects: '#scene-work',
+      exhibits: '#scene-work',
       github: '#scene-github',
       log: '#scene-log',
       toolkit: '#scene-log',
       ledger: '#scene-log',
       end: '#scene-end',
+      observatory: '#scene-end',
+      astrolabe: '#scene-end',
+      benjamin: '#scene-end',
       contact: '#scene-end',
       signoff: '#scene-end',
     };
 
     reg('goto', {
       usage: 'goto <room>',
-      description: 'Jump to room (hero|about|build|break|darkroom|killchain|work|github|log|end)',
+      description: 'Jump to room (atelier|dossier|specimens|workbench|break|darkroom|killchain|work|github|ledger|end)',
       handler: (args, ctx) => {
         const key = String(args || '').trim().toLowerCase();
         const target = ROOM_ROUTES[key];
         if (!target) {
           ctx.printLine(
-            `<span class="text-ochre">Rooms:</span> hero · about · build · break · darkroom · hasher · killchain · work · github · log · end`
+            `<span class="text-brass">Rooms:</span> atelier · dossier · specimens · workbench · break · darkroom · hasher · killchain · work · github · ledger · end`
           );
           return;
         }
@@ -3767,6 +3792,61 @@
         playSfx('E5');
         toast(`Navigated to ${key}`);
       },
+    });
+
+    // 16 & 17. vault / fox — London Archival Atelier centerpiece Easter egg (chase alias preserved)
+    async function runVaultEasterEgg(args, ctx, invokedAs) {
+      const sub = String(args || '').trim().toLowerCase();
+      if (sub === 'inspect' || sub === 'open' || sub === 'jump' || sub === 'stage') {
+        ctx.closeShell();
+        if (typeof api().scrollToSelector === 'function') {
+          api().scrollToSelector('#scene-hero');
+        } else {
+          document.getElementById('scene-hero')?.scrollIntoView({ behavior: 'smooth' });
+        }
+        setTimeout(() => {
+          const fig = document.getElementById('hero-prop-figure');
+          window.dispatchEvent(new CustomEvent('benjamin:chase', { detail: { target: fig, source: invokedAs } }));
+        }, 280);
+        playSfx(['E5', 'B5']);
+        toast('Oak Vault & Red Fox Inspector activated on stage');
+        return;
+      }
+
+      const seal = await sha256Bytes(`LONDON_ARCHIVAL_ATELIER|FOX_AND_VAULT|51.548N_0.369W`);
+      const art = [
+        '   /\\   /\\     ┌─────────┐',
+        '  ( o . o )○── │  OAK    │',
+        '   >  ^  <     │  VAULT  │',
+        '  /=======\\    │  [ ⚿ ]  │',
+      ];
+      const heading = invokedAs === 'fox'
+        ? 'EXHIBIT 00 // RED FOX INVESTIGATOR & BRASS LOUPE'
+        : 'EXHIBIT 00 // ARCHED OAK VAULT & FIELD MOUSE';
+      ctx.printLine(
+        `<div class="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-4 p-3 border-l-2 border-brass bg-paper/[0.03] items-center">` +
+        `<pre class="text-brass font-medium leading-tight text-[10px]">${art.join('\n')}</pre>` +
+        `<div class="text-[11px] leading-relaxed space-y-1">` +
+        `<div class="text-brass font-medium">${heading}</div>` +
+        `<div class="text-paper/85">A bespectacled field mouse tests the arched oak vault with a brass skeleton key while the British Red Fox inspects every seam through a loupe — Red Team probing meets Blue Team chain-of-custody.</div>` +
+        `<div class="text-[10px] text-mineral">Coordinates: 51.548°N, 0.369°W (Northolt, London) · Lock SHA-256: ${seal.slice(0, 16)}…</div>` +
+        `<div class="text-[10px] text-paper/50">Tip: run <span class="text-phosphor">vault inspect</span> or <span class="text-phosphor">chase</span> to animate the centerpiece on stage.</div>` +
+        `</div></div>`
+      );
+      playSfx(['E5', 'G#5', 'B5']);
+      reportClue('shell', 'Inspected Atelier Fox & Vault');
+    }
+
+    reg('vault', {
+      usage: 'vault [inspect]',
+      description: 'Inspect the Red Fox & Oak Vault centerpiece',
+      handler: (args, ctx) => runVaultEasterEgg(args, ctx, 'vault'),
+    });
+
+    reg('fox', {
+      usage: 'fox [inspect]',
+      description: 'Red Fox Investigator Easter egg (alias of vault)',
+      handler: (args, ctx) => runVaultEasterEgg(args, ctx, 'fox'),
     });
   }
 
@@ -3803,14 +3883,14 @@
         el.classList.toggle('border-phosphor', active && tone === 'done');
         el.classList.toggle('text-phosphor', active && tone === 'done');
         el.classList.toggle('bg-phosphor/10', active && tone === 'done');
-        el.classList.toggle('border-blush', active && tone !== 'done');
-        el.classList.toggle('text-blush', active && tone !== 'done');
+        el.classList.toggle('border-brass', active && tone !== 'done');
+        el.classList.toggle('text-brass', active && tone !== 'done');
         el.classList.toggle('bg-paper/10', active && tone !== 'done');
         el.classList.toggle('border-paper/25', !active);
         el.classList.toggle('text-paper/80', !active);
         if (dot) {
           dot.className = active
-            ? `w-1.5 h-1.5 rounded-full ${tone === 'done' ? 'bg-phosphor' : 'bg-blush'}`
+            ? `w-1.5 h-1.5 rounded-full ${tone === 'done' ? 'bg-phosphor' : 'bg-brass'}`
             : 'w-1.5 h-1.5 rounded-full bg-paper/45';
         }
       });
@@ -3839,7 +3919,7 @@
           note: 'E5',
           l1: '01 UI/XML // Activity.onCreate() → viewModel.fetchManifest()',
           l2: 'Collecting StateFlow<UiState.Loading> on Main dispatcher',
-          cls: 'text-blush',
+          cls: 'text-brass',
         },
         {
           delay: fast ? 0 : 420,
@@ -3848,7 +3928,7 @@
           note: 'G5',
           l1: '02 COROUTINE // viewModelScope.launch(Dispatchers.IO) { repo.getEvidence() }',
           l2: 'Structured concurrency active — UI thread 0ms blocked',
-          cls: 'text-blush',
+          cls: 'text-brass',
         },
         {
           delay: fast ? 0 : 860,
@@ -4115,7 +4195,7 @@
         const selected = k === modKey;
         if (g && selected) g.classList.remove('opacity-45');
         if (rect) {
-          rect.setAttribute('stroke', selected ? '#C8F560' : 'rgba(244,239,232,0.22)');
+          rect.setAttribute('stroke', selected ? '#C8F560' : 'rgba(245,240,230,0.22)');
           rect.setAttribute('stroke-width', selected ? '1.8' : '1');
         }
         if (ln && selected) ln.setAttribute('stroke', '#C8F560');
@@ -4150,7 +4230,7 @@
         const domain = currentDomain();
         const data = buildModuleData(domain);
         const payload = {
-          schema: 'benjamin.md/osint-insight/v1',
+          schema: 'benjamin.christy/osint-insight/v1',
           exported_at_utc: new Date().toISOString(),
           target_domain: domain,
           self_hosted: true,

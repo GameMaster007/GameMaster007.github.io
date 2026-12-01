@@ -1,28 +1,32 @@
 /* ============================================================================
- * BENJAMIN.md — Phase 3 Theatrical Studio Photography & Tactile Surface Edition
- * Venetian Plaster Walls, Travertine Stone, Grounded Hero Diorama, Volumetric
- * Spotlight, Photorealistic Index Deck, Magritte Break Room, Impasto Oil Cloud
- * Outro, Forensic X-Ray HUD & A4 Print CV
+ * BENJAMIN CHRISTY — Phase 12 London Archival Atelier Visual Craft Stylesheet
+ * British Racing Emerald Plaster, Portland Limestone, Fox & Vault Diorama,
+ * Fresnel Volumetric Spotlight, Charcoal Index Deck, Kintsugi Vault, Greenwich
+ * Brass Armillary Observatory, Forensic X-Ray HUD & A4 Print CV
  * Owned exclusively by @visuals-dev
  * ============================================================================ */
 
 :root {
   --ink: #1C1A1B;
-  --paper: #F4EFE8;
+  --paper: #F5F0E6;
   --cream: #EAE2D5;
-  --travertine: #D5C8B7;
-  --cobalt: #0B41C2;
-  --signal: #FC4109;
-  --blush: #F3C4D0;
-  --ochre: #C7963C;
-  --mineral: #5D9DC5;
-  --blueprint: #12275C;
-  --sage: #A8B872;
-  --terracotta: #C85A2C;
-  --obsidian: #1B191B;
-  --crimson-ink: #181315;
+  --travertine: #DDD3C2;
+  --emerald: #0E3A2F;
+  --cobalt: #0E3A2F;
+  --indigo: #15284C;
+  --charcoal: #1D2024;
+  --signal: #C83226;
+  --brass: #E5A93C;
+  --blush: #E5A93C;
+  --ochre: #A63D2B;
+  --mineral: #5E8A87;
+  --blueprint: #14293D;
+  --sage: #DDD3C2;
+  --terracotta: #A63D2B;
+  --obsidian: #14191F;
+  --crimson-ink: #171316;
   --phosphor: #C8F560;
-  --midnight: #161A30;
+  --midnight: #0E1522;
 
   --f-display: "Bricolage Grotesque", system-ui, sans-serif;
   --f-serif: "Instrument Serif", Georgia, serif;
@@ -38,9 +42,9 @@
  * ============================================================================ */
 
 html {
-  background-color: var(--cobalt);
+  background-color: var(--emerald);
   scrollbar-width: thin;
-  scrollbar-color: rgba(244, 239, 232, 0.28) var(--ink);
+  scrollbar-color: rgba(245, 240, 230, 0.28) var(--ink);
 }
 
 ::-webkit-scrollbar {
@@ -86,14 +90,18 @@ html {
   outline-offset: 3px;
 }
 
-[data-hud="light"] :focus-visible,
+[data-hud="light"] :focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+
 #index-overlay :focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--brass);
   outline-offset: 3px;
 }
 
 /* ============================================================================
- * 2. HAND-TROWELED VENETIAN PLASTER WALLS & TRAVERTINE STONE MATERIALITY
+ * 2. HAND-TROWELED VENETIAN PLASTER WALLS & PORTLAND LIMESTONE MATERIALITY
  * Zero flat digital hex surfaces — organic lime plaster light + micro-grain
  * ============================================================================ */
 
@@ -110,53 +118,69 @@ html {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.028' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)' opacity='1'/%3E%3C/svg%3E");
 }
 
-.plaster-cobalt {
+.plaster-cobalt,
+.plaster-emerald {
   background:
-    radial-gradient(ellipse 75% 65% at 52% 38%, rgba(34, 96, 238, 0.55) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 50% at 15% 78%, rgba(6, 36, 122, 0.42) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 60% at 88% 22%, rgba(28, 86, 224, 0.32) 0%, transparent 68%),
-    #0B41C2;
+    radial-gradient(ellipse 75% 65% at 52% 38%, rgba(28, 96, 77, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 78%, rgba(6, 30, 23, 0.52) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 60% at 88% 22%, rgba(22, 82, 66, 0.36) 0%, transparent 68%),
+    #0E3A2F;
 }
 
-.plaster-ochre {
+.plaster-ochre,
+.plaster-terracotta {
   background:
-    radial-gradient(ellipse 80% 65% at 28% 24%, rgba(224, 178, 92, 0.45) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 65% at 82% 84%, rgba(154, 108, 34, 0.42) 0%, transparent 70%),
-    #C7963C;
+    radial-gradient(ellipse 80% 65% at 28% 24%, rgba(204, 96, 68, 0.44) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 65% at 82% 84%, rgba(114, 34, 22, 0.48) 0%, transparent 70%),
+    #A63D2B;
+}
+
+.plaster-charcoal {
+  background:
+    radial-gradient(ellipse 78% 62% at 26% 18%, rgba(56, 62, 70, 0.46) 0%, transparent 65%),
+    radial-gradient(ellipse 68% 60% at 82% 82%, rgba(14, 16, 20, 0.52) 0%, transparent 70%),
+    #1D2024;
+}
+
+.plaster-indigo {
+  background:
+    radial-gradient(ellipse 74% 62% at 32% 24%, rgba(38, 68, 124, 0.46) 0%, transparent 66%),
+    radial-gradient(ellipse 66% 58% at 82% 80%, rgba(10, 20, 44, 0.52) 0%, transparent 70%),
+    #15284C;
 }
 
 .plaster-mineral {
   background:
-    radial-gradient(ellipse 72% 60% at 30% 25%, rgba(124, 180, 214, 0.42) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 55% at 80% 70%, rgba(56, 108, 146, 0.35) 0%, transparent 70%),
-    #5D9DC5;
+    radial-gradient(ellipse 72% 60% at 30% 25%, rgba(126, 174, 170, 0.4) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 80% 70%, rgba(46, 84, 82, 0.38) 0%, transparent 70%),
+    #5E8A87;
 }
 
 .plaster-obsidian {
   background:
-    radial-gradient(ellipse 70% 55% at 50% 18%, rgba(54, 48, 52, 0.45) 0%, transparent 68%),
-    #1B191B;
+    radial-gradient(ellipse 70% 55% at 50% 18%, rgba(36, 48, 62, 0.45) 0%, transparent 68%),
+    #14191F;
 }
 
 .plaster-crimson {
   background:
     radial-gradient(ellipse 65% 55% at 75% 30%, rgba(68, 22, 26, 0.45) 0%, transparent 65%),
-    #181315;
+    #171316;
 }
 
 .plaster-cream {
   background:
-    radial-gradient(ellipse 80% 55% at 25% 20%, rgba(247, 241, 232, 0.65) 0%, transparent 65%),
-    linear-gradient(180deg, #EAE2D5 0%, #EAE2D5 78%, #DFD2C5 78.05%, #DFD2C5 100%);
+    radial-gradient(ellipse 80% 55% at 25% 20%, rgba(248, 243, 234, 0.65) 0%, transparent 65%),
+    linear-gradient(180deg, #EAE2D5 0%, #EAE2D5 78%, #DFD4C4 78.05%, #DFD4C4 100%);
 }
 
-/* Seamless honed travertine stone floor (zero vertical striping) */
+/* Seamless honed Portland Limestone floor (zero vertical striping) */
 .stone-travertine {
   background:
-    radial-gradient(ellipse 90% 110% at 50% 0%, rgba(168, 152, 132, 0.34) 0%, transparent 64%),
-    radial-gradient(ellipse 70% 80% at 78% 65%, rgba(242, 232, 218, 0.42) 0%, transparent 70%),
-    linear-gradient(180deg, #C9BAA6 0%, #D5C8B7 24%, #DDD1C1 100%);
-  box-shadow: inset 0 22px 32px -20px rgba(28, 26, 27, 0.32);
+    radial-gradient(ellipse 90% 110% at 50% 0%, rgba(164, 148, 128, 0.32) 0%, transparent 64%),
+    radial-gradient(ellipse 70% 80% at 78% 65%, rgba(246, 239, 228, 0.46) 0%, transparent 70%),
+    linear-gradient(180deg, #D1C5B2 0%, #DDD3C2 24%, #E5DDD0 100%);
+  box-shadow: inset 0 22px 32px -20px rgba(28, 26, 27, 0.3);
 }
 
 .stone-travertine::after {
@@ -206,8 +230,8 @@ html {
   width: 11px;
   height: 11px;
   border-radius: 999px;
-  background: var(--signal);
-  box-shadow: 0 0 18px rgba(252, 65, 9, 0.45);
+  background: var(--brass);
+  box-shadow: 0 0 18px rgba(229, 169, 60, 0.52);
   pointer-events: none;
   z-index: 42;
   opacity: 0;
@@ -217,7 +241,7 @@ html {
 }
 
 #signal-dot.is-active {
-  opacity: 0.92;
+  opacity: 0.94;
   pointer-events: auto;
 }
 
@@ -226,7 +250,7 @@ html {
   position: absolute;
   inset: -6px;
   border-radius: 999px;
-  border: 1px solid rgba(252, 65, 9, 0.7);
+  border: 1px solid rgba(229, 169, 60, 0.78);
   opacity: 0;
   transform: scale(0.7);
   pointer-events: none;
@@ -264,7 +288,7 @@ body[data-hud="light"] #top-chrome {
 
 body.index-open #top-chrome {
   z-index: 75;
-  color: var(--ink) !important;
+  color: var(--paper) !important;
 }
 
 /* Minimalist Architectural B. Monogram Emblem (adapts cleanly to dark/light rooms) */
@@ -276,8 +300,8 @@ body.index-open #top-chrome {
 
 #brand-pill:hover .hud-monogram {
   transform: translateY(-1px);
-  border-color: var(--signal);
-  background-color: rgba(252, 65, 9, 0.08);
+  border-color: var(--brass);
+  background-color: rgba(229, 169, 60, 0.12);
 }
 
 #hud-crumb {
@@ -286,27 +310,52 @@ body.index-open #top-chrome {
 }
 
 #hud-crumb.is-visible {
-  opacity: 0.72;
+  opacity: 0.78;
   transform: translate3d(0, 0, 0);
 }
 
 #hud-dot,
 #hero-signal-dot {
-  box-shadow: 0 0 0 0 rgba(252, 65, 9, 0.45);
+  background-color: var(--brass);
+  box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.48), 0 0 14px rgba(229, 169, 60, 0.38);
   animation: signalBreath 3.2s ease-in-out infinite;
 }
 
 @keyframes signalBreath {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(252, 65, 9, 0.42); }
-  50% { box-shadow: 0 0 0 6px rgba(252, 65, 9, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.45), 0 0 12px rgba(229, 169, 60, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(229, 169, 60, 0), 0 0 18px rgba(229, 169, 60, 0.52); }
+}
+
+/* Sharp rectangular Swiss archival index tab (zero rounded-full blush pill) */
+#index-open-btn {
+  border-radius: 2px;
+  border-color: rgba(28, 26, 27, 0.25);
+  transition: background-color 0.28s var(--ease-expo), border-color 0.28s ease, color 0.28s ease, transform 0.28s var(--ease-expo);
+}
+
+#index-open-btn:hover {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+body.index-open #index-open-btn {
+  background-color: var(--brass);
+  border-color: var(--brass);
+  color: var(--ink);
 }
 
 #index-open-btn.is-open .index-bars span:first-child {
-  transform: translateY(2.75px) rotate(45deg);
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+#index-open-btn.is-open .index-bars span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
 }
 
 #index-open-btn.is-open .index-bars span:last-child {
-  transform: translateY(-2.75px) rotate(-45deg);
+  transform: translateY(-4.5px) rotate(-45deg);
 }
 
 /* Minimal Header Sound Wave Toggle (#top-sfx-btn + 3 delicate bars) */
@@ -523,8 +572,8 @@ body.at-end #scroll-cue {
 }
 
 /* ============================================================================
- * 5. ROOM 00: THEATRICAL STUDIO HERO DIORAMA & INTERACTIVE LAMP SPOTLIGHT
- * Modeled directly on human-md.ai's grounded architectural gallery composition
+ * 5. ROOM 00: LONDON ARCHIVAL ATELIER HERO DIORAMA & FRESNEL SPOTLIGHT
+ * Grounded architectural gallery composition on British Racing Emerald plaster
  * ============================================================================ */
 
 /* Warm Editorial Mode-Switch Shutter (240ms crossfade on watch <-> read .md) */
@@ -550,7 +599,7 @@ body.mode-transitioning #read-view {
 }
 
 .hero-title-stage {
-  text-shadow: 0 10px 36px rgba(7, 30, 102, 0.32);
+  text-shadow: 0 10px 36px rgba(6, 22, 18, 0.36);
 }
 
 .hero-letter,
@@ -628,7 +677,7 @@ body.mode-transitioning #read-view {
   opacity: 1;
 }
 
-/* Magnifying glass glint spark during Tom & Jerry chase */
+/* Magnifying glass glint spark during Fox & Vault sprint */
 .chase-loupe-glint {
   position: absolute;
   left: 50%;
@@ -683,11 +732,11 @@ body.mode-transitioning #read-view {
 }
 
 #scene-hero.lamp-lit .hero-prop-figure img {
-  filter: drop-shadow(-8px 10px 18px rgba(10, 22, 68, 0.32)) brightness(1.06) contrast(1.03);
+  filter: drop-shadow(-8px 10px 18px rgba(6, 22, 18, 0.36)) brightness(1.06) contrast(1.03);
 }
 
 #scene-hero.lamp-lit .hero-prop-lamp img {
-  filter: drop-shadow(-6px 8px 18px rgba(255, 214, 120, 0.28)) brightness(1.05);
+  filter: drop-shadow(-6px 8px 18px rgba(229, 169, 60, 0.32)) brightness(1.05);
 }
 
 /* Three Grounded Interactive Studio Props Layer */
@@ -744,7 +793,7 @@ body.mode-transitioning #read-view {
   pointer-events: none;
 }
 
-/* Desktop theatrical placement (Tom & Jerry centered prominently under BENJAMIN.md, clear of floor manifesto) */
+/* Desktop theatrical placement (Fox & Vault centered prominently under BENJAMIN ● christy, clear of floor manifesto) */
 .hero-prop-table {
   left: clamp(-10px, 0.5vw, 20px);
   bottom: 11%;
@@ -759,7 +808,7 @@ body.mode-transitioning #read-view {
 }
 
 .hero-prop-table img {
-  filter: drop-shadow(10px 12px 22px rgba(10, 22, 68, 0.24));
+  filter: drop-shadow(10px 12px 22px rgba(6, 22, 18, 0.28));
   transform-origin: 50% 88%;
   animation: fernBreeze 6.8s ease-in-out infinite;
 }
@@ -774,35 +823,34 @@ body.mode-transitioning #read-view {
   transform: translateY(-3px) rotate(0deg);
 }
 
-.hero-prop-figure,
-.hero-prop-tom-jerry {
-  left: 51.5%;
+.hero-prop-figure {
+  left: 51%;
   right: auto;
   bottom: 19.5%;
-  width: clamp(460px, 50vw, 760px);
+  width: clamp(420px, 44vw, 660px);
   height: auto;
   cursor: pointer;
   transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0);
 }
 
-.hero-prop-tom-jerry img {
+.hero-prop-figure img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 20px rgba(10, 22, 68, 0.26));
-  animation: tomJerryIdle 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 12px 22px rgba(6, 22, 18, 0.3));
+  animation: foxVaultIdle 4.8s ease-in-out infinite;
 }
 
-@keyframes tomJerryIdle {
+@keyframes foxVaultIdle {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-2.5px); }
 }
 
-.hero-prop-tom-jerry:hover img,
-.hero-prop-tom-jerry.is-hopping img {
+.hero-prop-figure:hover img,
+.hero-prop-figure.is-hopping img {
   animation-play-state: paused;
 }
 
-.hero-prop-tom-jerry:hover img {
+.hero-prop-figure:hover img {
   transform: translateY(-3px);
 }
 
@@ -820,7 +868,7 @@ body.mode-transitioning #read-view {
   transition: transform 0.35s var(--ease-expo), opacity 0.35s ease;
 }
 
-@keyframes tomJerryHop {
+@keyframes foxVaultHop {
   0%   { transform: translateY(0) scale(1); }
   32%  { transform: translateY(-16px) scale(1.02); }
   62%  { transform: translateY(2px) scale(0.99); }
@@ -828,23 +876,23 @@ body.mode-transitioning #read-view {
   100% { transform: translateY(0) scale(1); }
 }
 
-.hero-prop-tom-jerry.is-hopping img {
-  animation: tomJerryHop 0.52s var(--ease-expo);
+.hero-prop-figure.is-hopping img {
+  animation: foxVaultHop 0.52s var(--ease-expo);
 }
 
-.hero-prop-tom-jerry.is-hopping .hero-prop-shadow-wide {
+.hero-prop-figure.is-hopping .hero-prop-shadow-wide {
   transform: translateX(-50%) scaleX(0.9);
   opacity: 0.55;
 }
 
-/* Playful travertine dust puff particles spawned during Tom & Jerry chase */
+/* Playful limestone dust puff particles spawned during Fox & Vault sprint */
 .chase-dust-puff {
   position: absolute;
   bottom: 4%;
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(244, 239, 232, 0.85) 0%, rgba(213, 200, 183, 0.35) 55%, transparent 75%);
+  background: radial-gradient(circle, rgba(245, 240, 230, 0.85) 0%, rgba(221, 211, 194, 0.35) 55%, transparent 75%);
   pointer-events: none;
   z-index: 4;
   animation: chaseDustPuff 0.56s var(--ease-expo) forwards;
@@ -876,14 +924,14 @@ body.mode-transitioning #read-view {
 }
 
 .hero-prop-lamp img {
-  filter: drop-shadow(-10px 10px 22px rgba(10, 22, 68, 0.26));
+  filter: drop-shadow(-10px 10px 22px rgba(6, 22, 18, 0.3));
 }
 
 .hero-prop-lamp:hover img {
   transform: translateY(-3px);
 }
 
-/* Travertine Floor Manifesto Positioning (Desktop: crisp single-line block centered below Tom & Jerry) */
+/* Portland Limestone Floor Manifesto Positioning (Desktop: crisp block centered below Fox & Vault) */
 .hero-floor-manifesto {
   margin-left: auto;
   margin-right: auto;
@@ -899,10 +947,9 @@ body.mode-transitioning #read-view {
     left: -26px;
     bottom: 13.5%;
   }
-  .hero-prop-figure,
-  .hero-prop-tom-jerry {
+  .hero-prop-figure {
     left: 50%;
-    width: clamp(380px, 56vw, 520px);
+    width: clamp(340px, 50vw, 450px);
     bottom: 24%;
   }
   .hero-prop-lamp {
@@ -918,7 +965,7 @@ body.mode-transitioning #read-view {
   }
 }
 
-/* Mobile framing (< 768px — e.g. 360x800, 390x844): prominent centered Tom & Jerry + arched lamp above travertine manifesto */
+/* Mobile framing (< 768px — e.g. 360x800, 390x844): prominent centered Fox & Vault + Fresnel lamp above limestone manifesto */
 @media (max-width: 767px) {
   .hero-wall-plane {
     height: 67% !important;
@@ -935,12 +982,11 @@ body.mode-transitioning #read-view {
   .hero-prop-table {
     display: none;
   }
-  .hero-prop-figure,
-  .hero-prop-tom-jerry {
-    left: 46%;
-    width: min(84vw, 345px);
+  .hero-prop-figure {
+    left: 44%;
+    width: min(76vw, 290px);
     height: auto;
-    bottom: 29.5%;
+    bottom: 31%;
   }
   .hero-prop-lamp {
     height: 44vh;
@@ -958,23 +1004,23 @@ body.mode-transitioning #read-view {
   }
 }
 
-/* Narrow phone single-line Hero wordmark guarantee (360px - 479px) */
+/* Narrow phone single-line Hero wordmark guarantee (360px - 479px) for BENJAMIN ● christy */
 @media (max-width: 479px) {
   .hero-wordmark {
     flex-wrap: nowrap !important;
     white-space: nowrap;
   }
   .hero-wordmark > span:first-child {
-    font-size: clamp(2.15rem, 11.2vw, 3.35rem) !important;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.75rem, 8.6vw, 2.55rem) !important;
+    letter-spacing: -0.048em;
   }
   .hero-wordmark .hero-md {
-    font-size: clamp(1.85rem, 9.2vw, 2.85rem) !important;
+    font-size: clamp(1.75rem, 8.4vw, 2.45rem) !important;
   }
   #hero-signal-dot {
-    width: 0.62rem !important;
-    height: 0.62rem !important;
-    margin-inline: 0.36rem !important;
+    width: 0.56rem !important;
+    height: 0.56rem !important;
+    margin-inline: 0.34rem !important;
   }
 }
 
@@ -1158,12 +1204,12 @@ body.mode-transitioning #read-view {
   box-shadow: 0 10px 26px -10px rgba(252, 65, 9, 0.35);
 }
 
-/* Room 03 Magritte Full-Bleed Invisible Interactive Hotspots (subtle reticle on hover/focus ONLY) */
+/* Room 03 Kintsugi Vault Invisible Interactive Hotspots (razor-sharp dark+ivory reticle on Portland Limestone) */
 .magritte-hotspot {
   background: transparent;
   border: 0;
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: 16px;
   transition: box-shadow 0.4s var(--ease-expo), background-color 0.4s ease;
 }
 
@@ -1176,7 +1222,8 @@ body.mode-transitioning #read-view {
   position: absolute;
   inset: -4px;
   border-radius: inherit;
-  border: 1px dashed rgba(244, 239, 232, 0.65);
+  border: 1.5px dashed rgba(28, 26, 27, 0.62);
+  box-shadow: 0 0 0 1px rgba(245, 240, 230, 0.55);
   opacity: 0;
   transform: scale(0.94);
   transition: opacity 0.35s var(--ease-expo), transform 0.4s var(--ease-expo);
@@ -1185,14 +1232,15 @@ body.mode-transitioning #read-view {
 
 .magritte-hotspot:hover::after,
 .magritte-hotspot:focus-visible::after {
-  opacity: 0.85;
+  opacity: 0.92;
   transform: scale(1);
 }
 
 .magritte-hotspot.is-pulsing::after {
   opacity: 1;
-  border-color: var(--phosphor);
-  transform: scale(1.12);
+  border-color: var(--brass);
+  box-shadow: 0 0 18px rgba(229, 169, 60, 0.45);
+  transform: scale(1.1);
 }
 
 .studio-plate {
@@ -1234,11 +1282,11 @@ body.mode-transitioning #read-view {
 }
 
 #build-art-plate[data-active-slab="0"] {
-  border-color: rgba(11, 65, 194, 0.55);
+  border-color: rgba(14, 58, 47, 0.58);
 }
 
 #build-art-plate[data-active-slab="1"] {
-  border-color: rgba(252, 65, 9, 0.55);
+  border-color: rgba(200, 50, 38, 0.58);
 }
 
 #build-art-plate[data-active-slab="1"] img {
@@ -1302,19 +1350,19 @@ body.mode-transitioning #read-view {
   border-color: var(--signal);
 }
 
-/* Room 03: Full-Bleed Magritte Break Room Backdrop Ken Burns + Pointer Parallax */
+/* Room 03: Full-Bleed Kintsugi Vault Backdrop Ken Burns + Pointer Parallax */
 .break-room-backdrop {
   transform: scale(var(--kb-scale, 1.05)) translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0);
   will-change: transform;
   transition: transform 0.25s ease-out;
 }
 
-/* Floating emerald cryptographic pulse ring spawned on padlock hotspot click */
+/* Floating solid-brass cryptographic pulse ring spawned on padlock hotspot click */
 .magritte-lock-ripple {
   position: absolute;
   border-radius: 999px;
-  border: 1.5px solid rgba(200, 245, 96, 0.85);
-  box-shadow: 0 0 18px rgba(200, 245, 96, 0.35);
+  border: 1.5px solid rgba(229, 169, 60, 0.92);
+  box-shadow: 0 0 18px rgba(229, 169, 60, 0.42);
   pointer-events: none;
   z-index: 25;
   animation: magritteLockPulse 0.85s var(--ease-expo) forwards;
@@ -1331,7 +1379,7 @@ body.mode-transitioning #read-view {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  border: 1px solid rgba(252, 65, 9, 0.55);
+  border: 1px solid rgba(229, 169, 60, 0.62);
   pointer-events: none;
   z-index: 65;
   transform: translate(-50%, -50%) scale(0.4);
@@ -1347,17 +1395,17 @@ body.mode-transitioning #read-view {
   background:
     linear-gradient(
       96deg,
-      rgba(168, 184, 114, 0.88) 0%,
-      rgba(168, 184, 114, 0.72) 25%,
-      rgba(168, 184, 114, 0.24) 40%,
-      rgba(168, 184, 114, 0) 54%
+      rgba(221, 211, 194, 0.92) 0%,
+      rgba(221, 211, 194, 0.78) 26%,
+      rgba(221, 211, 194, 0.28) 42%,
+      rgba(221, 211, 194, 0) 56%
     ),
     linear-gradient(
       180deg,
-      rgba(168, 184, 114, 0.24) 0%,
-      transparent 20%,
+      rgba(221, 211, 194, 0.34) 0%,
+      transparent 18%,
       transparent 82%,
-      rgba(124, 48, 22, 0.36) 100%
+      rgba(28, 26, 27, 0.26) 100%
     );
 }
 
@@ -1365,9 +1413,9 @@ body.mode-transitioning #read-view {
   .break-room-scrim {
     background: linear-gradient(
       180deg,
-      rgba(168, 184, 114, 0.86) 0%,
-      rgba(168, 184, 114, 0.42) 45%,
-      rgba(124, 48, 22, 0.58) 100%
+      rgba(221, 211, 194, 0.9) 0%,
+      rgba(221, 211, 194, 0.48) 46%,
+      rgba(28, 26, 27, 0.42) 100%
     );
   }
 }
@@ -1385,12 +1433,12 @@ body.mode-transitioning #read-view {
     to bottom,
     transparent 0px,
     transparent 35px,
-    rgba(11, 65, 194, 0.085) 35px,
-    rgba(11, 65, 194, 0.085) 36px
+    rgba(14, 58, 47, 0.085) 35px,
+    rgba(14, 58, 47, 0.085) 36px
   );
 }
 
-/* Scroll-drawn crimson vertical ledger margin rule */
+/* Scroll-drawn lacquer crimson vertical ledger margin rule */
 .ledger-margin-draw {
   display: none;
 }
@@ -1403,7 +1451,7 @@ body.mode-transitioning #read-view {
     bottom: 0;
     left: clamp(2rem, 6vw, 5.5rem);
     width: 1px;
-    background: rgba(252, 65, 9, 0.38);
+    background: rgba(200, 50, 38, 0.38);
     transform-origin: top center;
     transform: scaleY(0);
     pointer-events: none;
@@ -1498,151 +1546,139 @@ body.mode-transitioning #read-view {
 }
 
 /* ============================================================================
- * 8. ROOM 08: LONDON MIDNIGHT OUTRO — PHOTOREALISTIC MOON & IMPASTO OIL CLOUDS
- * Modeled directly on human-md.ai/11_scroll_99pct.png
+ * 8. ROOM 08: THAMES MIDNIGHT OBSERVATORY — GREENWICH BRASS ARMILLARY SPHERE
  * ============================================================================ */
 
 .outro-sky-room {
   background: radial-gradient(
-    ellipse 85% 65% at 82% 16%,
-    #212746 0%,
-    #161A30 56%,
-    #101325 100%
+    ellipse 85% 65% at 78% 22%,
+    #18253A 0%,
+    #0E1522 56%,
+    #090E18 100%
   );
 }
 
-/* Glowing photorealistic full moon blended seamlessly via radial mask + screen (zero square seam) */
-.outro-moon {
+/* Clickable Greenwich Brass Armillary Sphere & Hairline Celestial Meridian Ring */
+.outro-astrolabe-wrap {
   position: absolute;
-  top: clamp(72px, 10vh, 112px);
-  right: clamp(24px, 5vw, 72px);
-  width: clamp(140px, 15.5vw, 220px);
-  height: auto;
-  border-radius: 9999px;
-  mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(circle, #000 46%, transparent 69%);
-  mask-image: radial-gradient(circle, #000 46%, transparent 69%);
+  top: clamp(64px, 9.5vh, 114px);
+  right: clamp(24px, 5.5vw, 96px);
+  width: clamp(200px, 22.5vw, 330px);
+  aspect-ratio: 1 / 1;
   z-index: 4;
-  opacity: 0.96;
-  transition: filter 0.45s var(--ease-expo), opacity 0.35s ease;
-}
-
-.outro-moon:hover {
-  filter: brightness(1.12);
-}
-
-.outro-moon.is-shimmering {
-  filter: brightness(1.25);
-}
-
-/* Ambient drifting blush-pink impasto oil clouds */
-.outro-cloud {
-  position: absolute;
-  z-index: 3;
-  height: auto;
-  will-change: transform;
-  opacity: 0.62;
-  filter: drop-shadow(0 18px 30px rgba(8, 10, 22, 0.36));
-}
-
-.outro-cloud-1 {
-  top: 7%;
-  left: -6%;
-  width: clamp(200px, 26vw, 390px);
-  opacity: 0.56;
-  animation: cloudFloatA 14s ease-in-out infinite;
-}
-
-.outro-cloud-2 {
-  top: 26%;
-  right: -5%;
-  width: clamp(220px, 28vw, 420px);
-  opacity: 0.5;
-  scale: -1 1;
-  animation: cloudFloatB 17s ease-in-out infinite;
-}
-
-.outro-cloud-3 {
-  bottom: 18%;
-  left: 56%;
-  width: clamp(180px, 22vw, 320px);
-  opacity: 0.42;
-  animation: cloudFloatA 19s ease-in-out infinite reverse;
-}
-
-@keyframes cloudFloatA {
-  0%, 100% { translate: 0px 0px; }
-  50% { translate: 10px -6px; }
-}
-
-@keyframes cloudFloatB {
-  0%, 100% { translate: 0px 0px; }
-  50% { translate: -12px 7px; }
-}
-
-/* Centerpiece Poetic Quote Over Thick-Impasto Blush-Pink Oil Cloud */
-.outro-cloud-banner {
-  position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1.5rem !important;
-  padding: clamp(1.5rem, 3.4vw, 2.9rem) clamp(2.1rem, 5vw, 4.7rem);
-  margin-left: -0.4rem;
+  border-radius: 9999px;
+  mix-blend-mode: screen;
+  transition: transform 0.55s var(--ease-expo);
 }
 
-@media (min-width: 640px) {
-  .outro-cloud-banner {
-    margin-top: 1.85rem !important;
-  }
-}
-
-.outro-cloud-hero-img {
+.outro-astrolabe-wrap::before {
+  content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 114%;
-  height: 152%;
-  max-width: none;
-  transform: translate(-50%, -48%);
-  animation: heroCloudDrift 11s ease-in-out infinite;
-  object-fit: fill;
+  inset: 12%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(229, 169, 60, 0.18) 0%,
+    rgba(229, 169, 60, 0.06) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.45s ease, transform 0.55s var(--ease-expo);
+}
+
+.outro-astrolabe-wrap:hover::before,
+.outro-astrolabe-wrap.is-shimmering::before {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.outro-meridian-svg {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
   z-index: 1;
-  filter: drop-shadow(0 24px 40px rgba(8, 10, 24, 0.45));
+  opacity: 0.86;
+  animation: meridianSlowSpin 90s linear infinite;
+  transition: opacity 0.4s ease;
 }
 
-@keyframes heroCloudDrift {
-  0%, 100% { translate: -5px 0px; }
-  50% { translate: 5px 0px; }
+.outro-astrolabe-wrap:hover .outro-meridian-svg {
+  opacity: 1;
 }
 
-.outro-cloud-quote {
-  color: var(--ink) !important;
-  text-shadow: 0 1px 12px rgba(243, 196, 208, 0.52);
+@keyframes meridianSlowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.outro-astrolabe {
+  position: relative;
+  z-index: 2;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  border-radius: 9999px;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+  mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+  filter: drop-shadow(0 0 26px rgba(229, 169, 60, 0.24));
+  animation: astrolabeBreath 6.5s ease-in-out infinite;
+  transition: filter 0.45s var(--ease-expo), opacity 0.35s ease;
+  will-change: transform, filter;
+}
+
+@keyframes astrolabeBreath {
+  0%, 100% { filter: drop-shadow(0 0 22px rgba(229, 169, 60, 0.22)) brightness(1); }
+  50% { filter: drop-shadow(0 0 34px rgba(229, 169, 60, 0.38)) brightness(1.07); }
+}
+
+.outro-astrolabe-wrap:hover .outro-astrolabe {
+  filter: drop-shadow(0 0 36px rgba(229, 169, 60, 0.44)) brightness(1.12);
+}
+
+.outro-astrolabe-wrap.is-shimmering .outro-astrolabe {
+  filter: drop-shadow(0 0 46px rgba(229, 169, 60, 0.65)) brightness(1.24);
+}
+
+/* Expanding brass meridian pulse ring on astrolabe click */
+.outro-meridian-pulse {
+  position: absolute;
+  inset: 6%;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(229, 169, 60, 0.78);
+  box-shadow: 0 0 22px rgba(229, 169, 60, 0.35);
+  pointer-events: none;
+  z-index: 3;
+  animation: astrolabePulseOut 0.9s var(--ease-expo) forwards;
+}
+
+@keyframes astrolabePulseOut {
+  0% { opacity: 0.92; transform: scale(0.84); }
+  100% { opacity: 0; transform: scale(1.48); }
+}
+
+@media (max-width: 1023px) and (min-width: 640px) {
+  .outro-astrolabe-wrap {
+    width: 196px;
+    top: 72px;
+    right: 28px;
+  }
 }
 
 @media (max-width: 639px) {
-  .outro-moon {
-    width: 114px;
-    top: 64px;
+  .outro-astrolabe-wrap {
+    width: 144px;
+    top: 68px;
     right: 16px;
+    opacity: 0.9;
   }
   .outro-quote-stage {
-    padding-top: 4.5rem;
-  }
-  .outro-cloud-1,
-  .outro-cloud-2,
-  .outro-cloud-3 {
-    opacity: 0.36;
-  }
-  .outro-cloud-banner {
-    margin-top: 1.35rem !important;
-    padding: 1.4rem 2.05rem;
-    margin-left: 0;
-  }
-  .outro-cloud-hero-img {
-    width: 122%;
-    height: 156%;
+    padding-top: 7.25rem;
   }
 }
 
@@ -1719,7 +1755,7 @@ body.mode-transitioning #read-view {
 #mount-file-hasher [data-dropzone="active"],
 .dropzone-active {
   border-color: var(--phosphor) !important;
-  background-color: rgba(11, 65, 194, 0.16) !important;
+  background-color: rgba(14, 58, 47, 0.24) !important;
   animation: dropzonePulse 1.4s ease-in-out infinite;
 }
 
@@ -2144,15 +2180,15 @@ body.reduced-motion-user .editorial-underline::after {
 }
 
 #scene-hero.lamp-dramatic .hero-wall-plane {
-  box-shadow: inset 0 0 180px rgba(5, 16, 58, 0.44);
+  box-shadow: inset 0 0 180px rgba(4, 18, 14, 0.5);
 }
 
 #scene-hero.lamp-dramatic .hero-prop-figure img {
-  filter: drop-shadow(-12px 14px 24px rgba(6, 16, 54, 0.46)) brightness(1.11) contrast(1.07);
+  filter: drop-shadow(-12px 14px 24px rgba(4, 18, 14, 0.5)) brightness(1.11) contrast(1.07);
 }
 
 #scene-hero.lamp-dramatic .hero-prop-lamp img {
-  filter: drop-shadow(-8px 10px 26px rgba(255, 206, 108, 0.46)) brightness(1.1);
+  filter: drop-shadow(-8px 10px 26px rgba(229, 169, 60, 0.5)) brightness(1.1);
 }
 
 /* Oak Table Brass Loupe Specular Shimmer Sweep */
@@ -2182,7 +2218,7 @@ body.reduced-motion-user .editorial-underline::after {
   100% { opacity: 0; transform: translate(-20%, -68%) scale(0.85) rotate(18deg); }
 }
 
-/* Ephemeral Mouse-Hole Silhouette during Tom & Jerry Double-Click Dash */
+/* Ephemeral Vault Arch Silhouette during Fox & Vault Double-Click Dash */
 .hero-mouse-hole {
   position: absolute;
   left: clamp(14%, 18vw, 24%);
@@ -2311,7 +2347,7 @@ body.reduced-motion-user .editorial-underline::after {
   100% { transform: translateY(115%); opacity: 0; }
 }
 
-/* Room 03 Magritte Archway Klein Cobalt Portal Hover Halo */
+/* Room 03 Sunlit Limestone Portal Hover Halo */
 #magritte-hotspot-arch {
   transition: box-shadow 0.48s var(--ease-expo), background-color 0.48s ease;
 }
@@ -2320,33 +2356,33 @@ body.reduced-motion-user .editorial-underline::after {
 #magritte-hotspot-arch:focus-visible {
   background: radial-gradient(
     ellipse 85% 90% at 50% 52%,
-    rgba(11, 65, 194, 0.18) 0%,
-    rgba(11, 65, 194, 0.06) 55%,
+    rgba(229, 169, 60, 0.2) 0%,
+    rgba(14, 58, 47, 0.08) 55%,
     transparent 82%
   );
   box-shadow:
-    inset 0 0 28px rgba(11, 65, 194, 0.42),
-    0 0 34px rgba(11, 65, 194, 0.48),
-    0 0 12px rgba(244, 239, 232, 0.22);
+    inset 0 0 28px rgba(229, 169, 60, 0.34),
+    0 0 32px rgba(14, 58, 47, 0.34),
+    0 0 12px rgba(245, 240, 230, 0.35);
   animation: archPortalHalo 2.2s ease-in-out infinite;
 }
 
 #magritte-hotspot-arch:hover::after,
 #magritte-hotspot-arch:focus-visible::after {
-  border-color: rgba(244, 239, 232, 0.78);
-  box-shadow: 0 0 18px rgba(11, 65, 194, 0.65);
+  border-color: rgba(14, 58, 47, 0.82);
+  box-shadow: 0 0 18px rgba(229, 169, 60, 0.52);
 }
 
 @keyframes archPortalHalo {
   0%, 100% {
     box-shadow:
-      inset 0 0 24px rgba(11, 65, 194, 0.36),
-      0 0 28px rgba(11, 65, 194, 0.42);
+      inset 0 0 24px rgba(229, 169, 60, 0.28),
+      0 0 28px rgba(14, 58, 47, 0.3);
   }
   50% {
     box-shadow:
-      inset 0 0 36px rgba(11, 65, 194, 0.56),
-      0 0 44px rgba(11, 65, 194, 0.62);
+      inset 0 0 36px rgba(229, 169, 60, 0.46),
+      0 0 42px rgba(14, 58, 47, 0.44);
   }
 }
 
@@ -2377,51 +2413,12 @@ body.reduced-motion-user .editorial-underline::after {
 }
 
 .tile-crack-svg path.crack-highlight {
-  stroke: rgba(244, 239, 232, 0.48);
-  stroke-width: 0.75;
+  stroke: rgba(229, 169, 60, 0.72);
+  stroke-width: 0.9;
 }
 
 @keyframes crackDraw {
   to { stroke-dashoffset: 0; }
-}
-
-/* Room 08 Realistic Lunar Phase Shadow Masks on #outro-moon-img */
-#outro-moon-img[data-moon-phase="0"] {
-  -webkit-mask-image: radial-gradient(circle, #000 46%, transparent 69%);
-  mask-image: radial-gradient(circle, #000 46%, transparent 69%);
-}
-
-#outro-moon-img[data-moon-phase="1"] {
-  -webkit-mask-image:
-    radial-gradient(circle, #000 46%, transparent 69%),
-    radial-gradient(circle at 14% 48%, transparent 25%, #000 46%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle, #000 46%, transparent 69%),
-    radial-gradient(circle at 14% 48%, transparent 25%, #000 46%);
-  mask-composite: intersect;
-}
-
-#outro-moon-img[data-moon-phase="2"] {
-  -webkit-mask-image:
-    radial-gradient(circle, #000 46%, transparent 69%),
-    linear-gradient(96deg, transparent 41%, #000 54%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle, #000 46%, transparent 69%),
-    linear-gradient(96deg, transparent 41%, #000 54%);
-  mask-composite: intersect;
-}
-
-#outro-moon-img[data-moon-phase="3"] {
-  -webkit-mask-image:
-    radial-gradient(circle, #000 46%, transparent 69%),
-    radial-gradient(circle at 36% 48%, transparent 38%, #000 54%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle, #000 46%, transparent 69%),
-    radial-gradient(circle at 36% 48%, transparent 38%, #000 54%);
-  mask-composite: intersect;
 }
 
 /* Subtle Scroll-Velocity Weight (±1.2deg max while scrolling, snaps cleanly to none at rest) */
@@ -2459,9 +2456,9 @@ body.reduced-motion-user #scene-github .repo-card {
 }
 
 /* ============================================================================
- * 12C. PHASE 8 — CURATED HERO GALLERY WALL & 12 LIVING STUDIO PROPS
- * Zero overlap with #top-chrome, #room-rail (>=52px), BENJAMIN ● md,
- * Tom & Jerry, floor lamp + tungsten cone, or travertine manifesto
+ * 12C. PHASE 8/12 — CURATED HERO GALLERY WALL & 12 LIVING STUDIO PROPS
+ * Zero overlap with #top-chrome, #room-rail (>=52px), BENJAMIN ● christy,
+ * Fox & Vault, Fresnel spotlight + tungsten cone, or limestone manifesto
  * ============================================================================ */
 
 /* 1. Architectural Baseboard Molding Seam along Wall / Floor Horizon */
@@ -2484,7 +2481,7 @@ body.reduced-motion-user #scene-github .repo-card {
   border-top: 1px solid rgba(255, 253, 248, 0.72);
   border-bottom: 1px solid rgba(28, 26, 27, 0.22);
   box-shadow:
-    0 -3px 10px rgba(7, 20, 66, 0.24),
+    0 -3px 10px rgba(4, 18, 14, 0.28),
     0 4px 10px -2px rgba(28, 26, 27, 0.22);
 }
 
@@ -2541,7 +2538,7 @@ body.reduced-motion-user #scene-github .repo-card {
   border-radius: 999px;
   transform: translateX(-50%);
   background: radial-gradient(circle at 35% 30%, #FFF2C2 0%, #C89B3C 58%, #775316 100%);
-  box-shadow: 0 2px 4px rgba(5, 16, 56, 0.55);
+  box-shadow: 0 2px 4px rgba(4, 18, 14, 0.55);
   z-index: 3;
 }
 
@@ -2571,8 +2568,8 @@ body.reduced-motion-user #scene-github .repo-card {
   box-shadow:
     inset 0 1px 0 rgba(255, 245, 224, 0.55),
     inset 0 -1px 2px rgba(72, 48, 22, 0.38),
-    10px 14px 24px -6px rgba(6, 18, 64, 0.54),
-    3px 5px 10px -2px rgba(6, 18, 64, 0.38);
+    10px 14px 24px -6px rgba(4, 18, 14, 0.56),
+    3px 5px 10px -2px rgba(4, 18, 14, 0.4);
   transform-origin: 50% -8px;
   transition: transform 0.65s cubic-bezier(0.22, 1.18, 0.36, 1), box-shadow 0.45s var(--ease-expo);
 }
@@ -3351,8 +3348,8 @@ body.reduced-motion-user #scene-github .repo-card {
   border-top: 1px solid rgba(28, 26, 27, 0.22);
   border-bottom: 1px solid rgba(28, 26, 27, 0.18);
   background-image:
-    radial-gradient(circle, rgba(11, 65, 194, 0.52) 1.3px, transparent 1.5px),
-    radial-gradient(circle, rgba(11, 65, 194, 0.52) 1.3px, transparent 1.5px);
+    radial-gradient(circle, rgba(21, 40, 76, 0.62) 1.3px, transparent 1.5px),
+    radial-gradient(circle, rgba(21, 40, 76, 0.62) 1.3px, transparent 1.5px);
   background-size: 16px 6px, 16px 6px;
   background-position: 0 2px, 0 calc(100% - 2px);
   background-repeat: repeat-x, repeat-x;
@@ -3448,14 +3445,18 @@ body[data-lighting="contrast"] #read-view {
 @media (prefers-reduced-motion: reduce) {
   .github-telegraph-tape > .github-telegraph-inner,
   .github-telegraph-tape .telegraph-tape-track,
-  .magritte-sunbeam {
+  .magritte-sunbeam,
+  .outro-meridian-svg,
+  .outro-astrolabe {
     animation: none !important;
   }
 }
 
 body.reduced-motion-user .github-telegraph-tape > .github-telegraph-inner,
 body.reduced-motion-user .github-telegraph-tape .telegraph-tape-track,
-body.reduced-motion-user .magritte-sunbeam {
+body.reduced-motion-user .magritte-sunbeam,
+body.reduced-motion-user .outro-meridian-svg,
+body.reduced-motion-user .outro-astrolabe {
   animation: none !important;
 }
 
@@ -3490,14 +3491,14 @@ summary,
   }
 
   body.scrolled-past-hero:not(.index-open)[data-hud="dark"] #top-chrome {
-    background: rgba(20, 22, 34, 0.78);
+    background: rgba(14, 21, 34, 0.82);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(244, 239, 232, 0.12);
+    border-bottom: 1px solid rgba(245, 240, 230, 0.14);
   }
 
   body.scrolled-past-hero:not(.index-open)[data-hud="light"] #top-chrome {
-    background: rgba(244, 239, 232, 0.86);
+    background: rgba(245, 240, 230, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(28, 26, 27, 0.12);
@@ -3510,9 +3511,9 @@ summary,
     border-bottom-color: transparent !important;
   }
 
-  /* Room 03 portrait framing: keep Magritte figure clearly visible above fracture tiles */
+  /* Room 03 portrait framing: center stepped pedestal, golden kintsugi cube & floating brass padlock */
   .break-room-backdrop {
-    object-position: 50% 24% !important;
+    object-position: 72% 38% !important;
   }
 
   /* Safe-area bottom clearance on hero scroll cue & modals */
@@ -3544,8 +3545,8 @@ summary,
 }
 
 /* ============================================================================
- * 12F. PHASE 11 — THE LIVING THEATRICAL FILM ENGINE (human-md.ai MECHANICS)
- * Stage Transition Veil, Watch/Scroll Toggle, Ochre Active Dot, Literalized
+ * 12F. PHASE 11/12 — THE LIVING THEATRICAL FILM ENGINE
+ * Stage Transition Veil, Tour/Scroll Toggle, Brass Active Dot, Literalized
  * Typography, Room 01B Horizontal Workbench Pan, Drafts Strip & Finale Dock
  * ============================================================================ */
 
@@ -3580,16 +3581,20 @@ summary,
   }
 }
 
-/* 2. Top-Right watch <-> scroll Cinema Toggle (#top-watch-btn) */
+/* 2. Top-Right tour <-> scroll Cinema Toggle (#top-watch-btn) */
 #top-watch-btn.is-watching {
   opacity: 1 !important;
-  color: var(--signal) !important;
+  color: var(--brass) !important;
   text-decoration: underline;
   text-underline-offset: 4px;
   font-weight: 600;
 }
 
-/* 3. Active Room Signal Dot Perched Inside Ochre Index (#index-active-dot) */
+body[data-hud="light"] #top-watch-btn.is-watching {
+  color: var(--signal) !important;
+}
+
+/* 3. Active Room Amber Brass Dot Perched Inside Architectural Charcoal Index (#index-active-dot) */
 .index-active-dot {
   position: absolute;
   top: 0;
@@ -3597,9 +3602,9 @@ summary,
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  background: var(--signal);
-  border: 2px solid #F3EAD8;
-  box-shadow: 0 0 0 4px rgba(252, 65, 9, 0.2), 0 3px 12px rgba(252, 65, 9, 0.58);
+  background: var(--brass);
+  border: 2px solid #F5F0E6;
+  box-shadow: 0 0 0 4px rgba(229, 169, 60, 0.24), 0 3px 14px rgba(229, 169, 60, 0.62);
   pointer-events: none;
   z-index: 8;
   opacity: 0;
@@ -3618,10 +3623,10 @@ summary,
 }
 
 .idx-card.is-current-room {
-  border-color: rgba(252, 65, 9, 0.72) !important;
+  border-color: rgba(229, 169, 60, 0.85) !important;
   box-shadow:
-    0 0 0 1px rgba(252, 65, 9, 0.32),
-    0 20px 38px -18px rgba(28, 26, 27, 0.5);
+    0 0 0 1.5px rgba(229, 169, 60, 0.42),
+    0 20px 38px -18px rgba(0, 0, 0, 0.62);
 }
 
 /* 4. Literalized Physical Typography (Rooms 01 & 03) */
@@ -3641,7 +3646,7 @@ summary,
 }
 
 .lit-hashes.is-lit {
-  text-shadow: 0 0 18px rgba(11, 65, 194, 0.22);
+  text-shadow: 0 0 18px rgba(14, 58, 47, 0.24);
 }
 
 .lit-strike {
@@ -3782,15 +3787,15 @@ summary,
   box-shadow: 0 6px 14px -6px rgba(28, 26, 27, 0.45);
 }
 
-/* 7. Room 08 Blush-Pink Chisel-Tip Highlighter Sweep (.ledger-highlight) */
+/* 7. Room 08 Amber Saffron Brass Architectural Chisel-Tip Highlighter Sweep (.ledger-highlight) */
 .ledger-highlight {
   position: relative;
   display: inline;
   background-image: linear-gradient(
     104deg,
-    rgba(243, 196, 208, 0.65) 0%,
-    rgba(243, 196, 208, 0.74) 62%,
-    rgba(248, 218, 152, 0.52) 100%
+    rgba(229, 169, 60, 0.3) 0%,
+    rgba(229, 169, 60, 0.38) 62%,
+    rgba(229, 169, 60, 0.22) 100%
   );
   background-repeat: no-repeat;
   background-position: 0 60%;
@@ -3807,22 +3812,22 @@ summary,
   --hl-draw: 100%;
 }
 
-/* 8. Room 08 Finale Protagonist Dot Target (#outro-dot-target) */
+/* 8. Room 08 Finale Protagonist Amber Brass Dot Target (#outro-dot-target) */
 .outro-dot-target {
   display: inline-block;
-  color: var(--signal);
+  color: var(--brass);
   transition: transform 0.52s var(--ease-expo), text-shadow 0.52s ease;
 }
 
 .outro-dot-target.is-docked {
   transform: scale(1.16);
-  text-shadow: 0 0 20px rgba(252, 65, 9, 0.75), 0 0 8px rgba(252, 65, 9, 0.52);
+  text-shadow: 0 0 22px rgba(229, 169, 60, 0.78), 0 0 8px rgba(229, 169, 60, 0.55);
   animation: outroDotDock 2.6s ease-in-out infinite;
 }
 
 @keyframes outroDotDock {
-  0%, 100% { transform: scale(1.12); text-shadow: 0 0 14px rgba(252, 65, 9, 0.6); }
-  50% { transform: scale(1.24); text-shadow: 0 0 26px rgba(252, 65, 9, 0.88); }
+  0%, 100% { transform: scale(1.12); text-shadow: 0 0 14px rgba(229, 169, 60, 0.62); }
+  50% { transform: scale(1.24); text-shadow: 0 0 28px rgba(229, 169, 60, 0.9); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3927,7 +3932,7 @@ body.reduced-motion-user .stage-transition-veil {
   #markdown-source h1 {
     font-size: 22pt !important;
     line-height: 1.1 !important;
-    color: #0B41C2 !important;
+    color: #0E3A2F !important;
     page-break-after: avoid;
     break-after: avoid;
   }
@@ -3947,7 +3952,7 @@ body.reduced-motion-user .stage-transition-veil {
   #markdown-source h3 {
     font-family: "JetBrains Mono", ui-monospace, monospace !important;
     font-size: 10pt !important;
-    color: #0B41C2 !important;
+    color: #0E3A2F !important;
     page-break-after: avoid;
     break-after: avoid;
   }
@@ -3959,13 +3964,13 @@ body.reduced-motion-user .stage-transition-veil {
   }
 
   #markdown-source p.italic {
-    border-left: 2pt solid #FC4109 !important;
+    border-left: 2pt solid #C83226 !important;
     padding-left: 0.65rem !important;
     color: #3F3B3D !important;
   }
 
   #markdown-source hr {
-    border-color: #D5C8B7 !important;
+    border-color: #DDD3C2 !important;
     margin: 0.7rem 0 !important;
   }
 }
