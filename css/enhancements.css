@@ -150,18 +150,12 @@ html {
     linear-gradient(180deg, #EAE2D5 0%, #EAE2D5 78%, #DFD2C5 78.05%, #DFD2C5 100%);
 }
 
-/* Warm grainy travertine stone floor */
+/* Seamless honed travertine stone floor (zero vertical striping) */
 .stone-travertine {
   background:
-    linear-gradient(180deg, rgba(168, 152, 132, 0.45) 0%, rgba(213, 200, 183, 0.1) 18%, rgba(224, 212, 196, 0.4) 100%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(130, 114, 96, 0.03) 0px,
-      rgba(130, 114, 96, 0.03) 140px,
-      rgba(255, 250, 242, 0.05) 140px,
-      rgba(255, 250, 242, 0.05) 280px
-    ),
-    #D5C8B7;
+    radial-gradient(ellipse 90% 110% at 50% 0%, rgba(168, 152, 132, 0.34) 0%, transparent 64%),
+    radial-gradient(ellipse 70% 80% at 78% 65%, rgba(242, 232, 218, 0.42) 0%, transparent 70%),
+    linear-gradient(180deg, #C9BAA6 0%, #D5C8B7 24%, #DDD1C1 100%);
   box-shadow: inset 0 22px 32px -20px rgba(28, 26, 27, 0.32);
 }
 
@@ -170,11 +164,11 @@ html {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.11;
   mix-blend-mode: multiply;
   background-repeat: repeat;
-  background-size: 260px 140px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140' viewBox='0 0 260 140'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.18' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='140' filter='url(%23t)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 420px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='180' viewBox='0 0 420 180'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.025 0.16' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='180' filter='url(%23t)' opacity='1'/%3E%3C/svg%3E");
 }
 
 /* ============================================================================
@@ -315,7 +309,126 @@ body.index-open #top-chrome {
   transform: translateY(-2.75px) rotate(-45deg);
 }
 
-/* Crisp dark hero-only scroll pill (fades out once scrolled > 140px) */
+/* Minimal Header Sound Wave Toggle (#top-sfx-btn + 3 delicate bars) */
+.top-sfx-btn .sfx-bar {
+  display: block;
+  width: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: height 0.28s var(--ease-expo), background-color 0.25s ease;
+}
+
+.top-sfx-btn .sfx-bar:nth-child(1) { height: 5px; }
+.top-sfx-btn .sfx-bar:nth-child(2) { height: 9px; }
+.top-sfx-btn .sfx-bar:nth-child(3) { height: 6px; }
+
+.top-sfx-btn.is-on {
+  opacity: 1;
+}
+
+.top-sfx-btn.is-on .sfx-bar {
+  animation: sfxBarWave 0.9s ease-in-out infinite;
+}
+
+.top-sfx-btn.is-on .sfx-bar:nth-child(1) { animation-delay: 0s; }
+.top-sfx-btn.is-on .sfx-bar:nth-child(2) { animation-delay: 0.18s; background: var(--signal); }
+.top-sfx-btn.is-on .sfx-bar:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes sfxBarWave {
+  0%, 100% { height: 4px; }
+  50% { height: 13px; }
+}
+
+/* Whisper-Quiet Left Architectural Room Rail (#room-rail — 4px dots -> 14px vertical vermilion pill) */
+.room-rail {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  color: var(--paper);
+  transition: color 0.55s var(--ease-expo), opacity 0.35s var(--ease-expo);
+}
+
+body[data-hud="dark"] .room-rail {
+  color: var(--paper);
+}
+
+body[data-hud="light"] .room-rail {
+  color: var(--ink);
+}
+
+body.index-open .room-rail,
+body[data-mode="read"] .room-rail {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.rail-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 14px;
+  min-height: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rail-dot::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.36;
+  transition: height 0.38s var(--ease-expo), width 0.32s var(--ease-expo), opacity 0.28s ease, background-color 0.28s ease;
+}
+
+.rail-dot:hover::before,
+.rail-dot:focus-visible::before {
+  width: 5px;
+  height: 8px;
+  opacity: 0.85;
+}
+
+.rail-dot.is-active::before {
+  width: 3px;
+  height: 14px;
+  background: var(--signal);
+  opacity: 1;
+}
+
+.rail-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  font-family: var(--f-code);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: currentColor;
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.32s var(--ease-expo);
+}
+
+.rail-dot:hover::after,
+.rail-dot:focus-visible::after {
+  opacity: 0.78;
+  transform: translate(0, -50%);
+}
+
+/* Crisp dark hero-only scroll pill + Cinema Auto-Tour trigger */
 #scroll-cue {
   bottom: 16px !important;
   flex-direction: row !important;
@@ -327,7 +440,43 @@ body.index-open #top-chrome {
   color: var(--paper) !important;
   border: 1px solid rgba(244, 239, 232, 0.16);
   box-shadow: 0 10px 24px -6px rgba(28, 26, 27, 0.35);
-  transition: opacity 0.38s var(--ease-expo), transform 0.38s var(--ease-expo);
+  transition: opacity 0.38s var(--ease-expo), transform 0.38s var(--ease-expo), border-color 0.3s ease;
+}
+
+.auto-tour-btn {
+  font-family: var(--f-code);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blush);
+  background: transparent;
+  border: 0;
+  padding: 0 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.22s ease;
+}
+
+.auto-tour-btn:hover {
+  color: var(--paper);
+}
+
+body.tour-active #scroll-cue,
+#scroll-cue.is-touring {
+  opacity: 1 !important;
+  transform: translate(-50%, 0) !important;
+  pointer-events: auto !important;
+  border-color: rgba(252, 65, 9, 0.65);
+}
+
+body.tour-active .auto-tour-btn,
+#scroll-cue.is-touring .auto-tour-btn {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+#scroll-cue.is-touring > span {
+  display: none;
 }
 
 #scroll-cue .scroll-cue-line {
@@ -343,15 +492,19 @@ body.index-open #top-chrome {
   #scroll-cue {
     bottom: 10px !important;
     height: 24px;
-    padding: 0 11px;
+    padding: 0 10px;
     gap: 6px;
   }
   #scroll-cue > span:first-child {
     font-size: 9px !important;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
   }
   #scroll-cue .scroll-cue-line {
     height: 9px;
+  }
+  .auto-tour-btn {
+    font-size: 9px;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -999,6 +1152,18 @@ body.mode-transitioning #read-view {
   will-change: transform;
 }
 
+.gear-vernier-ring {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  pointer-events: none;
+  z-index: 3;
+  transform: rotate(var(--vernier-deg, 0deg));
+  will-change: transform;
+  opacity: 0.85;
+}
+
 #about-gear-plate {
   touch-action: none;
 }
@@ -1295,6 +1460,31 @@ body.mode-transitioning #read-view {
   animation: editorialStageEnter 0.46s var(--ease-expo) forwards;
 }
 
+/* Auto Forensics prompt-injection fence deflection pulse */
+@keyframes affFenceDeflect {
+  0%   { transform: translateX(0); border-color: var(--signal); box-shadow: 0 0 0 0 rgba(252, 65, 9, 0.45); }
+  22%  { transform: translateX(-4px); border-color: var(--signal); }
+  48%  { transform: translateX(4px); box-shadow: 0 0 0 8px rgba(252, 65, 9, 0); }
+  74%  { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+.aff-fence-deflect {
+  animation: affFenceDeflect 0.42s var(--ease-expo);
+  border-color: rgba(252, 65, 9, 0.72) !important;
+}
+
+/* OSINT Insight gentle ambient line flow on idle */
+#exhibit-osint svg line {
+  stroke-dasharray: 4 4;
+  animation: osintLineFlow 14s linear infinite;
+}
+
+@keyframes osintLineFlow {
+  0%   { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -64; }
+}
+
 /* Room 07B: Hover ink-underline glide on ruled ledger rows */
 #scene-log .divide-y > div {
   position: relative;
@@ -1346,6 +1536,15 @@ body.mode-transitioning #read-view {
   mask-image: radial-gradient(circle, #000 46%, transparent 69%);
   z-index: 4;
   opacity: 0.96;
+  transition: filter 0.45s var(--ease-expo), opacity 0.35s ease;
+}
+
+.outro-moon:hover {
+  filter: brightness(1.12);
+}
+
+.outro-moon.is-shimmering {
+  filter: brightness(1.25);
 }
 
 /* Ambient drifting blush-pink impasto oil clouds */
@@ -1809,6 +2008,7 @@ body.xray-mode #xray-telemetry-hud {
   }
 
   #top-chrome,
+  #room-rail,
   #scroll-cue,
   #signal-dot,
   .film-grain,

@@ -114,13 +114,18 @@
         <span id="hud-crumb" class="hud-crumb hidden md:inline-block font-typewriter text-xs tracking-wide opacity-0 truncate max-w-[15rem]" aria-live="polite"></span>
       </div>
 
-      <!-- Right: Plain watch/read toggle + subtle shell trigger + ONE blush index pill -->
-      <div class="pointer-events-auto flex items-center gap-3 sm:gap-6 shrink-0">
+      <!-- Right: Plain watch/read toggle + subtle shell trigger + minimal sound wave + ONE blush index pill -->
+      <div class="pointer-events-auto flex items-center gap-3 sm:gap-5 shrink-0">
         <button id="mode-toggle-btn" type="button" data-cursor="MODE" class="hud-text-btn font-mono text-xs tracking-wide hover:opacity-65 transition-opacity">
           <span class="hidden sm:inline">read </span>.md
         </button>
         <button id="shell-open-btn" type="button" title="Open Forensic Shell (Cmd/Ctrl + K)" data-cursor="SHELL" class="hud-text-btn hidden sm:inline-flex font-mono text-xs tracking-wide hover:opacity-65 transition-opacity">
           &gt;_
+        </button>
+        <button id="top-sfx-btn" type="button" aria-label="Toggle subtle sound" aria-pressed="false" title="Toggle subtle sound" data-cursor="AUDIO" class="top-sfx-btn hidden sm:inline-flex items-center gap-[2px] h-6 px-1.5 opacity-65 hover:opacity-100 transition-opacity">
+          <span class="sfx-bar" aria-hidden="true"></span>
+          <span class="sfx-bar" aria-hidden="true"></span>
+          <span class="sfx-bar" aria-hidden="true"></span>
         </button>
         <button id="index-open-btn" type="button" aria-expanded="false" aria-controls="index-overlay" data-cursor="INDEX" class="hud-index-pill inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-blush text-ink font-mono text-xs font-medium tracking-tight hover:scale-[1.03] transition-transform duration-300 ease-expo-out shadow-sm">
           <span id="index-pill-label">index</span>
@@ -133,10 +138,25 @@
     </div>
   </header>
 
-  <!-- ==================== SINGLE CENTERED BOTTOM SCROLL CUE (HERO ONLY) ==================== -->
-  <div id="scroll-cue" aria-hidden="true" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 pointer-events-none transition-opacity duration-500">
+  <!-- ==================== WHISPER-QUIET LEFT ARCHITECTURAL ROOM RAIL ==================== -->
+  <nav id="room-rail" aria-label="Room navigation" class="room-rail hidden lg:flex">
+    <button type="button" class="rail-dot is-active" data-target="#scene-hero" data-label="00 Hero" aria-label="Jump to 00 Hero"></button>
+    <button type="button" class="rail-dot" data-target="#scene-about" data-label="01 Manifesto" aria-label="Jump to 01 Manifesto"></button>
+    <button type="button" class="rail-dot" data-target="#scene-build" data-label="02 Build" aria-label="Jump to 02 Build"></button>
+    <button type="button" class="rail-dot" data-target="#scene-break" data-label="03 Break" aria-label="Jump to 03 Break"></button>
+    <button type="button" class="rail-dot" data-target="#scene-investigate" data-label="04 Darkroom" aria-label="Jump to 04 Darkroom"></button>
+    <button type="button" class="rail-dot" data-target="#scene-killchain" data-label="05 Kill-Chain" aria-label="Jump to 05 Kill-Chain"></button>
+    <button type="button" class="rail-dot" data-target="#scene-work" data-label="06 Works" aria-label="Jump to 06 Works"></button>
+    <button type="button" class="rail-dot" data-target="#scene-github" data-label="07 GitHub" aria-label="Jump to 07 GitHub"></button>
+    <button type="button" class="rail-dot" data-target="#scene-end" data-label="08 Sign-Off" aria-label="Jump to 08 Sign-Off"></button>
+  </nav>
+
+  <!-- ==================== SINGLE CENTERED BOTTOM SCROLL CUE + CINEMA AUTO-TOUR (HERO ONLY) ==================== -->
+  <div id="scroll-cue" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 pointer-events-auto transition-opacity duration-500">
     <span class="font-typewriter text-[11px] tracking-[0.2em] uppercase">scroll</span>
-    <span class="scroll-cue-line block w-[1px] h-3 bg-current opacity-70"></span>
+    <span class="scroll-cue-line block w-[1px] h-3 bg-current opacity-70" aria-hidden="true"></span>
+    <span class="w-[1px] h-3 bg-current opacity-25 mx-0.5" aria-hidden="true"></span>
+    <button id="auto-tour-btn" type="button" class="auto-tour-btn" title="Auto-play portfolio tour (P)" data-cursor="TOUR">▶ tour</button>
   </div>
 
   <!-- ==================== OCHRE VENETIAN PLASTER EVIDENCE-CARD INDEX OVERLAY ==================== -->
@@ -455,9 +475,17 @@
 
           <!-- Interactive Brass Cipher Specimen Dial (Drag to Spin ↻) -->
           <div class="lg:col-span-2 flex flex-col items-start lg:items-center">
-            <figure id="about-gear-plate" data-cursor="SPIN DIAL" tabindex="0" role="slider" aria-label="Drag to spin brass cipher dial" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" class="studio-plate w-28 sm:w-32 lg:w-full max-w-[152px] border border-ink/15 bg-cream p-1.5 shadow-sm cursor-grab active:cursor-grabbing select-none">
-              <div class="overflow-hidden aspect-square bg-signal">
+            <figure id="about-gear-plate" data-cursor="SPIN DIAL" tabindex="0" role="slider" aria-label="Drag to spin brass cipher dial" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" class="studio-plate relative w-28 sm:w-32 lg:w-full max-w-[152px] border border-ink/15 bg-cream p-1.5 shadow-sm cursor-grab active:cursor-grabbing select-none">
+              <div class="relative overflow-hidden aspect-square bg-signal">
                 <img src="assets/art/card-01-gear.jpg" alt="Brass cipher mechanism specimen" width="760" height="760" loading="lazy" decoding="async" draggable="false" class="about-gear-img w-full h-full object-cover pointer-events-none" />
+                <svg class="gear-vernier-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(244,239,232,0.58)" stroke-width="1" stroke-dasharray="2 4.5" />
+                  <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(244,239,232,0.28)" stroke-width="0.75" stroke-dasharray="1 9" />
+                  <line x1="60" y1="2" x2="60" y2="10" stroke="#F4EFE8" stroke-width="1.4" />
+                  <line x1="118" y1="60" x2="110" y2="60" stroke="rgba(244,239,232,0.75)" stroke-width="1" />
+                  <line x1="60" y1="118" x2="60" y2="110" stroke="rgba(244,239,232,0.75)" stroke-width="1" />
+                  <line x1="2" y1="60" x2="10" y2="60" stroke="rgba(244,239,232,0.75)" stroke-width="1" />
+                </svg>
               </div>
               <figcaption class="font-mono text-[9px] uppercase tracking-[0.16em] text-ink/55 pt-1.5 text-center">FIG 01 · DRAG TO SPIN ↻</figcaption>
             </figure>
@@ -956,6 +984,7 @@
                 <span class="col-span-2">Proto</span>
                 <span class="col-span-4">Triage Note</span>
               </div>
+              <canvas id="pcap-wave-canvas" class="w-full h-11 block border-b border-paper/10 bg-[#121113]" aria-hidden="true"></canvas>
               <div id="pcap-stream" class="divide-y divide-paper/10 h-60 overflow-y-auto font-mono text-[11px]"></div>
             </div>
 
@@ -1140,8 +1169,8 @@
       <!-- Twinkling Golden 4-Point Hand-Drawn Stars Canvas (owned by visuals-dev; no vector crescent moon) -->
       <canvas id="outro-sky-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-      <!-- Photorealistic Cratered Full Moon (mix-blend-mode: screen) -->
-      <img id="outro-moon-img" src="assets/art/outro-moon.jpg" alt="" aria-hidden="true" width="720" height="720" loading="eager" decoding="async" class="outro-moon pointer-events-none select-none" />
+      <!-- Photorealistic Cratered Full Moon (clickable to launch golden meteor shower!) -->
+      <img id="outro-moon-img" src="assets/art/outro-moon.jpg" alt="Cratered full moon — click for golden meteor shower" width="720" height="720" loading="eager" decoding="async" role="button" tabindex="0" data-cursor="METEOR ✦" aria-label="Click moon to launch golden meteor shower" class="outro-moon pointer-events-auto cursor-pointer select-none" />
 
       <!-- Ambient Drifting Blush-Pink Impasto Oil Clouds -->
       <img src="assets/art/outro-cloud.png" alt="" aria-hidden="true" width="900" height="412" loading="eager" decoding="async" class="outro-cloud outro-cloud-1 pointer-events-none select-none" data-cloud-speed="0.14" />
@@ -1236,6 +1265,7 @@
 
         <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] text-paper/45">
           <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-paper/40">click sky for shooting stars ✦</span>
+          <button type="button" onclick="window.BENJAMIN.scrollToSelector('#scene-hero')" class="hover:text-paper transition-colors">↑ back to top</button>
           <button type="button" onclick="setViewMode('read')" class="hover:text-paper transition-colors">read raw .md</button>
           <span>BUILD / BREAK / INVESTIGATE</span>
           <span>&copy; <span id="yr-now"></span></span>
@@ -1399,6 +1429,7 @@ BUILD / BREAK / INVESTIGATE`;
       const readEl = document.getElementById('read-view');
       const modeBtn = document.getElementById('mode-toggle-btn');
       const cue = document.getElementById('scroll-cue');
+      const rail = document.getElementById('room-rail');
 
       if (changed) {
         if (_modeTransTimer) clearTimeout(_modeTransTimer);
@@ -1413,13 +1444,17 @@ BUILD / BREAK / INVESTIGATE`;
         watchEl?.classList.add('hidden');
         readEl?.classList.remove('hidden');
         cue?.classList.add('hidden');
+        rail?.classList.add('lg:hidden');
         document.body.setAttribute('data-hud', 'dark');
+        document.body.setAttribute('data-mode', 'read');
         if (modeBtn) modeBtn.textContent = 'watch';
         window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         readEl?.classList.add('hidden');
         watchEl?.classList.remove('hidden');
         cue?.classList.remove('hidden');
+        rail?.classList.remove('lg:hidden');
+        document.body.setAttribute('data-mode', 'watch');
         if (modeBtn) modeBtn.innerHTML = '<span class="hidden sm:inline">read </span>.md';
         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
       }
@@ -1585,41 +1620,54 @@ BUILD / BREAK / INVESTIGATE`;
     const SFX = (() => {
       let on = false;
       let synth = null;
-      async function toggle() {
+      function ensureSynth() {
+        if (synth || typeof Tone === 'undefined') return synth;
         try {
-          if (!on) {
-            if (typeof Tone !== 'undefined') {
-              await Tone.start();
-              if (!synth) {
-                try {
-                  synth = new Tone.PolySynth(Tone.Synth, {
-                    oscillator: { type: 'triangle' },
-                    envelope: { attack: 0.005, decay: 0.08, sustain: 0.01, release: 0.14 }
-                  }).toDestination();
-                } catch (_) {
-                  synth = new Tone.Synth({
-                    oscillator: { type: 'sine' },
-                    envelope: { attack: 0.005, decay: 0.06, sustain: 0, release: 0.05 }
-                  }).toDestination();
-                }
-                synth.volume.value = -20;
-              }
-            }
-            on = true;
-            play(['C5', 'G5']);
-          } else {
-            on = false;
-          }
-          const btn = document.getElementById('sfx-toggle');
-          if (btn) btn.textContent = on ? 'Sound: on' : 'Sound: off';
-          showToast(on ? 'Harmonic audio enabled' : 'Audio muted');
-        } catch (_) {}
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.005, decay: 0.08, sustain: 0.01, release: 0.14 }
+          }).toDestination();
+        } catch (_) {
+          try {
+            synth = new Tone.Synth({
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.005, decay: 0.06, sustain: 0, release: 0.05 }
+            }).toDestination();
+          } catch (__) { synth = null; }
+        }
+        if (synth && synth.volume) synth.volume.value = -20;
+        return synth;
+      }
+      function toggle() {
+        on = !on;
+        const btn = document.getElementById('sfx-toggle');
+        if (btn) btn.textContent = on ? 'Sound: on' : 'Sound: off';
+        const topBtn = document.getElementById('top-sfx-btn');
+        if (topBtn) {
+          topBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          topBtn.classList.toggle('is-on', on);
+        }
+        window.dispatchEvent(new CustomEvent('benjamin:sfx', { detail: { on } }));
+        showToast(on ? 'Harmonic audio enabled' : 'Audio muted');
+        if (on && typeof Tone !== 'undefined') {
+          try {
+            Promise.resolve(Tone.start())
+              .then(() => {
+                if (!on) return;
+                ensureSynth();
+                play(['C5', 'G5']);
+              })
+              .catch(() => {});
+          } catch (_) {}
+        }
       }
       function play(note = 'G5') {
-        if (!on || !synth) return;
-        try { synth.triggerAttackRelease(note, '32n'); } catch (_) {}
+        if (!on) return;
+        const s = ensureSynth();
+        if (!s) return;
+        try { s.triggerAttackRelease(note, '32n'); } catch (_) {}
       }
-      return { toggle, play };
+      return { toggle, play, isOn: () => on };
     })();
 
     /* ==================== 4. INDEX OVERLAY & DARKROOM TAB HELPERS ==================== */
@@ -2071,6 +2119,14 @@ BUILD / BREAK / INVESTIGATE`;
       });
       document.getElementById('index-open-btn')?.addEventListener('click', toggleIndex);
       document.getElementById('sfx-toggle')?.addEventListener('click', SFX.toggle);
+      document.getElementById('top-sfx-btn')?.addEventListener('click', SFX.toggle);
+
+      document.querySelectorAll('#room-rail .rail-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = dot.getAttribute('data-target');
+          if (target) window.BENJAMIN.scrollToSelector(target);
+        });
+      });
 
       document.getElementById('end-dossier-btn')?.addEventListener('click', () => {
         document.getElementById('dossier-open-btn')?.click();
@@ -2301,6 +2357,9 @@ BUILD / BREAK / INVESTIGATE`;
         const pill = document.getElementById('aff-status-pill');
         pill.textContent = item.pill;
         pill.className = item.pillCls;
+        window.dispatchEvent(new CustomEvent('benjamin:aff-render', {
+          detail: { isInjection: Boolean(item.pill && item.pill.includes('FENCED')) }
+        }));
       }
 
       document.querySelectorAll('.aff-btn').forEach((btn) => {
@@ -2407,6 +2466,9 @@ BUILD / BREAK / INVESTIGATE`;
         while (pcapFeed.children.length > 14) pcapFeed.removeChild(pcapFeed.lastChild);
         if (pcapTotal) pcapTotal.textContent = pCount;
         if (pcapFlags) pcapFlags.textContent = fCount;
+        window.dispatchEvent(new CustomEvent('benjamin:packet', {
+          detail: { alert: Boolean(s.alert), proto: s.proto }
+        }));
       }
 
       setInterval(addPacket, 1400);

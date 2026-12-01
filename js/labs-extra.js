@@ -160,6 +160,21 @@
         72% { transform: scale(0.985); }
         100% { transform: scale(1); }
       }
+      @keyframes labsBitRipple {
+        0% { transform: scale(0.75); opacity: 0.45; }
+        48% { transform: scale(1.65); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      @keyframes kcLinkStrokePulse {
+        0% { stroke-dashoffset: 56; opacity: 0.95; }
+        65% { stroke-dashoffset: 0; opacity: 0.9; }
+        100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @keyframes kcScoreShimmer {
+        0% { text-shadow: 0 0 0 rgba(200, 245, 96, 0); transform: scale(1); }
+        42% { text-shadow: 0 0 26px rgba(200, 245, 96, 0.52); transform: scale(1.045); }
+        100% { text-shadow: 0 0 0 rgba(200, 245, 96, 0); transform: scale(1); }
+      }
       .labs-hex-row-enter {
         animation: labsHexRowIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
       }
@@ -170,12 +185,34 @@
         display: inline-block;
         animation: labsFlipPop 320ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
       }
+      .fh-bit-dot {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        max-width: 6px;
+        max-height: 6px;
+        border-radius: 9999px;
+        margin: auto;
+        transition: background-color 220ms ease, transform 220ms ease;
+      }
+      .fh-bit-flipped {
+        background-color: #FC4109 !important;
+        animation: labsBitRipple 420ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+      }
       .kc-node-inner {
         transform-box: fill-box;
         transform-origin: center;
       }
       .kc-node-pop {
         animation: kcNodeContainPop 440ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+      }
+      .kc-link-shimmer {
+        stroke-dasharray: 56;
+        stroke-dashoffset: 56;
+        animation: kcLinkStrokePulse 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .kc-score-shimmer {
+        display: inline-block;
+        animation: kcScoreShimmer 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
       }
       #fh-entropy-bar {
         transition: width 640ms cubic-bezier(0.16, 1, 0.3, 1), background-color 360ms ease;
@@ -187,9 +224,13 @@
         .labs-hex-row-enter,
         .labs-alert-enter,
         .labs-diff-char,
-        .kc-node-pop {
+        .fh-bit-flipped,
+        .kc-node-pop,
+        .kc-link-shimmer,
+        .kc-score-shimmer {
           animation: none !important;
         }
+        .fh-bit-dot,
         #fh-entropy-bar,
         #kc-tab-indicator {
           transition: none !important;
@@ -616,6 +657,14 @@
                   </div>
                 </div>
                 <dd id="fh-sha256" class="text-phosphor text-[11px] break-all leading-relaxed select-all">—</dd>
+                <!-- 256-Bit Visual Cryptographic Avalanche Matrix (32x8) -->
+                <div class="pt-2.5 space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[9px] uppercase tracking-[0.16em] text-paper/40">
+                    <span>256-BIT DIGEST MATRIX (32×8)</span>
+                    <span id="fh-bit-legend">1 = IVORY · 0 = INK</span>
+                  </div>
+                  <div id="fh-bit-matrix" role="img" aria-label="256-bit SHA-256 visual bit matrix" class="grid gap-[3px] p-2.5 border border-paper/10 bg-[#121113]" style="grid-template-columns: repeat(32, minmax(0, 1fr));"></div>
+                </div>
                 <div id="fh-avalanche-readout" class="hidden pt-2 border-t border-paper/10 space-y-1 text-[10px]"></div>
               </div>
             </dl>
@@ -669,8 +718,48 @@
     const magicHexEl = mount.querySelector('#fh-magic-hex');
     const magicTypeEl = mount.querySelector('#fh-magic-type');
     const shaEl = mount.querySelector('#fh-sha256');
+    const bitMatrixEl = mount.querySelector('#fh-bit-matrix');
+    const bitLegendEl = mount.querySelector('#fh-bit-legend');
     const avalancheBtn = mount.querySelector('#fh-avalanche-btn');
     const avalancheReadout = mount.querySelector('#fh-avalanche-readout');
+
+    function renderBitMatrix(digestHex, origDigestHex) {
+      if (!bitMatrixEl) return;
+      const hex = String(digestHex || '').trim();
+      if (hex.length < 64) {
+        bitMatrixEl.innerHTML = '';
+        return;
+      }
+      const isDiff = Boolean(origDigestHex && origDigestHex.length >= 64);
+      let html = '';
+      let flippedCount = 0;
+      for (let i = 0; i < 64; i++) {
+        const nib = parseInt(hex[i], 16) || 0;
+        const origNib = isDiff ? (parseInt(origDigestHex[i], 16) || 0) : nib;
+        for (let b = 3; b >= 0; b--) {
+          const bitIdx = i * 4 + (3 - b);
+          const bit = (nib >> b) & 1;
+          const origBit = (origNib >> b) & 1;
+          const flipped = isDiff && bit !== origBit;
+          if (flipped) {
+            flippedCount++;
+            const row = Math.floor(bitIdx / 32);
+            const col = bitIdx % 32;
+            const delayMs = (row + col) * 11;
+            html += `<span data-bit="${bit}" data-flipped="1" class="fh-bit-dot fh-bit-flipped" style="animation-delay:${delayMs}ms" title="Bit ${bitIdx}: ${origBit} → ${bit} (flipped)"></span>`;
+          } else {
+            const bg = bit ? 'rgba(244,239,232,0.68)' : 'rgba(244,239,232,0.14)';
+            html += `<span data-bit="${bit}" data-flipped="0" class="fh-bit-dot" style="background-color:${bg}" title="Bit ${bitIdx}: ${bit}"></span>`;
+          }
+        }
+      }
+      bitMatrixEl.innerHTML = html;
+      if (bitLegendEl) {
+        bitLegendEl.innerHTML = isDiff
+          ? `<span class="text-signal">${flippedCount}/256 BITS FLIPPED (#FC4109)</span>`
+          : '1 = IVORY · 0 = INK';
+      }
+    }
     const entropyValEl = mount.querySelector('#fh-entropy-val');
     const entropyBarEl = mount.querySelector('#fh-entropy-bar');
     const entropyVerdictEl = mount.querySelector('#fh-entropy-verdict');
@@ -799,6 +888,7 @@
       if (avalancheActive) {
         resetAvalancheUI();
         scrambleText(shaEl, baseFileState.digest, 420);
+        renderBitMatrix(baseFileState.digest, null);
         renderHexDump(baseFileState.bytes, baseFileState.magicLen, baseFileState.isMismatch, -1);
         playSfx('E5');
         toast('Restored original file bytes & SHA-256');
@@ -819,6 +909,7 @@
       }
 
       shaEl.innerHTML = renderDiffHexHtml(baseFileState.digest, mutatedDigest, true);
+      renderBitMatrix(mutatedDigest, baseFileState.digest);
       if (avalancheReadout) {
         const offsetHex = `0x${flipIdx.toString(16).padStart(4, '0').toUpperCase()}`;
         avalancheReadout.classList.remove('hidden');
@@ -874,6 +965,7 @@
         magicHexEl.textContent = magic.magicHex || '(empty)';
         shaEl.textContent = digest;
       }
+      renderBitMatrix(digest, null);
 
       if (isMismatch) {
         magicBadge.textContent = 'MISMATCH ✗';
@@ -1362,7 +1454,8 @@
                 <line id="kc-link-app-vault" x1="729" y1="118" x2="778" y2="118" stroke="rgba(244,239,232,0.22)" stroke-width="1.5" stroke-dasharray="5 5" />
               </g>
 
-              <!-- Animated Signal Packets & Radar Rings -->
+              <!-- Animated Signal Packets, Link Shimmer & Radar Rings -->
+              <g id="kc-link-shimmer-layer"></g>
               <g id="kc-ring-layer"></g>
               <g id="kc-packet-layer"></g>
 
@@ -1456,8 +1549,49 @@
     const custodySealEl = mount.querySelector('#kc-custody-seal');
     const packetLayer = mount.querySelector('#kc-packet-layer');
     const ringLayer = mount.querySelector('#kc-ring-layer');
+    const linkShimmerLayer = mount.querySelector('#kc-link-shimmer-layer');
     const tabsWrap = mount.querySelector('#kc-scenario-tabs');
     const tabIndicator = mount.querySelector('#kc-tab-indicator');
+
+    function spawnLinkShimmer(fromId, toId) {
+      if (!linkShimmerLayer || prefersReducedMotion()) return;
+      const ln = getLinkElement(fromId, toId);
+      if (!ln) return;
+      const fromNode = NODE_MAP[fromId];
+      const toNode = NODE_MAP[toId];
+      let x1 = ln.getAttribute('x1');
+      let x2 = ln.getAttribute('x2');
+      const y1 = ln.getAttribute('y1');
+      const y2 = ln.getAttribute('y2');
+      // Align stroke draw direction with Blue Team containment sweep
+      if (fromNode && toNode && fromNode.x > toNode.x) {
+        const tmp = x1;
+        x1 = x2;
+        x2 = tmp;
+      }
+      const ns = 'http://www.w3.org/2000/svg';
+      const pulse = document.createElementNS(ns, 'line');
+      pulse.setAttribute('x1', x1);
+      pulse.setAttribute('y1', y1);
+      pulse.setAttribute('x2', x2);
+      pulse.setAttribute('y2', y2);
+      pulse.setAttribute('stroke', '#C8F560');
+      pulse.setAttribute('stroke-width', '3.5');
+      pulse.setAttribute('stroke-linecap', 'round');
+      pulse.setAttribute('filter', 'url(#kc-glow-acid)');
+      pulse.setAttribute('class', 'kc-link-shimmer');
+      linkShimmerLayer.appendChild(pulse);
+      setTimeout(() => {
+        if (pulse.parentNode) pulse.parentNode.removeChild(pulse);
+      }, 740);
+    }
+
+    function triggerScoreShimmer() {
+      if (!scorePctEl || prefersReducedMotion()) return;
+      scorePctEl.classList.remove('kc-score-shimmer');
+      void scorePctEl.offsetWidth;
+      scorePctEl.classList.add('kc-score-shimmer');
+    }
 
     function updateTabIndicator() {
       if (!tabsWrap || !tabIndicator) return;
@@ -1859,6 +1993,7 @@
               ln.setAttribute('stroke', '#C8F560');
               ln.setAttribute('stroke-width', '2.5');
             }
+            spawnLinkShimmer(reversePath[idx - 1], nodeId);
           }
           styleNode(nodeId, 'blue', sc.nodeStatusBlue[nodeId], true);
           spawnNodePulse(nodeId, '#C8F560');
@@ -1874,6 +2009,7 @@
       });
 
       updateContainmentUI();
+      triggerScoreShimmer();
       playSfx(['C5', 'E5', 'G5', 'C6']);
       reportClue('killchain', 'Contained Kill-Chain Attack');
 
@@ -2153,6 +2289,7 @@
       activeRings = [];
       if (packetLayer) packetLayer.innerHTML = '';
       if (ringLayer) ringLayer.innerHTML = '';
+      if (linkShimmerLayer) linkShimmerLayer.innerHTML = '';
       Object.keys(scenarioState).forEach((k) => { scenarioState[k] = 'idle'; });
       resetTopologyVisuals();
       setMode('red');

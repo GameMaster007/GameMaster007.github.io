@@ -216,6 +216,21 @@
     return `${years}y ago`;
   }
 
+  function formatArchivalDate(isoDate) {
+    if (!isoDate) return 'Recent';
+    const d = new Date(isoDate);
+    if (Number.isNaN(d.getTime())) return 'Recent';
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${String(d.getUTCDate()).padStart(2, '0')} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  }
+
+  function formatRepoSize(sizeKb) {
+    const n = Number(sizeKb);
+    if (!Number.isFinite(n) || n <= 0) return 'Compact';
+    if (n >= 1024) return `${(n / 1024).toFixed(1)} MB`;
+    return `${Math.round(n)} KB`;
+  }
+
   /* ==================== FEATURE 1: SWISS EDITORIAL GITHUB LEDGER ==================== */
   const REPO_ENRICHMENTS = {
     'auto-forensics': {
@@ -223,28 +238,32 @@
       description: 'Python DFIR triage framework using local LLMs via Ollama with SHA-256 hashed citations, evidence fencing, and replayable manifests.',
       language: 'Python',
       tag: 'DFIR // OLLAMA',
-      stackNote: 'Python · Ollama · SHA-256 Manifests · Evidence Fencing',
+      tags: ['Python', 'Ollama', 'SHA-256', 'Evidence Fencing', 'DFIR'],
+      license: 'Open Source',
     },
     pcaplens: {
       featured: true,
       description: 'PCAP investigator that triages packet captures into an auditable chain-of-custody findings report.',
       language: 'Python',
       tag: 'NETWORK FORENSICS',
-      stackNote: 'Python · PCAP Triage · Chain-of-Custody Digest',
+      tags: ['Python', 'PCAP', 'Network Forensics', 'Chain-of-Custody'],
+      license: 'Open Source',
     },
     'gamemaster007.github.io': {
       featured: true,
       description: 'BENJAMIN.md — Sculptural cybersecurity, digital forensics & software engineering dossier with living dioramas, live DFIR labs, and Kill-Chain simulator.',
       language: 'HTML/JS',
       tag: 'PORTFOLIO // LIVE',
-      stackNote: 'HTML · Tailwind · GSAP · Lenis · Web Crypto SHA-256',
+      tags: ['HTML/JS', 'GSAP', 'Lenis', 'Web Crypto', 'GitHub Pages'],
+      license: 'Public Source',
     },
     'pequalnp-proofs': {
       featured: true,
       description: 'Lean 4 formal proofs exploring complexity theory gaps from the public AI attempt at P vs NP (pequalnp.com).',
       language: 'Lean',
       tag: 'FORMAL PROOFS // LEAN 4',
-      stackNote: 'Lean 4 · Formal Verification · Complexity Theory',
+      tags: ['Lean 4', 'Formal Verification', 'Complexity Theory'],
+      license: 'MIT / Public Fork',
     },
   };
 
@@ -255,6 +274,7 @@
       language: 'Python',
       stargazers_count: 0,
       forks_count: 0,
+      size: 164,
       pushed_at: '2026-11-12T13:27:11Z',
       updated_at: '2026-11-12T13:27:11Z',
       html_url: `https://github.com/${GITHUB_USER}/auto-forensics`,
@@ -267,6 +287,7 @@
       language: 'Python',
       stargazers_count: 0,
       forks_count: 0,
+      size: 96,
       pushed_at: '2026-10-25T22:22:06Z',
       updated_at: '2026-10-25T22:22:06Z',
       html_url: `https://github.com/${GITHUB_USER}/pcaplens`,
@@ -279,6 +300,7 @@
       language: 'HTML/JS',
       stargazers_count: 0,
       forks_count: 0,
+      size: 2480,
       pushed_at: '2026-11-28T12:14:47Z',
       updated_at: '2026-11-28T12:14:47Z',
       html_url: `https://github.com/${GITHUB_USER}/GameMaster007.github.io`,
@@ -291,6 +313,7 @@
       language: 'Lean',
       stargazers_count: 0,
       forks_count: 0,
+      size: 620,
       pushed_at: '2026-11-25T19:13:36Z',
       updated_at: '2026-11-25T19:13:36Z',
       html_url: `https://github.com/${GITHUB_USER}/pequalnp-proofs`,
@@ -303,6 +326,7 @@
       language: 'Python',
       stargazers_count: 0,
       forks_count: 0,
+      size: 42,
       pushed_at: '2024-05-01T21:13:05Z',
       updated_at: '2024-05-01T21:13:05Z',
       html_url: `https://github.com/${GITHUB_USER}/NewsScraper`,
@@ -315,6 +339,7 @@
       language: 'TypeScript',
       stargazers_count: 0,
       forks_count: 0,
+      size: 310,
       pushed_at: '2024-09-05T22:04:16Z',
       updated_at: '2024-09-05T22:04:16Z',
       html_url: `https://github.com/${GITHUB_USER}/Portfolio`,
@@ -385,22 +410,35 @@
       || (enrich && enrich.description)
       || 'Public engineering repository on GitHub.';
     const branch = String((raw && raw.default_branch) || 'main');
-    const topics = Array.isArray(raw && raw.topics) ? raw.topics.slice(0, 5) : [];
+    const topics = Array.isArray(raw && raw.topics) && raw.topics.length
+      ? raw.topics.slice(0, 5)
+      : (enrich && Array.isArray(enrich.tags) ? enrich.tags : [lang, raw && raw.fork ? 'Fork' : 'Public Source']);
+    const spdx = raw && raw.license && raw.license.spdx_id && raw.license.spdx_id !== 'NOASSERTION'
+      ? String(raw.license.spdx_id)
+      : (enrich && enrich.license) || 'Public Source';
+    const isFork = Boolean(raw && raw.fork);
+    const visRaw = raw && raw.visibility ? String(raw.visibility).toUpperCase() : 'PUBLIC';
+    const visibilityLabel = isFork ? `${visRaw} FORK` : visRaw;
+    const updatedAt = (raw && (raw.pushed_at || raw.updated_at)) || '';
+
     return {
       name,
       description: desc,
       language: lang,
       stars: Number(raw && raw.stargazers_count) || 0,
       forks: Number(raw && raw.forks_count) || 0,
-      updatedAt: (raw && (raw.pushed_at || raw.updated_at)) || '',
+      sizeLabel: formatRepoSize(raw && raw.size),
+      license: spdx,
+      visibilityLabel,
+      updatedAt,
+      pushedDate: formatArchivalDate(updatedAt),
       url: safeUrl(raw && raw.html_url, `https://github.com/${GITHUB_USER}/${encodeURIComponent(name)}`),
       cloneCmd: `git clone https://github.com/${GITHUB_USER}/${name}.git`,
       branch,
       topics,
-      isFork: Boolean(raw && raw.fork),
+      isFork,
       featured: Boolean(enrich && enrich.featured),
-      tag: enrich ? enrich.tag : (raw && raw.fork ? 'OPEN SOURCE // FORK' : 'PUBLIC REPO'),
-      stackNote: (enrich && enrich.stackNote) || (topics.length ? topics.join(' · ') : `${lang} · branch: ${branch}`),
+      tag: enrich ? enrich.tag : (isFork ? 'OPEN SOURCE // FORK' : 'PUBLIC REPO'),
     };
   }
 
@@ -612,17 +650,17 @@
 
       const latestEv = githubState.events.find((e) => e.repo.toLowerCase() === repo.name.toLowerCase());
       const topicTagsHtml = repo.topics && repo.topics.length
-        ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5">${repo.topics.map((t) => `<span class="px-2 py-0.5 border border-paper/20 text-[10px] text-paper/75">#${esc(t)}</span>`).join('')}</div>`
+        ? `<div class="flex flex-wrap items-center gap-1.5">${repo.topics.map((t) => `<span class="px-2 py-0.5 border border-paper/20 bg-paper/[0.04] text-[10px] tracking-wide text-paper/80">${esc(t)}</span>`).join('')}${latestEv ? `<span class="px-2 py-0.5 border border-phosphor/35 text-[10px] text-phosphor">latest: ${esc(latestEv.badge)} · ${esc(latestEv.when)}</span>` : ''}</div>`
         : '';
 
       return `
         <div class="gh-ledger-item ${isExpanded ? 'bg-paper/[0.03]' : ''} transition-colors duration-300" data-gh-row="${esc(repo.name)}">
-          <div data-gh-row-toggle="${esc(repo.name)}" class="gh-row-toggle cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline py-6 px-2 -mx-2 hover:bg-paper/[0.045] transition-colors">
+          <div data-gh-row-toggle="${esc(repo.name)}" class="gh-row-toggle cursor-pointer group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline py-6 px-2 -mx-2 hover:bg-paper/[0.055] hover:-translate-y-[1px] transition-all duration-300 ease-out">
             <!-- Index & Repo Identity -->
             <div class="md:col-span-4 flex items-baseline gap-4 min-w-0">
               <span class="font-serif italic text-2xl ${repo.featured ? 'text-blush' : 'text-paper/40'} shrink-0 w-7">${num}</span>
               <div class="min-w-0">
-                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-display font-medium text-xl sm:text-2xl tracking-tight text-paper hover:text-blush transition-colors block truncate">
+                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-display font-medium text-xl sm:text-2xl tracking-tight text-paper hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors block truncate">
                   ${esc(repo.name)}
                 </a>
                 <span class="block font-mono text-[10px] uppercase tracking-[0.2em] ${repo.featured ? 'text-phosphor/90' : 'text-paper/45'} mt-0.5">
@@ -647,40 +685,59 @@
               </div>
               <div class="flex items-center gap-3 text-paper/55">
                 <span>updated ${esc(formatRelativeTime(repo.updatedAt))}</span>
-                <button type="button" data-gh-inspect="${esc(repo.name)}" aria-expanded="${isExpanded ? 'true' : 'false'}" class="gh-inspect-btn text-paper/75 hover:text-phosphor transition-colors underline-offset-4 hover:underline">
+                <button type="button" data-gh-inspect="${esc(repo.name)}" aria-expanded="${isExpanded ? 'true' : 'false'}" class="gh-inspect-btn text-paper/75 hover:text-phosphor focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors underline-offset-4 hover:underline">
                   ${isExpanded ? 'close −' : 'inspect +'}
                 </button>
-                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(repo.name)} on GitHub" data-cursor="GITHUB" class="text-paper/75 hover:text-blush transition-transform hover:translate-x-0.5 hover:-translate-y-0.5">↗</a>
+                <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(repo.name)} on GitHub" data-cursor="GITHUB" class="text-paper/75 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-transform hover:translate-x-0.5 hover:-translate-y-0.5">↗</a>
               </div>
             </div>
           </div>
-          <!-- Butter-smooth CSS Grid 0fr -> 1fr Expandable Specimen Drawer -->
+          <!-- Butter-smooth CSS Grid 0fr -> 1fr Non-Redundant Specimen Drawer -->
           <div class="gh-drawer-grid" data-drawer-repo="${esc(repo.name)}" data-open="${isExpanded ? 'true' : 'false'}" aria-hidden="${isExpanded ? 'false' : 'true'}" style="display:grid;grid-template-rows:${isExpanded ? '1fr' : '0fr'};opacity:${isExpanded ? '1' : '0'};transition:${gridTransition};">
             <div style="overflow:hidden;min-height:0;">
-              <div class="gh-repo-drawer px-2 sm:pl-11 pb-6 pt-3 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center font-mono text-[11px] bg-paper/[0.04] border-t border-paper/12">
-                <div class="lg:col-span-7 space-y-2 min-w-0">
-                  <p class="font-display font-light text-sm text-paper/85 leading-relaxed">${esc(repo.description)}</p>
-                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.16em] text-paper/55">
-                    <span>${esc(repo.stackNote)}</span>
-                    <span>· branch: ${esc(repo.branch)}</span>
-                    ${latestEv ? `<span class="text-phosphor">· latest: ${esc(latestEv.badge)} ${esc(latestEv.when)}</span>` : ''}
+              <div class="gh-repo-drawer px-2 sm:pl-11 pb-6 pt-4 space-y-4 font-mono text-[11px] bg-paper/[0.04] border-t border-paper/12">
+                <!-- 4-Column Engineering Spec Strip (Zero Redundant Description) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-3 border-b border-paper/10">
+                  <div>
+                    <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Primary Language</span>
+                    <span class="inline-flex items-center gap-1.5 text-paper/90 mt-1">
+                      <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(dotColor)}"></span>
+                      <span>${esc(repo.language)}</span>
+                    </span>
                   </div>
-                  ${topicTagsHtml}
-                  <div class="flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
+                  <div>
+                    <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Access / License</span>
+                    <span class="block text-paper/90 mt-1">${esc(repo.visibilityLabel)} · ${esc(repo.license)}</span>
+                  </div>
+                  <div>
+                    <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Branch / Footprint</span>
+                    <span class="block text-paper/90 mt-1">${esc(repo.branch)} · ${esc(repo.sizeLabel)}</span>
+                  </div>
+                  <div>
+                    <span class="block text-[9px] uppercase tracking-[0.18em] text-paper/45">Last Push</span>
+                    <span class="block text-phosphor/95 mt-1">${esc(repo.pushedDate)}</span>
+                  </div>
+                </div>
+
+                ${topicTagsHtml}
+
+                <!-- Clone Command + Actions -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                  <div class="lg:col-span-7 flex items-center gap-2 bg-ink/40 border border-paper/15 px-3 py-2 text-paper/85 overflow-x-auto">
                     <span class="text-signal shrink-0">$</span>
                     <code class="truncate select-all">${esc(repo.cloneCmd)}</code>
                   </div>
-                </div>
-                <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-3 text-[11px]">
-                  <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink transition-colors font-medium">
-                    Copy Clone
-                  </button>
-                  <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor transition-colors">
-                    Shell &gt;_
-                  </button>
-                  <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush transition-colors">
-                    Open on GitHub ↗
-                  </a>
+                  <div class="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-2.5 text-[11px]">
+                    <button type="button" data-gh-copy="${esc(repo.cloneCmd)}" data-gh-repo="${esc(repo.name)}" class="gh-copy-clone px-3 py-1.5 bg-paper text-cobalt hover:bg-blush hover:text-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors font-medium">
+                      Copy Clone
+                    </button>
+                    <button type="button" data-gh-shell="${esc(repo.name)}" class="gh-run-shell px-3 py-1.5 border border-paper/30 text-paper hover:border-phosphor hover:text-phosphor focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
+                      Shell &gt;_
+                    </button>
+                    <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 border border-paper/30 text-paper hover:border-blush hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors">
+                      Open on GitHub ↗
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -869,7 +926,7 @@
       const width = Math.max(4, l.pct);
       const dimmed = githubState.activeLang !== 'All' && githubState.activeLang !== l.lang;
       const opacity = dimmed ? '0.24' : '1';
-      return `<button type="button" data-gh-lang="${esc(l.lang)}" title="Filter by ${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)};opacity:${opacity}" class="gh-ribbon-seg h-full cursor-pointer transition-all duration-300 hover:opacity-100 focus:outline-none"></button>`;
+      return `<button type="button" data-gh-lang="${esc(l.lang)}" title="Filter by ${esc(l.lang)}: ${l.count} repos (${l.pct}%)" style="width:${width}%;background:${esc(l.color)};opacity:${opacity}" class="gh-ribbon-seg h-full cursor-pointer transition-all duration-300 hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush"></button>`;
     }).join('');
 
     const filterLinksHtml = [
@@ -878,8 +935,8 @@
     ].map((item) => {
       const active = githubState.activeLang === item.lang;
       const cls = active
-        ? 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper font-mono text-xs transition-colors'
-        : 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper/55 hover:text-paper font-mono text-xs transition-colors';
+        ? 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors'
+        : 'gh-lang-btn inline-flex items-center gap-1.5 pb-2 text-paper/55 hover:text-paper font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt transition-colors';
       const dot = item.color
         ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${esc(item.color)}"></span>`
         : '';
@@ -893,7 +950,7 @@
     const ledgerRowsHtml = buildLedgerRowsHtml(filtered);
 
     const pulseRowsHtml = githubState.events.slice(0, 6).map((ev) => `
-      <a href="${esc(ev.repoUrl)}" target="_blank" rel="noopener noreferrer" data-pulse-repo="${esc(ev.repo)}" class="gh-pulse-item group flex items-baseline justify-between gap-4 py-3 border-b border-paper/12 hover:border-paper/35 transition-colors">
+      <a href="${esc(ev.repoUrl)}" target="_blank" rel="noopener noreferrer" data-pulse-repo="${esc(ev.repo)}" class="gh-pulse-item group flex items-baseline justify-between gap-4 py-3 border-b border-paper/12 hover:border-paper/35 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush transition-colors">
         <div class="flex items-baseline gap-3 min-w-0">
           <span class="px-1.5 py-0.5 border font-mono text-[9px] uppercase tracking-wider shrink-0 ${ev.badgeCls}">${esc(ev.badge)}</span>
           <span class="font-mono text-xs text-paper group-hover:text-blush transition-colors shrink-0">${esc(ev.repo)}</span>
@@ -907,10 +964,10 @@
       <div class="space-y-12">
         <!-- Swiss Editorial Header -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-paper/20 pb-8">
-          <div class="lg:col-span-7 space-y-3">
+          <div class="lg:col-span-7 space-y-3 min-w-0">
             <p class="font-typewriter text-sm sm:text-base text-paper/65">## live github // repository ledger</p>
-            <h2 class="font-display font-light text-[clamp(2.5rem,5.2vw,5.2rem)] leading-[0.98] tracking-[-0.035em] text-paper">
-              Public Code &amp; <em class="font-serif italic">Commit Pulse.</em>
+            <h2 class="font-display font-light text-[clamp(2.25rem,4.1vw,4.1rem)] lg:whitespace-nowrap leading-[0.98] tracking-[-0.035em] text-paper">
+              Public Code &amp; <em class="font-serif italic">Dispatch.</em>
             </h2>
           </div>
 
@@ -934,7 +991,7 @@
                 <span id="gh-sync-label">${esc(syncLabel)}</span>
                 ${buildActivitySparklineHtml(githubState.events)}
               </span>
-              <button type="button" id="gh-refresh-btn" class="block mt-1 text-[10px] text-paper/55 hover:text-blush underline-offset-4 hover:underline transition-colors">
+              <button type="button" id="gh-refresh-btn" class="block mt-1 text-[10px] text-paper/55 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt underline-offset-4 hover:underline transition-colors">
                 ${githubState.loading ? 'syncing...' : 'sync live ↻'}
               </button>
             </div>
@@ -951,7 +1008,7 @@
               ${filterLinksHtml}
               <span id="gh-filter-indicator" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-[2px] bg-signal" style="opacity:0;width:0;transform:translate3d(0,0,0);"></span>
             </div>
-            <a href="https://github.com/${esc(GITHUB_USER)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-mono text-xs text-paper/85 hover:text-blush border-b border-paper/35 hover:border-blush pb-0.5 transition-colors">
+            <a href="https://github.com/${esc(GITHUB_USER)}" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="font-mono text-xs text-paper/85 hover:text-blush focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blush focus-visible:ring-offset-2 focus-visible:ring-offset-cobalt border-b border-paper/35 hover:border-blush pb-0.5 transition-colors">
               @${esc(GITHUB_USER)} ↗
             </a>
           </div>
