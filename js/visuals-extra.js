@@ -2854,6 +2854,48 @@
       });
     }
 
+    let crumbRafId = null;
+    let lastCrumbTarget = '';
+    const CRUMB_GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789#./·';
+
+    function setCrumbScrambled(nextText) {
+      if (!crumbEl || nextText === lastCrumbTarget) return;
+      lastCrumbTarget = nextText;
+      if (crumbRafId) {
+        cancelAnimationFrame(crumbRafId);
+        crumbRafId = null;
+      }
+      if (prefersReducedMotion()) {
+        crumbEl.textContent = nextText;
+        return;
+      }
+      const start = performance.now();
+      const dur = 280;
+      const len = nextText.length;
+
+      function step(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const locked = Math.floor(p * len);
+        let out = '';
+        for (let i = 0; i < len; i++) {
+          const ch = nextText[i];
+          if (i < locked || ch === ' ') {
+            out += ch;
+          } else {
+            out += CRUMB_GLYPHS[(Math.floor(now * 0.04) + i * 7) % CRUMB_GLYPHS.length];
+          }
+        }
+        crumbEl.textContent = out;
+        if (p < 1) {
+          crumbRafId = requestAnimationFrame(step);
+        } else {
+          crumbEl.textContent = nextText;
+          crumbRafId = null;
+        }
+      }
+      crumbRafId = requestAnimationFrame(step);
+    }
+
     function updateAdaptiveHud() {
       const mode = typeof API.getMode === 'function' ? API.getMode() : 'watch';
       document.body.setAttribute('data-mode', mode);
@@ -2872,7 +2914,7 @@
         const isPaperRead = Boolean(readViewEl && readViewEl.classList.contains('read-paper-mode'));
         document.body.setAttribute('data-hud', isPaperRead ? 'light' : 'dark');
         if (crumbEl) {
-          crumbEl.textContent = 'source .md';
+          setCrumbScrambled('source .md');
           crumbEl.classList.add('is-visible');
         }
         if (signalDot) signalDot.classList.remove('is-active');
@@ -2896,22 +2938,30 @@
         const isHero = active.id === 'scene-hero';
         const isEnd = active.id === 'scene-end';
         document.body.classList.toggle('at-end', isEnd);
+        document.getElementById('outro-dot-target')?.classList.toggle('is-docked', isEnd);
 
         const crumb = active.getAttribute('data-crumb') || 'BENJAMIN.md';
         currentSceneCrumb = crumb;
         if (crumbEl) {
           if (isHero) {
             crumbEl.classList.remove('is-visible');
+            lastCrumbTarget = '';
           } else {
-            if (crumbEl.textContent !== crumb) crumbEl.textContent = crumb;
+            setCrumbScrambled(crumb);
             crumbEl.classList.add('is-visible');
           }
         }
         currentSceneId = active.id;
+        document.body.setAttribute('data-active-scene', active.id);
 
         // Sync whisper-quiet left architectural room rail (#room-rail)
         if (railDots.length) {
-          const mappedId = active.id === 'scene-log' ? 'scene-github' : active.id;
+          const mappedId =
+            active.id === 'scene-log'
+              ? 'scene-github'
+              : active.id === 'scene-pan'
+                ? 'scene-about'
+                : active.id;
           const targetSel = `#${mappedId}`;
           railDots.forEach((dot) => {
             const isMatch = dot.getAttribute('data-target') === targetSel;
@@ -2956,6 +3006,12 @@
         document.querySelectorAll('.editorial-underline').forEach((el) => {
           el.style.setProperty('--ul-draw', '1');
         });
+        document.querySelectorAll('.lit-strike').forEach((el) => {
+          el.style.setProperty('--strike-draw', '1');
+        });
+        document.querySelectorAll('.ledger-highlight').forEach((el) => {
+          el.classList.add('is-highlighted');
+        });
         const marginRule = document.querySelector('.ledger-margin-draw');
         if (marginRule) marginRule.style.transform = 'scaleY(1)';
       }
@@ -2968,6 +3024,16 @@
     window.addEventListener('benjamin:index', updateAdaptiveHud);
     updateAdaptiveHud();
 
+    // Wire Room 06 Drafts Strip kept-chip clicks (works even in reduced motion!)
+    const keptExhibitKeys = ['aff', 'osint', 'pcap'];
+    document.querySelectorAll('#work-drafts-strip .work-kept-chip').forEach((chip, idx) => {
+      chip.addEventListener('click', () => {
+        const key = keptExhibitKeys[idx];
+        const tab = key ? document.querySelector(`.exhibit-tab[data-exhibit="${key}"]`) : null;
+        if (tab) tab.click();
+      });
+    });
+
     // GSAP Choreography (always immediateRender: false on scroll reveals so ZERO elements stick at opacity 0!)
     if (typeof gsap === 'undefined' || prefersReducedMotion()) {
       document.querySelectorAll('#manifesto-scrub .scrub-word').forEach((w) => {
@@ -2976,15 +3042,80 @@
       document.querySelectorAll('.editorial-underline').forEach((el) => {
         el.style.setProperty('--ul-draw', '1');
       });
+      document.querySelectorAll('.lit-strike').forEach((el) => {
+        el.style.setProperty('--strike-draw', '1');
+      });
+      document.querySelectorAll('.ledger-highlight').forEach((el) => {
+        el.classList.add('is-highlighted');
+      });
       const marginRule = document.querySelector('.ledger-margin-draw');
       if (marginRule) marginRule.style.transform = 'scaleY(1)';
       return;
     }
 
-    // 1. Choreographed Hero Entrance (~1.0s crisp editorial sequence)
+    // 1. Protagonist Signal Vermilion Dot Parabolic Leap (#hero-signal-dot)
+    function playProtagonistDotLeap(delaySec) {
+      const dot = document.getElementById('hero-signal-dot');
+      if (!dot || prefersReducedMotion() || typeof gsap === 'undefined') return;
+      const fig = document.getElementById('hero-prop-figure');
+      let startDx = 12;
+      let startDy = 190;
+      if (fig) {
+        const dotR = dot.getBoundingClientRect();
+        const figR = fig.getBoundingClientRect();
+        if (dotR.width > 0 && figR.width > 0) {
+          // Aim near Tom's red bow tie / magnifying glass region on hero-tom-jerry.png
+          const originX = figR.left + figR.width * 0.56;
+          const originY = figR.top + figR.height * 0.42;
+          startDx = Math.max(-240, Math.min(240, originX - (dotR.left + dotR.width * 0.5)));
+          startDy = Math.max(70, Math.min(340, originY - (dotR.top + dotR.height * 0.5)));
+        }
+      }
+      gsap.killTweensOf(dot);
+      const tl = gsap.timeline({ delay: delaySec || 0 });
+      tl.fromTo(
+        dot,
+        { x: startDx, y: startDy, scaleX: 1.25, scaleY: 0.72, opacity: 0 },
+        {
+          x: startDx * 0.45,
+          y: -34,
+          scaleX: 0.84,
+          scaleY: 1.24,
+          opacity: 1,
+          duration: 0.36,
+          ease: 'power2.out',
+        }
+      )
+        .to(dot, {
+          x: 0,
+          y: 4,
+          scaleX: 1.2,
+          scaleY: 0.82,
+          duration: 0.24,
+          ease: 'power2.in',
+        })
+        .to(dot, {
+          y: -16,
+          scaleX: 0.92,
+          scaleY: 1.12,
+          duration: 0.18,
+          ease: 'power2.out',
+        })
+        .to(dot, {
+          x: 0,
+          y: 0,
+          scaleX: 1,
+          scaleY: 1,
+          duration: 0.34,
+          ease: 'bounce.out',
+          clearProps: 'opacity,transform',
+        });
+    }
+
+    // 1B. Choreographed Hero Entrance (~1.0s crisp editorial sequence)
     const heroIntro = gsap.timeline({ defaults: { ease: 'expo.out' } });
     heroIntro
-      .from('.hero-letter, .hero-dot, .hero-md', {
+      .from('.hero-letter, .hero-md', {
         y: 30,
         opacity: 0,
         duration: 0.78,
@@ -3023,6 +3154,26 @@
         stagger: 0.07,
         clearProps: 'opacity,transform',
       }, 0.28);
+
+    playProtagonistDotLeap(0.24);
+
+    // Brand Replay Event (dispatched by clicking #brand-pill)
+    window.addEventListener('benjamin:replay-hero', () => {
+      if (prefersReducedMotion()) return;
+      gsap.fromTo(
+        '.hero-letter, .hero-md',
+        { y: 18, opacity: 0.35 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.56,
+          stagger: 0.024,
+          ease: 'expo.out',
+          clearProps: 'opacity,transform',
+        }
+      );
+      playProtagonistDotLeap(0.08);
+    });
 
     if (typeof ScrollTrigger !== 'undefined') {
       // 2. Continuous Multi-Plane Scroll-Scrubbed Hero Theatre Flats
@@ -3138,6 +3289,77 @@
         });
       }
 
+      // 4B. Room 01 Literalized Typography (.lit-hold, .lit-break, .lit-hashes, .lit-strike)
+      const litHold = document.querySelector('#scene-about .lit-hold');
+      const litBreak = document.querySelector('#scene-about .lit-break');
+      const litHashes = document.querySelector('#scene-about .lit-hashes');
+      const litStrikes = document.querySelectorAll('#scene-about .lit-strike');
+
+      if (aboutRoom) {
+        let hashesDecoded = false;
+        ScrollTrigger.create({
+          trigger: '#manifesto-scrub',
+          start: 'top 62%',
+          once: true,
+          onEnter: () => {
+            litHold?.classList.add('is-lit');
+            setTimeout(() => litBreak?.classList.add('is-lit'), 160);
+            setTimeout(() => {
+              litHashes?.classList.add('is-lit');
+              if (!hashesDecoded && litHashes && typeof API.scrambleDecode === 'function') {
+                hashesDecoded = true;
+                API.scrambleDecode(litHashes, 'hashes', 360);
+              }
+            }, 320);
+          },
+        });
+      }
+
+      if (litStrikes.length) {
+        gsap.to(litStrikes, {
+          '--strike-draw': 1,
+          duration: 0.65,
+          stagger: 0.22,
+          ease: 'expo.out',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: litStrikes[0],
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      }
+
+      // 4C. Room 01B: Horizontal Workbench Camera Pan (#scene-pan) — Desktop Pin Only (>=1024px)
+      const panRoom = document.getElementById('scene-pan');
+      const panViewport = document.getElementById('pan-track-viewport');
+      const panTrack = document.getElementById('pan-track');
+      if (panRoom && panViewport && panTrack) {
+        const panMM = gsap.matchMedia();
+        panMM.add('(min-width: 1024px)', () => {
+          const getDistance = () => Math.max(0, panTrack.scrollWidth - panViewport.clientWidth);
+          const tween = gsap.to(panTrack, {
+            x: () => -getDistance(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: panRoom,
+              start: 'top top',
+              end: () => `+=${Math.max(520, getDistance() + 180)}`,
+              pin: true,
+              pinSpacing: true,
+              scrub: 0.85,
+              invalidateOnRefresh: true,
+              anticipatePin: 1,
+            },
+          });
+          return () => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+            gsap.set(panTrack, { clearProps: 'transform' });
+          };
+        });
+      }
+
       // 5. Room 02: Scroll-scrubbed 3D Floating Slab Choreography + staggered entrance
       const buildRoom = document.getElementById('scene-build');
       const buildSlabs = document.querySelectorAll('#iso-slab-stack .iso-slab');
@@ -3200,6 +3422,50 @@
         );
       }
 
+      // 6B. Room 03 Literalized "rule." Crooked Tilt + Falling Plaster Crumbs
+      const litRuleWrap = document.querySelector('#scene-break .lit-rule-wrap');
+      if (litRuleWrap) {
+        ScrollTrigger.create({
+          trigger: litRuleWrap,
+          start: 'top 82%',
+          once: true,
+          onEnter: () => litRuleWrap.classList.add('is-tilted'),
+        });
+      }
+
+      // 6C. Room 06 Archival "12 Rough Drafts -> 3 Shipped Exhibits" Tumble
+      const draftsStrip = document.getElementById('work-drafts-strip');
+      if (draftsStrip) {
+        const draftChips = draftsStrip.querySelectorAll('.work-draft-chip');
+        const keptChips = draftsStrip.querySelectorAll('.work-kept-chip');
+        ScrollTrigger.create({
+          trigger: draftsStrip,
+          start: 'top 86%',
+          once: true,
+          onEnter: () => {
+            if (draftChips.length) {
+              gsap.to(draftChips, {
+                y: (i) => 5 + (i % 3) * 2.5,
+                rotation: (i) => (i % 2 === 0 ? -1 : 1) * (8 + (i % 4) * 3.5),
+                opacity: 0.32,
+                duration: 0.72,
+                stagger: 0.035,
+                ease: 'expo.out',
+              });
+            }
+            if (keptChips.length) {
+              gsap.to(keptChips, {
+                y: -3,
+                duration: 0.56,
+                stagger: 0.07,
+                delay: 0.22,
+                ease: 'back.out(2)',
+              });
+            }
+          },
+        });
+      }
+
       // 7. Room 07B: Scroll-drawn crimson vertical margin rule + staggered archival ledger rows
       const ledgerRule = document.querySelector('.ledger-margin-draw');
       const ledgerRoom = document.getElementById('scene-log');
@@ -3215,6 +3481,18 @@
           },
         });
       }
+
+      // 7B. Room 08 Ruled Ledger Blush-Pink Chisel-Tip Highlighter Sweeps
+      document.querySelectorAll('#scene-log .ledger-highlight').forEach((hl, idx) => {
+        ScrollTrigger.create({
+          trigger: hl,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => {
+            setTimeout(() => hl.classList.add('is-highlighted'), idx * 80);
+          },
+        });
+      });
 
       const ledgerRows = document.querySelectorAll('#scene-log .divide-y > details, #scene-log .divide-y > div');
       if (ledgerRows.length) {
@@ -3479,11 +3757,17 @@
     }
     const cue = document.getElementById('scroll-cue');
     const btn = document.getElementById('auto-tour-btn');
+    const topWatchBtn = document.getElementById('top-watch-btn');
     document.body.classList.remove('tour-active');
     cue?.classList.remove('is-touring');
     if (btn) {
       btn.textContent = '▶ tour';
       btn.setAttribute('aria-pressed', 'false');
+    }
+    if (topWatchBtn) {
+      topWatchBtn.textContent = 'watch';
+      topWatchBtn.classList.remove('is-watching');
+      topWatchBtn.setAttribute('aria-pressed', 'false');
     }
     if (opts && opts.toast && typeof API.showToast === 'function') {
       API.showToast(opts.toast);
@@ -3537,11 +3821,17 @@
     tourY = window.scrollY || window.pageYOffset || 0;
     const cue = document.getElementById('scroll-cue');
     const btn = document.getElementById('auto-tour-btn');
+    const topWatchBtn = document.getElementById('top-watch-btn');
     document.body.classList.add('tour-active');
     cue?.classList.add('is-touring');
     if (btn) {
       btn.textContent = '■ pause tour';
       btn.setAttribute('aria-pressed', 'true');
+    }
+    if (topWatchBtn) {
+      topWatchBtn.textContent = 'scroll';
+      topWatchBtn.classList.add('is-watching');
+      topWatchBtn.setAttribute('aria-pressed', 'true');
     }
     if (API.SFX && typeof API.SFX.play === 'function') API.SFX.play(['C5', 'G5']);
     if (typeof API.showToast === 'function') {
@@ -3558,7 +3848,12 @@
   function initAutoTour() {
     const cue = document.getElementById('scroll-cue');
     const btn = document.getElementById('auto-tour-btn');
+    const topWatchBtn = document.getElementById('top-watch-btn');
     btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleAutoTour();
+    });
+    topWatchBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleAutoTour();
     });
@@ -4202,6 +4497,128 @@
   }
 
   /* ============================================================================
+   * 8B. PHASE 11: STAGE GRAPHIC TRANSITION VEIL & OCHRE INDEX ACTIVE CARD DOT
+   * ============================================================================ */
+
+  function initTheatricalFilmChrome() {
+    // 1. Full-Screen Expanding Signal Vermilion Dot Wipe (#stage-transition-veil)
+    const veil = document.getElementById('stage-transition-veil');
+    let lastWipeX = '50%';
+    let lastWipeY = '50%';
+    let lastWipeAt = 0;
+    let isWiping = false;
+    let wipeEndTimer = null;
+
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          lastWipeX = `${Math.round(e.clientX)}px`;
+          lastWipeY = `${Math.round(e.clientY)}px`;
+          lastWipeAt = performance.now();
+        }
+      },
+      { passive: true }
+    );
+
+    if (veil && typeof API.scrollToSelector === 'function' && !API._stageWipeWrapped) {
+      const origScrollTo = API.scrollToSelector;
+      API._stageWipeWrapped = true;
+      API.scrollToSelector = function (targetOrSel, opts) {
+        try {
+          const skipWipe =
+            prefersReducedMotion() ||
+            isWiping ||
+            (opts && opts.noWipe) ||
+            (typeof API.getMode === 'function' && API.getMode() === 'read');
+
+          const targetEl =
+            typeof targetOrSel === 'string'
+              ? document.querySelector(targetOrSel)
+              : targetOrSel;
+
+          if (skipWipe || !targetEl) {
+            return origScrollTo(targetOrSel, opts);
+          }
+
+          const dist = Math.abs(targetEl.getBoundingClientRect().top);
+          if (dist < 80) {
+            return origScrollTo(targetOrSel, opts);
+          }
+
+          isWiping = true;
+          const freshClick = performance.now() - lastWipeAt < 900;
+          veil.style.setProperty('--wipe-x', freshClick ? lastWipeX : '50%');
+          veil.style.setProperty('--wipe-y', freshClick ? lastWipeY : '50%');
+          veil.classList.remove('is-wiping');
+          void veil.offsetWidth;
+          veil.classList.add('is-wiping');
+
+          setTimeout(() => {
+            try {
+              origScrollTo(targetOrSel, opts);
+            } catch (_err) {}
+          }, 185);
+
+          if (wipeEndTimer) clearTimeout(wipeEndTimer);
+          wipeEndTimer = setTimeout(() => {
+            veil.classList.remove('is-wiping');
+            isWiping = false;
+            wipeEndTimer = null;
+          }, 470);
+          return;
+        } catch (_err) {
+          isWiping = false;
+          veil.classList.remove('is-wiping');
+          return origScrollTo(targetOrSel, opts);
+        }
+      };
+    }
+
+    // 2. Active Room Signal Dot Perched Atop Active Card Inside Ochre Index (#index-active-dot)
+    const activeDot = document.getElementById('index-active-dot');
+    const overlay = document.getElementById('index-overlay');
+
+    function positionIndexActiveDot() {
+      if (!activeDot || !overlay) return;
+      const cards = Array.from(overlay.querySelectorAll('.idx-card[data-scene-id]'));
+      if (!cards.length) return;
+
+      const rawId = document.body.getAttribute('data-active-scene') || 'scene-hero';
+      const mappedId = rawId === 'scene-pan' ? 'scene-about' : rawId;
+      const targetSel = `#${mappedId}`;
+
+      let matched = cards.find((c) => c.getAttribute('data-scene-id') === targetSel) || cards[0];
+      cards.forEach((c) => c.classList.toggle('is-current-room', c === matched));
+
+      if (!matched) return;
+      const x = Math.round(matched.offsetLeft + matched.offsetWidth * 0.5 - 6);
+      const y = Math.round(matched.offsetTop - 7);
+      activeDot.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
+      activeDot.classList.add('is-positioned');
+    }
+
+    window.addEventListener('benjamin:index', (e) => {
+      if (e && e.detail && e.detail.open) {
+        requestAnimationFrame(() => {
+          positionIndexActiveDot();
+          setTimeout(positionIndexActiveDot, 120);
+        });
+      }
+    });
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (typeof API.isIndexOpen === 'function' && API.isIndexOpen()) {
+          positionIndexActiveDot();
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ============================================================================
    * 9. BOOTSTRAP
    * ============================================================================ */
 
@@ -4227,6 +4644,7 @@
     initCursorAndRipple();
     initScrollAndChoreography();
     initAutoTour();
+    initTheatricalFilmChrome();
     initRoomMicroInteractions();
     initToastDismissAndCap();
     initKeyboardShortcuts();

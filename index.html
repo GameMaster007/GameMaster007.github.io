@@ -116,6 +116,7 @@
   <!-- ==================== GLOBAL ATMOSPHERE & CHOREOGRAPHED SIGNAL DOT (visuals-dev) ==================== -->
   <div class="film-grain" aria-hidden="true"></div>
   <div id="signal-dot" aria-hidden="true"></div>
+  <div id="stage-transition-veil" aria-hidden="true" class="stage-transition-veil fixed inset-0 pointer-events-none z-[75]"></div>
 
   <!-- ==================== CONTEXT-AWARE TACTILE CURSOR (visuals-dev) ==================== -->
   <div id="custom-cursor" aria-hidden="true" class="fixed top-0 left-0 z-[95] hidden lg:flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-200">
@@ -147,6 +148,7 @@
 
       <!-- Right: Plain watch/read toggle + subtle shell trigger + minimal sound wave + ONE blush index pill -->
       <div class="pointer-events-auto flex items-center gap-3 sm:gap-5 shrink-0">
+        <button id="top-watch-btn" type="button" class="hidden sm:inline-flex items-center font-mono text-[11px] tracking-[0.06em] opacity-75 hover:opacity-100 transition-opacity" data-cursor="CINEMA" title="Auto-watch story hands-free (P)">watch</button>
         <button id="mode-toggle-btn" type="button" data-cursor="MODE" class="hud-text-btn font-mono text-xs tracking-wide hover:opacity-65 transition-opacity">
           <span class="hidden sm:inline">read </span>.md
         </button>
@@ -205,9 +207,10 @@
       </div>
 
       <!-- 2-Row Tilted Archival Specimen Card Deck (100% Real Studio Photography) -->
-      <nav aria-label="Portfolio Rooms" class="index-deck grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 py-2">
+      <nav aria-label="Portfolio Rooms" class="index-deck relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 py-2">
+        <span id="index-active-dot" aria-hidden="true" class="index-active-dot"></span>
         <!-- B: Hero -->
-        <button type="button" data-jump="#scene-hero" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-hero" data-scene-id="#scene-hero" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-cobalt relative overflow-hidden">
             <img src="assets/art/card-00-hero.jpg" alt="Detective Tom with magnifying glass and arms-crossed Jerry on Klein cobalt plaster" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover object-center" />
           </div>
@@ -219,7 +222,7 @@
         </button>
 
         <!-- 01: What This File Is -->
-        <button type="button" data-jump="#scene-about" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-about" data-scene-id="#scene-about" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-signal relative overflow-hidden">
             <img src="assets/art/card-01-gear.jpg" alt="Brass cipher gear on vermilion" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -231,7 +234,7 @@
         </button>
 
         <!-- 02: Build -->
-        <button type="button" data-jump="#scene-build" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-build" data-scene-id="#scene-build" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-mineral relative overflow-hidden">
             <img src="assets/art/card-02-build.jpg" alt="Floating cobalt glass, aluminium, and ceramic architectural slabs" width="900" height="900" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -243,7 +246,7 @@
         </button>
 
         <!-- 03: Break -->
-        <button type="button" data-jump="#scene-break" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-break" data-scene-id="#scene-break" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-sage relative overflow-hidden">
             <img src="assets/art/card-03-break.jpg" alt="Surrealist bowler-hatted padlock figure beside Klein cobalt arch" width="760" height="760" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -255,7 +258,7 @@
         </button>
 
         <!-- 04: Investigate -->
-        <button type="button" data-jump="#scene-investigate" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-investigate" data-scene-id="#scene-investigate" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-obsidian relative overflow-hidden">
             <img src="assets/art/card-04-darkroom.jpg" alt="Forensic brass loupe on darkroom light table" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -267,7 +270,7 @@
         </button>
 
         <!-- 05: Kill-Chain -->
-        <button type="button" data-jump="#scene-killchain" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-killchain" data-scene-id="#scene-killchain" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-crimson relative overflow-hidden">
             <img src="assets/art/card-05-killchain.jpg" alt="Braun industrial signal console" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -279,7 +282,7 @@
         </button>
 
         <!-- 06: Selected Works -->
-        <button type="button" data-jump="#scene-work" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-work" data-scene-id="#scene-work" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-cream relative overflow-hidden">
             <img src="assets/art/card-06-work.jpg" alt="Linen forensic folios and wax seal still life" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -291,7 +294,7 @@
         </button>
 
         <!-- 07: Live GitHub -->
-        <button type="button" data-jump="#scene-github" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-github" data-scene-id="#scene-github" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-cobalt relative overflow-hidden">
             <img src="assets/art/card-07-github.jpg" alt="Vermilion telegraph tape spool" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -303,7 +306,7 @@
         </button>
 
         <!-- 08: The Ledger -->
-        <button type="button" data-jump="#scene-log" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-log" data-scene-id="#scene-log" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-paper relative overflow-hidden">
             <img src="assets/art/card-08-ledger.jpg" alt="Archival spiral ledger notebook on vermilion" width="800" height="800" loading="eager" decoding="async" class="w-full h-full object-cover" />
           </div>
@@ -315,7 +318,7 @@
         </button>
 
         <!-- — b.: Sign-Off -->
-        <button type="button" data-jump="#scene-end" class="idx-card idx-link group text-left">
+        <button type="button" data-jump="#scene-end" data-scene-id="#scene-end" class="idx-card idx-link group text-left">
           <div class="idx-card-art bg-midnight relative overflow-hidden flex items-center justify-center">
             <img src="assets/art/outro-moon.jpg" alt="Warm cratered full moon over midnight sky" width="720" height="720" loading="eager" decoding="async" class="w-[74%] h-[74%] object-contain mix-blend-screen" />
           </div>
@@ -938,7 +941,7 @@
 
         <!-- Pinned Word-by-Word Scroll-Illuminated Manifesto (Bricolage 300 + Instrument Serif Italic) -->
         <p id="manifesto-scrub" class="font-display font-light text-[clamp(2.1rem,4.7vw,5.4rem)] leading-[1.09] tracking-[-0.03em] text-ink max-w-5xl">
-          <span class="scrub-word">A</span> <span class="scrub-word">working</span> <span class="scrub-word">dossier</span> <span class="scrub-word">where</span> <span class="scrub-word">software</span> <span class="scrub-word">meets</span> <span class="scrub-word">security</span> <span class="scrub-word">—</span> <span class="scrub-word">built</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-cobalt"><span class="editorial-underline">hold up</span>,</span> <span class="scrub-word">tested</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-signal"><span class="editorial-underline">break</span>,</span> <span class="scrub-word">and</span> <span class="scrub-word">proven</span> <span class="scrub-word">with</span> <span class="scrub-word font-serif italic text-cobalt"><span class="editorial-underline">hashes</span>.</span>
+          <span class="scrub-word">A</span> <span class="scrub-word">working</span> <span class="scrub-word">dossier</span> <span class="scrub-word">where</span> <span class="scrub-word">software</span> <span class="scrub-word">meets</span> <span class="scrub-word">security</span> <span class="scrub-word">—</span> <span class="scrub-word">built</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-cobalt"><span class="editorial-underline lit-hold">hold up</span>,</span> <span class="scrub-word">tested</span> <span class="scrub-word">to</span> <span class="scrub-word font-serif italic text-signal"><span class="editorial-underline lit-break">break</span>,</span> <span class="scrub-word">and</span> <span class="scrub-word">proven</span> <span class="scrub-word">with</span> <span class="scrub-word font-serif italic text-cobalt"><span class="editorial-underline lit-hashes">hashes</span>.</span>
         </p>
 
         <!-- Hairline Editorial Bio + Brass Cipher Specimen Plate + Unboxed YAML Colophon -->
@@ -948,7 +951,7 @@
               Cybersecurity &amp; Digital Forensics graduate, now pursuing a <em class="font-serif italic text-2xl sm:text-[1.7rem] text-ink">Master's at Middlesex University</em>. I write <strong class="font-medium text-ink">Kotlin and Java for Android</strong>, <strong class="font-medium text-ink">Python for DFIR tooling</strong>, and treat every build like someone will try to break it.
             </p>
             <p class="font-typewriter text-sm sm:text-base text-ink/70 border-l border-signal pl-4 leading-relaxed">
-              Not "does it compile." Not "does it pass the happy path."<br />
+              Not <span class="lit-strike">"does it compile."</span> Not <span class="lit-strike">"does it pass the happy path."</span><br />
               What breaks under pressure — and can you prove what happened with a SHA-256 hash?
             </p>
           </div>
@@ -1003,6 +1006,103 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROOM 01B: "## the actual job" (HORIZONTAL WORKBENCH CAMERA PAN) ==================== -->
+    <section id="scene-pan" data-hud="light" data-crumb="the actual job" data-chapter-num="01B" class="scene-section pan-room plaster-wall plaster-ochre relative overflow-x-clip bg-ochre text-ink py-20 lg:py-0 lg:min-h-screen flex flex-col justify-between">
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pt-2 lg:pt-24 pb-6 space-y-3">
+        <div class="flex items-center justify-between gap-4 border-b border-ink/20 pb-3.5">
+          <span class="font-typewriter text-sm sm:text-base text-ink/75">## the actual job</span>
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/55">01B // ARCHIVAL WORKBENCH</span>
+        </div>
+        <h2 class="font-display font-light text-[clamp(2rem,4.2vw,4.1rem)] leading-[1.03] tracking-[-0.03em] text-ink max-w-4xl">
+          Build, break, and <em class="font-serif italic text-signal">prove</em> — across the workbench.
+        </h2>
+      </div>
+
+      <!-- Horizontal Pan Stage Over Draped Archival Ivory Linen Surface -->
+      <div id="pan-track-viewport" class="pan-track-viewport relative z-10 w-full overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none py-6 lg:py-8">
+        <div class="pan-tablecloth" aria-hidden="true"></div>
+        <div id="pan-track" class="pan-track relative z-10 flex items-end gap-6 sm:gap-8 lg:gap-12 px-5 sm:px-10 lg:px-16 w-max">
+          <button type="button" data-pan-jump="#scene-about" data-cursor="OPEN" class="pan-vignette snap-center shrink-0 w-[256px] sm:w-[296px] lg:w-[332px] text-left group">
+            <div class="studio-plate border border-ink/20 bg-paper p-2 shadow-md transition-transform duration-500 ease-expo-out group-hover:-translate-y-1.5">
+              <div class="aspect-[4/3] overflow-hidden bg-signal">
+                <img src="assets/art/card-01-gear.jpg" alt="Brass cipher mechanism specimen on vermilion" width="760" height="760" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              </div>
+              <div class="pt-2.5 px-0.5 flex items-baseline justify-between gap-2">
+                <span class="font-display font-medium text-sm text-ink">01 · Cipher Dial</span>
+                <span class="font-serif italic text-xs text-signal">Start with proof</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-pan-jump="#scene-build" data-cursor="OPEN" class="pan-vignette snap-center shrink-0 w-[256px] sm:w-[296px] lg:w-[332px] text-left group">
+            <div class="studio-plate border border-ink/20 bg-paper p-2 shadow-md transition-transform duration-500 ease-expo-out group-hover:-translate-y-1.5">
+              <div class="aspect-[4/3] overflow-hidden bg-mineral">
+                <img src="assets/art/card-02-build.jpg" alt="Floating cobalt glass and brushed aluminium architecture slabs" width="900" height="900" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              </div>
+              <div class="pt-2.5 px-0.5 flex items-baseline justify-between gap-2">
+                <span class="font-display font-medium text-sm text-ink">02 · Android Slabs</span>
+                <span class="font-mono text-[10px] text-cobalt">Kotlin · MVVM · Retrofit</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-pan-jump="#scene-break" data-cursor="OPEN" class="pan-vignette snap-center shrink-0 w-[256px] sm:w-[296px] lg:w-[332px] text-left group">
+            <div class="studio-plate border border-ink/20 bg-paper p-2 shadow-md transition-transform duration-500 ease-expo-out group-hover:-translate-y-1.5">
+              <div class="aspect-[4/3] overflow-hidden bg-sage">
+                <img src="assets/art/card-03-break.jpg" alt="Surrealist bowler-hatted padlock figure beside Klein cobalt arch" width="760" height="760" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              </div>
+              <div class="pt-2.5 px-0.5 flex items-baseline justify-between gap-2">
+                <span class="font-display font-medium text-sm text-ink">03 · Magritte Probe</span>
+                <span class="font-mono text-[10px] text-ink/65">CST4552 Penetration Testing</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-pan-jump="#scene-investigate" data-cursor="OPEN" class="pan-vignette snap-center shrink-0 w-[256px] sm:w-[296px] lg:w-[332px] text-left group">
+            <div class="studio-plate border border-ink/20 bg-paper p-2 shadow-md transition-transform duration-500 ease-expo-out group-hover:-translate-y-1.5">
+              <div class="aspect-[4/3] overflow-hidden bg-obsidian">
+                <img src="assets/art/card-04-darkroom.jpg" alt="Forensic brass loupe on darkroom light table" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              </div>
+              <div class="pt-2.5 px-0.5 flex items-baseline justify-between gap-2">
+                <span class="font-display font-medium text-sm text-ink">04 · Darkroom Loupe</span>
+                <span class="font-mono text-[10px] text-ink/65">Hex Carving · SHA-256</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-pan-jump="#scene-killchain" data-cursor="OPEN" class="pan-vignette snap-center shrink-0 w-[256px] sm:w-[296px] lg:w-[332px] text-left group">
+            <div class="studio-plate border border-ink/20 bg-paper p-2 shadow-md transition-transform duration-500 ease-expo-out group-hover:-translate-y-1.5">
+              <div class="aspect-[4/3] overflow-hidden bg-crimson">
+                <img src="assets/art/card-05-killchain.jpg" alt="Braun industrial signal console" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              </div>
+              <div class="pt-2.5 px-0.5 flex items-baseline justify-between gap-2">
+                <span class="font-display font-medium text-sm text-ink">05 · Signal Console</span>
+                <span class="font-mono text-[10px] text-signal">Red vs. Blue Containment</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-pan-jump="#scene-github" data-cursor="OPEN" class="pan-vignette snap-center shrink-0 w-[256px] sm:w-[296px] lg:w-[332px] text-left group">
+            <div class="studio-plate border border-ink/20 bg-paper p-2 shadow-md transition-transform duration-500 ease-expo-out group-hover:-translate-y-1.5">
+              <div class="aspect-[4/3] overflow-hidden bg-cobalt">
+                <img src="assets/art/card-07-github.jpg" alt="Vermilion telegraph tape spool specimen" width="800" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              </div>
+              <div class="pt-2.5 px-0.5 flex items-baseline justify-between gap-2">
+                <span class="font-display font-medium text-sm text-ink">06 · Dispatch Spool</span>
+                <span class="font-mono text-[10px] text-cobalt">Open-Source Telemetry</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-[1280px] mx-auto w-full px-5 sm:px-10 pt-3 pb-4 lg:pb-10 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/60">
+        <span class="lg:hidden">SWIPE WORKBENCH →</span>
+        <span class="hidden lg:inline">SCROLL TO PAN ACROSS WORKBENCH →</span>
+        <span>6 SPECIMENS · CLICK TO ENTER</span>
       </div>
     </section>
 
@@ -1119,7 +1219,7 @@
         <div class="max-w-sm lg:max-w-[36%] space-y-4 pointer-events-auto">
           <p class="font-typewriter text-xs sm:text-sm text-ink/80">### 2. break (legally)</p>
           <h2 class="font-display font-light text-[clamp(2.2rem,4vw,4rem)] leading-[1.02] tracking-[-0.035em] text-ink">
-            Every assumption is a <em class="font-serif italic">rule.</em>
+            Every assumption is a <span class="lit-rule-wrap"><em class="lit-rule font-serif italic inline-block">rule.</em><span class="lit-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
           </h2>
           <p class="text-sm sm:text-[15px] font-light text-ink/85 leading-relaxed">
             <strong class="font-medium text-ink">CST4552 Penetration Testing</strong>, Metasploit &amp; Red/Blue drills — probing blind spots before an adversary does.
@@ -1304,6 +1404,28 @@
               <img src="assets/art/card-06-work.jpg" alt="Forensic folio and wax seal still life" width="800" height="800" loading="lazy" decoding="async" class="w-full aspect-square object-cover" />
             </figure>
           </div>
+        </div>
+
+        <!-- Phase 11: Archival "12 Rough Drafts -> 3 Shipped Exhibits" Strip -->
+        <div id="work-drafts-strip" class="work-drafts-strip flex flex-wrap items-center justify-between gap-4 py-3 px-4 border border-ink/12 bg-paper/65">
+          <div class="flex flex-wrap items-center gap-1.5" aria-hidden="true">
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="work-draft-chip inline-block w-5 h-6 border border-ink/20 bg-cream/80"></span>
+            <span class="mx-1 font-mono text-[10px] text-ink/35">→</span>
+            <span class="work-kept-chip inline-flex items-center justify-center w-6 h-6 border border-signal bg-signal text-paper font-mono text-[9px] font-medium">01</span>
+            <span class="work-kept-chip inline-flex items-center justify-center w-6 h-6 border border-cobalt bg-cobalt text-paper font-mono text-[9px] font-medium">02</span>
+            <span class="work-kept-chip inline-flex items-center justify-center w-6 h-6 border border-ink bg-ink text-paper font-mono text-[9px] font-medium">03</span>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
+            12 prototypes built · 9 scrapped · <strong class="text-ink font-medium">3 working exhibits kept</strong>
+          </p>
         </div>
 
         <!-- Clean Hairline Editorial Tabs + Sliding Hairline Indicator -->
@@ -1687,12 +1809,12 @@
                 </div>
                 <div class="md:col-span-8 space-y-2">
                   <div class="flex items-baseline justify-between gap-3">
-                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-signal transition-colors">Master's (in progress)</h4>
+                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-signal transition-colors"><span class="ledger-highlight">Master's (in progress)</span></h4>
                     <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45 shrink-0 group-open:hidden">+ syllabus</span>
                     <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-signal shrink-0 hidden group-open:inline">− close</span>
                   </div>
                   <p class="text-base font-light text-ink/80 leading-relaxed">
-                    Includes <span class="font-mono text-xs px-1.5 py-0.5 bg-ink text-paper">CST4552 Penetration Testing</span> alongside advanced offensive security, digital forensics, and systems practice.
+                    Includes <span class="ledger-highlight font-mono text-xs px-1.5 py-0.5 bg-ink text-paper">CST4552 Penetration Testing</span> alongside advanced offensive security, digital forensics, and systems practice.
                   </p>
                 </div>
               </summary>
@@ -1712,7 +1834,7 @@
                 </div>
                 <div class="md:col-span-8 space-y-2">
                   <div class="flex items-baseline justify-between gap-3">
-                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-cobalt transition-colors">Open Source Contributor</h4>
+                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-cobalt transition-colors"><span class="ledger-highlight">Open Source Contributor</span></h4>
                     <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45 shrink-0 group-open:hidden">+ highlights</span>
                     <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt shrink-0 hidden group-open:inline">− close</span>
                   </div>
@@ -1737,7 +1859,7 @@
                 </div>
                 <div class="md:col-span-8 space-y-2">
                   <div class="flex items-baseline justify-between gap-3">
-                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-cobalt transition-colors">BSc (Hons) Cybersecurity &amp; Digital Forensics</h4>
+                    <h4 class="font-display font-medium text-2xl sm:text-3xl tracking-tight group-hover:text-cobalt transition-colors"><span class="ledger-highlight">BSc (Hons) Cybersecurity &amp; Digital Forensics</span></h4>
                     <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45 shrink-0 group-open:hidden">+ modules</span>
                     <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt shrink-0 hidden group-open:inline">− close</span>
                   </div>
@@ -1788,7 +1910,7 @@
             </div>
           </div>
 
-          <p class="font-serif italic text-5xl sm:text-6xl text-paper/95 pt-3">— b.</p>
+          <p class="font-serif italic text-5xl sm:text-6xl text-paper/95 pt-3">— b<span id="outro-dot-target" class="outro-dot-target">.</span></p>
           <p class="font-typewriter text-xs sm:text-sm text-paper/60 tracking-wide">
             last touched in northolt, greater london · available immediately · full uk right to work
           </p>
@@ -2978,6 +3100,22 @@ BUILD / BREAK / INVESTIGATE`;
     /* ==================== 8. INTERACTIVE ROOM EXHIBITS & HERO PROPS ==================== */
     function initInteractiveExhibits() {
       // Top Chrome & Index Overlay controls
+      document.getElementById('brand-pill')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.BENJAMIN.scrollToSelector('#scene-hero');
+        setTimeout(() => {
+          window.dispatchEvent(new CustomEvent('benjamin:replay-hero'));
+        }, 120);
+      });
+      document.querySelectorAll('.pan-vignette[data-pan-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-pan-jump');
+          if (target) {
+            SFX.play('E5');
+            window.BENJAMIN.scrollToSelector(target);
+          }
+        });
+      });
       document.getElementById('mode-toggle-btn')?.addEventListener('click', () => {
         setViewMode(currentMode === 'watch' ? 'read' : 'watch');
       });
