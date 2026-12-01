@@ -133,7 +133,7 @@
     }
 
     // 1B. Pointer-Driven Subtle Stage Parallax + Brass Loupe Optical Ring
-    const props = Array.from(hero.querySelectorAll('#hero-stage-props .hero-prop[data-parallax]'));
+    const props = Array.from(hero.querySelectorAll('[data-parallax]'));
     const lampBeamWrap = document.getElementById('hero-lamp-beam');
     const lampPropEl = document.getElementById('hero-prop-lamp');
     const lampImgEl = lampPropEl ? lampPropEl.querySelector('img') : null;
@@ -183,6 +183,7 @@
 
       for (let i = 0; i < propStates.length; i++) {
         const s = propStates[i];
+        if (s.el.classList.contains('is-flying')) continue;
         const tx = -targetNX * s.depth * 34;
         const ty = -targetNY * s.depth * 13;
         s.cx += (tx - s.cx) * 0.085;
@@ -951,6 +952,443 @@
         }
       });
       mo.observe(hero, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  /* ============================================================================
+   * 1B. PHASE 8: CURATED HERO GALLERY WALL & 12 LIVING STUDIO PROPS
+   * Oak Frame Pendulum + Secret Note, 60fps Europe/London Brass Wall Clock,
+   * Book Stack & Hopping Swiss Cheese, Calder Kinetic Mobile, Floating Shelf,
+   * Dieter Rams Velocity VU Meter & Curved-Arc Origami Paper Airplane
+   * ============================================================================ */
+
+  function initHeroGalleryProps() {
+    const hero = document.getElementById('scene-hero');
+    if (!hero) return;
+
+    let heroInView = true;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          heroInView = Boolean(entries[0] && entries[0].isIntersecting);
+          if (heroInView) {
+            ensureClockLoop();
+            ensureMeterLoop();
+          }
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(hero);
+    }
+
+    // 1. Primary Oak Frame Pendulum Swing + Secret Archival Sticky Note (#hero-prop-frame)
+    const galleryWrap = document.getElementById('hero-wall-gallery');
+    const frameBtn = document.getElementById('hero-prop-frame');
+    const frameOak = frameBtn ? frameBtn.querySelector('.hero-frame-oak') : null;
+    const secretNote = document.getElementById('hero-wall-secret-note');
+    if (frameBtn) {
+      let swung = false;
+      frameBtn.addEventListener('click', () => {
+        swung = !swung;
+        frameBtn.classList.toggle('is-swung', swung);
+        frameBtn.setAttribute('aria-pressed', swung ? 'true' : 'false');
+        galleryWrap?.classList.toggle('is-note-revealed', swung);
+        if (secretNote) secretNote.setAttribute('aria-hidden', swung ? 'false' : 'true');
+
+        if (frameOak && typeof gsap !== 'undefined' && !prefersReducedMotion()) {
+          gsap.killTweensOf(frameOak);
+          const targetDeg = swung ? 36 : 0;
+          const targetX = swung ? -14 : 0;
+          const overshoot = swung ? 42 : -5;
+          const rebound = swung ? 33 : 2.2;
+          const tl = gsap.timeline();
+          tl.to(frameOak, { x: targetX, rotation: overshoot, duration: 0.28, ease: 'power2.out' })
+            .to(frameOak, { x: targetX, rotation: rebound, duration: 0.24, ease: 'sine.inOut' })
+            .to(frameOak, {
+              x: targetX,
+              rotation: targetDeg,
+              duration: 0.34,
+              ease: 'sine.out',
+              clearProps: 'transform',
+            });
+        }
+
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          API.SFX.play(swung ? ['E5', 'B5'] : ['D5', 'A4']);
+        }
+        if (typeof API.showToast === 'function') {
+          API.showToast(
+            swung
+              ? 'Hidden note revealed behind oak frame — KEY // 0x04A2'
+              : 'Oak frame straightened on its brass nail'
+          );
+        }
+      });
+    }
+
+    // 2. Live 60fps Mid-Century Brass & Porcelain Wall Clock (Europe/London) (#hero-prop-clock)
+    const clockBtn = document.getElementById('hero-prop-clock');
+    const hourHand = document.getElementById('hero-clock-hour');
+    const minHand = document.getElementById('hero-clock-min');
+    const secHand = document.getElementById('hero-clock-sec');
+    const clockReadout = document.getElementById('hero-clock-readout');
+
+    let londonPartsFmt = null;
+    try {
+      londonPartsFmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+        timeZoneName: 'short',
+      });
+    } catch (_err) {}
+
+    let lastClockTextSec = -1;
+    let clockRafId = null;
+
+    function getLondonTimeParts() {
+      const now = new Date();
+      let h = now.getUTCHours();
+      let m = now.getUTCMinutes();
+      let s = now.getUTCSeconds();
+      let tz = 'GMT';
+      if (londonPartsFmt && typeof londonPartsFmt.formatToParts === 'function') {
+        try {
+          const parts = londonPartsFmt.formatToParts(now);
+          for (let i = 0; i < parts.length; i++) {
+            const p = parts[i];
+            if (p.type === 'hour') h = parseInt(p.value, 10) || 0;
+            else if (p.type === 'minute') m = parseInt(p.value, 10) || 0;
+            else if (p.type === 'second') s = parseInt(p.value, 10) || 0;
+            else if (p.type === 'timeZoneName') tz = p.value || 'GMT';
+          }
+        } catch (_err) {}
+      }
+      return { h, m, s, ms: now.getMilliseconds(), tz };
+    }
+
+    function paintClockHands(smooth) {
+      if (!hourHand || !minHand || !secHand) return;
+      const { h, m, s, ms, tz } = getLondonTimeParts();
+      const fracSec = smooth ? s + ms / 1000 : s;
+      const minVal = m + fracSec / 60;
+      const hourVal = (h % 12) + minVal / 60;
+
+      const hourDeg = hourVal * 30;
+      const minDeg = minVal * 6;
+      const secDeg = fracSec * 6;
+
+      hourHand.setAttribute('transform', `rotate(${hourDeg.toFixed(2)} 60 60)`);
+      minHand.setAttribute('transform', `rotate(${minDeg.toFixed(2)} 60 60)`);
+      secHand.setAttribute('transform', `rotate(${secDeg.toFixed(2)} 60 60)`);
+
+      if (clockReadout && s !== lastClockTextSec) {
+        lastClockTextSec = s;
+        const pad = (n) => String(n).padStart(2, '0');
+        clockReadout.textContent = `${pad(h)}:${pad(m)}:${pad(s)} ${tz}`;
+      }
+    }
+
+    function clockTick() {
+      if (!heroInView || prefersReducedMotion()) {
+        clockRafId = null;
+        return;
+      }
+      paintClockHands(true);
+      clockRafId = requestAnimationFrame(clockTick);
+    }
+
+    function ensureClockLoop() {
+      if (!hourHand) return;
+      paintClockHands(!prefersReducedMotion());
+      if (heroInView && !prefersReducedMotion() && !clockRafId) {
+        clockRafId = requestAnimationFrame(clockTick);
+      }
+    }
+
+    if (clockBtn && hourHand) {
+      ensureClockLoop();
+      // Fallback 1s tick keeps hands & readout accurate even in reduced-motion mode
+      setInterval(() => {
+        if (heroInView && (prefersReducedMotion() || !clockRafId)) {
+          paintClockHands(false);
+        }
+      }, 1000);
+
+      let clockToastTimer = null;
+      clockBtn.addEventListener('click', () => {
+        paintClockHands(!prefersReducedMotion());
+        clockBtn.classList.add('is-readout-open');
+        if (clockToastTimer) clearTimeout(clockToastTimer);
+        clockToastTimer = setTimeout(() => {
+          clockBtn.classList.remove('is-readout-open');
+        }, 4000);
+
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          API.SFX.play('E5');
+          setTimeout(() => API.SFX.play('C5'), 120);
+        }
+        if (typeof API.showToast === 'function') {
+          const readoutStr = clockReadout ? clockReadout.textContent : 'London Time';
+          API.showToast(`Studio Wall Clock — ${readoutStr}`);
+        }
+      });
+    }
+
+    // 3. Travertine Floor Book Stack & Sculpted Swiss Cheese Wedge (#hero-prop-books)
+    const booksBtn = document.getElementById('hero-prop-books');
+    const cheeseEl = document.getElementById('hero-cheese-wedge');
+    if (booksBtn) {
+      booksBtn.addEventListener('click', () => {
+        if (cheeseEl && typeof gsap !== 'undefined' && !prefersReducedMotion()) {
+          gsap.killTweensOf(cheeseEl);
+          const tl = gsap.timeline();
+          tl.to(cheeseEl, { y: -22, rotation: -12, scale: 1.07, duration: 0.2, ease: 'power2.out' })
+            .to(cheeseEl, { y: 2, rotation: 6, scale: 0.96, duration: 0.16, ease: 'power2.in' })
+            .to(cheeseEl, {
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              duration: 0.56,
+              ease: 'elastic.out(1, 0.36)',
+              clearProps: 'transform',
+            });
+        }
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          API.SFX.play(['G5', 'B5', 'D6']);
+        }
+        window.dispatchEvent(new CustomEvent('benjamin:chase', { detail: { source: 'cheese' } }));
+      });
+    }
+
+    // 4. Calder-Inspired Hanging Brass & Ceramic Kinetic Mobile (#hero-prop-mobile)
+    const mobileBtn = document.getElementById('hero-prop-mobile');
+    const armTop = document.getElementById('hero-mobile-arm-top');
+    const armBot = document.getElementById('hero-mobile-arm-bot');
+    if (mobileBtn) {
+      let mobileDir = 1;
+      mobileBtn.addEventListener('click', () => {
+        mobileDir *= -1;
+        if (armTop && armBot && typeof gsap !== 'undefined' && !prefersReducedMotion()) {
+          gsap.killTweensOf([armTop, armBot]);
+          gsap.timeline()
+            .to(armTop, { rotation: mobileDir * 18, svgOrigin: '76 54', duration: 0.32, ease: 'power2.out' })
+            .to(armTop, { rotation: -mobileDir * 11, svgOrigin: '76 54', duration: 0.44, ease: 'sine.inOut' })
+            .to(armTop, { rotation: mobileDir * 5, svgOrigin: '76 54', duration: 0.42, ease: 'sine.inOut' })
+            .to(armTop, { rotation: 0, svgOrigin: '76 54', duration: 0.52, ease: 'sine.out', clearProps: 'transform' });
+
+          gsap.timeline()
+            .to(armBot, { rotation: -mobileDir * 26, svgOrigin: '118 102', duration: 0.36, ease: 'power2.out' })
+            .to(armBot, { rotation: mobileDir * 16, svgOrigin: '118 102', duration: 0.46, ease: 'sine.inOut' })
+            .to(armBot, { rotation: -mobileDir * 7, svgOrigin: '118 102', duration: 0.44, ease: 'sine.inOut' })
+            .to(armBot, { rotation: 0, svgOrigin: '118 102', duration: 0.55, ease: 'sine.out', clearProps: 'transform' });
+        }
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          ['E6', 'B5', 'G5'].forEach((note, idx) => {
+            setTimeout(() => API.SFX.play(note), idx * 75);
+          });
+        }
+        if (typeof API.showToast === 'function') {
+          API.showToast('Calder brass & ceramic mobile nudged ✦');
+        }
+      });
+    }
+
+    // 5. Floating Blond-Oak Wall Shelf with 3 Studio Miniatures (#hero-prop-shelf)
+    const shelfBtn = document.getElementById('hero-prop-shelf');
+    if (shelfBtn) {
+      const shelfNotes = [
+        'Studio Shelf — Archival Ribbon Box, Brass Padlock & Terracotta Succulent.',
+        'Shelf Specimen — Brass Padlock echoes Room 03 Magritte cipher.',
+        'Shelf Specimen — All 3 miniatures crafted in zero-network vector SVG.',
+      ];
+      let shelfIdx = 0;
+      shelfBtn.addEventListener('click', () => {
+        const items = shelfBtn.querySelectorAll('.hero-shelf-item');
+        if (items.length && typeof gsap !== 'undefined' && !prefersReducedMotion()) {
+          gsap.fromTo(
+            items,
+            { y: 0 },
+            {
+              y: -7,
+              duration: 0.2,
+              stagger: 0.065,
+              yoyo: true,
+              repeat: 1,
+              ease: 'power2.out',
+              clearProps: 'transform',
+            }
+          );
+        }
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          ['C5', 'E5', 'G5'].forEach((n, i) => setTimeout(() => API.SFX.play(n), i * 65));
+        }
+        if (typeof API.showToast === 'function') {
+          API.showToast(shelfNotes[shelfIdx % shelfNotes.length]);
+        }
+        shelfIdx += 1;
+      });
+    }
+
+    // 6. Dieter Rams Analog Velocity VU Meter (#hero-prop-meter)
+    // Resting needle points from (58,66) to (32,34) (~-39deg); sweeping 0..82deg spans the full calibrated arc!
+    const meterBtn = document.getElementById('hero-prop-meter');
+    const meterNeedle = document.getElementById('hero-meter-needle');
+    let meterTarget = 0.08;
+    let meterVal = 0.08;
+    let meterRafId = null;
+    let lastPtrMX = null;
+    let lastPtrMY = null;
+    let lastMeterScrollY = window.scrollY || 0;
+
+    function meterTick() {
+      if (!meterNeedle || !heroInView || prefersReducedMotion()) {
+        meterRafId = null;
+        return;
+      }
+      meterVal += (meterTarget - meterVal) * 0.16;
+      meterTarget = Math.max(0.06, meterTarget * 0.91);
+      const deg = Math.min(84, Math.max(0, meterVal * 82));
+      meterNeedle.setAttribute('transform', `rotate(${deg.toFixed(2)} 58 66)`);
+
+      if (Math.abs(meterVal - 0.06) < 0.008 && meterTarget <= 0.065) {
+        meterNeedle.setAttribute('transform', 'rotate(4.5 58 66)');
+        meterRafId = null;
+        return;
+      }
+      meterRafId = requestAnimationFrame(meterTick);
+    }
+
+    function ensureMeterLoop() {
+      if (!meterNeedle || !heroInView || prefersReducedMotion()) return;
+      if (!meterRafId) meterRafId = requestAnimationFrame(meterTick);
+    }
+
+    if (meterBtn && meterNeedle) {
+      meterNeedle.setAttribute('transform', 'rotate(4.5 58 66)');
+
+      hero.addEventListener(
+        'pointermove',
+        (e) => {
+          if (!heroInView || prefersReducedMotion()) return;
+          if (lastPtrMX !== null && lastPtrMY !== null) {
+            const d = Math.hypot(e.clientX - lastPtrMX, e.clientY - lastPtrMY);
+            meterTarget = Math.min(1, Math.max(meterTarget, d / 44));
+            ensureMeterLoop();
+          }
+          lastPtrMX = e.clientX;
+          lastPtrMY = e.clientY;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!heroInView || prefersReducedMotion()) return;
+          const sy = window.scrollY || 0;
+          const dy = Math.abs(sy - lastMeterScrollY);
+          lastMeterScrollY = sy;
+          if (dy > 1) {
+            meterTarget = Math.min(1, Math.max(meterTarget, dy / 34));
+            ensureMeterLoop();
+          }
+        },
+        { passive: true }
+      );
+
+      meterBtn.addEventListener('click', () => {
+        meterTarget = 1;
+        if (prefersReducedMotion()) {
+          meterNeedle.setAttribute('transform', 'rotate(78 58 66)');
+          setTimeout(() => meterNeedle.setAttribute('transform', 'rotate(4.5 58 66)'), 450);
+        } else {
+          ensureMeterLoop();
+        }
+        if (API.SFX && typeof API.SFX.play === 'function') API.SFX.play('A5');
+        if (typeof API.showToast === 'function') {
+          API.showToast('Analog VU Meter — Peak impulse calibrated ✓');
+        }
+      });
+    }
+
+    // 7. Playable Origami Paper Airplane (#hero-paper-plane) — Curved Studio Sky Loop
+    const planeBtn = document.getElementById('hero-paper-plane');
+    if (planeBtn) {
+      let planeFlying = false;
+      planeBtn.addEventListener('click', () => {
+        if (planeFlying) return;
+        planeFlying = true;
+        planeBtn.classList.add('is-flying');
+
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          ['C5', 'G5', 'C6'].forEach((n, i) => setTimeout(() => API.SFX.play(n), i * 80));
+        }
+        if (typeof API.showToast === 'function') {
+          API.showToast('Origami plane launched across the Klein Cobalt sky ✈');
+        }
+
+        if (prefersReducedMotion() || typeof gsap === 'undefined') {
+          setTimeout(() => {
+            planeBtn.classList.remove('is-flying');
+            planeFlying = false;
+          }, 500);
+          return;
+        }
+
+        const spanX = Math.max(260, Math.round((hero.clientWidth || 1440) * 0.52));
+        const planeSvg = planeBtn.querySelector('.hero-plane-svg') || planeBtn;
+        gsap.killTweensOf(planeSvg);
+        const tl = gsap.timeline({
+          onComplete: () => {
+            planeBtn.classList.remove('is-flying');
+            planeFlying = false;
+          },
+        });
+        tl.to(planeSvg, {
+          x: spanX * 0.42,
+          y: -44,
+          rotation: -14,
+          scale: 1.08,
+          duration: 0.62,
+          ease: 'power1.out',
+        })
+          .to(planeSvg, {
+            x: spanX,
+            y: 12,
+            rotation: 12,
+            scale: 0.94,
+            duration: 0.65,
+            ease: 'sine.inOut',
+          })
+          .to(planeSvg, {
+            x: spanX * 0.56,
+            y: -64,
+            rotation: -168,
+            scale: 0.86,
+            duration: 0.56,
+            ease: 'sine.inOut',
+          })
+          .to(planeSvg, {
+            x: -24,
+            y: -18,
+            rotation: -192,
+            scale: 0.96,
+            duration: 0.64,
+            ease: 'sine.inOut',
+          })
+          .to(planeSvg, {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            duration: 0.52,
+            ease: 'power2.out',
+            clearProps: 'transform',
+          });
+      });
     }
   }
 
@@ -3480,6 +3918,7 @@
 
     registerShellCommands();
     initHeroLivingStage();
+    initHeroGalleryProps();
     initMechanicalCipherDial();
     initMagritteBreakRoom();
     initOutroMidnightSky();

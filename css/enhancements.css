@@ -2431,6 +2431,682 @@ body.reduced-motion-user #scene-github .repo-card {
 }
 
 /* ============================================================================
+ * 12C. PHASE 8 — CURATED HERO GALLERY WALL & 12 LIVING STUDIO PROPS
+ * Zero overlap with #top-chrome, #room-rail (>=52px), BENJAMIN ● md,
+ * Tom & Jerry, floor lamp + tungsten cone, or travertine manifesto
+ * ============================================================================ */
+
+/* 1. Architectural Baseboard Molding Seam along Wall / Floor Horizon */
+.hero-baseboard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 23%;
+  height: 13px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #F3ECE0 0%,
+    #E6DCCB 24%,
+    #D6C8B4 62%,
+    #BEB09C 88%,
+    #A99A85 100%
+  );
+  border-top: 1px solid rgba(255, 253, 248, 0.72);
+  border-bottom: 1px solid rgba(28, 26, 27, 0.22);
+  box-shadow:
+    0 -3px 10px rgba(7, 20, 66, 0.24),
+    0 4px 10px -2px rgba(28, 26, 27, 0.22);
+}
+
+/* 2. Upper-Left Curated Gallery Diptych (#hero-wall-gallery) */
+.hero-wall-gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 17;
+  pointer-events: none;
+}
+
+.hero-prop-frame,
+.hero-prop-frame-mini,
+.hero-prop-frame-third {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-prop-frame {
+  left: clamp(56px, 4.8vw, 96px);
+  top: clamp(86px, 11.4vh, 132px);
+  width: clamp(92px, 7.4vw, 130px);
+  z-index: 2;
+}
+
+.hero-prop-frame-mini {
+  left: clamp(168px, 12.6vw, 244px);
+  top: clamp(256px, 29.2vh, 326px);
+  width: clamp(66px, 5vw, 92px);
+  z-index: 2;
+}
+
+.hero-prop-frame-third {
+  right: 33%;
+  top: 29.5%;
+  width: 74px;
+  z-index: 16;
+}
+
+/* Tiny Brass Gallery Nail & Wire */
+.hero-frame-nail {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #FFF2C2 0%, #C89B3C 58%, #775316 100%);
+  box-shadow: 0 2px 4px rgba(5, 16, 56, 0.55);
+  z-index: 3;
+}
+
+.hero-frame-wire {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 34%;
+  height: 11px;
+  transform: translateX(-50%);
+  border-left: 1px solid rgba(235, 206, 136, 0.52);
+  border-top: 1px solid rgba(235, 206, 136, 0.52);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(135deg, transparent 48%, rgba(235, 206, 136, 0.45) 49%, rgba(235, 206, 136, 0.45) 51%, transparent 52%),
+    linear-gradient(225deg, transparent 48%, rgba(235, 206, 136, 0.45) 49%, rgba(235, 206, 136, 0.45) 51%, transparent 52%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Dimensional Blond-Oak Museum Frame + Archival Matboard + Studio Cast Shadow */
+.hero-frame-oak {
+  display: block;
+  padding: 6px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #DFC294 0%, #C7A06B 48%, #9F7845 100%);
+  border: 1px solid rgba(92, 66, 33, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 224, 0.55),
+    inset 0 -1px 2px rgba(72, 48, 22, 0.38),
+    10px 14px 24px -6px rgba(6, 18, 64, 0.54),
+    3px 5px 10px -2px rgba(6, 18, 64, 0.38);
+  transform-origin: 50% -8px;
+  transition: transform 0.65s cubic-bezier(0.22, 1.18, 0.36, 1), box-shadow 0.45s var(--ease-expo);
+}
+
+.hero-frame-oak-mini,
+.hero-frame-oak-third {
+  padding: 5px;
+}
+
+.hero-frame-mat {
+  display: block;
+  padding: 7px;
+  background: linear-gradient(180deg, #FBF7EF 0%, #EFE7D8 100%);
+  box-shadow: inset 0 1px 3px rgba(28, 26, 27, 0.22);
+}
+
+.hero-frame-mat-mini,
+.hero-frame-mat-third {
+  padding: 5px;
+}
+
+.hero-frame-mat img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid rgba(28, 26, 27, 0.14);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-prop-frame:hover .hero-frame-oak,
+.hero-prop-frame-mini:hover .hero-frame-oak,
+.hero-prop-frame-third:hover .hero-frame-oak {
+  transform: rotate(-1.8deg) translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 224, 0.62),
+    14px 18px 28px -6px rgba(6, 18, 64, 0.62);
+}
+
+.hero-prop-frame.is-swung .hero-frame-oak {
+  transform: translateX(-14px) rotate(36deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 224, 0.58),
+    18px 22px 32px -6px rgba(6, 18, 64, 0.65);
+}
+
+/* Secret Archival Taped Sticky Note Hidden Behind Primary Oak Frame */
+.hero-wall-secret-note {
+  position: absolute;
+  left: clamp(94px, 8vw, 152px);
+  top: clamp(132px, 16.6vh, 190px);
+  z-index: 1;
+  width: 98px;
+  padding: 9px 8px 8px;
+  background: linear-gradient(175deg, #FCF7E8 0%, #EFE4C4 100%);
+  color: var(--ink);
+  border: 1px solid rgba(28, 26, 27, 0.18);
+  box-shadow: 4px 8px 16px -4px rgba(5, 16, 56, 0.45);
+  font-family: var(--f-code);
+  font-size: 8.5px;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateX(-8px) rotate(3.5deg) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.5s var(--ease-expo);
+}
+
+.hero-wall-secret-note::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 28px;
+  height: 9px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(244, 239, 232, 0.62);
+  border: 1px solid rgba(28, 26, 27, 0.08);
+}
+
+.hero-wall-secret-note span:first-child {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.hero-wall-gallery.is-note-revealed .hero-wall-secret-note {
+  opacity: 1;
+  transform: translateX(8px) rotate(3.5deg) scale(1);
+}
+
+/* 3. Live Working Mid-Century Brass & Porcelain Wall Clock (Desktop & Mobile) */
+.hero-prop-clock {
+  position: absolute;
+  left: clamp(24%, 25.5vw, 27%);
+  top: clamp(29.5%, 31.5vh, 34%);
+  width: clamp(78px, 6.1vw, 102px);
+  z-index: 17;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-clock-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(8px 12px 18px rgba(5, 16, 56, 0.48));
+  transition: transform 0.42s var(--ease-expo), filter 0.35s ease;
+}
+
+.hero-prop-clock:hover .hero-clock-svg {
+  transform: scale(1.045);
+  filter: drop-shadow(10px 15px 22px rgba(5, 16, 56, 0.56));
+}
+
+.hero-clock-readout {
+  margin-top: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(28, 26, 27, 0.88);
+  color: var(--paper);
+  border: 1px solid rgba(244, 239, 232, 0.18);
+  font-family: var(--f-code);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.32s var(--ease-expo);
+}
+
+.hero-prop-clock:hover .hero-clock-readout,
+.hero-prop-clock:focus-visible .hero-clock-readout,
+.hero-prop-clock.is-readout-open .hero-clock-readout {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 4. Upper-Right Archival Museum Wall Placard */
+.hero-placard {
+  position: absolute;
+  right: 18.5%;
+  top: 31.5%;
+  width: 148px;
+  z-index: 17;
+  padding: 10px 12px;
+  gap: 3px;
+  background: linear-gradient(170deg, #FAF6EE 0%, #EFE8DA 100%);
+  color: var(--ink);
+  border: 1px solid rgba(28, 26, 27, 0.14);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    8px 12px 22px -6px rgba(6, 18, 64, 0.48);
+  cursor: pointer;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+  transition: box-shadow 0.35s var(--ease-expo), border-color 0.25s ease;
+}
+
+.hero-placard:hover {
+  border-color: var(--signal);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    12px 16px 28px -6px rgba(6, 18, 64, 0.56);
+}
+
+.hero-placard-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--f-code);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(28, 26, 27, 0.56);
+}
+
+.hero-placard-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--signal);
+  animation: placardPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes placardPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.hero-placard-name {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.hero-placard-meta {
+  font-family: var(--f-code);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--cobalt);
+}
+
+/* 5. Left-Center Travertine Floor Book Stack & Swiss Cheese Wedge (#hero-prop-books) */
+.hero-prop-books {
+  left: clamp(19%, 20.4vw, 24.5%);
+  bottom: 18.5%;
+  width: clamp(84px, 6.8vw, 118px);
+  height: auto;
+  cursor: pointer;
+  z-index: 23;
+}
+
+.hero-prop-books .hero-prop-shadow {
+  width: 86%;
+  height: 14px;
+  bottom: 0;
+}
+
+.hero-books-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(5px 8px 14px rgba(18, 22, 42, 0.28));
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.hero-prop-books:hover .hero-books-svg {
+  transform: translateY(-2px);
+}
+
+.hero-cheese-wedge {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* 6. Quiet Travertine Floor Quick-Links */
+.hero-floor-quicklinks {
+  justify-content: center;
+}
+
+/* 7. Calder-Inspired Hanging Brass & Ceramic Kinetic Mobile */
+.hero-prop-mobile {
+  position: absolute;
+  right: 25.5%;
+  top: 0;
+  width: 82px;
+  z-index: 16;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-mobile-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(8px 12px 16px rgba(5, 16, 56, 0.42));
+}
+
+.hero-mobile-arm {
+  transform-origin: 76px 54px;
+}
+
+#hero-mobile-arm-top {
+  transform-origin: 76px 54px;
+  animation: mobileSwayTop 7.4s ease-in-out infinite;
+}
+
+#hero-mobile-arm-bot {
+  transform-origin: 118px 102px;
+  animation: mobileSwayBot 5.6s ease-in-out infinite;
+}
+
+@keyframes mobileSwayTop {
+  0%, 100% { transform: rotate(-2.8deg); }
+  50% { transform: rotate(3.2deg); }
+}
+
+@keyframes mobileSwayBot {
+  0%, 100% { transform: rotate(4.2deg); }
+  50% { transform: rotate(-4.8deg); }
+}
+
+/* 8. Floating Blond-Oak Wall Shelf with 3 Studio Miniatures */
+.hero-prop-shelf {
+  position: absolute;
+  left: clamp(19.5%, 20.2vw, 22.5%);
+  top: clamp(44.5%, 46vh, 49%);
+  width: clamp(98px, 7.5vw, 134px);
+  z-index: 17;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-shelf-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(6px 10px 16px rgba(5, 16, 56, 0.36));
+  transition: transform 0.38s var(--ease-expo);
+}
+
+.hero-prop-shelf:hover .hero-shelf-svg {
+  transform: translateY(-2px);
+}
+
+.hero-shelf-item {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* 10. Dieter Rams Analog Velocity VU Meter */
+.hero-prop-meter {
+  position: absolute;
+  right: 16.5%;
+  top: 52%;
+  width: 92px;
+  z-index: 17;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-meter-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(8px 12px 18px rgba(5, 16, 56, 0.46));
+  transition: transform 0.36s var(--ease-expo);
+}
+
+.hero-prop-meter:hover .hero-meter-svg {
+  transform: scale(1.035);
+}
+
+/* 11. Tactile Wall Toggle Light Switch (Synced 1:1 with #scene-hero[data-lamp-state]) */
+.hero-prop-switch {
+  position: absolute;
+  right: clamp(12px, 1.25vw, 26px);
+  top: 47.5%;
+  width: clamp(32px, 2.3vw, 42px);
+  z-index: 23;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero-switch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(5px 8px 14px rgba(5, 16, 56, 0.48));
+  transition: transform 0.25s var(--ease-expo), filter 0.3s ease;
+}
+
+.hero-prop-switch:hover .hero-switch-svg {
+  transform: scale(1.05);
+}
+
+.hero-switch-lever {
+  transform-origin: 30px 48px;
+  transform: rotate(180deg);
+  transition: transform 0.3s cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+#scene-hero[data-lamp-state="1"] .hero-switch-lever {
+  transform: rotate(0deg) translateY(3px);
+}
+
+#scene-hero[data-lamp-state="2"] .hero-switch-lever {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+#scene-hero[data-lamp-state="2"] .hero-switch-svg {
+  filter: drop-shadow(0 0 12px rgba(255, 207, 110, 0.48)) drop-shadow(5px 8px 14px rgba(5, 16, 56, 0.48));
+}
+
+/* 12. Playable Origami Paper Airplane */
+.hero-paper-plane {
+  position: absolute;
+  left: clamp(148px, 13vw, 248px);
+  top: clamp(84px, 9.2vh, 108px);
+  width: clamp(46px, 3.6vw, 64px);
+  z-index: 23;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  will-change: transform;
+}
+
+.hero-plane-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(6px 10px 14px rgba(5, 16, 56, 0.36));
+  animation: planePerchBob 5.2s ease-in-out infinite;
+  transition: filter 0.3s ease;
+}
+
+.hero-paper-plane:hover .hero-plane-svg {
+  filter: drop-shadow(9px 14px 18px rgba(5, 16, 56, 0.48));
+}
+
+.hero-paper-plane.is-flying .hero-plane-svg {
+  animation-play-state: paused;
+}
+
+@keyframes planePerchBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+/* Wide Desktop Calibration (>= 1600px — e.g. 1920x1080) */
+@media (min-width: 1600px) {
+  .hero-prop-mobile {
+    right: 5.5%;
+    top: 0;
+    width: 108px;
+  }
+  .hero-prop-frame-third {
+    right: 15.2%;
+    top: 16.5%;
+    width: 108px;
+  }
+  .hero-placard {
+    right: 15.5%;
+    top: 34.5%;
+    width: 158px;
+  }
+  .hero-prop-meter {
+    right: 15.4%;
+    top: 53.5%;
+    width: 108px;
+  }
+}
+
+/* Compact Desktop Calibration (1024px - 1279px) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-prop-frame-mini {
+    left: clamp(58px, 5vw, 72px);
+    top: 254px;
+    width: 64px;
+  }
+  .hero-prop-mobile {
+    right: 29%;
+    top: 0;
+    width: 78px;
+  }
+  .hero-prop-shelf {
+    left: 19%;
+    width: 92px;
+  }
+  .hero-placard {
+    right: 18%;
+    width: 136px;
+  }
+  .hero-prop-meter {
+    right: 16%;
+    width: 82px;
+  }
+}
+
+/* Tablet Calibration (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-prop-frame {
+    left: 24px;
+    top: 86px;
+    width: 84px;
+  }
+  .hero-wall-secret-note {
+    left: 52px;
+    top: 128px;
+  }
+  .hero-prop-clock {
+    left: 20%;
+    top: 31%;
+    width: 74px;
+  }
+  .hero-prop-mobile {
+    right: 34%;
+    top: 0;
+    width: 74px;
+  }
+  .hero-prop-books {
+    left: 17%;
+    bottom: 20%;
+    width: 82px;
+  }
+  .hero-paper-plane {
+    left: 124px;
+    top: 90px;
+    width: 44px;
+  }
+}
+
+/* Mobile Calibration (< 768px — e.g. 390x844): Crisp Baseboard + Live Brass Wall Clock Opposite Lamp */
+@media (max-width: 767px) {
+  .hero-baseboard {
+    bottom: 33%;
+    height: 9px;
+  }
+  .hero-prop-books,
+  .hero-wall-gallery,
+  .hero-placard,
+  .hero-prop-mobile,
+  .hero-prop-shelf,
+  .hero-prop-frame-third,
+  .hero-prop-meter,
+  .hero-prop-switch,
+  .hero-paper-plane {
+    display: none !important;
+  }
+  .hero-prop-clock {
+    left: 18px;
+    top: 24.5%;
+    width: 64px;
+  }
+  .hero-clock-readout {
+    font-size: 7.5px;
+    padding: 1.5px 6px;
+  }
+}
+
+/* ============================================================================
  * 13. PRINT / SAVE PDF DOSSIER STYLESHEET (@media print)
  * ============================================================================ */
 

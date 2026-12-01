@@ -434,14 +434,335 @@
 
     <!-- ==================== ROOM 00: THEATRICAL STUDIO HERO STAGE (KLEIN COBALT PLASTER / TRAVERTINE STONE) ==================== -->
     <section id="scene-hero" data-hud="dark" data-crumb="BENJAMIN.md" data-chapter-num="00" class="scene-section hero-room relative min-h-screen overflow-hidden flex flex-col justify-between bg-cobalt text-paper">
-      <!-- Hand-Troweled Venetian Plaster Cobalt Wall (77%) + Grainy Travertine Stone Floor (23%) -->
+      <!-- Hand-Troweled Venetian Plaster Cobalt Wall (77%) + Architectural Baseboard + Travertine Stone Floor (23%) -->
       <div class="hero-wall-plane plaster-wall plaster-cobalt absolute inset-x-0 top-0 h-[77%] bg-cobalt pointer-events-none" aria-hidden="true"></div>
       <div class="hero-floor-plane stone-travertine absolute inset-x-0 bottom-0 h-[23%] bg-travertine border-t border-ink/12 pointer-events-none" aria-hidden="true"></div>
+      <div class="hero-baseboard" aria-hidden="true"></div>
 
       <!-- Interactive Volumetric Spotlight Cone & Drifting Golden Dust Motes (toggled by clicking #hero-prop-lamp) -->
       <div id="hero-lamp-beam" class="hero-lamp-beam pointer-events-none" aria-hidden="true"></div>
       <canvas id="hero-dust-canvas" aria-hidden="true" class="hero-dust-canvas pointer-events-none"></canvas>
       <div id="hero-secret-hex" aria-hidden="true" class="hero-secret-hex pointer-events-none">42 45 4E 4A 41 4D 49 4E // SHA-256 VERIFIED // LONDON</div>
+
+      <!-- Phase 8: Curated Gallery Wall Diptych (Upper-Left Cobalt Wall — Desktop) -->
+      <div id="hero-wall-gallery" class="hero-wall-gallery hidden md:block" aria-label="Curated gallery wall">
+        <!-- Secret Archival Sticky Note Revealed Behind Primary Oak Frame -->
+        <div id="hero-wall-secret-note" class="hero-wall-secret-note" aria-hidden="true">
+          <span>KEY // 0x04A2</span>
+          <span>TRUST THE HASH</span>
+        </div>
+
+        <!-- Primary Oak Frame: Brass Cipher Gear Study (Swings 14deg on Nail) -->
+        <button id="hero-prop-frame" type="button" aria-pressed="false" data-cursor="SWING" data-parallax="0.11" aria-label="Swing framed brass cipher study on the gallery wall to reveal hidden forensic note" class="hero-prop-frame">
+          <span class="hero-frame-nail" aria-hidden="true"></span>
+          <span class="hero-frame-wire" aria-hidden="true"></span>
+          <span class="hero-frame-oak">
+            <span class="hero-frame-mat">
+              <img src="assets/art/card-01-gear.jpg" alt="Framed archival studio print of a brass cipher gear on vermilion plaster" width="800" height="800" loading="eager" decoding="async" />
+            </span>
+          </span>
+        </button>
+
+        <!-- Companion Mini Oak Frame: Architectural Build Study -->
+        <button id="hero-prop-frame-mini" type="button" data-cursor="BUILD" data-parallax="0.13" aria-label="Jump to Room 02 Build architecture slabs" class="hero-prop-frame-mini hidden lg:block">
+          <span class="hero-frame-nail" aria-hidden="true"></span>
+          <span class="hero-frame-wire" aria-hidden="true"></span>
+          <span class="hero-frame-oak hero-frame-oak-mini">
+            <span class="hero-frame-mat hero-frame-mat-mini">
+              <img src="assets/art/card-02-build.jpg" alt="Framed archival print of cobalt glass and ceramic architectural build slabs" width="800" height="800" loading="eager" decoding="async" />
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Phase 8: Live Working Mid-Century Brass & Porcelain Wall Clock (Desktop & Mobile) -->
+      <button id="hero-prop-clock" type="button" data-cursor="LONDON TIME" data-parallax="0.09" aria-label="Live London mid-century brass and porcelain wall clock" class="hero-prop-clock">
+        <svg class="hero-clock-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="clock-brass-bezel" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#F2D78B" />
+              <stop offset="32%" stop-color="#C89B3C" />
+              <stop offset="68%" stop-color="#8F6722" />
+              <stop offset="100%" stop-color="#E6C36A" />
+            </linearGradient>
+            <linearGradient id="clock-brass-inner" x1="85%" y1="15%" x2="15%" y2="85%">
+              <stop offset="0%" stop-color="#765319" />
+              <stop offset="50%" stop-color="#D7AE52" />
+              <stop offset="100%" stop-color="#6A4815" />
+            </linearGradient>
+            <radialGradient id="clock-porcelain-dial" cx="42%" cy="34%" r="68%">
+              <stop offset="0%" stop-color="#FFFDF8" />
+              <stop offset="72%" stop-color="#F4EFE6" />
+              <stop offset="100%" stop-color="#DFD5C3" />
+            </radialGradient>
+            <linearGradient id="clock-glass-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+              <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.04" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Brushed Brass Case & Inner Chamfer -->
+          <circle cx="60" cy="60" r="56" fill="url(#clock-brass-bezel)" />
+          <circle cx="60" cy="60" r="50.5" fill="url(#clock-brass-inner)" />
+          <!-- Tactile Cream-Ivory Porcelain Dial -->
+          <circle cx="60" cy="60" r="48" fill="url(#clock-porcelain-dial)" />
+          <!-- 12 Crisp Minimalist Braun / Dieter Rams Hour Ticks -->
+          <g stroke="#1C1A1B" stroke-linecap="round">
+            <line x1="60" y1="16" x2="60" y2="24" stroke-width="2.6" />
+            <line x1="82" y1="21.9" x2="79" y2="27.1" stroke-width="1.3" stroke-opacity="0.72" />
+            <line x1="98.1" y1="38" x2="92.9" y2="41" stroke-width="1.3" stroke-opacity="0.72" />
+            <line x1="104" y1="60" x2="96" y2="60" stroke-width="2.6" />
+            <line x1="98.1" y1="82" x2="92.9" y2="79" stroke-width="1.3" stroke-opacity="0.72" />
+            <line x1="82" y1="98.1" x2="79" y2="92.9" stroke-width="1.3" stroke-opacity="0.72" />
+            <line x1="60" y1="104" x2="60" y2="96" stroke-width="2.6" />
+            <line x1="38" y1="98.1" x2="41" y2="92.9" stroke-width="1.3" stroke-opacity="0.72" />
+            <line x1="21.9" y1="82" x2="27.1" y2="79" stroke-width="1.3" stroke-opacity="0.72" />
+            <line x1="16" y1="60" x2="24" y2="60" stroke-width="2.6" />
+            <line x1="21.9" y1="38" x2="27.1" y2="41" stroke-width="1.3" stroke-opacity="0.72" />
+            <line x1="38" y1="21.9" x2="41" y2="27.1" stroke-width="1.3" stroke-opacity="0.72" />
+          </g>
+          <!-- Quiet Dial Mark -->
+          <text x="60" y="40.5" text-anchor="middle" fill="#1C1A1B" fill-opacity="0.48" font-family="IBM Plex Mono, monospace" font-size="5.6" letter-spacing="1.6">LONDON</text>
+          <!-- Live Hands (Driven in Europe/London Time by visuals-extra.js) -->
+          <line id="hero-clock-hour" x1="60" y1="65" x2="60" y2="35" stroke="#1C1A1B" stroke-width="3.2" stroke-linecap="round" />
+          <line id="hero-clock-min" x1="60" y1="67" x2="60" y2="23" stroke="#1C1A1B" stroke-width="2.0" stroke-linecap="round" />
+          <g id="hero-clock-sec">
+            <line x1="60" y1="74" x2="60" y2="20" stroke="#FC4109" stroke-width="1.25" stroke-linecap="round" />
+            <circle cx="60" cy="74" r="2.1" fill="#FC4109" />
+          </g>
+          <!-- Center Brass Cap Pin -->
+          <circle cx="60" cy="60" r="3.7" fill="url(#clock-brass-bezel)" stroke="#1C1A1B" stroke-width="0.9" />
+          <circle cx="60" cy="60" r="1.2" fill="#1C1A1B" />
+          <!-- Subtle Convex Glass Specular Arc -->
+          <path d="M 22 46 A 44 44 0 0 1 88 24 A 52 52 0 0 0 22 46 Z" fill="url(#clock-glass-sheen)" />
+        </svg>
+        <span id="hero-clock-readout" class="hero-clock-readout">LONDON</span>
+      </button>
+
+      <!-- Phase 8: Upper-Right Archival Museum Wall Placard -->
+      <button id="hero-placard" type="button" data-cursor="DOSSIER" data-parallax="0.07" aria-label="Open Benjamin Christy Recruiter Dossier from museum wall placard" class="hero-placard hidden lg:flex flex-col text-left">
+        <span class="hero-placard-kicker">
+          <span class="hero-placard-dot" aria-hidden="true"></span>
+          <span>ROOM 00 · LONDON</span>
+        </span>
+        <span class="hero-placard-name">Benjamin Christy</span>
+        <span class="hero-placard-meta">BSc · MSc · Available Now</span>
+      </button>
+
+      <!-- Phase 8 (#7): Calder-Inspired Hanging Brass & Ceramic Kinetic Mobile -->
+      <button id="hero-prop-mobile" type="button" data-cursor="SPIN MOBILE" data-parallax="0.06" aria-label="Spin hanging brass and ceramic kinetic studio mobile" class="hero-prop-mobile hidden md:block">
+        <svg class="hero-mobile-svg" viewBox="0 0 150 185" aria-hidden="true">
+          <defs>
+            <linearGradient id="mobile-brass" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#EBD083" />
+              <stop offset="50%" stop-color="#C6983A" />
+              <stop offset="100%" stop-color="#8C641D" />
+            </linearGradient>
+            <radialGradient id="mobile-blush-sphere" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#FFE6ED" />
+              <stop offset="58%" stop-color="#F3C4D0" />
+              <stop offset="100%" stop-color="#C98A9C" />
+            </radialGradient>
+            <radialGradient id="mobile-vermilion-bead" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#FF835B" />
+              <stop offset="55%" stop-color="#FC4109" />
+              <stop offset="100%" stop-color="#A82300" />
+            </radialGradient>
+            <linearGradient id="mobile-cream-crescent" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF8" />
+              <stop offset="65%" stop-color="#F4EFE8" />
+              <stop offset="100%" stop-color="#D4C9B6" />
+            </linearGradient>
+          </defs>
+          <!-- Ceiling Mount Pin & Main Vertical Brass Wire -->
+          <line x1="76" y1="0" x2="76" y2="54" stroke="url(#mobile-brass)" stroke-width="1.35" />
+          <circle cx="76" cy="54" r="2.6" fill="url(#mobile-brass)" />
+          <!-- Upper Balanced Crossbar -->
+          <g id="hero-mobile-arm-top" class="hero-mobile-arm">
+            <path d="M 28 62 Q 76 48 122 57" fill="none" stroke="url(#mobile-brass)" stroke-width="1.6" stroke-linecap="round" />
+            <!-- Left Drop Wire + Matte Blush Ceramic Sphere -->
+            <line x1="30" y1="62" x2="30" y2="112" stroke="url(#mobile-brass)" stroke-width="1.15" />
+            <circle cx="30" cy="112" r="14.5" fill="url(#mobile-blush-sphere)" />
+            <ellipse cx="25.5" cy="106.5" rx="4" ry="2.4" fill="#FFFFFF" fill-opacity="0.45" transform="rotate(-28 25.5 106.5)" />
+            <!-- Right Drop Wire to Lower Secondary Crossbar -->
+            <line x1="118" y1="57" x2="118" y2="102" stroke="url(#mobile-brass)" stroke-width="1.15" />
+            <circle cx="118" cy="102" r="2.2" fill="url(#mobile-brass)" />
+            <g id="hero-mobile-arm-bot" class="hero-mobile-arm">
+              <path d="M 80 107 Q 112 97 140 104" fill="none" stroke="url(#mobile-brass)" stroke-width="1.4" stroke-linecap="round" />
+              <!-- Cream Ceramic Crescent -->
+              <line x1="82" y1="107" x2="82" y2="144" stroke="url(#mobile-brass)" stroke-width="1.05" />
+              <path d="M 88 134 A 15 15 0 1 0 88 164 A 11.5 11.5 0 1 1 88 134 Z" fill="url(#mobile-cream-crescent)" />
+              <!-- Signal Vermilion Lacquered Bead -->
+              <line x1="138" y1="104" x2="138" y2="148" stroke="url(#mobile-brass)" stroke-width="1.05" />
+              <circle cx="138" cy="153" r="6.8" fill="url(#mobile-vermilion-bead)" />
+              <circle cx="135.8" cy="150.5" r="1.7" fill="#FFFFFF" fill-opacity="0.55" />
+            </g>
+          </g>
+        </svg>
+      </button>
+
+      <!-- Phase 8 (#8): Floating Blond-Oak Wall Shelf with 3 Studio Miniatures -->
+      <button id="hero-prop-shelf" type="button" data-cursor="SHELF" data-parallax="0.10" aria-label="Inspect floating blond-oak studio shelf with archival box, brass padlock, and potted succulent" class="hero-prop-shelf hidden lg:block">
+        <svg class="hero-shelf-svg" viewBox="0 0 180 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="shelf-oak-top" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#DFC295" />
+              <stop offset="55%" stop-color="#CCA876" />
+              <stop offset="100%" stop-color="#B58E5A" />
+            </linearGradient>
+            <linearGradient id="shelf-oak-front" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#BA9360" />
+              <stop offset="100%" stop-color="#8B683D" />
+            </linearGradient>
+            <linearGradient id="shelf-brass-lock" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F6DC8F" />
+              <stop offset="52%" stop-color="#C89B3C" />
+              <stop offset="100%" stop-color="#88611B" />
+            </linearGradient>
+          </defs>
+          <!-- Soft Cast Shadow Below Shelf -->
+          <polygon points="10,78 172,78 166,91 18,91" fill="rgba(7,19,58,0.34)" />
+          <!-- Miniature 1 (Left): Vermilion-Ribboned Archival Box -->
+          <g class="hero-shelf-item">
+            <rect x="20" y="42" width="38" height="24" rx="1.5" fill="#F4EFE8" stroke="#CFC4B2" stroke-width="0.9" />
+            <rect x="18" y="38" width="42" height="6.5" rx="1.2" fill="#FAF6EE" stroke="#CFC4B2" stroke-width="0.9" />
+            <!-- Vermilion Ribbon & Bow -->
+            <rect x="36.5" y="38" width="5" height="28" fill="#FC4109" />
+            <ellipse cx="35.5" cy="36" rx="4.5" ry="2.2" fill="none" stroke="#FC4109" stroke-width="1.6" transform="rotate(-18 35.5 36)" />
+            <ellipse cx="42.5" cy="36" rx="4.5" ry="2.2" fill="none" stroke="#FC4109" stroke-width="1.6" transform="rotate(18 42.5 36)" />
+          </g>
+          <!-- Miniature 2 (Center): Gleaming Brass Padlock -->
+          <g class="hero-shelf-item">
+            <path d="M 82 43 V 34 A 8 8 0 0 1 98 34 V 43" fill="none" stroke="#E8C975" stroke-width="3.2" stroke-linecap="round" />
+            <rect x="77" y="43" width="26" height="23" rx="3" fill="url(#shelf-brass-lock)" stroke="#735015" stroke-width="0.85" />
+            <circle cx="90" cy="53" r="2.4" fill="#1C1A1B" />
+            <polygon points="88.8,54.5 91.2,54.5 91.8,59.8 88.2,59.8" fill="#1C1A1B" />
+            <line x1="80" y1="45.5" x2="80" y2="63.5" stroke="#FFF4C7" stroke-width="1" stroke-opacity="0.55" />
+          </g>
+          <!-- Miniature 3 (Right): Terracotta Potted Succulent -->
+          <g class="hero-shelf-item">
+            <!-- Rosette Leaves -->
+            <ellipse cx="141" cy="39" rx="5.5" ry="11" fill="#6F8347" transform="rotate(-32 141 39)" />
+            <ellipse cx="151" cy="39" rx="5.5" ry="11" fill="#6F8347" transform="rotate(32 151 39)" />
+            <ellipse cx="146" cy="35" rx="5" ry="11.5" fill="#899E5E" />
+            <ellipse cx="142" cy="41" rx="4.2" ry="8.5" fill="#9BB170" transform="rotate(-18 142 41)" />
+            <ellipse cx="150" cy="41" rx="4.2" ry="8.5" fill="#9BB170" transform="rotate(18 150 41)" />
+            <!-- Terracotta Pot -->
+            <polygon points="133,48 159,48 155,66 137,66" fill="#C86A4B" stroke="#93462D" stroke-width="0.85" />
+            <rect x="131" y="44.5" width="30" height="5" rx="1.2" fill="#D87857" stroke="#93462D" stroke-width="0.85" />
+          </g>
+          <!-- Floating Blond-Oak Plank -->
+          <polygon points="6,66 174,66 178,70 2,70" fill="url(#shelf-oak-top)" />
+          <rect x="2" y="70" width="176" height="9" rx="1.5" fill="url(#shelf-oak-front)" stroke="#6C4E2B" stroke-width="0.8" />
+          <line x1="8" y1="73.5" x2="172" y2="73.5" stroke="#EAD0A8" stroke-width="0.6" stroke-opacity="0.35" />
+        </svg>
+      </button>
+
+      <!-- Phase 8 (#9): 3rd Framed Gallery Print on Upper-Right Wall (Wide Screens) -->
+      <button id="hero-prop-frame-third" type="button" data-cursor="GITHUB" data-parallax="0.11" aria-label="Jump to Room 07 Live GitHub Telegraph Dispatch" class="hero-prop-frame-third hidden xl:block">
+        <span class="hero-frame-nail" aria-hidden="true"></span>
+        <span class="hero-frame-wire" aria-hidden="true"></span>
+        <span class="hero-frame-oak hero-frame-oak-third">
+          <span class="hero-frame-mat hero-frame-mat-third">
+            <img src="assets/art/card-07-github.jpg" alt="Framed archival studio print of a glossy vermilion telegraph tape spool" width="800" height="800" loading="eager" decoding="async" />
+          </span>
+        </span>
+      </button>
+
+      <!-- Phase 8 (#10): Dieter Rams Analog Velocity VU Meter -->
+      <button id="hero-prop-meter" type="button" data-cursor="PULSE" data-parallax="0.08" aria-label="Interactive analog motion velocity meter" class="hero-prop-meter hidden lg:block">
+        <svg class="hero-meter-svg" viewBox="0 0 116 92" aria-hidden="true">
+          <defs>
+            <linearGradient id="meter-case" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FAF6EE" />
+              <stop offset="100%" stop-color="#E2D9C8" />
+            </linearGradient>
+            <radialGradient id="meter-face" cx="50%" cy="25%" r="80%">
+              <stop offset="0%" stop-color="#FFFDF9" />
+              <stop offset="100%" stop-color="#EAE2D3" />
+            </radialGradient>
+            <linearGradient id="meter-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F2D78B" />
+              <stop offset="100%" stop-color="#9A7125" />
+            </linearGradient>
+          </defs>
+          <!-- Matte Cream Braun/Rams Casing -->
+          <rect x="4" y="4" width="108" height="84" rx="10" fill="url(#meter-case)" stroke="#1C1A1B" stroke-width="1.3" />
+          <!-- Recessed Window -->
+          <rect x="12" y="12" width="92" height="58" rx="6" fill="url(#meter-face)" stroke="#1C1A1B" stroke-width="1.4" />
+          <!-- Calibrated Arc & Redline Zone -->
+          <path d="M 24 58 A 37 37 0 0 1 78 27" fill="none" stroke="#1C1A1B" stroke-width="1.3" stroke-opacity="0.72" />
+          <path d="M 78 27 A 37 37 0 0 1 92 58" fill="none" stroke="#FC4109" stroke-width="2.1" />
+          <!-- Scale Ticks -->
+          <g stroke="#1C1A1B" stroke-width="1.1" stroke-linecap="round">
+            <line x1="24" y1="58" x2="29" y2="55.5" />
+            <line x1="30" y1="43" x2="34.5" y2="45" />
+            <line x1="42" y1="31" x2="45" y2="35.5" />
+            <line x1="58" y1="26" x2="58" y2="31.5" stroke-width="1.6" />
+            <line x1="74" y1="31" x2="71" y2="35.5" stroke="#FC4109" />
+            <line x1="86" y1="43" x2="81.5" y2="45" stroke="#FC4109" />
+            <line x1="92" y1="58" x2="87" y2="55.5" stroke="#FC4109" stroke-width="1.5" />
+          </g>
+          <text x="58" y="47" text-anchor="middle" fill="#1C1A1B" fill-opacity="0.52" font-family="IBM Plex Mono, monospace" font-size="5.5" letter-spacing="1.4">VU · VELOCITY</text>
+          <!-- Live Pivot Needle (Driven by visuals-extra.js around 58, 66) -->
+          <line id="hero-meter-needle" x1="58" y1="66" x2="32" y2="34" stroke="#FC4109" stroke-width="1.75" stroke-linecap="round" />
+          <!-- Brass Pivot Hub -->
+          <circle cx="58" cy="66" r="5" fill="#1C1A1B" />
+          <circle cx="58" cy="66" r="2.2" fill="url(#meter-brass)" />
+          <!-- Bottom Micro Label & 4 Brass Corner Screws -->
+          <text x="58" y="81" text-anchor="middle" fill="#1C1A1B" fill-opacity="0.55" font-family="IBM Plex Mono, monospace" font-size="5.2" letter-spacing="1.6">STUDIO // 00</text>
+          <circle cx="11" cy="11" r="1.8" fill="url(#meter-brass)" />
+          <circle cx="105" cy="11" r="1.8" fill="url(#meter-brass)" />
+          <circle cx="11" cy="81" r="1.8" fill="url(#meter-brass)" />
+          <circle cx="105" cy="81" r="1.8" fill="url(#meter-brass)" />
+        </svg>
+      </button>
+
+      <!-- Phase 8 (#11): Tactile Wall Toggle Light Switch (Synced 1:1 with #hero-prop-lamp) -->
+      <button id="hero-prop-switch" type="button" data-cursor="SWITCH" aria-label="Toggle studio floor lamp" class="hero-prop-switch hidden xl:block">
+        <svg class="hero-switch-svg" viewBox="0 0 60 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="switch-plate" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FAF6EE" />
+              <stop offset="100%" stop-color="#E1D8C7" />
+            </linearGradient>
+            <linearGradient id="switch-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F4DB92" />
+              <stop offset="55%" stop-color="#C89B3C" />
+              <stop offset="100%" stop-color="#8A631D" />
+            </linearGradient>
+          </defs>
+          <!-- Matte Cream Ceramic Wall Plate -->
+          <rect x="4" y="4" width="52" height="88" rx="6" fill="url(#switch-plate)" stroke="#1C1A1B" stroke-width="1.15" />
+          <!-- Top & Bottom Slotted Brass Screws -->
+          <circle cx="30" cy="14" r="3.1" fill="url(#switch-brass)" stroke="#6F4E14" stroke-width="0.6" />
+          <line x1="27.8" y1="14" x2="32.2" y2="14" stroke="#5A3E0F" stroke-width="0.8" />
+          <circle cx="30" cy="82" r="3.1" fill="url(#switch-brass)" stroke="#6F4E14" stroke-width="0.6" />
+          <line x1="27.8" y1="82" x2="32.2" y2="82" stroke="#5A3E0F" stroke-width="0.8" />
+          <!-- Recessed Toggle Housing -->
+          <rect x="21" y="30" width="18" height="36" rx="4" fill="#1C1A1B" />
+          <circle cx="30" cy="48" r="6.5" fill="url(#switch-brass)" />
+          <!-- Physical 3-Position Toggle Lever (Tilts via data-lamp-state in CSS/JS) -->
+          <g id="hero-switch-lever" class="hero-switch-lever">
+            <rect x="27.2" y="35" width="5.6" height="17" rx="2.6" fill="url(#switch-brass)" stroke="#5D4010" stroke-width="0.7" />
+            <circle cx="30" cy="36.5" r="3.1" fill="#F8E4A6" stroke="#8A631D" stroke-width="0.6" />
+          </g>
+        </svg>
+      </button>
+
+      <!-- Phase 8 (#12): Playable Origami Paper Airplane -->
+      <button id="hero-paper-plane" type="button" data-cursor="FLY ✈" data-parallax="0.12" aria-label="Launch origami paper airplane across the studio sky" class="hero-paper-plane hidden md:block">
+        <svg class="hero-plane-svg" viewBox="0 0 76 48" aria-hidden="true">
+          <!-- Upper Left Wing -->
+          <polygon points="4,22 72,8 30,27" fill="#FAF6EE" stroke="#1C1A1B" stroke-width="0.85" stroke-linejoin="round" />
+          <!-- Shaded Central Crease Valley -->
+          <polygon points="30,27 72,8 37,37" fill="#D5CBB8" stroke="#1C1A1B" stroke-width="0.85" stroke-linejoin="round" />
+          <!-- Lower Right Wing -->
+          <polygon points="37,37 72,8 52,41" fill="#ECE4D5" stroke="#1C1A1B" stroke-width="0.85" stroke-linejoin="round" />
+          <!-- Subtle Vermilion Tail Accent -->
+          <polygon points="10,21 21,18.7 19,21.5" fill="#FC4109" />
+        </svg>
+      </button>
 
       <!-- Monumental Centered Upper-Wall Wordmark (Split Letters for Kinetic Elastic Spring Hover) -->
       <div class="hero-title-stage relative z-20 max-w-[1400px] w-full mx-auto px-5 sm:px-10 pt-24 sm:pt-28 text-center pointer-events-none">
@@ -452,11 +773,110 @@
         </h1>
       </div>
 
-      <!-- Three Grounded Interactive Studio Props Resting on the Travertine Floor -->
+      <!-- Grounded Interactive Studio Props Resting on the Travertine Floor -->
       <div id="hero-stage-props" class="hero-stage-props" aria-label="Studio diorama props">
         <button id="hero-prop-table" type="button" data-cursor="LOUPE" data-parallax="0.16" aria-label="Inspect oak table with ceramic boot planter and brass forensic loupe" class="hero-prop hero-prop-table">
           <span class="hero-prop-shadow" aria-hidden="true"></span>
           <img src="assets/art/hero-table.png" alt="Oak table with pink ceramic boot-hand fern planter and brass forensic loupe" width="626" height="947" loading="eager" decoding="async" />
+        </button>
+
+        <!-- Phase 8: Vintage Clothbound Book Stack & Sculpted Swiss Cheese Wedge -->
+        <button id="hero-prop-books" type="button" data-cursor="CHEESE!" data-parallax="0.14" aria-label="Tap vintage clothbound book stack and Swiss cheese wedge to tease Tom and Jerry" class="hero-prop hero-prop-books hidden md:block">
+          <span class="hero-prop-shadow" aria-hidden="true"></span>
+          <svg class="hero-books-svg" viewBox="0 0 150 130" aria-hidden="true">
+            <defs>
+              <linearGradient id="book-vermilion" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#E5502B" />
+                <stop offset="55%" stop-color="#D9411E" />
+                <stop offset="100%" stop-color="#A82C11" />
+              </linearGradient>
+              <linearGradient id="book-ochre" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#D7A74B" />
+                <stop offset="55%" stop-color="#C7963C" />
+                <stop offset="100%" stop-color="#9A7026" />
+              </linearGradient>
+              <linearGradient id="book-sage" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8FA464" />
+                <stop offset="55%" stop-color="#7F9355" />
+                <stop offset="100%" stop-color="#5E703B" />
+              </linearGradient>
+              <linearGradient id="book-pages" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FBF7EE" />
+                <stop offset="50%" stop-color="#ECE3D2" />
+                <stop offset="100%" stop-color="#D7CCB8" />
+              </linearGradient>
+              <linearGradient id="cheese-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE37E" />
+                <stop offset="100%" stop-color="#F5C842" />
+              </linearGradient>
+              <linearGradient id="cheese-front" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F3C035" />
+                <stop offset="100%" stop-color="#D59A19" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Contact Shadow Under Stack -->
+            <ellipse cx="75" cy="121" rx="64" ry="6.5" fill="rgba(28,26,27,0.22)" />
+
+            <!-- Book 1 (Bottom): Signal Vermilion Hardcover -->
+            <g class="hero-book-layer">
+              <rect x="14" y="96" width="122" height="23" rx="2.5" fill="url(#book-vermilion)" stroke="#7F210D" stroke-width="0.9" />
+              <rect x="18" y="99" width="28" height="17" rx="1" fill="url(#book-pages)" />
+              <line x1="19" y1="103" x2="45" y2="103" stroke="#C5B9A3" stroke-width="0.7" />
+              <line x1="19" y1="107.5" x2="45" y2="107.5" stroke="#C5B9A3" stroke-width="0.7" />
+              <line x1="19" y1="112" x2="45" y2="112" stroke="#C5B9A3" stroke-width="0.7" />
+              <!-- Gold Spine Ribs -->
+              <rect x="52" y="96.5" width="2.5" height="22" fill="#F2CF7E" fill-opacity="0.6" />
+              <rect x="122" y="96.5" width="2.5" height="22" fill="#F2CF7E" fill-opacity="0.6" />
+              <rect x="64" y="105" width="46" height="4.5" rx="1" fill="#F4EFE8" fill-opacity="0.22" />
+            </g>
+
+            <!-- Book 2 (Middle): Warm Ochre Hardcover (Staggered Left) -->
+            <g class="hero-book-layer">
+              <rect x="10" y="75" width="118" height="21" rx="2.5" fill="url(#book-ochre)" stroke="#78561B" stroke-width="0.9" />
+              <rect x="96" y="78" width="28" height="15" rx="1" fill="url(#book-pages)" />
+              <line x1="97" y1="82" x2="123" y2="82" stroke="#C5B9A3" stroke-width="0.7" />
+              <line x1="97" y1="86" x2="123" y2="86" stroke="#C5B9A3" stroke-width="0.7" />
+              <line x1="97" y1="90" x2="123" y2="90" stroke="#C5B9A3" stroke-width="0.7" />
+              <rect x="20" y="75.5" width="2.4" height="20" fill="#FFF2CA" fill-opacity="0.55" />
+              <rect x="86" y="75.5" width="2.4" height="20" fill="#FFF2CA" fill-opacity="0.55" />
+              <rect x="32" y="83" width="44" height="4" rx="1" fill="#1C1A1B" fill-opacity="0.18" />
+            </g>
+
+            <!-- Book 3 (Top): Sage Green Hardcover (Staggered Right) -->
+            <g class="hero-book-layer">
+              <rect x="21" y="55" width="112" height="20" rx="2.5" fill="url(#book-sage)" stroke="#49592E" stroke-width="0.9" />
+              <rect x="25" y="58" width="25" height="14" rx="1" fill="url(#book-pages)" />
+              <line x1="26" y1="62" x2="49" y2="62" stroke="#C5B9A3" stroke-width="0.7" />
+              <line x1="26" y1="66" x2="49" y2="66" stroke="#C5B9A3" stroke-width="0.7" />
+              <rect x="57" y="55.5" width="2.2" height="19" fill="#E8DFC8" fill-opacity="0.55" />
+              <rect x="120" y="55.5" width="2.2" height="19" fill="#E8DFC8" fill-opacity="0.55" />
+              <!-- Tiny Vermilion Bookmark Ribbon -->
+              <polygon points="34,71 39,71 39,81 36.5,78.5 34,81" fill="#FC4109" />
+            </g>
+
+            <!-- Sculpted Golden-Yellow Swiss Cheese Wedge -->
+            <g id="hero-cheese-wedge" class="hero-cheese-wedge">
+              <!-- Soft Cheese Shadow on Top Book -->
+              <ellipse cx="78" cy="54.5" rx="31" ry="3.2" fill="rgba(28,26,27,0.22)" />
+              <!-- Top Triangular Plane -->
+              <polygon points="44,33 108,22 114,35 44,33" fill="url(#cheese-top)" stroke="#C88F14" stroke-width="0.8" stroke-linejoin="round" />
+              <!-- Front Vertical Face -->
+              <polygon points="44,33 114,35 113,54 44,54" fill="url(#cheese-front)" stroke="#B67E10" stroke-width="0.9" stroke-linejoin="round" />
+              <!-- Crisp Rim Highlight -->
+              <line x1="45" y1="33.5" x2="113" y2="35.5" stroke="#FFF2AE" stroke-width="1.2" stroke-opacity="0.85" />
+              <!-- Sculpted Swiss Cheese Craters -->
+              <ellipse cx="62" cy="43" rx="5.2" ry="4.4" fill="#BA8110" />
+              <ellipse cx="62.8" cy="43.8" rx="4.2" ry="3.4" fill="#D59A1A" />
+              <ellipse cx="83" cy="46.5" rx="6.2" ry="5.1" fill="#B57B0E" />
+              <ellipse cx="84" cy="47.4" rx="5.0" ry="3.9" fill="#CF9417" />
+              <ellipse cx="101" cy="41.5" rx="3.9" ry="3.3" fill="#BA8110" />
+              <ellipse cx="101.6" cy="42.1" rx="3.0" ry="2.5" fill="#D49818" />
+              <circle cx="73" cy="37.8" r="2.2" fill="#C48912" />
+              <ellipse cx="95" cy="29.5" rx="3.8" ry="1.9" fill="#D59B1B" />
+              <ellipse cx="75" cy="30.2" rx="2.7" ry="1.3" fill="#DCA220" />
+            </g>
+          </svg>
         </button>
 
         <button id="hero-prop-figure" type="button" data-cursor="CHASE" data-parallax="0.09" aria-label="Inspect Tom and Jerry cat-and-mouse forensic diorama" class="hero-prop hero-prop-figure hero-prop-tom-jerry">
@@ -478,7 +898,16 @@
           <p class="hero-manifesto-line text-ink/65">&gt; northolt, london · full uk right to work · immediate start.</p>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-ink/15 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60">
+        <!-- Phase 8: Quiet Editorial Quick-Links on Travertine Floor -->
+        <div class="hero-floor-quicklinks hidden sm:flex items-center gap-4 font-mono text-[10px] tracking-[0.14em] uppercase text-ink/55 mt-2 pointer-events-auto">
+          <button id="hero-quick-dossier" type="button" class="hover:text-signal transition-colors">dossier ↗</button>
+          <span class="text-ink/25" aria-hidden="true">·</span>
+          <button id="hero-quick-cases" type="button" class="hover:text-signal transition-colors">case studies →</button>
+          <span class="text-ink/25" aria-hidden="true">·</span>
+          <button id="hero-quick-shell" type="button" class="hover:text-signal transition-colors">shell &gt;_</button>
+        </div>
+
+        <div class="mt-3.5 pt-3 border-t border-ink/15 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink/60">
           <span>BENJAMIN CHRISTY</span>
           <span>NORTHOLT · LONDON</span>
         </div>
@@ -2357,6 +2786,35 @@ BUILD / BREAK / INVESTIGATE`;
 
       document.getElementById('end-dossier-btn')?.addEventListener('click', () => {
         document.getElementById('dossier-open-btn')?.click();
+      });
+
+      // --- PHASE 8: HERO GALLERY WALL & TRAVERTINE QUICK-LINK TRIGGERS ---
+      document.getElementById('hero-placard')?.addEventListener('click', () => {
+        SFX.play('G5');
+        document.getElementById('dossier-open-btn')?.click();
+      });
+      document.getElementById('hero-prop-frame-mini')?.addEventListener('click', () => {
+        SFX.play('E5');
+        window.BENJAMIN.scrollToSelector('#scene-build');
+      });
+      document.getElementById('hero-prop-frame-third')?.addEventListener('click', () => {
+        SFX.play('E5');
+        window.BENJAMIN.scrollToSelector('#scene-github');
+      });
+      document.getElementById('hero-prop-switch')?.addEventListener('click', () => {
+        document.getElementById('hero-prop-lamp')?.click();
+      });
+      document.getElementById('hero-quick-dossier')?.addEventListener('click', () => {
+        SFX.play('G5');
+        document.getElementById('dossier-open-btn')?.click();
+      });
+      document.getElementById('hero-quick-cases')?.addEventListener('click', () => {
+        SFX.play('G5');
+        window.BENJAMIN.openCaseStudy('aff');
+      });
+      document.getElementById('hero-quick-shell')?.addEventListener('click', () => {
+        SFX.play('E5');
+        window.BENJAMIN.openShell();
       });
 
       // --- ROOM 00: INTERACTIVE HERO STUDIO PROPS (LAMP SPOTLIGHT + LOUPE WHISPER) ---
