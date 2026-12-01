@@ -71,6 +71,9 @@
 
     // 1B. Pointer-Driven Subtle Stage Parallax + Brass Loupe Optical Ring
     const props = Array.from(hero.querySelectorAll('#hero-stage-props .hero-prop[data-parallax]'));
+    const lampBeamWrap = document.getElementById('hero-lamp-beam');
+    const lampPropEl = document.getElementById('hero-prop-lamp');
+    const lampImgEl = lampPropEl ? lampPropEl.querySelector('img') : null;
     let loupeRing = document.getElementById('hero-loupe-ring');
     if (!loupeRing) {
       loupeRing = document.createElement('div');
@@ -123,6 +126,10 @@
         s.cy += (ty - s.cy) * 0.085;
         s.el.style.setProperty('--px', `${s.cx.toFixed(2)}px`);
         s.el.style.setProperty('--py', `${s.cy.toFixed(2)}px`);
+        if (s.el.id === 'hero-prop-lamp' && lampBeamWrap) {
+          lampBeamWrap.style.setProperty('--lamp-px', `${s.cx.toFixed(2)}px`);
+          lampBeamWrap.style.setProperty('--lamp-py', `${s.cy.toFixed(2)}px`);
+        }
       }
 
       if (hero.classList.contains('loupe-revealed') && loupeRing) {
@@ -350,7 +357,216 @@
       );
     }
 
-    // 1D. Lamp Volumetric Sunlit Golden Dust Motes (#hero-dust-canvas)
+    // 1D. Pixel-Locked SVG Volumetric Lamp Beam + Golden Dust Motes (#hero-lamp-beam & #hero-dust-canvas)
+    // Exact normalized (u, v) shade opening measured on hero-lamp.png (407x1100):
+    //   Upper-left ivory rim:  (0.025, 0.165)
+    //   Lower-right ivory rim: (0.395, 0.233)
+    const beamGeom = {
+      ready: false,
+      p1x: 0, p1y: 0,
+      p2x: 0, p2y: 0,
+      p3x: 0, p3y: 0,
+      p4x: 0, p4y: 0,
+    };
+
+    let beamSvg = null;
+    let beamGrad = null;
+    let beamPoly = null;
+    let beamCorePoly = null;
+    let beamMouthGlow = null;
+    let beamFloorPool = null;
+
+    function ensureBeamSvg() {
+      if (!lampBeamWrap || beamSvg) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('preserveAspectRatio', 'none');
+
+      const defs = document.createElementNS(ns, 'defs');
+
+      // Feathered cone blur (eliminates any harsh geometric edge)
+      const blurCone = document.createElementNS(ns, 'filter');
+      blurCone.setAttribute('id', 'lamp-beam-blur');
+      blurCone.setAttribute('x', '-20%');
+      blurCone.setAttribute('y', '-20%');
+      blurCone.setAttribute('width', '140%');
+      blurCone.setAttribute('height', '140%');
+      const feBlur = document.createElementNS(ns, 'feGaussianBlur');
+      feBlur.setAttribute('stdDeviation', '13');
+      blurCone.appendChild(feBlur);
+      defs.appendChild(blurCone);
+
+      // Soft floor pool blur
+      const blurPool = document.createElementNS(ns, 'filter');
+      blurPool.setAttribute('id', 'lamp-pool-blur');
+      blurPool.setAttribute('x', '-30%');
+      blurPool.setAttribute('y', '-30%');
+      blurPool.setAttribute('width', '160%');
+      blurPool.setAttribute('height', '160%');
+      const fePoolBlur = document.createElementNS(ns, 'feGaussianBlur');
+      fePoolBlur.setAttribute('stdDeviation', '22');
+      blurPool.appendChild(fePoolBlur);
+      defs.appendChild(blurPool);
+
+      // Directional tungsten gradient fading cleanly before floor
+      const grad = document.createElementNS(ns, 'linearGradient');
+      grad.setAttribute('id', 'lamp-beam-grad');
+      grad.setAttribute('gradientUnits', 'userSpaceOnUse');
+      [
+        ['0%', '#FFF5D8', '0.42'],
+        ['24%', '#FFEBB8', '0.26'],
+        ['62%', '#FFE29E', '0.11'],
+        ['92%', '#FFDFA0', '0.02'],
+        ['100%', '#FFDFA0', '0'],
+      ].forEach(([offset, color, opacity]) => {
+        const stop = document.createElementNS(ns, 'stop');
+        stop.setAttribute('offset', offset);
+        stop.setAttribute('stop-color', color);
+        stop.setAttribute('stop-opacity', opacity);
+        grad.appendChild(stop);
+      });
+      defs.appendChild(grad);
+
+      // Warm floor bounce radial gradient
+      const poolGrad = document.createElementNS(ns, 'radialGradient');
+      poolGrad.setAttribute('id', 'lamp-pool-grad');
+      [
+        ['0%', '#FFF2C8', '0.34'],
+        ['55%', '#FFE4A4', '0.12'],
+        ['100%', '#FFE4A4', '0'],
+      ].forEach(([offset, color, opacity]) => {
+        const stop = document.createElementNS(ns, 'stop');
+        stop.setAttribute('offset', offset);
+        stop.setAttribute('stop-color', color);
+        stop.setAttribute('stop-opacity', opacity);
+        poolGrad.appendChild(stop);
+      });
+      defs.appendChild(poolGrad);
+
+      svg.appendChild(defs);
+
+      const pool = document.createElementNS(ns, 'ellipse');
+      pool.setAttribute('fill', 'url(#lamp-pool-grad)');
+      pool.setAttribute('filter', 'url(#lamp-pool-blur)');
+      svg.appendChild(pool);
+
+      const poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('fill', 'url(#lamp-beam-grad)');
+      poly.setAttribute('filter', 'url(#lamp-beam-blur)');
+      svg.appendChild(poly);
+
+      const corePoly = document.createElementNS(ns, 'polygon');
+      corePoly.setAttribute('fill', 'url(#lamp-beam-grad)');
+      corePoly.setAttribute('filter', 'url(#lamp-beam-blur)');
+      corePoly.setAttribute('opacity', '0.55');
+      svg.appendChild(corePoly);
+
+      const mouth = document.createElementNS(ns, 'ellipse');
+      mouth.setAttribute('fill', '#FFF6DC');
+      mouth.setAttribute('opacity', '0.32');
+      mouth.setAttribute('filter', 'url(#lamp-beam-blur)');
+      svg.appendChild(mouth);
+
+      lampBeamWrap.innerHTML = '';
+      lampBeamWrap.appendChild(svg);
+
+      beamSvg = svg;
+      beamGrad = grad;
+      beamPoly = poly;
+      beamCorePoly = corePoly;
+      beamMouthGlow = mouth;
+      beamFloorPool = pool;
+    }
+
+    function updateLampBeamGeometry() {
+      if (!lampBeamWrap || !lampImgEl || !lampPropEl) return;
+      ensureBeamSvg();
+      if (!beamSvg) return;
+
+      const heroRect = hero.getBoundingClientRect();
+      // Measure #hero-prop-lamp button rect so GSAP img entrance/hover transforms never skew coordinates
+      const propRect = lampPropEl.getBoundingClientRect();
+      if (!heroRect.width || !heroRect.height || !propRect.width || !propRect.height) return;
+
+      // Subtract active parallax offset so base SVG coordinates stay locked to resting lamp geometry
+      const curPx = parseFloat(lampPropEl.style.getPropertyValue('--px') || '0') || 0;
+      const curPy = parseFloat(lampPropEl.style.getPropertyValue('--py') || '0') || 0;
+      const lampLeft = propRect.left - heroRect.left - curPx;
+      const lampTop = propRect.top - heroRect.top - curPy;
+      const lampW = propRect.width;
+      const lampH = propRect.height;
+
+      // Exact shade mouth rim corners (strictly inside the orange conical hood!)
+      const p1x = lampLeft + 0.025 * lampW;
+      const p1y = lampTop + 0.165 * lampH;
+      const p2x = lampLeft + 0.395 * lampW;
+      const p2y = lampTop + 0.233 * lampH;
+
+      const midX = (p1x + p2x) * 0.5;
+      const midY = (p1y + p2y) * 0.5;
+
+      // Optical rays projecting down-left cleanly along the shade's natural axis
+      const floorY = heroRect.height * 0.94;
+      const angleL = (138 * Math.PI) / 180;
+      const angleR = (104 * Math.PI) / 180;
+
+      const tL = Math.max(80, (floorY - p1y) / Math.sin(angleL));
+      const tR = Math.max(80, (floorY - p2y) / Math.sin(angleR));
+
+      const p4x = p1x + Math.cos(angleL) * tL;
+      const p4y = floorY;
+      const p3x = p2x + Math.cos(angleR) * tR;
+      const p3y = floorY;
+
+      // Narrower inner tungsten core for realistic volumetric falloff
+      const c1x = p1x + (p2x - p1x) * 0.18;
+      const c1y = p1y + (p2y - p1y) * 0.18;
+      const c2x = p1x + (p2x - p1x) * 0.82;
+      const c2y = p1y + (p2y - p1y) * 0.82;
+      const c4x = p4x + (p3x - p4x) * 0.2;
+      const c3x = p4x + (p3x - p4x) * 0.8;
+
+      beamSvg.setAttribute('viewBox', `0 0 ${heroRect.width.toFixed(1)} ${heroRect.height.toFixed(1)}`);
+
+      const endMidX = (p3x + p4x) * 0.5;
+      beamGrad.setAttribute('x1', midX.toFixed(1));
+      beamGrad.setAttribute('y1', midY.toFixed(1));
+      beamGrad.setAttribute('x2', endMidX.toFixed(1));
+      beamGrad.setAttribute('y2', floorY.toFixed(1));
+
+      beamPoly.setAttribute(
+        'points',
+        `${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)} ${p3x.toFixed(1)},${p3y.toFixed(1)} ${p4x.toFixed(1)},${p4y.toFixed(1)}`
+      );
+
+      beamCorePoly.setAttribute(
+        'points',
+        `${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${c3x.toFixed(1)},${floorY.toFixed(1)} ${c4x.toFixed(1)},${floorY.toFixed(1)}`
+      );
+
+      const mouthW = Math.hypot(p2x - p1x, p2y - p1y);
+      beamMouthGlow.setAttribute('cx', midX.toFixed(1));
+      beamMouthGlow.setAttribute('cy', (midY + mouthW * 0.12).toFixed(1));
+      beamMouthGlow.setAttribute('rx', (mouthW * 0.42).toFixed(1));
+      beamMouthGlow.setAttribute('ry', (mouthW * 0.2).toFixed(1));
+
+      const poolY = heroRect.height * 0.855;
+      const poolProg = Math.min(1, Math.max(0.2, (poolY - midY) / Math.max(1, floorY - midY)));
+      const poolLeft = p1x + (p4x - p1x) * poolProg;
+      const poolRight = p2x + (p3x - p2x) * poolProg;
+      beamFloorPool.setAttribute('cx', ((poolLeft + poolRight) * 0.5).toFixed(1));
+      beamFloorPool.setAttribute('cy', poolY.toFixed(1));
+      beamFloorPool.setAttribute('rx', Math.max(60, Math.abs(poolRight - poolLeft) * 0.46).toFixed(1));
+      beamFloorPool.setAttribute('ry', Math.max(24, heroRect.height * 0.065).toFixed(1));
+
+      beamGeom.ready = true;
+      beamGeom.p1x = p1x; beamGeom.p1y = p1y;
+      beamGeom.p2x = p2x; beamGeom.p2y = p2y;
+      beamGeom.p3x = p3x; beamGeom.p3y = p3y;
+      beamGeom.p4x = p4x; beamGeom.p4y = p4y;
+    }
+
     const dustCanvas = document.getElementById('hero-dust-canvas');
     const dustCtx = dustCanvas ? dustCanvas.getContext('2d') : null;
     let dustRafId = null;
@@ -360,17 +576,18 @@
     const motes = [];
     for (let i = 0; i < 42; i++) {
       motes.push({
-        u: Math.random(),
+        u: 0.1 + Math.random() * 0.8,
         v: Math.random(),
-        r: 0.9 + Math.random() * 2.1,
-        vx: -0.00028 - Math.random() * 0.00045,
-        vy: 0.00035 + Math.random() * 0.00055,
+        r: 0.9 + Math.random() * 2.0,
+        vu: (Math.random() - 0.5) * 0.0005,
+        vv: 0.0004 + Math.random() * 0.0006,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.22 + Math.random() * 0.55,
+        alpha: 0.24 + Math.random() * 0.54,
       });
     }
 
     function resizeDust() {
+      updateLampBeamGeometry();
       if (!dustCanvas || !dustCtx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       dustW = hero.clientWidth || window.innerWidth;
@@ -387,26 +604,33 @@
       }
       dustRafId = requestAnimationFrame(dustTick);
 
+      if (!beamGeom.ready) updateLampBeamGeometry();
       const t = now * 0.001;
       dustCtx.clearRect(0, 0, dustW, dustH);
 
+      const curPx = lampPropEl ? (parseFloat(lampPropEl.style.getPropertyValue('--px') || '0') || 0) : 0;
+      const curPy = lampPropEl ? (parseFloat(lampPropEl.style.getPropertyValue('--py') || '0') || 0) : 0;
+
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
-        m.u += m.vx;
-        m.v += m.vy;
-        if (m.v > 1 || m.u < 0) {
-          m.u = 0.65 + Math.random() * 0.32;
-          m.v = Math.random() * 0.25;
+        m.u += m.vu;
+        m.v += m.vv;
+        if (m.v > 0.96 || m.u < 0.06 || m.u > 0.94) {
+          m.u = 0.14 + Math.random() * 0.72;
+          m.v = 0.04 + Math.random() * 0.16;
         }
-        // Map (u, v) cleanly inside the diagonal spotlight cone opening
-        const coneTopX = dustW * 0.82;
-        const coneSpan = dustW * (0.08 + m.v * 0.44);
-        const x = coneTopX - m.v * dustW * 0.34 + (m.u - 0.5) * coneSpan + Math.sin(t * 1.1 + m.phase) * 7;
-        const y = dustH * (0.27 + m.v * 0.66);
-        const fade = Math.sin(m.v * Math.PI) * m.alpha * (0.65 + 0.35 * Math.sin(t * 2.1 + m.phase));
+        // Bilinear interpolation strictly inside the real computed lamp cone (P1, P2, P3, P4)
+        const topX = beamGeom.p1x + (beamGeom.p2x - beamGeom.p1x) * m.u;
+        const topY = beamGeom.p1y + (beamGeom.p2y - beamGeom.p1y) * m.u;
+        const botX = beamGeom.p4x + (beamGeom.p3x - beamGeom.p4x) * m.u;
+        const botY = beamGeom.p4y + (beamGeom.p3y - beamGeom.p4y) * m.u;
+        const x = topX + (botX - topX) * m.v + curPx + Math.sin(t * 1.15 + m.phase) * 5;
+        const y = topY + (botY - topY) * m.v + curPy;
+        const edgeFade = Math.sin(m.u * Math.PI);
+        const fade = Math.sin(m.v * Math.PI) * edgeFade * m.alpha * (0.65 + 0.35 * Math.sin(t * 2.1 + m.phase));
 
         if (fade > 0.02) {
-          dustCtx.fillStyle = `rgba(255, 241, 202, ${fade.toFixed(3)})`;
+          dustCtx.fillStyle = `rgba(255, 244, 210, ${fade.toFixed(3)})`;
           dustCtx.beginPath();
           dustCtx.arc(x, y, m.r, 0, Math.PI * 2);
           dustCtx.fill();
@@ -415,6 +639,7 @@
     }
 
     function ensureDustLoop() {
+      updateLampBeamGeometry();
       if (!dustCanvas || !dustCtx || prefersReducedMotion()) return;
       if (heroVisible && hero.classList.contains('lamp-lit') && !dustRafId) {
         resizeDust();
@@ -422,10 +647,21 @@
       }
     }
 
+    if (lampImgEl) {
+      if (lampImgEl.complete) updateLampBeamGeometry();
+      else lampImgEl.addEventListener('load', updateLampBeamGeometry);
+    }
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resizeDust).observe(hero);
+    }
+    window.addEventListener('resize', resizeDust, { passive: true });
+    window.addEventListener('load', resizeDust);
+
     if (dustCanvas && 'MutationObserver' in window) {
       resizeDust();
-      window.addEventListener('resize', resizeDust);
       const mo = new MutationObserver(() => {
+        updateLampBeamGeometry();
         if (hero.classList.contains('lamp-lit')) {
           ensureDustLoop();
         } else if (dustCtx) {
