@@ -6,7 +6,35 @@
   <title>BENJAMIN.md — Benjamin Christy</title>
   <meta name="description" content="BENJAMIN.md — A working engineering &amp; digital forensics dossier by Benjamin Christy. Builds apps. Breaks into them (legally). Investigates." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0B41C2" />
   <link rel="canonical" href="https://gamemaster007.github.io/" />
+
+  <!-- Structured Data (Person Schema) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Benjamin Christy",
+      "url": "https://gamemaster007.github.io/",
+      "email": "mailto:513benchri@gmail.com",
+      "jobTitle": "Cybersecurity, Digital Forensics & Software Engineer",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Middlesex University"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Northolt, Greater London",
+        "addressCountry": "GB"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/benjamin-christy-919194186",
+        "https://github.com/GameMaster007",
+        "https://gamemaster007.github.io/"
+      ]
+    }
+  </script>
 
   <!-- Open Graph / Social Card -->
   <meta property="og:type" content="website" />
@@ -81,6 +109,9 @@
 </head>
 
 <body data-hud="dark" class="bg-cobalt text-paper font-display antialiased selection:bg-signal selection:text-paper overflow-x-hidden">
+
+  <!-- ==================== TOP 2PX SIGNAL VERMILION SCROLL PROGRESS HAIRLINE ==================== -->
+  <div id="top-scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none origin-left bg-signal" style="transform: scaleX(0);"></div>
 
   <!-- ==================== GLOBAL ATMOSPHERE & CHOREOGRAPHED SIGNAL DOT (visuals-dev) ==================== -->
   <div class="film-grain" aria-hidden="true"></div>
@@ -343,6 +374,12 @@
           </button>
           <button id="sfx-toggle" type="button" aria-label="Toggle subtle audio" class="underline-offset-4 hover:underline font-medium">
             Sound: off
+          </button>
+          <button id="motion-toggle-btn" type="button" aria-pressed="false" class="underline-offset-4 hover:underline font-medium">
+            Motion: on
+          </button>
+          <button id="shortcuts-open-btn" type="button" class="underline-offset-4 hover:underline font-medium">
+            Keys (?)
           </button>
           <span id="clearance-hud-slot" class="inline-flex items-center"></span>
         </div>
@@ -825,6 +862,9 @@
             <p class="text-sm sm:text-base font-light text-ink/80 leading-relaxed">
               Python triage tool that drafts forensic findings with open-source LLMs via Ollama and retains a finding <strong class="font-medium text-ink">only when it cites a hashed artifact</strong>: file, row or byte offset, SHA-256. Runs are replayable from a manifest, and evidence is fenced off from model instructions.
             </p>
+            <button type="button" data-case-study="aff" class="case-study-trigger inline-flex items-center gap-1.5 font-mono text-xs text-cobalt hover:text-signal border-b border-cobalt/40 hover:border-signal pb-0.5 transition-colors">
+              Read Architecture Notes →
+            </button>
 
             <div class="space-y-2 pt-2">
               <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45">Select Evidence Artifact:</p>
@@ -908,6 +948,9 @@
             <p class="text-sm sm:text-base font-light text-ink/80 leading-relaxed">
               Free and open-source reconnaissance tool for secure, private information gathering — modular, multi-API, and built for self-hosted deployment with zero third-party telemetry.
             </p>
+            <button type="button" data-case-study="osint" class="case-study-trigger inline-flex items-center gap-1.5 font-mono text-xs text-cobalt hover:text-signal border-b border-cobalt/40 hover:border-signal pb-0.5 transition-colors">
+              Read Architecture Notes →
+            </button>
 
             <form id="osint-run-form" class="flex gap-2">
               <input id="osint-domain-input" type="text" value="target-lab.local" class="w-full px-3.5 py-2.5 bg-paper border border-ink/20 focus:border-cobalt focus:outline-none font-mono text-xs text-ink" />
@@ -965,6 +1008,9 @@
               <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">03 // OPEN SOURCE · IN DEVELOPMENT</span>
               <h3 class="font-display font-medium text-3xl sm:text-4xl tracking-tight">pcaplens</h3>
               <p class="text-sm font-light text-ink/75">PCAP investigator that triages packet captures into a chain-of-custody findings report.</p>
+              <button type="button" data-case-study="pcap" class="case-study-trigger inline-flex items-center gap-1.5 font-mono text-xs text-cobalt hover:text-signal border-b border-cobalt/40 hover:border-signal pb-0.5 pt-1 transition-colors">
+                Read Architecture Notes →
+              </button>
             </div>
             <div class="flex flex-wrap gap-3 font-mono text-xs">
               <button type="button" id="pcap-pause-btn" class="px-4 py-2 border border-ink/25 bg-paper hover:border-ink transition-colors">
@@ -1050,22 +1096,22 @@
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45">Code &amp; Mobile</span>
               </div>
               <div class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs leading-relaxed">
-                <span class="tk-chip font-medium text-ink transition-all">Kotlin</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">Java</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">Python</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">C++</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">JavaScript</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">PHP</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">SQL</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Android SDK</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Activity Lifecycle</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">XML Layouts</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Coroutines</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">MVVM Concepts</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Retrofit</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">REST / JSON</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Git</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Docker</span>
+                <button type="button" data-skill="Kotlin" class="tk-chip font-medium text-ink hover:text-cobalt transition-all">Kotlin</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Java" class="tk-chip font-medium text-ink hover:text-cobalt transition-all">Java</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Python" class="tk-chip font-medium text-ink hover:text-cobalt transition-all">Python</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="C++" class="tk-chip text-ink/75 hover:text-cobalt transition-all">C++</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="JavaScript" class="tk-chip text-ink/75 hover:text-cobalt transition-all">JavaScript</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="PHP" class="tk-chip text-ink/75 hover:text-cobalt transition-all">PHP</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="SQL" class="tk-chip text-ink/75 hover:text-cobalt transition-all">SQL</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Android SDK" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Android SDK</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Activity Lifecycle" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Activity Lifecycle</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="XML Layouts" class="tk-chip text-ink/75 hover:text-cobalt transition-all">XML Layouts</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Coroutines" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Coroutines</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="MVVM Concepts" class="tk-chip text-ink/75 hover:text-cobalt transition-all">MVVM Concepts</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Retrofit" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Retrofit</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="REST / JSON" class="tk-chip text-ink/75 hover:text-cobalt transition-all">REST / JSON</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Git" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Git</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Docker" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Docker</button>
               </div>
             </div>
 
@@ -1076,16 +1122,16 @@
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45">DFIR &amp; Security</span>
               </div>
               <div class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs leading-relaxed">
-                <span class="tk-chip font-medium text-ink transition-all">Autopsy</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">EnCase</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">Wireshark</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-signal transition-all">Metasploit</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Incident Response</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Threat Detection</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Malware Analysis</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Network Forensics</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Vulnerability Assessment</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Red/Blue Team</span>
+                <button type="button" data-skill="Autopsy" class="tk-chip font-medium text-ink hover:text-signal transition-all">Autopsy</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="EnCase" class="tk-chip font-medium text-ink hover:text-signal transition-all">EnCase</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Wireshark" class="tk-chip font-medium text-ink hover:text-signal transition-all">Wireshark</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Metasploit" class="tk-chip font-medium text-signal hover:text-ink transition-all">Metasploit</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Incident Response" class="tk-chip text-ink/75 hover:text-signal transition-all">Incident Response</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Threat Detection" class="tk-chip text-ink/75 hover:text-signal transition-all">Threat Detection</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Malware Analysis" class="tk-chip text-ink/75 hover:text-signal transition-all">Malware Analysis</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Network Forensics" class="tk-chip text-ink/75 hover:text-signal transition-all">Network Forensics</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Vulnerability Assessment" class="tk-chip text-ink/75 hover:text-signal transition-all">Vulnerability Assessment</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Red/Blue Team" class="tk-chip text-ink/75 hover:text-signal transition-all">Red/Blue Team</button>
               </div>
             </div>
 
@@ -1096,21 +1142,24 @@
                 <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45">OS, Cloud &amp; ISO</span>
               </div>
               <div class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs leading-relaxed">
-                <span class="tk-chip text-ink/75 transition-all">Windows 10/11</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Windows Server 2019</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Linux</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">macOS</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">FreeBSD</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Microsoft 365</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">Azure AD</span><span class="text-ink/25">·</span>
-                <span class="tk-chip text-ink/75 transition-all">AWS &amp; Azure Basics</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">GDPR</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">ISO/IEC 27001</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">ISO/IEC 27000</span><span class="text-ink/25">·</span>
-                <span class="tk-chip font-medium text-ink transition-all">ISO/IEC 27014</span>
+                <button type="button" data-skill="Windows 10/11" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Windows 10/11</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Windows Server 2019" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Windows Server 2019</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Linux" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Linux</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="macOS" class="tk-chip text-ink/75 hover:text-cobalt transition-all">macOS</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="FreeBSD" class="tk-chip text-ink/75 hover:text-cobalt transition-all">FreeBSD</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Microsoft 365" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Microsoft 365</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="Azure AD" class="tk-chip text-ink/75 hover:text-cobalt transition-all">Azure AD</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="AWS & Azure Basics" class="tk-chip text-ink/75 hover:text-cobalt transition-all">AWS &amp; Azure Basics</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="GDPR" class="tk-chip font-medium text-ink hover:text-cobalt transition-all">GDPR</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="ISO/IEC 27001" class="tk-chip font-medium text-ink hover:text-cobalt transition-all">ISO/IEC 27001</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="ISO/IEC 27000" class="tk-chip font-medium text-ink hover:text-cobalt transition-all">ISO/IEC 27000</button><span class="text-ink/25">·</span>
+                <button type="button" data-skill="ISO/IEC 27014" class="tk-chip font-medium text-ink hover:text-cobalt transition-all">ISO/IEC 27014</button>
               </div>
             </div>
           </div>
+
+          <!-- Clickable Skill -> Proof Bar (wired by js/github-live.js) -->
+          <div id="skill-proof-bar" class="hidden border-y border-ink/15 py-3.5 px-4 bg-cream/65 font-mono text-xs text-ink" aria-live="polite"></div>
         </div>
 
         <!-- Bottom Spread: Education & Open Source Experience Ledger -->
@@ -1235,6 +1284,12 @@
 
             <div id="ping-form-wrap" class="hidden pt-2">
               <form id="ping-form" class="space-y-4 border-l border-paper/20 pl-5">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+                  <span class="text-paper/40">preset:</span>
+                  <button type="button" data-note-preset="interview" class="note-preset-btn px-2.5 py-1 border border-paper/20 text-paper/75 hover:border-blush hover:text-blush transition-colors">Interview</button>
+                  <button type="button" data-note-preset="role" class="note-preset-btn px-2.5 py-1 border border-paper/20 text-paper/75 hover:border-blush hover:text-blush transition-colors">Security / Android Role</button>
+                  <button type="button" data-note-preset="collab" class="note-preset-btn px-2.5 py-1 border border-paper/20 text-paper/75 hover:border-blush hover:text-blush transition-colors">Open-Source Collab</button>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input id="p-name" type="text" required placeholder="Your name" class="w-full bg-transparent border-b border-paper/25 focus:border-blush focus:outline-none py-2 text-sm text-paper placeholder-paper/40" />
                   <input id="p-role" type="text" placeholder="Role / Team" class="w-full bg-transparent border-b border-paper/25 focus:border-blush focus:outline-none py-2 text-sm text-paper placeholder-paper/40" />
@@ -1252,6 +1307,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Cryptographic Visit Receipt Stamper Mount (owned by js/github-live.js) -->
+        <div id="mount-evidence-stamp" class="mt-8 pt-6 border-t border-paper/10"></div>
       </div>
 
       <!-- Monumental Closing Wordmark & Footer -->
@@ -1264,6 +1322,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] text-paper/45">
+          <span id="london-clock" class="font-mono text-[10px] tracking-[0.16em] uppercase text-paper/55">LONDON --:--:--</span>
           <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-paper/40">click sky for shooting stars ✦</span>
           <button type="button" onclick="window.BENJAMIN.scrollToSelector('#scene-hero')" class="hover:text-paper transition-colors">↑ back to top</button>
           <button type="button" onclick="setViewMode('read')" class="hover:text-paper transition-colors">read raw .md</button>
@@ -1275,17 +1334,27 @@
   </main>
 
   <!-- ========================================================================= -->
-  <!-- VIEW B: READ .MD MODE (AUTHENTIC MINIMAL DARK MONOSPACE FILE WINDOW)      -->
+  <!-- VIEW B: READ .MD MODE (AUTHENTIC INTERACTIVE MARKDOWN FILE WINDOW)        -->
   <!-- ========================================================================= -->
-  <article id="read-view" class="hidden min-h-screen bg-obsidian text-paper pt-24 pb-24 px-5 sm:px-10">
-    <div class="max-w-[780px] mx-auto border border-paper/15 bg-[#121113]">
-      <div class="h-11 px-4 sm:px-5 flex items-center justify-between gap-3 border-b border-paper/12 font-mono text-[11px] no-print">
+  <article id="read-view" class="hidden min-h-screen bg-obsidian text-paper pt-24 pb-24 px-5 sm:px-10 transition-colors duration-300">
+    <div id="read-window" class="max-w-[780px] mx-auto border border-paper/15 bg-[#121113] transition-colors duration-300">
+      <div class="min-h-11 px-4 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-3 border-b border-paper/12 font-mono text-[11px] no-print">
         <div class="flex items-center gap-2 text-paper/65 min-w-0">
           <span class="w-2 h-2 rounded-full bg-signal shrink-0"></span>
-          <span class="text-paper font-medium truncate">BENJAMIN.md</span>
-          <span class="hidden sm:inline text-paper/35">· UTF-8 · Plain Text</span>
+          <span class="text-paper font-medium truncate read-title-text">BENJAMIN.md</span>
+          <span id="md-stats" class="hidden sm:inline text-paper/40">· UTF-8</span>
         </div>
-        <div class="flex items-center gap-3 sm:gap-4 shrink-0 text-paper/75">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-3.5 shrink-0 text-paper/75">
+          <div class="inline-flex items-center gap-1.5 border-b border-paper/20 pb-0.5">
+            <label for="md-search-input" class="sr-only">Search BENJAMIN.md</label>
+            <input id="md-search-input" type="search" placeholder="find..." autocomplete="off" class="w-24 sm:w-28 bg-transparent focus:outline-none text-[11px] placeholder-current opacity-85" />
+            <span id="md-search-count" class="text-[10px] opacity-60"></span>
+          </div>
+          <span class="inline-flex items-center gap-1.5">
+            <button id="md-font-dec" type="button" title="Decrease font size" class="hover:opacity-100 opacity-75">A-</button>
+            <button id="md-font-inc" type="button" title="Increase font size" class="hover:opacity-100 opacity-75">A+</button>
+          </span>
+          <button id="md-theme-toggle" type="button" aria-pressed="false" title="Toggle archival paper / obsidian dark reader" class="hover:text-signal transition-colors">paper</button>
           <button type="button" onclick="copyMarkdown()" class="hover:text-paper transition-colors">copy</button>
           <button type="button" onclick="downloadMarkdown()" class="hover:text-phosphor transition-colors">download ↓</button>
           <button type="button" onclick="window.print()" class="hover:text-paper transition-colors">print / pdf</button>
@@ -1293,13 +1362,15 @@
         </div>
       </div>
 
-      <div id="markdown-source" class="p-6 sm:p-10 font-typewriter text-[14px] sm:text-[16px] leading-[1.85] text-paper/85 space-y-5 break-words"></div>
+      <div id="markdown-source" class="p-6 sm:p-10 font-typewriter leading-[1.85] text-paper/85 space-y-5 break-words" style="font-size: var(--md-font-size, 15px);"></div>
     </div>
   </article>
 
   <!-- ==================== MODULAR FEATURE MODAL ROOTS ==================== -->
   <div id="recruiter-modal-root"></div>
   <div id="ctf-modal-root"></div>
+  <div id="case-study-modal-root"></div>
+  <div id="shortcuts-modal-root"></div>
 
   <!-- ==================== CORE ENGINE & window.BENJAMIN API ==================== -->
   <script>
@@ -1388,16 +1459,55 @@ Red/Blue team exercises, C++.
 — b.
 BUILD / BREAK / INVESTIGATE`;
 
+    const STORAGE_KEY = 'benjamin_state_v1';
+    const _pageStartTime = Date.now();
+    const _shellHistory = [];
+    const _skillChipCallbacks = [];
     let currentMode = 'watch';
     let lenisInstance = null;
     let indexOpen = false;
+    let mdFontSize = 15;
 
-    function renderMarkdownView() {
+    function highlightSafe(rawText, query) {
+      if (!query) return { html: escapeHtml(rawText), matches: 0 };
+      const q = String(query);
+      const escapedRegex = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(escapedRegex, 'gi');
+      let lastIdx = 0;
+      let out = '';
+      let matches = 0;
+      let m;
+      while ((m = re.exec(rawText)) !== null) {
+        if (m[0].length === 0) break;
+        out += escapeHtml(rawText.slice(lastIdx, m.index));
+        out += `<mark class="bg-signal/35 text-current px-0.5 rounded-sm">${escapeHtml(m[0])}</mark>`;
+        lastIdx = m.index + m[0].length;
+        matches++;
+      }
+      out += escapeHtml(rawText.slice(lastIdx));
+      return { html: out, matches };
+    }
+
+    function renderMarkdownView(searchQuery = '') {
       const container = document.getElementById('markdown-source');
       if (!container) return;
       const lines = RAW_MARKDOWN.split('\n');
+      const statsEl = document.getElementById('md-stats');
+      if (statsEl) {
+        const words = RAW_MARKDOWN.trim().split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.ceil(words / 220));
+        const bytes = typeof TextEncoder !== 'undefined'
+          ? new TextEncoder().encode(RAW_MARKDOWN).length
+          : RAW_MARKDOWN.length;
+        statsEl.textContent = `~${mins} min · ${words} words · ${lines.length} lines · ${bytes} B`;
+      }
+
+      const q = String(searchQuery || '').trim();
+      let totalMatches = 0;
+
       container.innerHTML = lines.map((line) => {
-        const safe = escapeHtml(line);
+        const { html: safe, matches } = highlightSafe(line, q);
+        totalMatches += matches;
         if (line.startsWith('# ')) {
           return `<h1 class="font-display font-extrabold text-3xl sm:text-4xl text-paper pt-2 pb-1 tracking-tight">${safe}</h1>`;
         }
@@ -1418,6 +1528,11 @@ BUILD / BREAK / INVESTIGATE`;
         }
         return `<p class="text-paper/85">${safe}</p>`;
       }).join('');
+
+      const countEl = document.getElementById('md-search-count');
+      if (countEl) {
+        countEl.textContent = q ? `${totalMatches} ${totalMatches === 1 ? 'match' : 'matches'}` : '';
+      }
     }
 
     let _modeTransTimer = null;
@@ -1430,6 +1545,7 @@ BUILD / BREAK / INVESTIGATE`;
       const modeBtn = document.getElementById('mode-toggle-btn');
       const cue = document.getElementById('scroll-cue');
       const rail = document.getElementById('room-rail');
+      const topBar = document.getElementById('top-scroll-progress');
 
       if (changed) {
         if (_modeTransTimer) clearTimeout(_modeTransTimer);
@@ -1445,6 +1561,7 @@ BUILD / BREAK / INVESTIGATE`;
         readEl?.classList.remove('hidden');
         cue?.classList.add('hidden');
         rail?.classList.add('lg:hidden');
+        topBar?.classList.add('hidden');
         document.body.setAttribute('data-hud', 'dark');
         document.body.setAttribute('data-mode', 'read');
         if (modeBtn) modeBtn.textContent = 'watch';
@@ -1454,6 +1571,7 @@ BUILD / BREAK / INVESTIGATE`;
         watchEl?.classList.remove('hidden');
         cue?.classList.remove('hidden');
         rail?.classList.remove('lg:hidden');
+        topBar?.classList.remove('hidden');
         document.body.setAttribute('data-mode', 'watch');
         if (modeBtn) modeBtn.innerHTML = '<span class="hidden sm:inline">read </span>.md';
         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
@@ -1746,12 +1864,81 @@ BUILD / BREAK / INVESTIGATE`;
       runCmd: async () => {},
     };
 
+    function isReducedMotion() {
+      return document.body.classList.contains('reduced-motion-user')
+        || Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function saveState() {
+      try {
+        const hero = document.getElementById('scene-hero');
+        const payload = {
+          clues: Array.from(_clues),
+          clueLabels: { ..._clueLabels },
+          reducedMotion: document.body.classList.contains('reduced-motion-user'),
+          lampLit: Boolean(hero && hero.classList.contains('lamp-lit')),
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setReducedMotion(enabled, opts = {}) {
+      const next = Boolean(enabled);
+      document.body.classList.toggle('reduced-motion-user', next);
+      const btn = document.getElementById('motion-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        btn.textContent = next ? 'Motion: off' : 'Motion: on';
+      }
+      if (!opts.skipSave) saveState();
+      window.dispatchEvent(new CustomEvent('benjamin:motion', { detail: { reduced: next } }));
+      if (!opts.silent) {
+        SFX.play(next ? 'C4' : 'G5');
+        showToast(next ? 'Reduced motion enabled' : 'Full motion restored');
+      }
+      return next;
+    }
+
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') return;
+        if (Array.isArray(data.clues)) {
+          data.clues.forEach((id) => {
+            if (typeof id === 'string' && id.trim()) {
+              const key = id.trim();
+              _clues.add(key);
+              if (data.clueLabels && typeof data.clueLabels[key] === 'string') {
+                _clueLabels[key] = data.clueLabels[key];
+              }
+            }
+          });
+        }
+        if (data.reducedMotion === true) {
+          setReducedMotion(true, { silent: true, skipSave: true });
+        }
+        if (data.lampLit === true) {
+          const hero = document.getElementById('scene-hero');
+          const lampBtn = document.getElementById('hero-prop-lamp');
+          hero?.classList.add('lamp-lit');
+          lampBtn?.setAttribute('aria-pressed', 'true');
+        }
+      } catch (_) {
+        // Ignore blocked or corrupted storage gracefully
+      }
+    }
+
     function scrambleDecode(el, targetText, durationMs = 460) {
       if (!el) return;
       const text = String(targetText ?? '');
       const prev = _scrambleTimers.get(el);
       if (prev) cancelAnimationFrame(prev);
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduced = isReducedMotion();
       if (reduced || !text || durationMs <= 0) {
         el.textContent = text;
         return;
@@ -1846,6 +2033,7 @@ BUILD / BREAK / INVESTIGATE`;
         const isNew = !_clues.has(key);
         _clues.add(key);
         if (label) _clueLabels[key] = String(label);
+        saveState();
         window.dispatchEvent(new CustomEvent('benjamin:clue', {
           detail: {
             id: key,
@@ -1858,6 +2046,39 @@ BUILD / BREAK / INVESTIGATE`;
         return isNew;
       },
       getClues: () => Array.from(_clues),
+      saveState,
+      resetClues: () => {
+        _clues.clear();
+        Object.keys(_clueLabels).forEach((k) => delete _clueLabels[k]);
+        saveState();
+        window.dispatchEvent(new CustomEvent('benjamin:clue', {
+          detail: {
+            id: null,
+            label: '',
+            isNew: false,
+            reset: true,
+            count: 0,
+            all: [],
+          },
+        }));
+        return true;
+      },
+      isReducedMotion,
+      setReducedMotion,
+      getShellHistory: () => _shellHistory.slice(),
+      getStartTime: () => _pageStartTime,
+      openCaseStudy: (id) => {
+        if (!id) return;
+        window.dispatchEvent(new CustomEvent('benjamin:open-case-study', {
+          detail: { id: String(id).trim() },
+        }));
+      },
+      openShortcuts: () => {
+        window.dispatchEvent(new CustomEvent('benjamin:open-shortcuts'));
+      },
+      addSkillChipHooks: (fn) => {
+        if (typeof fn === 'function') _skillChipCallbacks.push(fn);
+      },
     };
 
     /* ==================== 6. RAW DISK MAGIC-BYTE HEX CARVER ==================== */
@@ -2062,22 +2283,21 @@ BUILD / BREAK / INVESTIGATE`;
 
       _shellCtrl = { open: openShell, close: closeShell, printLine, runCmd };
 
-      const cmdHistory = [];
       let historyIdx = -1;
       const BUILTIN_CMDS = ['help', 'whoami', 'nmap benjamin', 'ls projects', 'projects', 'skills', 'sha256', 'mode read', 'mode watch', 'download', 'clear'];
 
       input.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowUp') {
-          if (!cmdHistory.length) return;
+          if (!_shellHistory.length) return;
           e.preventDefault();
-          historyIdx = Math.min(cmdHistory.length - 1, historyIdx + 1);
-          input.value = cmdHistory[cmdHistory.length - 1 - historyIdx];
+          historyIdx = Math.min(_shellHistory.length - 1, historyIdx + 1);
+          input.value = _shellHistory[_shellHistory.length - 1 - historyIdx];
           setTimeout(() => input.setSelectionRange(input.value.length, input.value.length), 0);
         } else if (e.key === 'ArrowDown') {
           if (historyIdx < 0) return;
           e.preventDefault();
           historyIdx--;
-          input.value = historyIdx < 0 ? '' : cmdHistory[cmdHistory.length - 1 - historyIdx];
+          input.value = historyIdx < 0 ? '' : _shellHistory[_shellHistory.length - 1 - historyIdx];
         } else if (e.key === 'Tab') {
           e.preventDefault();
           const cur = input.value.trim().toLowerCase();
@@ -2098,8 +2318,8 @@ BUILD / BREAK / INVESTIGATE`;
         const val = input.value.trim();
         input.value = '';
         if (val) {
-          cmdHistory.push(val);
-          if (cmdHistory.length > 50) cmdHistory.shift();
+          _shellHistory.push(val);
+          if (_shellHistory.length > 50) _shellHistory.shift();
           historyIdx = -1;
         }
         runCmd(val);
@@ -2107,7 +2327,14 @@ BUILD / BREAK / INVESTIGATE`;
 
       document.getElementById('shell-chips')?.addEventListener('click', (e) => {
         const chip = e.target.closest('.shell-chip');
-        if (chip) runCmd(chip.getAttribute('data-cmd'));
+        if (chip) {
+          const val = (chip.getAttribute('data-cmd') || '').trim();
+          if (val) {
+            _shellHistory.push(val);
+            if (_shellHistory.length > 50) _shellHistory.shift();
+          }
+          runCmd(val);
+        }
       });
     }
 
@@ -2138,8 +2365,56 @@ BUILD / BREAK / INVESTIGATE`;
       lampBtn?.addEventListener('click', () => {
         const lit = heroSection?.classList.toggle('lamp-lit');
         lampBtn.setAttribute('aria-pressed', lit ? 'true' : 'false');
+        saveState();
         SFX.play(lit ? ['E5', 'B5'] : 'C4');
         showToast(lit ? 'Studio lamp ON — warm spotlight beam active' : 'Studio lamp OFF');
+      });
+
+      // --- PHASE 7: MOTION TOGGLE, SHORTCUTS TRIGGER, CASE STUDIES & READ .MD TOOLBAR ---
+      document.getElementById('motion-toggle-btn')?.addEventListener('click', () => {
+        setReducedMotion(!document.body.classList.contains('reduced-motion-user'));
+      });
+
+      document.getElementById('shortcuts-open-btn')?.addEventListener('click', () => {
+        if (indexOpen) closeIndex();
+        window.BENJAMIN.openShortcuts();
+      });
+
+      document.querySelectorAll('.case-study-trigger[data-case-study]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-case-study');
+          if (id) {
+            SFX.play('G5');
+            window.BENJAMIN.openCaseStudy(id);
+          }
+        });
+      });
+
+      const mdSearchInput = document.getElementById('md-search-input');
+      mdSearchInput?.addEventListener('input', () => {
+        renderMarkdownView(mdSearchInput.value);
+      });
+
+      const readViewEl = document.getElementById('read-view');
+      function applyMdFontSize(nextSize) {
+        mdFontSize = Math.max(13, Math.min(22, nextSize));
+        readViewEl?.style.setProperty('--md-font-size', `${mdFontSize}px`);
+      }
+      document.getElementById('md-font-dec')?.addEventListener('click', () => {
+        applyMdFontSize(mdFontSize - 1);
+        SFX.play('C5');
+      });
+      document.getElementById('md-font-inc')?.addEventListener('click', () => {
+        applyMdFontSize(mdFontSize + 1);
+        SFX.play('G5');
+      });
+
+      const mdThemeBtn = document.getElementById('md-theme-toggle');
+      mdThemeBtn?.addEventListener('click', () => {
+        const isPaper = readViewEl?.classList.toggle('read-paper-mode');
+        mdThemeBtn.setAttribute('aria-pressed', isPaper ? 'true' : 'false');
+        mdThemeBtn.textContent = isPaper ? 'dark' : 'paper';
+        SFX.play('E5');
       });
 
       const tableBtn = document.getElementById('hero-prop-table');
@@ -2489,7 +2764,7 @@ BUILD / BREAK / INVESTIGATE`;
         showToast('Chain-of-Custody report sealed with SHA-256');
       });
 
-      // --- ROOM 07B: RULED LEDGER CAPABILITIES FILTER ---
+      // --- ROOM 07B: RULED LEDGER CAPABILITIES FILTER & CLICKABLE SKILL CHIPS ---
       const filterInput = document.getElementById('toolkit-filter');
       filterInput?.addEventListener('input', () => {
         const q = filterInput.value.trim().toLowerCase();
@@ -2501,7 +2776,24 @@ BUILD / BREAK / INVESTIGATE`;
         });
       });
 
-      // --- ROOM 08: COLLAPSIBLE QUICK NOTE COMPOSER ---
+      document.getElementById('scene-log')?.addEventListener('click', (e) => {
+        const chip = e.target.closest('.tk-chip[data-skill]');
+        if (!chip) return;
+        const skill = chip.getAttribute('data-skill') || chip.textContent.trim();
+        document.querySelectorAll('.tk-chip[data-skill]').forEach((c) => {
+          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          c.classList.toggle('skill-active', c === chip);
+        });
+        SFX.play('E5');
+        _skillChipCallbacks.forEach((fn) => {
+          try { fn(skill, chip); } catch (_) {}
+        });
+        window.dispatchEvent(new CustomEvent('benjamin:skill-select', {
+          detail: { skill, el: chip },
+        }));
+      });
+
+      // --- ROOM 08: COLLAPSIBLE QUICK NOTE COMPOSER & PRESETS ---
       const noteBtn = document.getElementById('note-toggle-btn');
       const noteWrap = document.getElementById('ping-form-wrap');
       noteBtn?.addEventListener('click', () => {
@@ -2509,6 +2801,38 @@ BUILD / BREAK / INVESTIGATE`;
         noteBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         noteBtn.textContent = open ? 'hide note composer ↑' : 'send a quick note →';
         if (open) document.getElementById('p-name')?.focus();
+      });
+
+      const NOTE_PRESETS = {
+        interview: {
+          role: 'Security / DFIR Hiring Team',
+          msg: 'Hi Benjamin — we reviewed BENJAMIN.md and would love to schedule a 20-minute introductory chat about an open role.',
+        },
+        role: {
+          role: 'Graduate Cybersecurity / Android Engineer',
+          msg: 'Hi Benjamin — we have a graduate role matching your Kotlin, Python, and Digital Forensics background and would love to share the spec.',
+        },
+        collab: {
+          role: 'Open Source / Research Collaboration',
+          msg: 'Hi Benjamin — interested in collaborating around Auto Forensics Framework, OSINT Insight, or pcaplens.',
+        },
+      };
+
+      document.querySelectorAll('.note-preset-btn[data-note-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-note-preset');
+          const preset = NOTE_PRESETS[key];
+          if (!preset) return;
+          const roleEl = document.getElementById('p-role');
+          const msgEl = document.getElementById('p-msg');
+          const nameEl = document.getElementById('p-name');
+          if (roleEl) roleEl.value = preset.role;
+          if (msgEl) msgEl.value = preset.msg;
+          SFX.play('F5');
+          showToast('Note template loaded — edit & send');
+          if (nameEl && !nameEl.value.trim()) nameEl.focus();
+          else msgEl?.focus();
+        });
       });
 
       const pingForm = document.getElementById('ping-form');
@@ -2532,6 +2856,28 @@ BUILD / BREAK / INVESTIGATE`;
         const { subject, body } = buildNote();
         copyText(`To: 513benchri@gmail.com\nSubject: ${subject}\n\n${body}`, 'Message draft');
       });
+
+      // --- ROOM 08: LIVE LONDON CLOCK ---
+      const londonClockEl = document.getElementById('london-clock');
+      if (londonClockEl) {
+        let londonFmt = null;
+        try {
+          londonFmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          });
+        } catch (_) {}
+        const tickLondon = () => {
+          const now = new Date();
+          const str = londonFmt ? londonFmt.format(now) : now.toISOString().slice(11, 19);
+          londonClockEl.textContent = `LONDON ${str}`;
+        };
+        tickLondon();
+        setInterval(tickLondon, 1000);
+      }
     }
 
     /* ==================== BOOT SEQUENCE ON WINDOW LOAD ==================== */
@@ -2539,6 +2885,7 @@ BUILD / BREAK / INVESTIGATE`;
       const yr = document.getElementById('yr-now');
       if (yr) yr.textContent = new Date().getFullYear();
 
+      restoreState();
       renderMarkdownView();
       initHexCarver();
       initForensicShell();

@@ -11,6 +11,7 @@
   const API = window.BENJAMIN || {};
   let initialized = false;
   let fireSkyMeteorShower = null;
+  let lampState = 0; // 0 = OFF, 1 = WARM STUDIO, 2 = DRAMATIC SPOTLIGHT
 
   const reducedMotionMQ = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -20,11 +21,72 @@
     : null;
 
   function prefersReducedMotion() {
-    return Boolean(reducedMotionMQ && reducedMotionMQ.matches);
+    try {
+      if (reducedMotionMQ && reducedMotionMQ.matches) return true;
+      if (document.body && document.body.classList.contains('reduced-motion-user')) return true;
+      if (typeof API.isReducedMotion === 'function' && API.isReducedMotion()) return true;
+    } catch (_err) {}
+    return false;
   }
 
   function isFinePointer() {
     return finePointerMQ ? finePointerMQ.matches : true;
+  }
+
+  // Room-Specific Musical Soundscape Scales (strictly opt-in via SFX.isOn())
+  const ROOM_SCALES = {
+    hero: ['C5', 'D5', 'E5', 'G5', 'A5', 'C6'],
+    darkroom: ['C3', 'D3', 'F3', 'G3', 'A3', 'C4'],
+    break: ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6', 'G6'],
+    midnight: [
+      ['G5', 'D6'],
+      ['A5', 'E6'],
+      ['B5', 'G6'],
+      ['D6', 'A6'],
+    ],
+  };
+
+  function playRoomNote(roomKey, idx) {
+    try {
+      if (!API.SFX || typeof API.SFX.play !== 'function') return;
+      if (typeof API.SFX.isOn === 'function' && !API.SFX.isOn()) return;
+      const scale = ROOM_SCALES[roomKey] || ROOM_SCALES.hero;
+      const safeIdx = ((Number(idx) || 0) % scale.length + scale.length) % scale.length;
+      API.SFX.play(scale[safeIdx]);
+    } catch (_err) {}
+  }
+
+  // Dynamic Reactive Favicon (gracefully preserves favicon.svg fallback)
+  let originalFaviconHref = null;
+  function updateReactiveFavicon() {
+    try {
+      const link = document.querySelector('link[rel="icon"]');
+      if (!link) return;
+      if (!originalFaviconHref) {
+        originalFaviconHref = link.getAttribute('href') || 'favicon.svg';
+      }
+      const clues = typeof API.getClues === 'function' ? API.getClues() : [];
+      const hasAllClues = Array.isArray(clues) && (clues.length >= 4 || clues.includes('konami'));
+      const isDramatic = lampState === 2;
+
+      if (!hasAllClues && !isDramatic) {
+        if (link.getAttribute('href') !== originalFaviconHref) {
+          link.setAttribute('href', originalFaviconHref);
+        }
+        return;
+      }
+
+      const dotColor = hasAllClues ? '#C8F560' : '#FFCF6E';
+      const ringColor = hasAllClues ? '#F6DE9A' : '#FC4109';
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
+        `<rect width="64" height="64" rx="10" fill="#0B41C2"/>` +
+        `<rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="${ringColor}" stroke-width="2" opacity="0.72"/>` +
+        `<text x="15" y="45" font-family="system-ui,sans-serif" font-weight="800" font-size="36" fill="#F4EFE8">B</text>` +
+        `<circle cx="48" cy="43" r="6" fill="${dotColor}"/>` +
+        `</svg>`;
+      link.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(svg)}`);
+    } catch (_err) {}
   }
 
   /* ============================================================================
@@ -43,6 +105,7 @@
     if (!prefersReducedMotion() && typeof gsap !== 'undefined') {
       wordParts.forEach((el, idx) => {
         el.addEventListener('mouseenter', () => {
+          if (prefersReducedMotion()) return;
           const rot = idx % 2 === 0 ? -4.5 : 4.5;
           gsap.to(el, {
             y: -14,
@@ -357,6 +420,147 @@
       );
     }
 
+    // 1C-3. Tom & Jerry Double-Click "Mouse-Hole Dash" (#13)
+    const tjDashBtn = document.getElementById('hero-prop-figure');
+    const tjDashImg = tjDashBtn ? tjDashBtn.querySelector('img') : null;
+    if (tjDashBtn && tjDashImg) {
+      let dashBusy = false;
+      tjDashBtn.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (dashBusy) return;
+        dashBusy = true;
+
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          ['C5', 'E5', 'G5', 'C6', 'G5', 'E5'].forEach((n, i) => {
+            setTimeout(() => API.SFX.play(n), i * 65);
+          });
+        }
+        if (typeof API.showToast === 'function') {
+          API.showToast('Mouse-Hole Dash! Jerry slipped past the perimeter ✦');
+        }
+
+        if (prefersReducedMotion()) {
+          dashBusy = false;
+          return;
+        }
+
+        // Ephemeral wooden mouse-hole silhouette on the travertine baseboard
+        const stageProps = document.getElementById('hero-stage-props');
+        if (stageProps) {
+          const hole = document.createElement('span');
+          hole.className = 'hero-mouse-hole';
+          hole.setAttribute('aria-hidden', 'true');
+          stageProps.appendChild(hole);
+          setTimeout(() => hole.remove(), 1450);
+        }
+
+        // Burst of 8 cartoon dust puffs trailing behind the dash
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => {
+            const puff = document.createElement('span');
+            puff.className = 'chase-dust-puff';
+            puff.style.left = `${22 + i * 9}%`;
+            puff.style.setProperty('--dx', `${30 + i * 9}px`);
+            puff.style.setProperty('--dy', `${-12 - (i % 3) * 9}px`);
+            tjDashBtn.appendChild(puff);
+            setTimeout(() => puff.remove(), 600);
+          }, i * 52);
+        }
+
+        const dashDist = -Math.min(185, Math.max(84, Math.round((hero.clientWidth || 1000) * 0.14)));
+        if (typeof gsap !== 'undefined') {
+          gsap.killTweensOf(tjDashImg);
+          const tl = gsap.timeline({
+            onComplete: () => {
+              dashBusy = false;
+            },
+          });
+          tl.to(tjDashImg, {
+            x: 16,
+            scaleX: 0.94,
+            scaleY: 1.05,
+            duration: 0.11,
+            ease: 'power2.in',
+          })
+            .to(tjDashImg, {
+              x: dashDist,
+              y: -12,
+              skewX: -7,
+              scaleX: 1.08,
+              scaleY: 0.95,
+              duration: 0.34,
+              ease: 'power3.out',
+            })
+            .to(tjDashImg, {
+              x: dashDist + 14,
+              y: 0,
+              skewX: 4,
+              scaleX: 0.96,
+              scaleY: 1.03,
+              duration: 0.16,
+              ease: 'power1.inOut',
+            })
+            .to(tjDashImg, {
+              x: 0,
+              y: 0,
+              skewX: 0,
+              scaleX: 1,
+              scaleY: 1,
+              duration: 0.72,
+              ease: 'elastic.out(1, 0.38)',
+              clearProps: 'transform',
+            });
+        } else {
+          setTimeout(() => {
+            dashBusy = false;
+          }, 900);
+        }
+      });
+    }
+
+    // 1C-4. Oak Table Fern Shake & Brass Loupe Glint (#14)
+    const tablePropBtn = document.getElementById('hero-prop-table');
+    const tablePropImg = tablePropBtn ? tablePropBtn.querySelector('img') : null;
+    if (tablePropBtn && tablePropImg) {
+      let lastTableShakeAt = 0;
+      function triggerTableFernAndGlint(strong) {
+        const now = performance.now();
+        if (!strong && now - lastTableShakeAt < 650) return;
+        lastTableShakeAt = now;
+
+        if (!prefersReducedMotion()) {
+          // Brass loupe specular diagonal shimmer sweep
+          const glint = document.createElement('span');
+          glint.className = 'table-loupe-glint';
+          glint.setAttribute('aria-hidden', 'true');
+          tablePropBtn.appendChild(glint);
+          setTimeout(() => glint.remove(), 740);
+
+          // Gentle damped spring sway on the oak table / fern planter
+          if (typeof gsap !== 'undefined') {
+            gsap.killTweensOf(tablePropImg, 'rotation');
+            const amp = strong ? 2.8 : 1.7;
+            const tl = gsap.timeline();
+            tl.set(tablePropImg, { transformOrigin: '50% 88%' })
+              .to(tablePropImg, { rotation: amp, duration: 0.14, ease: 'power2.out' })
+              .to(tablePropImg, { rotation: -amp * 0.72, duration: 0.18, ease: 'sine.inOut' })
+              .to(tablePropImg, { rotation: amp * 0.38, duration: 0.18, ease: 'sine.inOut' })
+              .to(tablePropImg, {
+                rotation: 0,
+                duration: 0.34,
+                ease: 'sine.out',
+                clearProps: 'transform',
+              });
+          }
+        }
+        if (!strong) playRoomNote('hero', 2);
+      }
+
+      tablePropBtn.addEventListener('mouseenter', () => triggerTableFernAndGlint(false));
+      tablePropBtn.addEventListener('click', () => triggerTableFernAndGlint(true));
+    }
+
     // 1D. Pixel-Locked SVG Volumetric Lamp Beam + Golden Dust Motes (#hero-lamp-beam & #hero-dust-canvas)
     // Exact normalized (u, v) shade opening measured on hero-lamp.png (407x1100):
     //   Upper-left ivory rim:  (0.025, 0.165)
@@ -610,11 +814,14 @@
 
       const curPx = lampPropEl ? (parseFloat(lampPropEl.style.getPropertyValue('--px') || '0') || 0) : 0;
       const curPy = lampPropEl ? (parseFloat(lampPropEl.style.getPropertyValue('--py') || '0') || 0) : 0;
+      const isDramatic = lampState === 2 || hero.classList.contains('lamp-dramatic');
+      const speedMult = isDramatic ? 1.85 : 1;
+      const glowMult = isDramatic ? 1.32 : 1;
 
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
-        m.u += m.vu;
-        m.v += m.vv;
+        m.u += m.vu * speedMult;
+        m.v += m.vv * speedMult;
         if (m.v > 0.96 || m.u < 0.06 || m.u > 0.94) {
           m.u = 0.14 + Math.random() * 0.72;
           m.v = 0.04 + Math.random() * 0.16;
@@ -624,19 +831,94 @@
         const topY = beamGeom.p1y + (beamGeom.p2y - beamGeom.p1y) * m.u;
         const botX = beamGeom.p4x + (beamGeom.p3x - beamGeom.p4x) * m.u;
         const botY = beamGeom.p4y + (beamGeom.p3y - beamGeom.p4y) * m.u;
-        const x = topX + (botX - topX) * m.v + curPx + Math.sin(t * 1.15 + m.phase) * 5;
+        const x = topX + (botX - topX) * m.v + curPx + Math.sin(t * 1.15 * speedMult + m.phase) * 5;
         const y = topY + (botY - topY) * m.v + curPy;
         const edgeFade = Math.sin(m.u * Math.PI);
-        const fade = Math.sin(m.v * Math.PI) * edgeFade * m.alpha * (0.65 + 0.35 * Math.sin(t * 2.1 + m.phase));
+        const fade = Math.min(0.95, Math.sin(m.v * Math.PI) * edgeFade * m.alpha * glowMult * (0.65 + 0.35 * Math.sin(t * 2.1 + m.phase)));
 
         if (fade > 0.02) {
-          dustCtx.fillStyle = `rgba(255, 244, 210, ${fade.toFixed(3)})`;
+          dustCtx.fillStyle = isDramatic
+            ? `rgba(255, 232, 168, ${fade.toFixed(3)})`
+            : `rgba(255, 244, 210, ${fade.toFixed(3)})`;
           dustCtx.beginPath();
-          dustCtx.arc(x, y, m.r, 0, Math.PI * 2);
+          dustCtx.arc(x, y, isDramatic ? m.r * 1.15 : m.r, 0, Math.PI * 2);
           dustCtx.fill();
         }
       }
     }
+
+    function applyLampVisualState(nextState, opts) {
+      const o = opts || {};
+      lampState = ((Number(nextState) || 0) % 3 + 3) % 3;
+      const isLit = lampState > 0;
+      const isDramatic = lampState === 2;
+
+      hero.classList.toggle('lamp-lit', isLit);
+      hero.classList.toggle('lamp-dramatic', isDramatic);
+      hero.setAttribute('data-lamp-state', String(lampState));
+      if (lampPropEl) {
+        lampPropEl.setAttribute('aria-pressed', isLit ? 'true' : 'false');
+        lampPropEl.setAttribute(
+          'data-cursor',
+          lampState === 0 ? 'LAMP' : lampState === 1 ? 'BRIGHTER' : 'LAMP OFF'
+        );
+      }
+
+      updateLampBeamGeometry();
+      if (beamCorePoly) beamCorePoly.setAttribute('opacity', isDramatic ? '0.88' : '0.55');
+      if (beamMouthGlow) beamMouthGlow.setAttribute('opacity', isDramatic ? '0.58' : '0.32');
+
+      if (isLit) {
+        ensureDustLoop();
+      } else if (dustCtx) {
+        dustCtx.clearRect(0, 0, dustW, dustH);
+      }
+
+      if (!o.silent) {
+        if (typeof API.saveState === 'function') {
+          try { API.saveState(); } catch (_err) {}
+        }
+        if (API.SFX && typeof API.SFX.play === 'function') {
+          if (lampState === 0) API.SFX.play('C4');
+          else if (lampState === 1) API.SFX.play(['E5', 'B5']);
+          else API.SFX.play(['E5', 'G5', 'B5', 'E6']);
+        }
+        if (typeof API.showToast === 'function') {
+          const msg =
+            lampState === 0
+              ? 'Studio lamp OFF'
+              : lampState === 1
+                ? 'Studio lamp: WARM STUDIO (1/2) — click again for dramatic'
+                : 'Studio lamp: DRAMATIC SPOTLIGHT (2/2) ✦';
+          API.showToast(msg);
+        }
+      }
+      updateReactiveFavicon();
+    }
+
+    // 1E. 3-State Floor Lamp Dimmer (OFF -> WARM -> DRAMATIC) via capture phase (#15)
+    if (lampPropEl) {
+      lampPropEl.addEventListener(
+        'click',
+        (e) => {
+          e.stopImmediatePropagation();
+          applyLampVisualState((lampState + 1) % 3, { silent: false });
+        },
+        true
+      );
+    }
+
+    // Sync restored localStorage lampLit cleanly on boot / benjamin:ready
+    function syncRestoredLamp() {
+      const next = hero.classList.contains('lamp-dramatic')
+        ? 2
+        : hero.classList.contains('lamp-lit')
+          ? 1
+          : 0;
+      applyLampVisualState(next, { silent: true });
+    }
+    syncRestoredLamp();
+    window.addEventListener('benjamin:ready', syncRestoredLamp);
 
     function ensureDustLoop() {
       updateLampBeamGeometry();
@@ -916,12 +1198,60 @@
       }
     });
 
-    // Neighboring Porcelain Tile Spring-Recoil Ripple
+    // Neighboring Porcelain Tile Spring-Recoil Ripple + Crack SVG & Pitched Ceramic Clacks (#21)
+    const CRACK_PATHS = [
+      'M12 6 L44 38 L36 62 L72 94 M44 38 L78 24',
+      'M86 10 L54 42 L62 70 L28 92 M54 42 L20 34',
+      'M8 46 L46 52 L74 20 M46 52 L66 88 L88 76',
+      'M52 6 L46 44 L14 68 M46 44 L84 62 L92 88',
+      'M16 18 L50 50 L84 82 M80 18 L50 50 L22 84',
+      'M90 36 L56 48 L30 16 M56 48 L40 90',
+      'M24 8 L38 46 L78 54 L94 34 M38 46 L16 86',
+      'M74 8 L58 44 L22 52 L8 78 M58 44 L82 84',
+      'M14 78 L48 54 L42 18 M48 54 L86 64 L70 92',
+    ];
+
+    function syncTileCrackSvg(tile, idx) {
+      const broken = tile.dataset.broken === '1';
+      const existing = tile.querySelector('.tile-crack-svg');
+      if (!broken) {
+        if (existing) existing.remove();
+        return;
+      }
+      if (existing) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'tile-crack-svg');
+
+      const d = CRACK_PATHS[idx % CRACK_PATHS.length];
+      const pDark = document.createElementNS(ns, 'path');
+      pDark.setAttribute('d', d);
+      const pLight = document.createElementNS(ns, 'path');
+      pLight.setAttribute('d', d);
+      pLight.setAttribute('class', 'crack-highlight');
+      pLight.setAttribute('transform', 'translate(0.9, 0.9)');
+
+      svg.appendChild(pDark);
+      svg.appendChild(pLight);
+      tile.appendChild(svg);
+    }
+
     const grid = document.getElementById('fracture-grid');
-    if (grid && typeof gsap !== 'undefined' && !prefersReducedMotion()) {
+    if (grid) {
       const tiles = Array.from(grid.querySelectorAll('.fracture-tile'));
       tiles.forEach((tile, idx) => {
         tile.addEventListener('click', () => {
+          // Run after index.html updates tile.dataset.broken
+          setTimeout(() => {
+            syncTileCrackSvg(tile, idx);
+            if (tile.dataset.broken === '1') {
+              setTimeout(() => playRoomNote('break', idx), 45);
+            }
+          }, 0);
+
+          if (typeof gsap === 'undefined' || prefersReducedMotion()) return;
           const r0 = Math.floor(idx / 3);
           const c0 = idx % 3;
           tiles.forEach((other, j) => {
@@ -946,6 +1276,12 @@
               );
             }
           });
+        });
+      });
+
+      document.getElementById('reset-fracture-btn')?.addEventListener('click', () => {
+        tiles.forEach((t) => {
+          t.querySelector('.tile-crack-svg')?.remove();
         });
       });
     }
@@ -1026,8 +1362,11 @@
     const sparkles = [];
     let nextAmbientMeteorAt = performance.now() + 4200;
 
-    function spawnMeteor(startX, startY, withSparkles) {
-      const angle = Math.PI * (0.72 + Math.random() * 0.14);
+    function spawnMeteor(startX, startY, withSparkles, customAngle) {
+      const angle =
+        typeof customAngle === 'number'
+          ? customAngle
+          : Math.PI * (0.72 + Math.random() * 0.14);
       const speed = 9 + Math.random() * 4.5;
       meteors.push({
         x: startX,
@@ -1058,6 +1397,21 @@
       }
     }
 
+    function spawnStarburst(cx, cy) {
+      resize();
+      const baseAngle = Math.random() * Math.PI * 2;
+      for (let i = 0; i < 5; i++) {
+        const ang = baseAngle + (Math.PI * 2 * i) / 5;
+        setTimeout(() => {
+          spawnMeteor(cx, cy, true, ang);
+          playRoomNote('midnight', i);
+        }, i * 75);
+      }
+      if (typeof API.showToast === 'function') {
+        API.showToast('Midnight Starburst — 5-star radial shower ✦');
+      }
+    }
+
     fireSkyMeteorShower = function (count) {
       const total = count || 5;
       resize();
@@ -1066,9 +1420,7 @@
           const sx = width * (0.28 + Math.random() * 0.62);
           const sy = height * (0.06 + Math.random() * 0.3);
           spawnMeteor(sx, sy, true);
-          if (API.SFX && typeof API.SFX.play === 'function') {
-            API.SFX.play(['G5', 'A5', 'B5', 'D6', 'E6'][i % 5]);
-          }
+          playRoomNote('midnight', i);
         }, i * 220);
       }
     };
@@ -1094,16 +1446,57 @@
         return;
       }
       const rect = section.getBoundingClientRect();
-      spawnMeteor(e.clientX - rect.left, e.clientY - rect.top, true);
-      if (API.SFX && typeof API.SFX.play === 'function') {
-        API.SFX.play(['G5', 'D6']);
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      if (e.shiftKey) {
+        spawnStarburst(cx, cy);
+        return;
       }
+      spawnMeteor(cx, cy, true);
+      playRoomNote('midnight', Math.floor(Math.random() * 4));
     });
 
-    // Clickable Full Moon -> warm halo pulse + harp arpeggio + 3-star golden meteor shower
+    // Double-Click Midnight Sky -> 5-Star Radial Starburst (#22)
+    section.addEventListener('dblclick', (e) => {
+      if (e.target && e.target.closest && e.target.closest('a, button, input, textarea, form, label, #outro-moon-img')) {
+        return;
+      }
+      const rect = section.getBoundingClientRect();
+      spawnStarburst(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    // Clickable Full Moon -> Meteor Shower + Shift/Right-Click Lunar Phase Switcher (#23)
     const moonBtn = document.getElementById('outro-moon-img');
     if (moonBtn) {
+      const MOON_PHASES = [
+        'Full Moon 🌕',
+        'Waxing Gibbous 🌔',
+        'Half Moon 🌓',
+        'Waxing Crescent 🌒',
+      ];
+      let moonPhase = 0;
+      moonBtn.setAttribute('data-moon-phase', '0');
+
+      function cycleMoonPhase(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        moonPhase = (moonPhase + 1) % MOON_PHASES.length;
+        moonBtn.setAttribute('data-moon-phase', String(moonPhase));
+        moonBtn.classList.add('is-shimmering');
+        setTimeout(() => moonBtn.classList.remove('is-shimmering'), 650);
+        playRoomNote('midnight', moonPhase);
+        if (typeof API.showToast === 'function') {
+          API.showToast(`Lunar Phase: ${MOON_PHASES[moonPhase]}`);
+        }
+      }
+
       function triggerMoonShower(e) {
+        if (e && e.shiftKey) {
+          cycleMoonPhase(e);
+          return;
+        }
         if (e) e.stopPropagation();
         moonBtn.classList.add('is-shimmering');
         setTimeout(() => moonBtn.classList.remove('is-shimmering'), 900);
@@ -1117,11 +1510,14 @@
           API.showToast('London Midnight — golden meteor shower launched ✦');
         }
       }
+
       moonBtn.addEventListener('click', triggerMoonShower);
+      moonBtn.addEventListener('contextmenu', cycleMoonPhase);
       moonBtn.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          triggerMoonShower(e);
+          if (e.shiftKey) cycleMoonPhase(e);
+          else triggerMoonShower(e);
         }
       });
     }
@@ -1312,11 +1708,17 @@
       window.addEventListener('blur', () => cursorWrap.classList.remove('is-pressed'));
     }
 
-    // Tactile 3D tilt on Ochre Index .idx-card & gallery .studio-plate cards
+    // Tag Room 04 & Room 05 Darkroom benches for subtle pointer spotlight sheen (#18)
+    document
+      .querySelectorAll('#darkroom-panel-carver .grid > div, #mount-file-hasher, #mount-killchain')
+      .forEach((el) => el.classList.add('darkroom-bench-sheen'));
+
+    // Tactile 3D tilt on Ochre Index .idx-card & gallery .studio-plate cards + Spotlight Sheen (#18)
     if (!prefersReducedMotion()) {
       document.addEventListener(
         'pointermove',
         (e) => {
+          if (prefersReducedMotion()) return;
           if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
           const target = e.target && e.target.closest ? e.target : null;
 
@@ -1331,15 +1733,32 @@
             }
           }
 
-          const plate = target ? target.closest('.studio-plate:not(#about-gear-plate)') : null;
+          const plate = target ? target.closest('.studio-plate') : null;
           if (plate) {
             const rect = plate.getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
-              const nx = (e.clientX - rect.left) / rect.width - 0.5;
-              const ny = (e.clientY - rect.top) / rect.height - 0.5;
-              plate.setAttribute('data-plate-tilting', 'true');
-              plate.style.setProperty('--plate-rx', `${(-ny * 10).toFixed(2)}deg`);
-              plate.style.setProperty('--plate-ry', `${(nx * 10).toFixed(2)}deg`);
+              const mx = e.clientX - rect.left;
+              const my = e.clientY - rect.top;
+              plate.style.setProperty('--mx', `${mx.toFixed(1)}px`);
+              plate.style.setProperty('--my', `${my.toFixed(1)}px`);
+              plate.setAttribute('data-sheen', 'on');
+              if (plate.id !== 'about-gear-plate') {
+                const nx = mx / rect.width - 0.5;
+                const ny = my / rect.height - 0.5;
+                plate.setAttribute('data-plate-tilting', 'true');
+                plate.style.setProperty('--plate-rx', `${(-ny * 10).toFixed(2)}deg`);
+                plate.style.setProperty('--plate-ry', `${(nx * 10).toFixed(2)}deg`);
+              }
+            }
+          }
+
+          const bench = target ? target.closest('.darkroom-bench-sheen') : null;
+          if (bench) {
+            const rect = bench.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              bench.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+              bench.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+              bench.setAttribute('data-sheen', 'on');
             }
           }
         },
@@ -1355,11 +1774,18 @@
             card.style.setProperty('--card-rx', '0deg');
             card.style.setProperty('--card-ry', '0deg');
           }
-          const plate = target ? target.closest('.studio-plate:not(#about-gear-plate)') : null;
+          const plate = target ? target.closest('.studio-plate') : null;
           if (plate && (!e.relatedTarget || !plate.contains(e.relatedTarget))) {
-            plate.removeAttribute('data-plate-tilting');
-            plate.style.removeProperty('--plate-rx');
-            plate.style.removeProperty('--plate-ry');
+            plate.removeAttribute('data-sheen');
+            if (plate.id !== 'about-gear-plate') {
+              plate.removeAttribute('data-plate-tilting');
+              plate.style.removeProperty('--plate-rx');
+              plate.style.removeProperty('--plate-ry');
+            }
+          }
+          const bench = target ? target.closest('.darkroom-bench-sheen') : null;
+          if (bench && (!e.relatedTarget || !bench.contains(e.relatedTarget))) {
+            bench.removeAttribute('data-sheen');
           }
         },
         { passive: true }
@@ -1571,6 +1997,7 @@
     // Minimalist tactile click ripple across interactive watch rooms
     if (!prefersReducedMotion()) {
       document.addEventListener('pointerdown', (e) => {
+        if (prefersReducedMotion()) return;
         if (e.button !== 0 || (e.pointerType && e.pointerType !== 'mouse')) return;
         if (e.target && e.target.closest && e.target.closest('input, textarea, select, #shell-modal')) return;
         const ripple = document.createElement('span');
@@ -1589,6 +2016,55 @@
 
   function initScrollAndChoreography() {
     let lenisVel = 0;
+    let targetTilt = 0;
+    let curTilt = 0;
+    let tiltRafId = null;
+    const topProgressEl = document.getElementById('top-scroll-progress');
+    const logSection = document.getElementById('scene-log');
+    const ghSection = document.getElementById('scene-github');
+
+    function updateTopProgressBar(scrollYVal) {
+      if (!topProgressEl) return;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const prog = Math.min(1, Math.max(0, (scrollYVal || 0) / docH));
+      topProgressEl.style.transform = `scaleX(${prog.toFixed(4)})`;
+    }
+
+    function runScrollTiltLoop() {
+      if (prefersReducedMotion()) {
+        curTilt = 0;
+        targetTilt = 0;
+        document.body.classList.remove('is-scroll-tilting');
+        logSection?.style.removeProperty('--scroll-tilt');
+        ghSection?.style.removeProperty('--scroll-tilt');
+        tiltRafId = null;
+        return;
+      }
+      curTilt += (targetTilt - curTilt) * 0.18;
+      targetTilt *= 0.82;
+      if (Math.abs(curTilt) < 0.035 && Math.abs(targetTilt) < 0.035) {
+        curTilt = 0;
+        targetTilt = 0;
+        document.body.classList.remove('is-scroll-tilting');
+        logSection?.style.removeProperty('--scroll-tilt');
+        ghSection?.style.removeProperty('--scroll-tilt');
+        tiltRafId = null;
+        return;
+      }
+      document.body.classList.add('is-scroll-tilting');
+      const deg = `${curTilt.toFixed(3)}deg`;
+      if (logSection) logSection.style.setProperty('--scroll-tilt', deg);
+      if (ghSection) ghSection.style.setProperty('--scroll-tilt', deg);
+      tiltRafId = requestAnimationFrame(runScrollTiltLoop);
+    }
+
+    function nudgeScrollTilt(signedVelocity) {
+      if (prefersReducedMotion()) return;
+      const clamped = Math.max(-1.2, Math.min(1.2, signedVelocity * 0.045));
+      if (Math.abs(clamped) < 0.04) return;
+      targetTilt = clamped;
+      if (!tiltRafId) tiltRafId = requestAnimationFrame(runScrollTiltLoop);
+    }
 
     if (typeof Lenis !== 'undefined' && !prefersReducedMotion()) {
       try {
@@ -1600,7 +2076,10 @@
         if (typeof API.setLenis === 'function') API.setLenis(lenis);
 
         lenis.on('scroll', (e) => {
-          lenisVel = Math.min(0.55, Math.abs((e && e.velocity) || 0) * 0.018);
+          const rawVel = (e && e.velocity) || 0;
+          lenisVel = Math.min(0.55, Math.abs(rawVel) * 0.018);
+          nudgeScrollTilt(rawVel);
+          updateTopProgressBar(window.scrollY || 0);
           if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
         });
 
@@ -1624,6 +2103,7 @@
     const railDots = Array.from(document.querySelectorAll('#room-rail .rail-dot'));
     const crumbEl = document.getElementById('hud-crumb');
     const signalDot = document.getElementById('signal-dot');
+    const readViewEl = document.getElementById('read-view');
     let currentSceneId = 'scene-hero';
     let currentSceneCrumb = 'BENJAMIN.md';
     let lastDotScrollY = window.scrollY || 0;
@@ -1649,14 +2129,18 @@
       document.body.setAttribute('data-mode', mode);
       const sy = window.scrollY || 0;
       document.body.classList.toggle('scrolled-past-hero', sy > 140);
+      updateTopProgressBar(sy);
 
-      const delta = Math.abs(sy - lastDotScrollY);
+      const signedDelta = sy - lastDotScrollY;
+      const delta = Math.abs(signedDelta);
       lastDotScrollY = sy;
       dotVel = Math.min(0.5, Math.max(lenisVel, dotVel * 0.84, delta * 0.008));
       lenisVel *= 0.85;
+      if (delta > 3) nudgeScrollTilt(signedDelta * 0.35);
 
       if (mode === 'read') {
-        document.body.setAttribute('data-hud', 'dark');
+        const isPaperRead = Boolean(readViewEl && readViewEl.classList.contains('read-paper-mode'));
+        document.body.setAttribute('data-hud', isPaperRead ? 'light' : 'dark');
         if (crumbEl) {
           crumbEl.textContent = 'source .md';
           crumbEl.classList.add('is-visible');
@@ -1723,6 +2207,30 @@
         signalDot.classList.remove('is-active');
       }
     }
+
+    if (readViewEl && 'MutationObserver' in window) {
+      new MutationObserver(updateAdaptiveHud).observe(readViewEl, {
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+    }
+
+    window.addEventListener('benjamin:motion', () => {
+      if (prefersReducedMotion()) {
+        document.body.classList.remove('is-scroll-tilting');
+        logSection?.style.removeProperty('--scroll-tilt');
+        ghSection?.style.removeProperty('--scroll-tilt');
+        document.querySelectorAll('#manifesto-scrub .scrub-word').forEach((w) => {
+          w.style.opacity = '1';
+        });
+        document.querySelectorAll('.editorial-underline').forEach((el) => {
+          el.style.setProperty('--ul-draw', '1');
+        });
+        const marginRule = document.querySelector('.ledger-margin-draw');
+        if (marginRule) marginRule.style.transform = 'scaleY(1)';
+      }
+      updateAdaptiveHud();
+    });
 
     window.addEventListener('scroll', updateAdaptiveHud, { passive: true });
     window.addEventListener('resize', updateAdaptiveHud, { passive: true });
@@ -2230,6 +2738,7 @@
   let tourRafId = null;
   let tourLastTime = 0;
   let tourY = 0;
+  let tourSpeed = 1; // 1 = 58px/s, 1.5 = 92px/s
 
   function stopAutoTour(opts) {
     if (!tourActive) return;
@@ -2268,9 +2777,10 @@
       return;
     }
 
-    // Gentle ~58px/s cruise with floating-point accumulation (zero sub-pixel stall on 60/120/240Hz!)
+    // Gentle 58px/s (1x) or 92px/s (1.5x) cruise with floating-point accumulation (zero sub-pixel stall!)
     const ease = remaining < 320 ? Math.max(0.22, remaining / 320) : 1;
-    const stepPx = (58 * ease * dt) / 1000;
+    const basePxPerSec = tourSpeed === 1.5 ? 92 : 58;
+    const stepPx = (basePxPerSec * ease * dt) / 1000;
     tourY = Math.min(maxScroll, tourY + stepPx);
 
     const lenis = typeof API.getLenis === 'function' ? API.getLenis() : null;
@@ -2316,11 +2826,36 @@
   }
 
   function initAutoTour() {
+    const cue = document.getElementById('scroll-cue');
     const btn = document.getElementById('auto-tour-btn');
     btn?.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleAutoTour();
     });
+
+    // Auto-Tour Inline Speed Toggle (1x / 1.5x) (#25)
+    if (cue && btn && !document.getElementById('auto-tour-speed-btn')) {
+      const speedBtn = document.createElement('button');
+      speedBtn.id = 'auto-tour-speed-btn';
+      speedBtn.type = 'button';
+      speedBtn.className = 'auto-tour-speed-btn';
+      speedBtn.textContent = '1×';
+      speedBtn.setAttribute('title', 'Switch Cinema Auto-Tour speed (1× / 1.5×)');
+      speedBtn.setAttribute('aria-label', 'Auto-tour speed 1x, click to toggle 1.5x');
+      speedBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tourSpeed = tourSpeed === 1 ? 1.5 : 1;
+        const fast = tourSpeed === 1.5;
+        speedBtn.textContent = fast ? '1.5×' : '1×';
+        speedBtn.classList.toggle('is-fast', fast);
+        speedBtn.setAttribute('aria-label', `Auto-tour speed ${fast ? '1.5x' : '1x'}`);
+        if (API.SFX && typeof API.SFX.play === 'function') API.SFX.play(fast ? 'A5' : 'E5');
+        if (typeof API.showToast === 'function') {
+          API.showToast(`Cinema tour speed: ${fast ? '1.5× (92 px/s)' : '1× (58 px/s)'}`);
+        }
+      });
+      cue.appendChild(speedBtn);
+    }
 
     window.addEventListener('wheel', () => {
       if (tourActive) stopAutoTour();
@@ -2337,6 +2872,239 @@
     window.addEventListener('benjamin:index', (e) => {
       if (tourActive && e && e.detail && e.detail.open) stopAutoTour();
     });
+  }
+
+  /* ============================================================================
+   * 7C. ROOM 02 BUILD PACKET PULSE, DARKROOM SOUNDSCAPE, KONAMI & TOASTS
+   * ============================================================================ */
+
+  function initRoomMicroInteractions() {
+    // Room 02 Build Layer Vertical Data-Packet Cascade Pulse (#19)
+    const slabStack = document.getElementById('iso-slab-stack');
+    if (slabStack) {
+      let conduit = slabStack.querySelector('.iso-packet-conduit');
+      if (!conduit) {
+        conduit = document.createElement('div');
+        conduit.className = 'iso-packet-conduit';
+        conduit.setAttribute('aria-hidden', 'true');
+        slabStack.appendChild(conduit);
+      }
+      const slabs = Array.from(slabStack.querySelectorAll('.build-layer'));
+      slabs.forEach((slab) => {
+        slab.addEventListener('click', () => {
+          if (prefersReducedMotion()) return;
+          const dot = document.createElement('span');
+          dot.className = 'iso-packet-dot';
+          conduit.appendChild(dot);
+          setTimeout(() => dot.remove(), 660);
+
+          slabs.forEach((s, idx) => {
+            setTimeout(() => {
+              s.classList.remove('is-packet-pulsing');
+              void s.offsetWidth;
+              s.classList.add('is-packet-pulsing');
+              setTimeout(() => s.classList.remove('is-packet-pulsing'), 500);
+            }, idx * 115);
+          });
+        });
+      });
+    }
+
+    // Room 04 & 05 Darkroom Muted Lower-Octave Soundscape (#12)
+    let darkroomStep = 0;
+    document.querySelectorAll('.darkroom-tab').forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        setTimeout(() => playRoomNote('darkroom', idx), 35);
+      });
+    });
+
+    const killchainMount = document.getElementById('mount-killchain');
+    killchainMount?.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('button')) {
+        setTimeout(() => playRoomNote('darkroom', darkroomStep++), 30);
+      }
+    });
+  }
+
+  // Interactive Click-to-Dismiss Toasts & Max-2 Smart Cap (#26)
+  function initToastDismissAndCap() {
+    const stack = document.getElementById('toast-stack');
+    if (!stack) return;
+
+    function dismissToastEl(el) {
+      if (!el || el.dataset.dismissing === '1') return;
+      el.dataset.dismissing = '1';
+      el.style.transition = 'opacity 0.16s ease, transform 0.16s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-6px) scale(0.96)';
+      setTimeout(() => el.remove(), 175);
+    }
+
+    stack.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!target || target === stack) return;
+      let node = target;
+      while (node && node.parentElement !== stack) {
+        node = node.parentElement;
+      }
+      if (!node || node.id === 'keys-legend-toast') return;
+      dismissToastEl(node);
+    });
+
+    function enforceCap() {
+      const regular = Array.from(stack.children).filter(
+        (c) => c.id !== 'keys-legend-toast' && c.dataset.dismissing !== '1'
+      );
+      regular.forEach((c) => {
+        if (!c.getAttribute('title')) c.setAttribute('title', 'Click to dismiss');
+      });
+      while (regular.length > 2) {
+        const oldest = regular.shift();
+        if (oldest) oldest.remove();
+      }
+    }
+
+    if ('MutationObserver' in window) {
+      new MutationObserver(enforceCap).observe(stack, { childList: true });
+    }
+    enforceCap();
+  }
+
+  // Konami Code Studio Confetti + Meteor Burst Celebration (#11)
+  function launchKonamiCelebration() {
+    try {
+      // Triumphant pentatonic chord fanfare
+      if (API.SFX && typeof API.SFX.play === 'function') {
+        ['C5', 'E5', 'G5', 'B5', 'C6'].forEach((n, i) => {
+          setTimeout(() => API.SFX.play(n), i * 85);
+        });
+        setTimeout(() => API.SFX.play(['C5', 'G5', 'C6', 'E6']), 480);
+      }
+
+      if (typeof API.showToast === 'function') {
+        API.showToast('Konami Code unlocked — Studio Confetti & Clue recorded ✦');
+      }
+      if (typeof API.reportClue === 'function') {
+        API.reportClue('konami', 'Unlocked Konami Easter Egg');
+      }
+      updateReactiveFavicon();
+
+      if (prefersReducedMotion()) return;
+
+      document.getElementById('konami-confetti-canvas')?.remove();
+      const canvas = document.createElement('canvas');
+      canvas.id = 'konami-confetti-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        canvas.remove();
+        return;
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const palette = ['#F6DE9A', '#FC4109', '#F4EFE8', '#E6B85C', '#0B41C2', '#F3C4D0'];
+      const particles = [];
+      for (let i = 0; i < 84; i++) {
+        const fromLeft = i % 2 === 0;
+        const angle = fromLeft
+          ? -Math.PI * (0.18 + Math.random() * 0.28)
+          : -Math.PI * (0.54 + Math.random() * 0.28);
+        const speed = 7 + Math.random() * 11;
+        particles.push({
+          x: fromLeft ? w * 0.14 : w * 0.86,
+          y: h * 0.72,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.5,
+          w: 5 + Math.random() * 6,
+          h: 3 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.24,
+          color: palette[i % palette.length],
+          star: i % 6 === 0,
+        });
+      }
+
+      const burstMeteors = [];
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI * (0.68 + Math.random() * 0.18);
+        const sp = 11 + Math.random() * 5;
+        burstMeteors.push({
+          x: w * (0.2 + Math.random() * 0.7),
+          y: h * (0.04 + Math.random() * 0.24),
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          delay: i * 90,
+          life: 0,
+          maxLife: 36,
+        });
+      }
+
+      const start = performance.now();
+      const duration = 3100;
+
+      function tick(now) {
+        const elapsed = now - start;
+        if (elapsed >= duration) {
+          canvas.remove();
+          return;
+        }
+        requestAnimationFrame(tick);
+        ctx.clearRect(0, 0, w, h);
+
+        const globalFade = elapsed > duration - 700 ? Math.max(0, (duration - elapsed) / 700) : 1;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.988;
+          p.vy = p.vy * 0.99 + 0.22;
+          p.rot += p.vrot;
+
+          if (p.star) {
+            drawFourPointStar(ctx, p.x, p.y, p.w * 0.75, globalFade * 0.92, '246, 222, 154');
+          } else {
+            ctx.save();
+            ctx.globalAlpha = globalFade * 0.92;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+            ctx.restore();
+          }
+        }
+
+        for (let i = 0; i < burstMeteors.length; i++) {
+          const m = burstMeteors[i];
+          if (elapsed < m.delay || m.life >= m.maxLife) continue;
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life += 1;
+          const a = Math.sin((m.life / m.maxLife) * Math.PI) * 0.9 * globalFade;
+          const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+          g.addColorStop(0, `rgba(255, 245, 206, ${a.toFixed(2)})`);
+          g.addColorStop(0.5, `rgba(252, 65, 9, ${(a * 0.5).toFixed(2)})`);
+          g.addColorStop(1, 'rgba(246, 222, 154, 0)');
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+          ctx.stroke();
+          drawFourPointStar(ctx, m.x, m.y, 6, a, '255, 248, 220');
+        }
+      }
+
+      requestAnimationFrame(tick);
+    } catch (_err) {}
   }
 
   /* ============================================================================
@@ -2375,6 +3143,8 @@
     if (shell && !shell.classList.contains('hidden')) return true;
     if (hasVisibleModalChild('recruiter-modal-root')) return true;
     if (hasVisibleModalChild('ctf-modal-root')) return true;
+    if (hasVisibleModalChild('case-study-modal-root')) return true;
+    if (hasVisibleModalChild('shortcuts-modal-root')) return true;
     return false;
   }
 
@@ -2454,6 +3224,15 @@
   }
 
   function initKeyboardShortcuts() {
+    const KONAMI_SEQ = [
+      'arrowup', 'arrowup',
+      'arrowdown', 'arrowdown',
+      'arrowleft', 'arrowright',
+      'arrowleft', 'arrowright',
+      'b', 'a',
+    ];
+    let konamiIdx = 0;
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         dismissKeysLegend();
@@ -2468,6 +3247,64 @@
       const key = e.key;
       const lower = key.toLowerCase();
 
+      // Konami Code sequence detector (#11)
+      if (lower === KONAMI_SEQ[konamiIdx]) {
+        konamiIdx += 1;
+        if (konamiIdx === KONAMI_SEQ.length) {
+          konamiIdx = 0;
+          e.preventDefault();
+          launchKonamiCelebration();
+          return;
+        }
+      } else {
+        konamiIdx = lower === KONAMI_SEQ[0] ? 1 : 0;
+      }
+
+      // Ochre Index Keyboard Arrow Navigation (#24)
+      if (typeof API.isIndexOpen === 'function' && API.isIndexOpen()) {
+        if (lower === 'i') {
+          e.preventDefault();
+          if (typeof API.toggleIndex === 'function') API.toggleIndex();
+          return;
+        }
+        const navKeys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
+        if (navKeys.includes(key)) {
+          const overlay = document.getElementById('index-overlay');
+          const cards = overlay ? Array.from(overlay.querySelectorAll('.idx-card')) : [];
+          if (cards.length) {
+            e.preventDefault();
+            const cols = window.innerWidth >= 1024 ? 6 : window.innerWidth >= 640 ? 3 : 2;
+            const curIdx = cards.indexOf(document.activeElement);
+            let nextIdx = 0;
+            if (curIdx === -1) {
+              nextIdx = key === 'ArrowLeft' || key === 'ArrowUp' || key === 'End' ? cards.length - 1 : 0;
+            } else if (key === 'ArrowRight') {
+              nextIdx = (curIdx + 1) % cards.length;
+            } else if (key === 'ArrowLeft') {
+              nextIdx = (curIdx - 1 + cards.length) % cards.length;
+            } else if (key === 'ArrowDown') {
+              nextIdx = curIdx + cols < cards.length ? curIdx + cols : curIdx % cols;
+            } else if (key === 'ArrowUp') {
+              nextIdx =
+                curIdx - cols >= 0
+                  ? curIdx - cols
+                  : Math.min(cards.length - 1, curIdx + cols * Math.floor((cards.length - 1 - curIdx) / cols));
+            } else if (key === 'Home') {
+              nextIdx = 0;
+            } else if (key === 'End') {
+              nextIdx = cards.length - 1;
+            }
+            const nextCard = cards[nextIdx];
+            if (nextCard) {
+              nextCard.focus();
+              nextCard.scrollIntoView({ block: 'nearest' });
+              playRoomNote('hero', nextIdx);
+            }
+          }
+        }
+        return;
+      }
+
       if (lower === 'p') {
         e.preventDefault();
         toggleAutoTour();
@@ -2479,8 +3316,6 @@
         if (typeof API.toggleIndex === 'function') API.toggleIndex();
         return;
       }
-
-      if (typeof API.isIndexOpen === 'function' && API.isIndexOpen()) return;
 
       if (lower === 'x') {
         e.preventDefault();
@@ -2521,7 +3356,11 @@
 
       if (key === '?') {
         e.preventDefault();
-        showKeysLegendToast();
+        if (typeof API.openShortcuts === 'function') {
+          API.openShortcuts();
+        } else {
+          showKeysLegendToast();
+        }
         return;
       }
 
@@ -2560,13 +3399,14 @@
         ctx.printLine(
           [
             '<span class="text-phosphor">Keyboard Navigation:</span>',
-            '<span class="text-blush">I</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Open / close Archival Gallery Index',
+            '<span class="text-blush">I</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Open / close Archival Gallery Index (Arrows navigate)',
             '<span class="text-blush">M</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Watch / Read .md view',
+            '<span class="text-blush">P</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Cinema Auto-Tour (1× / 1.5×)',
             '<span class="text-blush">X</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Toggle Forensic X-Ray Inspector &amp; telemetry HUD',
             '<span class="text-blush">D</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Open Recruiter Executive Folio Dossier',
             '<span class="text-blush">J / K</span> &nbsp;&nbsp;— Step to next / previous room (0–9 jumps direct)',
             '<span class="text-blush">⌘K / ^K</span> — Open / close Forensic Recon Shell',
-            '<span class="text-blush">?</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Display shortcut legend',
+            '<span class="text-blush">?</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— Open Keyboard Shortcuts Cheat-Sheet modal',
           ].join('<br/>')
         );
       },
@@ -2587,9 +3427,9 @@
 
     API.registerShellCommand('lamp', {
       usage: 'lamp',
-      description: 'Jump to Hero stage & toggle studio vermilion spotlight',
+      description: 'Jump to Hero stage & cycle studio vermilion spotlight (OFF/WARM/DRAMATIC)',
       handler(_args, ctx) {
-        ctx.printLine('<span class="text-blush">[LIGHTING]</span> Toggling mid-century vermilion studio lamp...');
+        ctx.printLine('<span class="text-blush">[LIGHTING]</span> Cycling mid-century vermilion studio lamp dimmer...');
         ctx.closeShell();
         if (typeof API.scrollToSelector === 'function') API.scrollToSelector('#scene-hero');
         setTimeout(() => {
@@ -2646,7 +3486,12 @@
     initCursorAndRipple();
     initScrollAndChoreography();
     initAutoTour();
+    initRoomMicroInteractions();
+    initToastDismissAndCap();
     initKeyboardShortcuts();
+    updateReactiveFavicon();
+
+    window.addEventListener('benjamin:clue', updateReactiveFavicon);
   }
 
   registerShellCommands();
@@ -2659,6 +3504,7 @@
 
   window.addEventListener('benjamin:ready', () => {
     boot();
+    updateReactiveFavicon();
     if (typeof API.refreshScroll === 'function') API.refreshScroll();
   });
 })();
